@@ -18,7 +18,7 @@
                             {{-- HPP --}}
                             <tr><td colspan="2" class="fw-bold text-primary">HARGA POKOK PENJUALAN (HPP) / BIAYA PRODUK</td></tr>
                             @if($isPeriodik)
-                                <tr><td class="ps-4">Persediaan Awal Bahan Baku</td><td  class="text-end fw-medium">{{ rupiah($persediaanAwal) }}</td></tr>
+                                <tr><td class="ps-4">Persediaan Awal (bahan dan produk jadi)</td><td  class="text-end fw-medium">{{ rupiah($persediaanAwal) }}</td></tr>
                                 <tr><td class="ps-4">Pembelian Bahan</td><td  class="text-end fw-medium">{{ rupiah($totalPembelianBulanIni) }}</td></tr>
                                 @if($saldoAwalBahan != 0)
                                     <tr><td class="ps-4">Saldo Awal Bahan (dicatat periode ini)</td><td class="text-end fw-medium">{{ rupiah($saldoAwalBahan) }}</td></tr>
@@ -26,7 +26,13 @@
                                 @if($bahanLangsung != 0)
                                     <tr><td class="ps-4">Beban Bahan Baku</td><td class="text-end fw-medium">{{ rupiah($bahanLangsung) }}</td></tr>
                                 @endif
-                                <tr><td class="ps-4">Persediaan Akhir Bahan Baku</td><td class="text-end text-danger">({{ rupiah($persediaanAkhir) }})</td></tr>
+                                @if(($pembelianProdukJadi ?? 0) != 0)
+                                    <tr><td class="ps-4">Pembelian / Stok Awal Produk Jadi</td><td class="text-end fw-medium">{{ rupiah($pembelianProdukJadi) }}</td></tr>
+                                @endif
+                                @if(($biayaProduksiLain ?? 0) != 0)
+                                    <tr><td class="ps-4">Biaya Produksi Lain (upah, gas, dll.)</td><td class="text-end fw-medium">{{ rupiah($biayaProduksiLain) }}</td></tr>
+                                @endif
+                                <tr><td class="ps-4">Persediaan Akhir (bahan dan produk jadi)</td><td class="text-end text-danger">({{ rupiah($persediaanAkhir) }})</td></tr>
                             @else
                                 @foreach($hpp->groupBy('nama_akun') as $nama => $items)
                                     <tr><td class="ps-4">{{ $nama }}</td><td  class="text-end fw-medium">{{ rupiah($items->sum('debit') - $items->sum('kredit')) }}</td></tr>

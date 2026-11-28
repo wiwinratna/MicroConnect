@@ -75,12 +75,15 @@ public function create()
             'harga_jual'   => 'nullable|numeric|min:0',
             'keterangan'   => 'nullable|string',
             'foto'         => 'nullable|image|max:2048',
+            'asal'         => ['nullable', \Illuminate\Validation\Rule::in(array_keys(Produk::ASAL))],
 
             // komposisi
             'bahan_id.*'   => ['nullable', \Illuminate\Validation\Rule::exists('bahan_baku', 'id')->where('umkm_id', $umkm->id)],
             'qty.*'        => 'nullable|numeric|min:0',
             'satuan.*'     => 'nullable|string|max:50',
         ]);
+
+        $asal = $this->asalDari($request);
 
         $fotoPath = null;
         if ($request->hasFile('foto')) {
@@ -93,6 +96,7 @@ public function create()
         'nama_produk' => $request->nama_produk,
         'kategori'    => $request->kategori,
         'satuan'      => $request->satuan_produk,
+        'asal'        => $asal,
         'harga_pokok' => $request->harga_pokok ?? 0, // <-- patokan HPP tersimpan
         'harga_jual'  => $request->harga_jual ?? 0,
         'aktif'       => true,
@@ -101,9 +105,8 @@ public function create()
         'foto_path'   => $fotoPath,
     ]);
 
-        // 2) simpan komposisi (jika ada)
-        // 2) simpan komposisi (jika ada)
-        if ($request->bahan_id) {
+        // 2) simpan komposisi (jika ada); bought-ready goods have no recipe
+        if ($request->bahan_id && $asal !== 'dibeli') {
             foreach ($request->bahan_id as $i => $bahanId) {
                 $qtyInput   = $request->qty[$i]    ?? null;
                 $unitInput  = $request->satuan[$i] ?? null; // satuan yang dipilih user di form
@@ -180,13 +183,22 @@ public function create()
             'harga_jual'   => 'nullable|numeric|min:0',
             'keterangan'   => 'nullable|string',
             'foto'         => 'nullable|image|max:2048',
+            'asal'         => ['nullable', \Illuminate\Validation\Rule::in(array_keys(Produk::ASAL))],
 
             'bahan_id.*'   => ['nullable', \Illuminate\Validation\Rule::exists('bahan_baku', 'id')->where('umkm_id', $umkm->id)],
             'qty.*'        => 'nullable|numeric|min:0',
             'satuan.*'     => 'nullable|string|max:50',
         ]);
 
+        $asal = $this->asalDari($request, $produk);
+        if ($asal !== $produk->asal && app(\App\Services\InventoryService::class)->getStok($umkm->id, 'produk', $produk->id) > 0) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'asal' => 'Asal produk tidak bisa diganti selama masih ada stok produk ini.',
+            ]);
+        }
+
         $dataUpdate = [
+            'asal'        => $asal,
             'nama_produk' => $request->nama_produk,
             'kategori'    => $request->kategori,
             'harga_jual'  => $request->harga_jual ?? 0,
@@ -211,8 +223,8 @@ public function create()
         // 2) hapus komposisi lama
         $produk->komposisi()->delete();
 
-        // 3) simpan komposisi baru
-        if ($request->bahan_id) {
+        // 3) simpan komposisi baru; bought-ready goods have no recipe
+        if ($request->bahan_id && $asal !== 'dibeli') {
             foreach ($request->bahan_id as $i => $bahanId) {
                 $qtyInput   = $request->qty[$i]    ?? null;
                 $unitInput  = $request->satuan[$i] ?? null;
@@ -330,4 +342,25 @@ public function hitungHpp(Produk $produk, Request $request)
             ($overheadPerUnit > 0 ? ' (termasuk overhead Rp ' . number_format($overheadPerUnit, 0, ',', '.') . '/unit)' : ''));
 }
 
+
+    /**
+     * Product origin from the form (2026-11-29). Without a choice (old forms, seeders) a
+     * product with a recipe is 'dibuat', otherwise 'layanan'. Made goods need a recipe.
+     */
+    private function asalDari(Request $request, ?Produk $produk = null): string
+    {
+        $adaResep = collect($request->bahan_id ?? [])->filter(
+            fn ($id, $i) => $id && (float) ($request->qty[$i] ?? 0) > 0
+        )->isNotEmpty();
+
+        $asal = $request->input('asal') ?: ($produk?->asal && !$request->has('bahan_id') ? $produk->asal : ($adaResep ? 'dibuat' : 'layanan'));
+
+        if ($asal === 'dibuat' && !$adaResep) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'asal' => 'Produk yang dibuat sendiri perlu resep bahan. Isi komposisi/resep, atau pilih asal lain.',
+            ]);
+        }
+
+        return $asal;
+    }
 }

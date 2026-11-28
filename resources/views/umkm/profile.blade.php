@@ -227,51 +227,8 @@
                 </div>
             </div>
 
-            {{-- =========================
-                KONFIGURASI INVENTORI
-            ========================== --}}
-            <div class="mt-4">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header fw-semibold" style="background: linear-gradient(120deg, var(--mn-success-bg), var(--mn-bg-body));">
-                        ⚙️ Konfigurasi Metode Pencatatan Persediaan
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted small mb-3">
-                            Pilihan metode ini mempengaruhi cara sistem menghitung nilai stok dan HPP (Harga Pokok Produksi).
-                            Setelah disimpan, semua perhitungan baru akan menggunakan metode yang dipilih.
-                        </p>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Metode Pencatatan Stok</label>
-                                <select name="recording_method" class="form-select">
-                                    <option value="periodik" {{ ($umkm->recording_method ?? 'periodik') === 'periodik' ? 'selected' : '' }}>
-                                        Periodik — stok dihitung di akhir periode
-                                    </option>
-                                    <option value="perpetual" {{ $umkm->recording_method === 'perpetual' ? 'selected' : '' }}>
-                                        Perpetual — stok dicatat setiap transaksi
-                                    </option>
-                                </select>
-                            </div>
-                            @if(modul_boleh('metode_persediaan'))
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Metode Penilaian Persediaan</label>
-                                <select name="inventory_method" class="form-select">
-                                    <option value="Average" {{ ($umkm->inventory_method ?? 'Average') === 'Average' ? 'selected' : '' }}>
-                                        Average (Rata-rata) — direkomendasikan untuk UMKM
-                                    </option>
-                                    <option value="FIFO" {{ $umkm->inventory_method === 'FIFO' ? 'selected' : '' }}>
-                                        FIFO — barang masuk pertama, keluar pertama
-                                    </option>
-                                    <option value="LIFO" {{ $umkm->inventory_method === 'LIFO' ? 'selected' : '' }}>
-                                        LIFO — barang masuk terakhir, keluar pertama
-                                    </option>
-                                </select>
-                            </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {{-- Inventory methods with short explanations --}}
+            @include('umkm.partials.profil-persediaan')
 
 
             {{-- =========================

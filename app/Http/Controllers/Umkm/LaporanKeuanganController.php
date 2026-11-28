@@ -81,7 +81,7 @@ class LaporanKeuanganController extends Controller
             'hpp' => $hpp, 'totalHpp' => $totalHpp, 'labaKotor' => $labaKotor,
             'isPeriodik' => $isPeriodik, 'persediaanAwal' => $persediaanAwal,
             'persediaanAkhir' => $persediaanAkhir, 'totalPembelianBulanIni' => $totalPembelianBulanIni,
-            'saldoAwalBahan' => $saldoAwalBahan, 'bahanLangsung' => $bahanLangsung,
+            'saldoAwalBahan' => $saldoAwalBahan, 'bahanLangsung' => $bahanLangsung, 'biayaProduksiLain' => $biayaProduksiLain, 'pembelianProdukJadi' => $pembelianProdukJadi,
             'beban' => $beban, 'bebanDetail' => $bebanDetail, 'totalBeban' => $totalBeban,
             'labaBersih' => $labaBersih,
         ] = $hitung->labaRugi($umkm, $awal, $akhir);
@@ -242,7 +242,7 @@ class LaporanKeuanganController extends Controller
             'pendapatan', 'totalPendapatan',
             'hpp', 'totalHpp', 'labaKotor',
             'isPeriodik', 'persediaanAwal', 'persediaanAkhir', 'totalPembelianBulanIni',
-            'saldoAwalBahan', 'bahanLangsung',
+            'saldoAwalBahan', 'bahanLangsung', 'biayaProduksiLain', 'pembelianProdukJadi',
             'beban', 'bebanDetail', 'totalBeban',
             'labaBersih',
             // modal

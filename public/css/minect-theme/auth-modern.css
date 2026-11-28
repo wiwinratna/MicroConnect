@@ -1,0 +1,60 @@
+/* AUTH PAGES, modern Navy & Soft Blue look (owner choice 2026-11-29). Loaded after auth.css. */
+.mn-auth {
+  --mn-deep: #12244B;
+  --mn-primary: #1F3B70;
+  --mn-primary-hover: #172E59;
+  --mn-secondary: #4A7FD4;
+  --mn-primary-soft: #E3EDFB;
+  --mn-bg-soft: #EEF4FC;
+  --mn-border-color: #E3EAF5;
+  --mn-focus-ring: 0 0 0 0.25rem rgba(74, 127, 212, 0.25);
+}
+body.mn-auth {
+  background:
+    radial-gradient(900px 500px at 100% 0%, #DCE8FB 0%, rgba(220, 232, 251, 0) 60%),
+    radial-gradient(700px 500px at 0% 100%, #E7EFFC 0%, rgba(231, 239, 252, 0) 60%),
+    #F4F7FC;
+}
+
+/* Brand side of the login pages: navy with soft light blobs */
+.mn-brand {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(420px 320px at 15% 10%, rgba(91, 145, 226, 0.45) 0%, rgba(91, 145, 226, 0) 70%),
+    radial-gradient(380px 300px at 90% 95%, rgba(168, 198, 240, 0.3) 0%, rgba(168, 198, 240, 0) 70%),
+    linear-gradient(160deg, #1A3570 0%, #0F1F45 100%);
+}
+.mn-brand-logo { display: inline-block; height: auto; margin-bottom: 1.75rem; }
+.mn-brand-art {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 48px rgba(5, 15, 40, 0.35);
+}
+.mn-brand-art img { border-radius: 16px; background: #EEF4FC; }
+.mn-brand h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+.mn-brand p { color: #C7D9F5; font-size: 0.95rem; }
+
+/* Panels: soft glass cards */
+.mn-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(227, 234, 245, 0.9);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 4px rgba(18, 36, 75, 0.04), 0 24px 48px rgba(18, 36, 75, 0.1);
+  padding: 2.25rem;
+}
+.mn-center-logo { display: inline-block; height: auto; margin-bottom: 1.25rem; }
+.mn-title { color: var(--mn-deep); font-weight: 800 !important; letter-spacing: -0.02em; }
+.mn-eyebrow { background: linear-gradient(135deg, #EAF2FE, #D7E6FB); color: #2F63B8; }
+
+/* Fields and main button */
+.mn-auth .form-control, .mn-auth .form-select { border-radius: 0.9rem !important; min-height: 48px; }
+.mn-auth .form-control:focus, .mn-auth .form-select:focus { border-color: var(--mn-secondary) !important; box-shadow: var(--mn-focus-ring) !important; }
+.mn-submit {
+  border-radius: 0.9rem !important;
+  background: linear-gradient(135deg, #3A6CC6 0%, #1F3B70 100%) !important;
+  box-shadow: 0 10px 22px rgba(31, 59, 112, 0.3);
+  transition: filter .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.mn-submit:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 14px 28px rgba(31, 59, 112, 0.35); }

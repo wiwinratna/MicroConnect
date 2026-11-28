@@ -6,15 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Kategori usaha (tabel jenis_usaha, Tabel 3.7). Kolom rumpun_bawaan menyatakan jenis
- * usaha tempat kategori muncul: barang, jasa, atau keduanya (ditentukan_umkm).
+ * usaha tempat kategori muncul: kode jenis usaha (rumpun_usaha.kode), atau
+ * ditentukan_umkm untuk semua jenis.
  */
 class JenisUsaha extends Model
 {
-    public const UNTUK = [
-        'barang'          => 'Barang',
-        'jasa'            => 'Jasa',
-        'ditentukan_umkm' => 'Barang dan Jasa',
-    ];
+    public const SEMUA_JENIS = 'ditentukan_umkm';
+
+    /** kode => label for the "category belongs to" choice: every type plus "all types". */
+    public static function pilihanUntuk(): array
+    {
+        $pilihan = RumpunUsaha::urut()->pluck('nama', 'kode')->all();
+
+        return $pilihan + [self::SEMUA_JENIS => 'Semua jenis usaha'];
+    }
 
     protected $table = 'jenis_usaha';
 

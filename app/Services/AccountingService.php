@@ -27,7 +27,7 @@ class AccountingService
      * @param bool $isKredit tunai atau piutang
      * @param Piutang|null $piutang record piutang (jika kredit)
      */
-    public function jurnalPenjualan(Umkm $umkm, Penjualan $penjualan, float $total, float $totalHpp, bool $isKredit, ?Piutang $piutang = null)
+    public function jurnalPenjualan(Umkm $umkm, Penjualan $penjualan, float $total, float $totalHpp, bool $isKredit, ?Piutang $piutang = null, float $hppProdukJadi = 0)
     {
         // 1. Dapatkan COA
         $akunKas = $this->getAkun($umkm->id, '111', 'Kas');
@@ -66,8 +66,36 @@ class AccountingService
             $ketHpp = 'HPP atas ' . $penjualan->kode_penjualan;
             // Dr. HPP
             $this->catat($base, $akunHpp, $totalHpp, 0, $ketHpp);
-            // Cr. Persediaan Bahan Baku (HPP dihitung dari bahan yang terpakai)
-            $this->catat($base, $akunPersediaan, 0, $totalHpp, $ketHpp);
+            // Cr. Persediaan Bahan Baku for materials used directly by the sale (recipe)
+            if ($totalHpp - $hppProdukJadi > 0) {
+                $this->catat($base, $akunPersediaan, 0, $totalHpp - $hppProdukJadi, $ketHpp);
+            }
+            // Cr. Persediaan Produk Jadi for finished goods made through production
+            if ($hppProdukJadi > 0) {
+                $akunProdukJadi = $this->getAkun($umkm->id, '115', 'Persediaan Produk Jadi');
+                $this->catat($base, $akunProdukJadi, 0, $hppProdukJadi, $ketHpp);
+            }
+        }
+    }
+
+    /**
+     * Production journal (owner decision 2026-11-29, same for periodic and perpetual):
+     * Dr Persediaan Produk Jadi (115) = material value + other costs;
+     * Cr Persediaan Bahan (114) = material value; Cr Kas (111) = other costs paid.
+     */
+    public function jurnalProduksi(Umkm $umkm, \App\Models\Produksi $produksi, float $nilaiBahan, float $biayaLain): void
+    {
+        JurnalUmum::where('umkm_id', $umkm->id)->where('ref_tipe', 'produksi')->where('ref_id', $produksi->id)->delete();
+
+        $base = ['umkm_id' => $umkm->id, 'tanggal' => $produksi->tanggal, 'ref_tipe' => 'produksi', 'ref_id' => $produksi->id];
+        $ket = 'Produksi ' . $produksi->kode_produksi;
+
+        $this->catat($base, $this->getAkun($umkm->id, '115', 'Persediaan Produk Jadi'), $nilaiBahan + $biayaLain, 0, $ket);
+        if ($nilaiBahan > 0) {
+            $this->catat($base, $this->getAkun($umkm->id, '114', 'Persediaan Bahan'), 0, $nilaiBahan, $ket . ' (bahan terpakai)');
+        }
+        if ($biayaLain > 0) {
+            $this->catat($base, $this->getAkun($umkm->id, '111', 'Kas'), 0, $biayaLain, $ket . ' (biaya lain)');
         }
     }
 

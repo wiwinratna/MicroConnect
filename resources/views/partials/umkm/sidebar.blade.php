@@ -17,12 +17,13 @@
         $link(true, 'Dashboard', 'layout-dashboard', 'umkm.dashboard', 'umkm.dashboard'),
         ['label' => 'Master Data', 'icon' => 'database', 'items' => [
             $link(modul_boleh('bahan_baku'), 'Bahan', 'archive', 'umkm.bahan.index', 'umkm.bahan*'),
-            $link(modul_boleh('produk'), modul_label('produk', 'Produk Jadi'), 'shopping-bag', 'umkm.produk.index', 'umkm.produk*'),
+            $link(modul_boleh('produk'), modul_label('produk', 'Produk Jadi'), 'shopping-bag', 'umkm.produk.index', 'umkm.produk.*'),
             $link(true, 'Data Pelanggan', 'users', 'umkm.etalase.pelanggan.index', 'umkm.etalase.pelanggan*'),
             $link(feature_can('coa'), 'COA', 'book', 'umkm.coa.index', 'umkm.coa.*'),
         ]],
         ['label' => 'Transaksi', 'icon' => 'arrow-left-right', 'items' => [
             $link(modul_boleh('pembelian'), 'Pembelian', 'shopping-cart', 'umkm.pembelian.index', 'umkm.pembelian*'),
+            $link(auth()->user()->umkm?->pakaiProduksi() ?? false, 'Produksi', 'factory', 'umkm.produksi.index', 'umkm.produksi*'),
             $link(modul_boleh('penjualan'), 'Penjualan / Kas', 'banknote', 'umkm.penjualan.index', 'umkm.penjualan*'),
             $link(modul_boleh('penjualan'), 'Kasir', 'monitor', 'umkm.etalase.index',
                 request()->routeIs('umkm.etalase*') && !request()->routeIs('umkm.etalase.pelanggan*')),
@@ -33,7 +34,7 @@
             $link(true, 'Iuran Bulanan', 'calendar', 'umkm.iuran.index', 'umkm.iuran*'),
         ]],
         ['label' => 'Akuntansi & Laporan', 'icon' => 'chart-column', 'items' => [
-            $link(feature_can('jurnal_umum'), 'Jurnal Umum', 'book-open', 'umkm.jurnal.index', 'umkm.jurnal*'),
+            $link(feature_can('jurnal_umum') && !laporan_lainnya('jurnal_umum'), 'Jurnal Umum', 'book-open', 'umkm.jurnal.index', 'umkm.jurnal*'),
             $link(modul_boleh('kartu_stok'), 'Kartu Stok', 'layers', 'umkm.laporan.kartu_stok', 'umkm.laporan.kartu_stok'),
             $link(true, 'Laporan Keuangan', 'file-chart-column', 'umkm.laporan.index', 'umkm.laporan.index'),
         ]],
@@ -51,7 +52,7 @@
 <nav id="sidebar" class="sidebar js-sidebar" aria-label="Menu utama">
     <div class="sidebar-content js-simplebar">
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('umkm.dashboard') }}">
-            <img src="{{ asset('assets/img/logo-white.png') }}" alt="Sistem UMKM Logo">
+            @include('partials.logo', ['varian' => 'putih', 'tinggi' => '42px'])
         </a>
 
         @include('partials.sidebar-menu', ['menu' => $menu])

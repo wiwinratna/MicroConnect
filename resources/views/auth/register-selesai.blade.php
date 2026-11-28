@@ -4,7 +4,7 @@
 
 @section('content')
 <main class="mn-center">
-    <img class="mn-center-logo" src="{{ asset('assets/img/logo.png') }}" alt="MINECT Logo">
+    <span class="mn-center-logo">@include('partials.logo', ['tinggi' => '48px'])</span>
 
     <div class="mn-panel" style="text-align: center;">
         <div class="mn-success-icon" aria-hidden="true">✓</div>

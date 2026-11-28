@@ -12,7 +12,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Admin mengelola kategori usaha beserta jenisnya, barang atau jasa (FR-16).
+ * Admin mengelola kategori usaha beserta jenis usahanya (FR-16).
  * Kategori tidak dihapus, hanya dinonaktifkan, agar data lama tetap utuh.
  */
 class KategoriUsahaController extends Controller
@@ -21,7 +21,7 @@ class KategoriUsahaController extends Controller
     {
         return view('admin.kategori-usaha.index', [
             'kategori' => JenisUsaha::orderBy('id')->get(),
-            'untuk'    => JenisUsaha::UNTUK,
+            'untuk'    => JenisUsaha::pilihanUntuk(),
         ]);
     }
 
@@ -70,7 +70,7 @@ class KategoriUsahaController extends Controller
     {
         return $request->validate([
             'nama'          => ['required', 'string', 'max:150', Rule::unique('jenis_usaha', 'nama')->ignore($abaikanId)],
-            'rumpun_bawaan' => ['required', Rule::in(array_keys(JenisUsaha::UNTUK))],
+            'rumpun_bawaan' => ['required', Rule::in(array_keys(JenisUsaha::pilihanUntuk()))],
         ], [
             'nama.required'          => 'Nama kategori wajib diisi.',
             'nama.max'               => 'Nama kategori terlalu panjang (maksimal 150 karakter).',
@@ -87,15 +87,15 @@ class KategoriUsahaController extends Controller
             return;
         }
 
-        $lain = $untuk === 'barang' ? 'jasa' : 'barang';
-
-        $dipakai = Umkm::where('jenis_usaha_id', $kategori->id)->where('rumpun', $lain)->exists()
-            || PengajuanPendaftaran::where('jenis_usaha_id', $kategori->id)
-                ->where('status', 'menunggu')->where('rumpun', $lain)->exists();
+        // Records whose business type no longer matches the new setting.
+        $dipakai = Umkm::where('jenis_usaha_id', $kategori->id)->whereNotNull('rumpun')->where('rumpun', '!=', $untuk)->value('rumpun')
+            ?? PengajuanPendaftaran::where('jenis_usaha_id', $kategori->id)
+                ->where('status', 'menunggu')->where('rumpun', '!=', $untuk)->value('rumpun');
 
         if ($dipakai) {
             throw ValidationException::withMessages([
-                'rumpun_bawaan' => "Kategori ini masih dipakai usaha berjenis {$lain}, jadi jenisnya tidak bisa diubah.",
+                'rumpun_bawaan' => 'Kategori ini masih dipakai usaha berjenis ' . \App\Models\RumpunUsaha::namaDari($dipakai)
+                    . ', jadi jenisnya tidak bisa diubah.',
             ]);
         }
     }

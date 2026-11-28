@@ -21,9 +21,10 @@
 		const dipilih = form.querySelector('input[name="rumpun"]:checked');
 		const jenis = dipilih ? dipilih.value : '';
 
+		// Which follow-up questions to ask comes from the business type settings (data-tanya-*).
 		saringKategori(jenis);
-		atur(kotak.barang, jenis === 'barang');
-		atur(kotak.jasa, jenis === 'jasa');
+		atur(kotak.barang, !!dipilih && dipilih.dataset.tanyaProduksi === '1');
+		atur(kotak.jasa, !!dipilih && dipilih.dataset.tanyaPersediaan === '1');
 	}
 
 	form.querySelectorAll('input[name="rumpun"]').forEach(function (r) { r.addEventListener('change', segarkan); });

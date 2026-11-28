@@ -11,8 +11,8 @@ use InvalidArgumentException;
 class TemplatPesan
 {
     public const TEMPLAT = [
-        'registrasi_diterima' => 'Halo {nama_pemilik}, registrasi {nama_usaha} di MINECT telah kami terima. Mohon menunggu verifikasi dari Admin KADIN.',
-        'akun_aktif'          => 'Akun MINECT {nama_usaha} telah aktif. Email: {username}. Kata sandi awal: {kata_sandi_awal}. Silakan ganti kata sandi saat login pertama.',
+        'registrasi_diterima' => 'Halo {nama_pemilik}, terima kasih sudah mendaftarkan {nama_usaha} di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
+        'akun_aktif'          => 'Selamat, akun MINECT {nama_usaha} sudah aktif dan bisa digunakan. Masuk di {alamat_login} dengan Email: {username}. Kata sandi awal: {kata_sandi_awal}. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
         'pengajuan_ditolak'   => 'Pengajuan {nama_usaha} belum dapat disetujui. Alasan: {alasan}. Anda dapat mendaftar ulang.',
         'periode_dibuka'      => 'Periode penilaian ulang MINECT dibuka {tanggal_mulai}–{tanggal_selesai}. Silakan isi penilaian melalui menu Penilaian.',
         'hasil_penilaian'     => 'Hasil penilaian {nama_usaha}: level {level_akhir}. {alasan_jika_berbeda}',
@@ -26,6 +26,9 @@ class TemplatPesan
         $templat = ($untukAplikasi && $jenis === 'akun_aktif')
             ? self::AKUN_AKTIF_APLIKASI
             : (self::TEMPLAT[$jenis] ?? throw new InvalidArgumentException("Jenis notifikasi tidak dikenal: {$jenis}"));
+
+        // Login address for the account message; filled automatically when not given.
+        $data += ['alamat_login' => route('umkm.login')];
 
         // Jika penampung langsung diikuti titik di templat, titik penutup pada nilainya dibuang
         // supaya tidak jadi dua titik ("alasan.." -> "alasan.").

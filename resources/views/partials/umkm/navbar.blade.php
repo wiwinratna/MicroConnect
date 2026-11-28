@@ -9,7 +9,12 @@
         <i data-lucide="menu"></i>
     </button>
 
-    <div class="mn-page-title">@yield('title', 'Dashboard UMKM')</div>
+    <div class="mn-page-title d-md-none">@yield('title', 'Dashboard UMKM')</div>
+    @include('partials.cari-menu')
+
+    <button type="button" class="mn-icon-btn js-ukuran-huruf" aria-pressed="false" aria-label="Ubah ukuran huruf" title="Perbesar huruf">
+        <span style="font-weight:700; font-size:1rem; line-height:1">Aa</span>
+    </button>
 
     <a class="mn-icon-btn" href="{{ route('umkm.notifikasi.index') }}" aria-label="Notifikasi" title="Notifikasi">
         <i data-lucide="bell"></i>

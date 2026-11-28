@@ -23,6 +23,11 @@
 		</div>
 
 	@else
+		<div class="alert alert-warning">
+			<strong class="d-block mb-1">Isi penilaian ulang dulu, ya.</strong>
+			Selama periode penilaian dibuka, menu lain baru bisa dipakai setelah kuesioner ini dikirim.
+			Level Anda tidak berubah otomatis: Admin KADIN akan meninjau jawaban Anda lebih dulu.
+		</div>
 		<p class="text-muted">
 			Periode <strong>{{ $periode->nama }}</strong>
 			({{ $periode->tanggal_mulai->format('d/m/Y') }} - {{ $periode->tanggal_selesai->format('d/m/Y') }}).

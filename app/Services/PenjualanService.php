@@ -70,6 +70,10 @@ class PenjualanService
             ->get();
 
         foreach ($mutasiKeluar as $mutasi) {
+            if ($mutasi->produk_id) {
+                Produk::whereKey($mutasi->produk_id)->increment('stok', (float) $mutasi->qty);
+                continue;
+            }
             $bahan = BahanBaku::find($mutasi->bahan_id);
             if ($bahan) {
                 $bahan->update([
@@ -113,6 +117,7 @@ class PenjualanService
         $hasProducts = false;
         $total       = 0;
         $totalHppKeseluruhan = 0;
+        $hppProdukJadi = 0;
 
         $invService = new \App\Services\InventoryService();
 
@@ -130,6 +135,32 @@ class PenjualanService
             $total    += $subtotal;
 
             $hppProdukItem = 0;
+
+            // 2026-11-29: finished goods (made through Produksi, or bought ready to resell)
+            // are sold from product stock; other products keep the recipe-at-sale behaviour.
+            if ($produk->pakaiStokProduk($umkm)) {
+                $stokProduk = $invService->getStok($umkm->id, 'produk', $produk->id);
+                if ($stokProduk < $qtyJual) {
+                    $saran = $produk->asal === 'dibeli'
+                        ? 'Tambah stok dulu lewat tombol Stok di menu Produk sebelum menjual.'
+                        : 'Catat produksi dulu di menu Produksi sebelum menjual.';
+                    throw new \Exception("Stok produk '{$produk->nama_produk}' tinggal " . format_angka($stokProduk) . '. ' . $saran);
+                }
+                $hppProdukItem = $invService->hitungHpp($umkm, 'produk', $produk->id, $qtyJual);
+                $hppProdukJadi += $hppProdukItem;
+                StokMutasi::create([
+                    'umkm_id'    => $umkm->id,
+                    'produk_id'  => $produk->id,
+                    'tanggal'    => $penjualan->tanggal,
+                    'jenis'      => 'KELUAR',
+                    'qty'        => $qtyJual,
+                    'harga_unit' => $qtyJual > 0 ? $hppProdukItem / $qtyJual : 0,
+                    'ref_tipe'   => 'penjualan',
+                    'ref_id'     => $penjualan->id,
+                ]);
+                $produk->update(['stok' => max(0, (float) $produk->stok - $qtyJual)]);
+                $produk->setRelation('komposisi', collect()); // materials were used in production
+            }
 
             foreach ($produk->komposisi as $resep) {
                 $bahan = $resep->bahan;
@@ -203,7 +234,7 @@ class PenjualanService
         }
 
         $accService = new \App\Services\AccountingService();
-        $accService->jurnalPenjualan($umkm, $penjualan, $total, $totalHppKeseluruhan, ($metodePembayaran === 'piutang'), $piutangCreated);
+        $accService->jurnalPenjualan($umkm, $penjualan, $total, $totalHppKeseluruhan, ($metodePembayaran === 'piutang'), $piutangCreated, $hppProdukJadi);
 
         return ['penjualan' => $penjualan, 'piutang' => $piutangCreated];
     }

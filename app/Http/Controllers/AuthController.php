@@ -92,6 +92,11 @@ class AuthController extends Controller
             $tujuan->with('saran_ganti_sandi', true);
         }
 
+        // Profile not completed yet: remind after login (shown after the password pop up).
+        if (auth()->user()->umkm?->profilPerluDilengkapi()) {
+            $tujuan->with('ingatkan_profil', true);
+        }
+
         return $tujuan;
     }
 

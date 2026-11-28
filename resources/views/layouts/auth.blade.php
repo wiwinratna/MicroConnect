@@ -10,11 +10,13 @@
     @endif
     <title>@yield('title')</title>
 
-    <link rel="shortcut icon" href="{{ asset('img/icons/icon-48x48.png') }}" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/theme.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/forms.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/auth.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/minect-theme/auth-modern.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
 <body class="mn-auth">

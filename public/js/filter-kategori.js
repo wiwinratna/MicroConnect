@@ -1,5 +1,5 @@
-// Dropdown "Kategori usaha" mengikuti "Jenis usaha" (barang/jasa).
-// Opsi pertama adalah teks bantu; opsi lain memakai data-untuk: barang, jasa, atau ditentukan_umkm.
+// "Kategori usaha" dropdown follows the chosen "Jenis usaha".
+// First option is a hint; others carry data-untuk: a business type code, or ditentukan_umkm (all types).
 function buatSaringKategori(select) {
 	const semua = Array.from(select.options).slice(1);
 

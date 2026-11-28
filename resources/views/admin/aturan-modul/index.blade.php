@@ -4,6 +4,8 @@
 @section('content')
 <div class="container-fluid p-0">
 
+  @include('admin.manajemen-modul._tab', ['aktif' => 'aturan'])
+
   <div class="mb-4">
     <h1 class="h3 mb-1">Aturan <strong>Modul</strong></h1>
     <p class="text-muted small mb-0">
@@ -28,25 +30,26 @@
           <thead class="table-light">
             <tr>
               <th style="width:18%">Modul</th>
-              <th>Jenis barang</th>
-              <th>Jenis jasa</th>
+              @foreach($rumpun as $r)
+                <th>Jenis {{ strtolower($r->nama) }}@unless($r->aktif) <span class="badge bg-secondary">nonaktif</span>@endunless</th>
+              @endforeach
             </tr>
           </thead>
           <tbody>
             @foreach($modul as $m)
               <tr>
                 <td class="fw-semibold">{{ $m->nama }}<div class="text-muted small"><code>{{ $m->kode }}</code></div></td>
-                @foreach(['barang', 'jasa'] as $rumpun)
-                  @php $a = ($aturan[$m->id] ?? collect())->firstWhere('rumpun', $rumpun); @endphp
+                @foreach($rumpun->pluck('kode') as $kodeRumpun)
+                  @php $a = ($aturan[$m->id] ?? collect())->firstWhere('rumpun', $kodeRumpun); @endphp
                   <td>
-                    <select name="aturan[{{ $m->id }}][{{ $rumpun }}][kondisi]" class="form-select form-select-sm mb-1">
+                    <select name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][kondisi]" class="form-select form-select-sm mb-1">
                       @foreach($kondisi as $nilai => $nama)
-                        <option value="{{ $nilai }}" @selected(old("aturan.{$m->id}.{$rumpun}.kondisi", $a?->kondisi) === $nilai)>{{ $nama }}</option>
+                        <option value="{{ $nilai }}" @selected(old("aturan.{$m->id}.{$kodeRumpun}.kondisi", $a?->kondisi) === $nilai)>{{ $nama }}</option>
                       @endforeach
                     </select>
-                    <input type="text" name="aturan[{{ $m->id }}][{{ $rumpun }}][label_tampil]" maxlength="150"
+                    <input type="text" name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][label_tampil]" maxlength="150"
                            class="form-control form-control-sm" placeholder="Label khusus"
-                           value="{{ old("aturan.{$m->id}.{$rumpun}.label_tampil", $a?->label_tampil) }}">
+                           value="{{ old("aturan.{$m->id}.{$kodeRumpun}.label_tampil", $a?->label_tampil) }}">
                   </td>
                 @endforeach
               </tr>

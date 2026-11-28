@@ -18,6 +18,7 @@ class Produk extends Model
         'nama_produk',
         'kategori',
         'satuan',
+        'asal',
         'harga_jual',
         'aktif',
         'keterangan',
@@ -42,6 +43,29 @@ class Produk extends Model
     public function komposisi()
     {
         return $this->hasMany(ProdukBahan::class, 'produk_id');
+    }
+
+    /** Product origin labels (owner decision 2026-11-29). */
+    public const ASAL = [
+        'dibuat'  => 'Dibuat sendiri / pakai bahan (ada resep)',
+        'dibeli'  => 'Dibeli jadi, lalu dijual lagi',
+        'layanan' => 'Layanan atau tanpa stok',
+    ];
+
+    /**
+     * Does a sale of this product take finished goods from stock? Bought-ready goods always
+     * do; made goods do when the UMKM uses production. Otherwise the recipe is used at sale.
+     */
+    public function pakaiStokProduk(?Umkm $umkm = null): bool
+    {
+        $umkm ??= $this->umkm;
+
+        if ($this->asal === 'dibeli') {
+            return true;
+        }
+
+        return $this->asal === 'dibuat' && (bool) $umkm?->pakaiProduksi()
+            && ($this->relationLoaded('komposisi') ? $this->komposisi->isNotEmpty() : $this->komposisi()->exists());
     }
 
     /**

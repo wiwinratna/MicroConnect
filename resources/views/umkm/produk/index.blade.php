@@ -1,6 +1,11 @@
 @extends('layouts.umkm')
 
-@php $labelProduk = modul_label('produk', 'Produk Jadi'); @endphp
+@php
+    $labelProduk = modul_label('produk', 'Produk Jadi');
+    $umkmLogin = auth()->user()->umkm;
+    // Show the stock column when at least one product takes finished goods from stock.
+    $pakaiProduksi = $data->contains(fn ($p) => $p->pakaiStokProduk($umkmLogin));
+@endphp
 @section('title', $labelProduk)
 
 @section('content')
@@ -31,6 +36,7 @@
                         <tr>
                             <th>Produk</th>
                             <th>Satuan</th>
+                            @if($pakaiProduksi)<th class="text-end" title="Bertambah lewat Produksi, berkurang saat penjualan">Stok</th>@endif
                             <th class="text-end" title="Resep x harga beli terakhir bahan">Estimasi HPP (Rp)</th>
                             <th class="text-end">Harga Jual (Rp)</th>
                             <th width="130" class="text-center">Aksi</th>
@@ -54,11 +60,21 @@
                                         @endif
                                         <div>
                                             <div class="fw-semibold">{{ $p->nama_produk }}</div>
-                                            <div class="small text-muted">{{ $p->kode_produk }}</div>
+                                            <div class="small text-muted">{{ $p->kode_produk }} · {{ ['dibuat' => 'Dibuat sendiri', 'dibeli' => 'Dibeli jadi', 'layanan' => 'Layanan / tanpa stok'][$p->asal] ?? '' }}</div>
                                         </div>
                                     </div>
                                 </td>
                                 <td>{{ $p->satuan }}</td>
+                                @if($pakaiProduksi)
+                                    @if($p->pakaiStokProduk($umkmLogin))
+                                        <td class="text-end text-nowrap">
+                                            <span class="fw-semibold {{ (float) $p->stok <= 0 ? 'text-danger' : '' }}">{{ format_angka($p->stok) }}</span>
+                                            <a href="{{ route('umkm.produk.stok', $p->id) }}" class="btn btn-sm btn-outline-primary ms-1" title="Riwayat dan tambah stok">Stok</a>
+                                        </td>
+                                    @else
+                                        <td class="text-end text-muted">-</td>
+                                    @endif
+                                @endif
                                 @php $hpp = $p->estimasiHpp(); @endphp
                                 <td class="text-end fw-medium">
                                     @if($hpp === null)

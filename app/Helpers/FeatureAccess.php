@@ -39,12 +39,16 @@ class FeatureAccess
             'profile',
             'bahan_baku',
             'produk',
+            'produksi', // 2026-11-29: every level may produce (module rule still requires processing)
             'pembelian',
             'penjualan',
             'kasir',
             'beban',
             'iuran',
             'tickets',
+
+            // Cash summary (money in, money out, profit/loss), main report of Dasar
+            'ringkasan_kas',
 
             // Laporan keuangan — hanya Jurnal Umum
             'jurnal_umum',
@@ -83,7 +87,6 @@ class FeatureAccess
         // =================================================================
         3 => [
             'coa',
-            'produksi',
             'perubahan_modal',
             'arus_kas',
             'export_perubahan_modal',
@@ -91,9 +94,38 @@ class FeatureAccess
         ],
     ];
 
+    /**
+     * Reports that are available but tucked under "Laporan lainnya" for one exact
+     * level (not cumulative). Stored in umkm_level.fitur as 'lainnya:<report>'.
+     * Owner decision 2026-11-28: Dasar sees the cash summary first.
+     */
+    public const LAINNYA_BAWAAN = [
+        1 => ['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'],
+    ];
+
+    public const AWALAN_LAINNYA = 'lainnya:';
+
     // ------------------------------------------------------------------
     // PUBLIC API
     // ------------------------------------------------------------------
+
+    /** Is this report placed under "Laporan lainnya" for the logged-in UMKM? */
+    public static function diLainnya(string $laporan): bool
+    {
+        $user = auth()->user();
+
+        if (!$user || $user->user_group === 'admin') {
+            return false;
+        }
+
+        $fitur = $user->umkm?->level?->fitur;
+
+        if (!is_array($fitur) || $fitur === []) {
+            $fitur = static::forLevel(static::getCurrentLevel());
+        }
+
+        return in_array(self::AWALAN_LAINNYA . $laporan, $fitur, true);
+    }
 
     /**
      * Cek apakah user yang sedang login boleh mengakses fitur tertentu.
@@ -152,7 +184,11 @@ class FeatureAccess
             $features = array_merge($features, static::FEATURES_MAP[$i] ?? []);
         }
 
-        return array_unique($features);
+        foreach (static::LAINNYA_BAWAAN[$level] ?? [] as $laporan) {
+            $features[] = self::AWALAN_LAINNYA . $laporan;
+        }
+
+        return array_values(array_unique($features));
     }
 
     /**

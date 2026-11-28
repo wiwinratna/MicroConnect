@@ -22,7 +22,7 @@
         <tr><td colspan="2" class="text-bold bg-light">HARGA POKOK PENJUALAN (HPP)</td></tr>
         @if($isPeriodik)
             <tr>
-                <td style="padding-left: 20px;">Persediaan Awal Bahan Baku</td>
+                <td style="padding-left: 20px;">Persediaan Awal (bahan dan produk jadi)</td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($persediaanAwal) }}</td>
             </tr>
             <tr>
@@ -41,8 +41,20 @@
                     <td class="text-right text-end fw-medium">{{ format_angka($bahanLangsung) }}</td>
                 </tr>
             @endif
+            @if(($pembelianProdukJadi ?? 0) != 0)
+                <tr>
+                    <td style="padding-left: 20px;">Pembelian / Stok Awal Produk Jadi</td>
+                    <td class="text-right text-end fw-medium">{{ format_angka($pembelianProdukJadi) }}</td>
+                </tr>
+            @endif
+            @if(($biayaProduksiLain ?? 0) != 0)
+                <tr>
+                    <td style="padding-left: 20px;">Biaya Produksi Lain (upah, gas, dll.)</td>
+                    <td class="text-right text-end fw-medium">{{ format_angka($biayaProduksiLain) }}</td>
+                </tr>
+            @endif
             <tr>
-                <td style="padding-left: 20px;">(-) Persediaan Akhir Bahan Baku</td>
+                <td style="padding-left: 20px;">(-) Persediaan Akhir (bahan dan produk jadi)</td>
                 <td class="text-right">({{ format_angka($persediaanAkhir) }})</td>
             </tr>
         @else

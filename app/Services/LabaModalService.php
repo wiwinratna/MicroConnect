@@ -46,7 +46,7 @@ class LabaModalService
         $totalBeban      = $this->saldoDebit($beban);
 
         $isPeriodik = strtoupper($umkm->recording_method ?? 'PERIODIK') === 'PERIODIK';
-        $persediaanAwal = $persediaanAkhir = $totalPembelianBulanIni = $saldoAwalBahan = $bahanLangsung = 0.0;
+        $persediaanAwal = $persediaanAkhir = $totalPembelianBulanIni = $saldoAwalBahan = $bahanLangsung = $biayaProduksiLain = $pembelianProdukJadi = 0.0;
 
         if ($isPeriodik) {
             $sebelum = date('Y-m-d', strtotime($awal . ' -1 day'));
@@ -63,8 +63,20 @@ class LabaModalService
                 ->get()
                 ->sum(fn ($m) => (float) $m->qty * (float) $m->harga_unit);
 
+            // Other production costs (wages, gas) become part of finished goods (2026-11-29).
+            $biayaProduksiLain = (float) \App\Models\Produksi::where('umkm_id', $umkm->id)
+                ->whereBetween('tanggal', [$awal, $akhir])->sum('biaya_lain');
+
+            // Finished goods bought ready or recorded as opening stock in this period (2026-11-29).
+            $pembelianProdukJadi = (float) StokMutasi::where('umkm_id', $umkm->id)
+                ->whereNotNull('produk_id')
+                ->whereIn('ref_tipe', ['pembelian_produk', 'stok_awal_produk'])
+                ->whereBetween('tanggal', [$awal, $akhir])
+                ->get()
+                ->sum(fn ($m) => (float) $m->qty * (float) $m->harga_unit);
+
             $totalHpp = $persediaanAwal + $totalPembelianBulanIni + $saldoAwalBahan
-                + $bahanLangsung - $persediaanAkhir;
+                + $bahanLangsung + $biayaProduksiLain + $pembelianProdukJadi - $persediaanAkhir;
         } else {
             $totalHpp = $this->saldoDebit($hpp);
         }
@@ -81,7 +93,7 @@ class LabaModalService
         return compact(
             'pendapatan', 'totalPendapatan', 'hpp', 'totalHpp', 'labaKotor',
             'isPeriodik', 'persediaanAwal', 'persediaanAkhir', 'totalPembelianBulanIni',
-            'saldoAwalBahan', 'bahanLangsung', 'beban', 'bebanDetail', 'totalBeban', 'labaBersih'
+            'saldoAwalBahan', 'bahanLangsung', 'biayaProduksiLain', 'pembelianProdukJadi', 'beban', 'bebanDetail', 'totalBeban', 'labaBersih'
         );
     }
 
@@ -132,9 +144,15 @@ class LabaModalService
         return (float) ($baris->sum('debit') - $baris->sum('kredit'));
     }
 
+    /** Value of materials plus finished goods (from production) in stock on a date. */
     private function nilaiPersediaan(Umkm $umkm, string $sampai): float
     {
-        return (float) BahanBaku::where('umkm_id', $umkm->id)->get()
+        $bahan = (float) BahanBaku::where('umkm_id', $umkm->id)->get()
             ->sum(fn ($b) => $this->persediaan->buildLedger($umkm, 'bahan', $b->id, $sampai)['totalSaldoNilai']);
+
+        $produkIds = StokMutasi::where('umkm_id', $umkm->id)->whereNotNull('produk_id')->distinct()->pluck('produk_id');
+        $produk = (float) $produkIds->sum(fn ($id) => $this->persediaan->buildLedger($umkm, 'produk', (int) $id, $sampai)['totalSaldoNilai']);
+
+        return $bahan + $produk;
     }
 }

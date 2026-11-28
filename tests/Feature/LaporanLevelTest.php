@@ -48,10 +48,11 @@ class LaporanLevelTest extends TestCase
 
     public function test_default_matrix_matches_table_3_9(): void
     {
-        $this->assertEqualsCanonicalizing(['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'], $this->laporanAktif('L1'));
+        // 2026-11-28: every level also gets the cash summary (ringkasan_kas).
+        $this->assertEqualsCanonicalizing(['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'], $this->laporanAktif('L1'));
 
         $this->assertEqualsCanonicalizing(
-            ['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar', 'laba_rugi', 'kartu_stok', 'piutang'],
+            ['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar', 'laba_rugi', 'kartu_stok', 'piutang'],
             $this->laporanAktif('L2')
         );
 
@@ -89,9 +90,9 @@ class LaporanLevelTest extends TestCase
             'class="tab-pane'
         );
 
-        $this->assertSame(3, $hitung('L1'));  // jurnal, pembelian, penjualan
-        $this->assertSame(7, $hitung('L2'));  // + buku besar, laba rugi, stok, piutang
-        $this->assertSame(9, $hitung('L3'));  // semua laporan
+        $this->assertSame(4, $hitung('L1'));  // ringkasan, jurnal, pembelian, penjualan
+        $this->assertSame(8, $hitung('L2'));  // + buku besar, laba rugi, stok, piutang
+        $this->assertSame(10, $hitung('L3')); // semua laporan
     }
 
     public function test_basic_level_cannot_open_other_reports_by_url(): void
@@ -164,8 +165,8 @@ class LaporanLevelTest extends TestCase
     public function test_change_is_written_to_audit_log(): void
     {
         $this->simpanMatriks([
-            'L1' => ['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar'],
-            'L2' => ['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar', 'laba_rugi', 'kartu_stok', 'piutang'],
+            'L1' => ['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar'],
+            'L2' => ['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar', 'laba_rugi', 'kartu_stok', 'piutang'],
             'L3' => array_keys(KatalogLaporan::DAFTAR),
         ]);
 
@@ -192,7 +193,7 @@ class LaporanLevelTest extends TestCase
     {
         DB::table('umkm_level')->where('kode', 'L1')->update(['fitur' => null]);
 
-        $this->assertEqualsCanonicalizing(['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'], $this->laporanAktif('L1'));
+        $this->assertEqualsCanonicalizing(['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'], $this->laporanAktif('L1'));
     }
 
     public function test_saving_matrix_when_level_config_is_empty_starts_from_v1_defaults(): void
@@ -204,6 +205,64 @@ class LaporanLevelTest extends TestCase
         $fitur = (array) $this->levelKode('L1')->fresh()->fitur;
         $this->assertContains('bahan_baku', $fitur); // fitur non-laporan tidak hilang
         $this->assertContains('jurnal_umum', $fitur);
+    }
+
+    // ---------- 2026-11-28: cash summary first, other Dasar reports under "Laporan lainnya" ----------
+
+    public function test_basic_level_sees_cash_summary_first_and_other_reports_tucked_away(): void
+    {
+        $u = $this->buatUmkm(['rumpun' => null], 'L1');
+        $html = $this->ke($u, '/umkm/laporan')->assertOk()
+            ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
+            ->assertSee('Uang masuk')->assertSee('Uang keluar')
+            ->assertSee('Laporan lainnya (3)')
+            ->getContent();
+
+        // Jurnal Umum is still reachable, but inside the collapsed "Laporan lainnya" block.
+        $blokLainnya = substr($html, strpos($html, 'id="laporanLainnya"'));
+        $this->assertStringContainsString('data-bs-target="#tab-jurnal"', $blokLainnya);
+        $this->ke($u, '/umkm/export/jurnal-umum?bulan=' . now()->format('Y-m'))->assertOk();
+    }
+
+    public function test_higher_level_has_no_tucked_away_reports_by_default(): void
+    {
+        $u = $this->buatUmkm(['rumpun' => null], 'L2');
+        $this->ke($u, '/umkm/laporan')->assertOk()
+            ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
+            ->assertDontSee('id="laporanLainnya"', false);
+    }
+
+    public function test_admin_can_move_a_report_under_laporan_lainnya(): void
+    {
+        $admin = $this->buatAdminK3();
+        $l2 = $this->levelKode('L2');
+
+        $this->sebagai($admin)->put(route('admin.laporan-level.update'), [
+            'matriks' => [$l2->id => ['ringkasan_kas', 'buku_besar', 'laba_rugi']],
+            'lainnya' => [$l2->id => ['buku_besar']],
+        ])->assertRedirect(route('admin.laporan-level.index'));
+
+        $fitur = (array) $l2->fresh()->fitur;
+        $this->assertContains('buku_besar', $fitur);
+        $this->assertContains('lainnya:buku_besar', $fitur);
+        $this->assertNotContains('lainnya:laba_rugi', $fitur);
+
+        $u = $this->buatUmkm(['rumpun' => null], 'L2');
+        $html = $this->ke($u, '/umkm/laporan')->assertOk()->assertSee('Laporan lainnya (1)')->getContent();
+        $this->assertStringContainsString('data-bs-target="#tab-bukubesar"', substr($html, strpos($html, 'id="laporanLainnya"')));
+    }
+
+    public function test_tucking_away_an_unavailable_report_has_no_effect(): void
+    {
+        $l1 = $this->levelKode('L1');
+
+        $this->sebagai($this->buatAdminK3())->put(route('admin.laporan-level.update'), [
+            'matriks' => [$l1->id => ['ringkasan_kas']],
+            'lainnya' => [$l1->id => ['arus_kas']],
+        ]);
+
+        $this->assertNotContains('lainnya:arus_kas', (array) $l1->fresh()->fitur);
+        $this->assertNotContains('arus_kas', (array) $l1->fresh()->fitur);
     }
 
     public function test_admin_user_is_never_limited_by_level_matrix(): void

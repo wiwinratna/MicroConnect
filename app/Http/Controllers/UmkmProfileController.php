@@ -93,6 +93,8 @@ class UmkmProfileController extends Controller
                 ? ($request->inventory_method ?? $umkm->inventory_method)
                 : $umkm->inventory_method,
             'warna_tema'       => $request->warna_tema ?? $umkm->warna_tema,
+            // First save marks the profile as completed (stops the after-login reminder).
+            'profil_dikonfirmasi_pada' => $umkm->profil_dikonfirmasi_pada ?? now(),
         ], $logoData));
 
         return redirect()

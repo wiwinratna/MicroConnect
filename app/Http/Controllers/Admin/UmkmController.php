@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUmkmRequest;
 use App\Models\Indikator;
 use App\Models\JenisUsaha;
+use App\Models\RumpunUsaha;
 use App\Services\BuatUmkmAdminService;
 use App\Services\UbahLevelService;
 use App\Models\Umkm;
@@ -152,18 +153,19 @@ class UmkmController extends Controller
     /**
      * FR-27: Admin melengkapi jenis usaha, kategori, persediaan, dan produksi UMKM
      * (terutama UMKM lama). Setelah terisi, aturan modul berlaku untuk UMKM itu.
-     * Jenis barang: persediaan otomatis ya, produksi diisi. Jenis jasa: produksi tidak,
-     * persediaan diisi (Bagian 4A).
+     * The business type settings (rumpun_usaha.persediaan / produksi) decide which
+     * answers are required; 'selalu' and 'tidak' are filled automatically.
      */
     public function updateProfilUsaha(Request $request, $id)
     {
         $data = $request->validate([
             'jenis_usaha_id'      => ['nullable', 'exists:jenis_usaha,id'],
-            'rumpun'              => ['required', Rule::in(['barang', 'jasa'])],
-            'melakukan_produksi'  => ['nullable', 'required_if:rumpun,barang', Rule::in(['0', '1'])],
-            'memiliki_persediaan' => ['nullable', 'required_if:rumpun,jasa', Rule::in(['0', '1'])],
+            'rumpun'              => ['required', Rule::exists('rumpun_usaha', 'kode')],
+            'melakukan_produksi'  => ['nullable', Rule::in(['0', '1'])],
+            'memiliki_persediaan' => ['nullable', Rule::in(['0', '1'])],
         ], [
-            'rumpun.required'              => 'Pilih jenis usaha (barang atau jasa).',
+            'rumpun.required'              => 'Pilih jenis usaha.',
+            'rumpun.exists'                => 'Jenis usaha tidak valid.',
             'rumpun.in'                    => 'Jenis usaha tidak valid.',
             'jenis_usaha_id.exists'        => 'Kategori usaha yang dipilih tidak tersedia.',
             'melakukan_produksi.required_if'  => 'Jawab apakah usaha ini mengolah bahan menjadi produk.',
@@ -180,11 +182,23 @@ class UmkmController extends Controller
             ]);
         }
 
-        $barang = $data['rumpun'] === 'barang';
+        $rumpun = RumpunUsaha::where('kode', $data['rumpun'])->firstOrFail();
+        $kurang = [];
+        if ($rumpun->tanyaProduksi() && !isset($data['melakukan_produksi'])) {
+            $kurang['melakukan_produksi'] = 'Jawab apakah usaha ini mengolah bahan menjadi produk.';
+        }
+        if ($rumpun->tanyaPersediaan() && !isset($data['memiliki_persediaan'])) {
+            $kurang['memiliki_persediaan'] = 'Jawab apakah usaha ini memiliki persediaan barang.';
+        }
+        if ($kurang) {
+            throw ValidationException::withMessages($kurang);
+        }
+
+        [$persediaan, $produksi] = $rumpun->flag($data['memiliki_persediaan'] ?? null, $data['melakukan_produksi'] ?? null);
         $baru = [
             'rumpun'              => $data['rumpun'],
-            'memiliki_persediaan' => $barang ? true : ($data['memiliki_persediaan'] === '1'),
-            'melakukan_produksi'  => $barang ? ($data['melakukan_produksi'] === '1') : false,
+            'memiliki_persediaan' => $persediaan,
+            'melakukan_produksi'  => $produksi,
         ];
 
         if (!empty($data['jenis_usaha_id'])) {

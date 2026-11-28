@@ -9,13 +9,15 @@
 	<title>@yield('title', 'Dashboard admin')</title>
 
 	<link rel="preconnect" href="https://fonts.gstatic.com">
-	<link rel="shortcut icon" href="{{ asset('img/icons/icon-48x48.png') }}" />
+	<link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
 
 	<link href="{{ asset('css/app.css') }}" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
     <link href="{{ asset('css/custom-polish.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/main.css') }}" rel="stylesheet">
 
+	<script>try { if (localStorage.getItem('mn-huruf-besar') === '1') document.documentElement.classList.add('mn-huruf-besar'); } catch (e) {}</script>
 	@stack('styles')
 </head>
 <body class="mn-app">
@@ -44,40 +46,12 @@
 	<script src="{{ asset('js/app.js') }}"></script>
 	<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 	<script src="{{ asset('js/layout.js') }}"></script>
+	<script src="{{ asset('js/ukuran-huruf.js') }}"></script>
+	<script src="{{ asset('js/cari-menu.js') }}"></script>
 	<script src="{{ asset('js/wajib.js') }}"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	@include('partials.toast')
 	<script>
-		// Global Elegant Toast / Alert
-		const Toast = Swal.mixin({
-			toast: true,
-			position: 'top-end',
-			showConfirmButton: false,
-			timer: 6000,
-			timerProgressBar: true,
-			background: '#fff',
-			color: '#26364D',
-			customClass: {
-				popup: 'rounded-4 shadow-sm border border-light'
-			},
-			didOpen: (toast) => {
-				toast.addEventListener('mouseenter', Swal.stopTimer)
-				toast.addEventListener('mouseleave', Swal.resumeTimer)
-			}
-		});
-
-		@if(session('success'))
-			Toast.fire({
-				icon: 'success',
-				title: "{!! session('success') !!}"
-			});
-		@endif
-
-		@if(session('error'))
-			Toast.fire({
-				icon: 'error',
-				title: "{!! session('error') !!}"
-			});
-		@endif
 
 		// Konfirmasi hapus global
 		document.addEventListener('DOMContentLoaded', function() {

@@ -188,8 +188,10 @@
                 <label class="form-label" for="rumpun">Jenis usaha</label>
                 <select name="rumpun" id="rumpun" class="form-select" required>
                   <option value="">-- Pilih jenis usaha --</option>
-                  <option value="barang" @selected(old('rumpun', $umkm->rumpun) === 'barang')>Barang</option>
-                  <option value="jasa" @selected(old('rumpun', $umkm->rumpun) === 'jasa')>Jasa</option>
+                  @foreach(\App\Models\RumpunUsaha::urut()->get() as $r)
+                    @continue(!$r->aktif && $r->kode !== $umkm->rumpun)
+                    <option value="{{ $r->kode }}" @selected(old('rumpun', $umkm->rumpun) === $r->kode)>{{ $r->nama }}</option>
+                  @endforeach
                 </select>
               </div>
               <div class="col-md-6">
@@ -202,7 +204,7 @@
                 </select>
               </div>
               <div class="col-md-6" id="kotakProduksi">
-                <label class="form-label" for="melakukan_produksi">Mengolah bahan menjadi produk? (jenis barang)</label>
+                <label class="form-label" for="melakukan_produksi">Mengolah bahan menjadi produk?</label>
                 <select name="melakukan_produksi" id="melakukan_produksi" class="form-select">
                   <option value="">-- Pilih --</option>
                   <option value="1" @selected((string) old('melakukan_produksi', is_null($umkm->melakukan_produksi) ? '' : (int) $umkm->melakukan_produksi) === '1')>Ya</option>
@@ -210,7 +212,7 @@
                 </select>
               </div>
               <div class="col-md-6" id="kotakPersediaan">
-                <label class="form-label" for="memiliki_persediaan">Memiliki persediaan barang? (jenis jasa)</label>
+                <label class="form-label" for="memiliki_persediaan">Memiliki persediaan barang?</label>
                 <select name="memiliki_persediaan" id="memiliki_persediaan" class="form-select">
                   <option value="">-- Pilih --</option>
                   <option value="1" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '1')>Ya, ada</option>

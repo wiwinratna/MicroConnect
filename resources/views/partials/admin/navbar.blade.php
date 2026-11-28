@@ -5,7 +5,12 @@
         <i data-lucide="menu"></i>
     </button>
 
-    <div class="mn-page-title">@yield('title', 'Dashboard Admin')</div>
+    <div class="mn-page-title d-md-none">@yield('title', 'Dashboard Admin')</div>
+    @include('partials.cari-menu')
+
+    <button type="button" class="mn-icon-btn js-ukuran-huruf" aria-pressed="false" aria-label="Ubah ukuran huruf" title="Perbesar huruf">
+        <span style="font-weight:700; font-size:1rem; line-height:1">Aa</span>
+    </button>
 
     <a class="mn-icon-btn" href="{{ route('admin.notifikasi.index') }}" aria-label="Kotak notifikasi" title="Kotak notifikasi">
         <i data-lucide="bell"></i>

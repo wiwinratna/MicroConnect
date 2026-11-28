@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MINECT | Micro Connect - KADIN Bengkalis</title>
 
-    <link rel="shortcut icon" href="{{ asset('img/icons/icon-48x48.png') }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/theme.css') }}" rel="stylesheet">
     <link href="{{ asset('css/landing.css') }}" rel="stylesheet">
 </head>
@@ -15,7 +16,7 @@
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
         <div class="container nav-inner">
-            <a class="nav-brand" href="#home"><img src="{{ asset('assets/img/logo.png') }}" alt="MINECT"></a>
+            <a class="nav-brand" href="#home">@include('partials.logo', ['tinggi' => '40px'])</a>
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
                 <i data-lucide="menu"></i>
             </button>

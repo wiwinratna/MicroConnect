@@ -33,7 +33,11 @@ class LaporanLevelController extends Controller
             'matriks'     => ['nullable', 'array'],
             'matriks.*'   => ['nullable', 'array'],
             'matriks.*.*' => ['string', Rule::in(array_keys(KatalogLaporan::DAFTAR))],
+            'lainnya'     => ['nullable', 'array'],
+            'lainnya.*'   => ['nullable', 'array'],
+            'lainnya.*.*' => ['string', Rule::in(array_keys(KatalogLaporan::DAFTAR))],
         ], [
+            'lainnya.*.*.in' => 'Laporan yang dipilih tidak dikenal.',
             'matriks.*.*.in' => 'Laporan yang dipilih tidak dikenal.',
         ]);
 
@@ -46,7 +50,11 @@ class LaporanLevelController extends Controller
                     $lama = FeatureAccess::forLevel((int) preg_replace('/\D/', '', $level->kode));
                 }
 
-                $baru = KatalogLaporan::terapkan($lama, (array) $request->input("matriks.{$level->id}", []));
+                $baru = KatalogLaporan::terapkan(
+                    $lama,
+                    (array) $request->input("matriks.{$level->id}", []),
+                    (array) $request->input("lainnya.{$level->id}", [])
+                );
 
                 if ($this->samaIsi($lama, $baru)) {
                     continue;
@@ -59,8 +67,8 @@ class LaporanLevelController extends Controller
                     'aksi'        => 'laporan_level.ubah',
                     'entitas'     => 'umkm_level',
                     'entitas_id'  => $level->id,
-                    'data_lama'   => json_encode(array_values(array_intersect($lama, KatalogLaporan::semuaKunci()))),
-                    'data_baru'   => json_encode(array_values(array_intersect($baru, KatalogLaporan::semuaKunci()))),
+                    'data_lama'   => json_encode($this->bagianLaporan($lama)),
+                    'data_baru'   => json_encode($this->bagianLaporan($baru)),
                     'waktu'       => now(),
                     'created_at'  => now(),
                     'updated_at'  => now(),
@@ -69,6 +77,15 @@ class LaporanLevelController extends Controller
         });
 
         return redirect()->route('admin.laporan-level.index')->with('success', 'Pengaturan laporan per level disimpan.');
+    }
+
+    /** Report keys and "Laporan lainnya" markers of a feature list, for the audit log. */
+    private function bagianLaporan(array $fitur): array
+    {
+        return array_values(array_filter(
+            $fitur,
+            fn ($k) => in_array($k, KatalogLaporan::semuaKunci(), true) || str_starts_with($k, FeatureAccess::AWALAN_LAINNYA)
+        ));
     }
 
     private function samaIsi(array $a, array $b): bool

@@ -7,7 +7,7 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Kategori <strong>Usaha</strong></h1>
     <p class="text-muted small mb-0">
-      Pilihan kategori pada formulir pendaftaran. Kategori muncul sesuai jenis usaha yang dipilih (Barang atau Jasa).
+      Pilihan kategori pada formulir pendaftaran. Kategori muncul sesuai jenis usaha yang dipilih (jenis usaha diatur di menu Manajemen Modul).
       Kategori yang dinonaktifkan tidak muncul lagi, sedangkan data UMKM yang sudah memakainya tetap utuh.
     </p>
   </div>

@@ -10,7 +10,7 @@
 @section('content')
 <div class="mn-split">
     <aside class="mn-brand">
-        <img class="mn-brand-logo" src="{{ asset('assets/img/logo-white.png') }}" alt="MINECT Logo">
+        <span class="mn-brand-logo">@include('partials.logo', ['varian' => 'putih', 'tinggi' => '52px'])</span>
         <div class="mn-brand-art">
             <lottie-player src="{{ asset('assets/lottie/login-admin.json') }}" background="transparent" speed="1" loop autoplay></lottie-player>
         </div>

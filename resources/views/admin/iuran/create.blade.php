@@ -46,7 +46,7 @@
                                 <input type="number" name="nominal_default" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" required
                                        value="{{ old('nominal_default', 50000) }}" min="1000" step="1000">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 10px;">UMKM berlevel mengikuti iuran levelnya. Level beriuran Rp0 tidak ditagih.</div>
+                            <div class="text-muted mt-1" style="font-size: 10px;">UMKM berlevel mengikuti iuran levelnya (saat ini Rp50.000 untuk semua level).</div>
                         </div>
 
                         <div class="col-md-12">

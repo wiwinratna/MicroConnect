@@ -13,6 +13,7 @@ use App\Models\Pelanggan;
 use App\Models\Produk;
 use App\Models\Umkm;
 use App\Services\PenjualanService;
+use App\Services\ProduksiService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use RuntimeException;
@@ -60,6 +61,11 @@ class PembuatTransaksi
                     'qty'        => array_column($data['bahan'], 3),
                     'harga_beli' => array_column($data['bahan'], 2),
                 ]);
+            }
+
+            // Producing UMKM (2026-11-29) make their goods first; sales then use finished goods.
+            if ($umkm->pakaiProduksi()) {
+                $this->produksi($umkm, $data, $produk, $tanggal(3), $i === array_key_last($bulan));
             }
 
             foreach ($data['jual'] as [$hari, $nama, $jumlah]) {
@@ -119,6 +125,27 @@ class PembuatTransaksi
         }
 
         return $hasil;
+    }
+
+    /** One production per month for everything sold that month (cash and credit). */
+    private function produksi(Umkm $umkm, array $data, array $produk, Carbon $tanggal, bool $adaKredit): void
+    {
+        $jumlah = [];
+        foreach ($data['jual'] as [, $nama, $qty]) {
+            $jumlah[$nama] = ($jumlah[$nama] ?? 0) + $qty;
+        }
+        if ($adaKredit && isset($data['kredit'])) {
+            $jumlah[$data['kredit']['produk']] = ($jumlah[$data['kredit']['produk']] ?? 0) + $data['kredit']['jumlah'];
+        }
+
+        $this->pada($tanggal);
+        app(ProduksiService::class)->catat(
+            $umkm,
+            $tanggal->toDateString(),
+            array_map(fn ($nama) => ['produk_id' => $produk[$nama], 'qty' => $jumlah[$nama]], array_keys($jumlah)),
+            0,
+            'Produksi contoh'
+        );
     }
 
     private function jual(Umkm $umkm, int $produkId, int $jumlah, Carbon $tanggal): void

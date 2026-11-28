@@ -123,8 +123,10 @@
         </div>
     </div>
 
+    @include('umkm.produk.partials.pilih-asal')
+
     {{-- ══ CARD 2: Komposisi / Resep ══ --}}
-    <div class="card border-0 shadow-sm mb-3">
+    <div class="card border-0 shadow-sm mb-3" id="kartuResep">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
                 Komposisi / Resep

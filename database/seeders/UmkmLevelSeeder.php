@@ -31,7 +31,7 @@ class UmkmLevelSeeder extends Seeder
             'urutan'        => 1,
             'deskripsi'     => 'Fitur dasar: transaksi harian, bahan baku, produk, kasir, iuran, '
                              . 'jurnal umum, laporan penjualan & pembelian.',
-            'iuran_bulanan' => 0,
+            'iuran_bulanan' => 50000, // flat dues for all levels (KADIN rule, 2026-11-28)
         ]);
 
         // ================================================================
@@ -42,7 +42,7 @@ class UmkmLevelSeeder extends Seeder
             'urutan'        => 2,
             'deskripsi'     => 'Semua fitur Level 1, ditambah: kartu stok, buku besar, '
                              . 'laba rugi, dan manajemen piutang pelanggan.',
-            'iuran_bulanan' => 20000,
+            'iuran_bulanan' => 50000,
         ]);
 
         // ================================================================
@@ -53,7 +53,7 @@ class UmkmLevelSeeder extends Seeder
             'urutan'        => 3,
             'deskripsi'     => 'Akses penuh semua fitur termasuk COA, produksi, '
                              . 'perubahan modal, dan arus kas.',
-            'iuran_bulanan' => 30000,
+            'iuran_bulanan' => 50000,
         ]);
 
         // Batas skor hanya diisi bila masih kosong; Admin dapat mengubahnya (BR-09).

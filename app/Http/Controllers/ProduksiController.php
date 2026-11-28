@@ -2,148 +2,112 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Produksi;
-use App\Models\ProduksiDetail;
 use App\Models\Produk;
-use App\Models\BahanBaku;
+use App\Models\Produksi;
+use App\Services\ProduksiService;
+use DomainException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
+/**
+ * Production (switched on 2026-11-29 for every UMKM that processes materials).
+ * Materials leave stock by recipe; finished goods enter stock; see ProduksiService.
+ */
 class ProduksiController extends Controller
 {
-    private const PESAN_NONAKTIF = 'Fitur Produksi dinonaktifkan untuk versi MVP. Stok bahan otomatis berkurang saat Penjualan.';
+    public function __construct(private ProduksiService $layanan) {}
 
     public function index()
     {
-        return redirect()->route('umkm.dashboard')->with('error', self::PESAN_NONAKTIF);
+        $umkm = auth()->user()->umkm;
+        if ($tolak = $this->tolakBilaTidakProduksi()) {
+            return $tolak;
+        }
+
+        return view('umkm.produksi.index', [
+            'daftar' => Produksi::where('umkm_id', $umkm->id)->with('details')
+                ->orderByDesc('tanggal')->orderByDesc('id')->paginate(15),
+            'produk' => Produk::where('umkm_id', $umkm->id)->pluck('nama_produk', 'id'),
+        ]);
     }
 
     public function create()
     {
-        return redirect()->route('umkm.dashboard')->with('error', self::PESAN_NONAKTIF);
+        $umkm = auth()->user()->umkm;
+        if ($tolak = $this->tolakBilaTidakProduksi()) {
+            return $tolak;
+        }
+
+        $produk = Produk::where('umkm_id', $umkm->id)->with('komposisi.bahan')
+            ->where('asal', 'dibuat')->orderBy('nama_produk')->get()->filter(fn ($p) => $p->komposisi->isNotEmpty())->values();
+
+        // Recipe per product for the live "materials used" estimate on the form.
+        $resep = $produk->mapWithKeys(fn ($p) => [$p->id => $p->komposisi->filter(fn ($k) => $k->bahan)->map(fn ($k) => [
+            'nama' => $k->bahan->nama_bahan, 'qty' => (float) $k->qty, 'satuan' => $k->satuan ?? $k->bahan->satuan,
+        ])->values()]);
+
+        return view('umkm.produksi.create', compact('produk', 'resep'));
     }
 
     public function store(Request $request)
     {
-        $umkm = auth()->user()->umkm;
+        if ($tolak = $this->tolakBilaTidakProduksi()) {
+            return $tolak;
+        }
 
-        $request->validate([
-            'tanggal' => 'required|date',
-            'catatan' => 'nullable|string',
-
-            'produk_id.*' => 'nullable|exists:produk,id',
-            'qty_hasil.*' => 'nullable|numeric|min:0.001',
+        $data = $request->validate([
+            'tanggal'          => ['required', 'date', 'before_or_equal:today'],
+            'catatan'          => ['nullable', 'string', 'max:500'],
+            'biaya_lain'       => ['nullable', 'numeric', 'min:0'],
+            'produk_id'        => ['required', 'array', 'min:1'],
+            'produk_id.*'      => ['nullable', 'integer'],
+            'qty_hasil'        => ['required', 'array'],
+            'qty_hasil.*'      => ['nullable', 'numeric', 'min:0'],
+        ], [
+            'tanggal.required'        => 'Tanggal produksi wajib diisi.',
+            'tanggal.before_or_equal' => 'Tanggal produksi tidak boleh di masa depan.',
+            'biaya_lain.min'          => 'Biaya lain tidak boleh minus.',
+            'produk_id.required'      => 'Pilih minimal satu produk.',
         ]);
 
-        // minimal ada 1 baris valid
-        $hasValid = false;
-        if ($request->produk_id) {
-            foreach ($request->produk_id as $i => $pid) {
-                $qty = $request->qty_hasil[$i] ?? 0;
-                if ($pid && $qty > 0) { $hasValid = true; break; }
-            }
-        }
-        if (!$hasValid) {
-            return back()->withErrors(['detail' => 'Minimal isi 1 produk & qty produksi.'])->withInput();
+        $baris = [];
+        foreach ($data['produk_id'] as $i => $produkId) {
+            $baris[] = ['produk_id' => $produkId, 'qty' => (float) ($data['qty_hasil'][$i] ?? 0)];
         }
 
-        // =================================================================================
-        // FITUR PRODUKSI DINONAKTIFKAN UNTUK MVP
-        // Sesuai design final, stok bahan baku berkurang otomatis pada saat Penjualan.
-        // =================================================================================
-        return back()->with('error', 'Fitur Produksi dinonaktifkan untuk versi MVP. Stok bahan otomatis berkurang saat Penjualan.');
-
-        DB::transaction(function () use ($request, $umkm) {
-
-            $produksi = Produksi::create([
-                'umkm_id' => $umkm->id,
-                'kode_produksi' => Produksi::generateKode(),
-                'tanggal' => $request->tanggal,
-                'catatan' => $request->catatan,
-            ]);
-
-            foreach ($request->produk_id as $i => $produkId) {
-                $qtyHasil = (float) ($request->qty_hasil[$i] ?? 0);
-
-                if (!$produkId || $qtyHasil <= 0) continue;
-
-                $produk = Produk::where('umkm_id', $umkm->id)
-                    ->with(['komposisi.bahan'])
-                    ->findOrFail($produkId);
-
-                // 1) hitung kebutuhan bahan = qty_hasil * qty_resep (qty_resep sudah dalam satuan bahan)
-                $kebutuhan = []; // bahan_id => qty_total
-                foreach ($produk->komposisi as $row) {
-                    if (!$row->bahan) continue;
-                    $bahanId = $row->bahan_id;
-                    $kebutuhan[$bahanId] = ($kebutuhan[$bahanId] ?? 0) + ((float)$row->qty * $qtyHasil);
-                }
-
-                // 2) cek stok bahan cukup
-                foreach ($kebutuhan as $bahanId => $qtyButuh) {
-                    $bahan = BahanBaku::where('umkm_id', $umkm->id)->findOrFail($bahanId);
-
-                    $stokSekarang = (float) (
-                        $bahan->stok ?? 
-                        $bahan->stok_awal ?? 
-                        0
-                    );
-
-                    if ($stokSekarang < $qtyButuh) {
-                        throw new \Exception("Stok bahan '{$bahan->nama_bahan}' tidak cukup. Dibutuhkan {$qtyButuh} {$bahan->satuan}, stok tersedia {$stokSekarang}.");
-                    }
-                }
-
-                // 3) kurangi stok bahan & catat mutasi KELUAR bahan
-                foreach ($kebutuhan as $bahanId => $qtyButuh) {
-                    $bahan = BahanBaku::where('umkm_id', $umkm->id)->findOrFail($bahanId);
-                    $bahan->update([
-                        'stok' => (float)($bahan->stok ?? 0) - $qtyButuh
-                    ]);
-                    
-                    \App\Models\StokMutasi::create([
-                        'umkm_id'      => $umkm->id,
-                        'bahan_id'     => $bahan->id,
-                        'tanggal'      => $produksi->tanggal,
-                        'jenis'        => 'KELUAR',
-                        'qty'          => $qtyButuh,
-                        'harga_unit'   => $bahan->stok > 0 ? ($bahan->hargaBeliTerakhir() ?? 0) : 0, 
-                        'ref_tipe'     => 'produksi',
-                        'ref_id'       => $produksi->id,
-                    ]);
-                }
-
-                // 4) tambah stok produk jadi & simpan produksi detail
-                $produk->update([
-                    'stok' => (float)($produk->stok ?? 0) + $qtyHasil
-                ]);
-
-                // 5) simpan produksi detail + snapshot HPP produk (kalau sudah ada)
-                $hppUnit = (float) ($produk->harga_pokok ?? 0);
-                $prodDetail = ProduksiDetail::create([
-                    'produksi_id' => $produksi->id,
-                    'produk_id' => $produk->id,
-                    'qty_hasil' => $qtyHasil,
-                    'hpp_per_unit' => $hppUnit,
-                    'hpp_total' => $hppUnit * $qtyHasil,
-                ]);
-                
-                // 6) catat mutasi MASUK produk jadi
-                \App\Models\StokMutasi::create([
-                    'umkm_id'      => $umkm->id,
-                    'produk_id'    => $produk->id,
-                    'tanggal'      => $produksi->tanggal,
-                    'jenis'        => 'MASUK',
-                    'qty'          => $qtyHasil,
-                    'harga_unit'   => $hppUnit, 
-                    'ref_tipe'     => 'produksi',
-                    'ref_id'       => $produksi->id,
-                    'ref_detail_id'=> $prodDetail->id
-                ]);
-            }
-        });
+        try {
+            $produksi = $this->layanan->catat(
+                auth()->user()->umkm, $data['tanggal'], $baris, (float) ($data['biaya_lain'] ?? 0), $data['catatan'] ?? null
+            );
+        } catch (DomainException $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
 
         return redirect()->route('umkm.produksi.index')
-            ->with('success', 'Produksi berhasil disimpan. Stok bahan berkurang & stok produk bertambah.');
+            ->with('success', "Produksi {$produksi->kode_produksi} disimpan. Stok bahan berkurang dan stok produk bertambah.");
+    }
+
+    public function destroy($id)
+    {
+        $umkm = auth()->user()->umkm;
+        $produksi = Produksi::where('umkm_id', $umkm->id)->findOrFail($id);
+
+        try {
+            $this->layanan->batal($umkm, $produksi);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('success', 'Produksi dibatalkan. Stok bahan dan produk dikembalikan.');
+    }
+
+    /** Production is only for UMKM whose profile says they process materials. */
+    private function tolakBilaTidakProduksi()
+    {
+        if (auth()->user()->umkm?->pakaiProduksi()) {
+            return null;
+        }
+
+        return redirect()->route('umkm.dashboard')
+            ->with('error', 'Menu Produksi hanya untuk usaha yang mengolah bahan menjadi produk. Hubungi Admin bila data usaha Anda belum sesuai.');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\RumpunUsaha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -28,6 +29,7 @@ class AturanModulController extends Controller
         $aturan = DB::table('aturan_modul')->get()->groupBy('modul_id');
 
         return view('admin.aturan-modul.index', [
+            'rumpun'  => RumpunUsaha::urut()->get(),
             'modul'   => $modul,
             'aturan'  => $aturan,
             'kondisi' => self::KONDISI,
@@ -48,13 +50,14 @@ class AturanModulController extends Controller
         ]);
 
         $moduls = DB::table('modul')->pluck('id')->all();
+        $kodeRumpun = RumpunUsaha::pluck('kode')->all();
 
-        DB::transaction(function () use ($data, $moduls, $request) {
+        DB::transaction(function () use ($data, $moduls, $kodeRumpun, $request) {
             foreach ($data['aturan'] as $modulId => $perRumpun) {
                 abort_unless(in_array((int) $modulId, $moduls, true), 422, 'Modul tidak dikenal.');
 
                 foreach ($perRumpun as $rumpun => $isi) {
-                    abort_unless(in_array($rumpun, ['barang', 'jasa'], true), 422, 'Jenis usaha tidak dikenal.');
+                    abort_unless(in_array($rumpun, $kodeRumpun, true), 422, 'Jenis usaha tidak dikenal.');
 
                     $lama  = DB::table('aturan_modul')->where('modul_id', $modulId)->where('rumpun', $rumpun)->first();
                     $label = filled($isi['label_tampil'] ?? null) ? trim($isi['label_tampil']) : null;

@@ -9,16 +9,9 @@
 @endpush
 
 @section('content')
-<div class="dash-head">
-    <div>
-        <h1>Dashboard UMKM</h1>
-        <p>Ringkasan penjualan, stok, dan performa usaha.</p>
-    </div>
-    <form method="GET" action="{{ route('umkm.dashboard') }}" class="dash-filter">
-        <input type="text" id="daterangePicker" name="daterange" class="form-control form-control-sm" placeholder="Pilih Tanggal..." aria-label="Rentang tanggal" value="{{ $daterange }}" style="width: 210px;">
-        <button type="submit" class="btn btn-primary btn-sm">Terapkan</button>
-    </form>
-</div>
+@include('umkm.dashboard.partials.sambutan-kpi')
+
+@include('partials.umkm.pengingat-profil')
 
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
@@ -35,41 +28,7 @@
 </div>
 @endif
 
-{{-- KPI CARDS --}}
-<div class="stat-grid">
-    <div class="card">
-        <div class="card-body stat-tile">
-            <div>
-                <div class="stat-label">Total Omzet Terpilih</div>
-                <div class="stat-value">{{ rupiah($penjualanRentang) }}</div>
-                <div class="stat-note">{{ $labelRentang }}</div>
-            </div>
-            <span class="stat-icon is-success"><i data-lucide="banknote"></i></span>
-        </div>
-    </div>
-    <div class="card">
-        <div class="card-body stat-tile">
-            <div>
-                <div class="stat-label">Total Transaksi</div>
-                <div class="stat-value">{{ format_angka($trxRentang) }}</div>
-                <div class="stat-note">Penjualan sukses ({{ $labelRentang }})</div>
-            </div>
-            <span class="stat-icon"><i data-lucide="receipt"></i></span>
-        </div>
-    </div>
-    @if(modul_boleh('bahan_baku'))
-    <div class="card">
-        <div class="card-body stat-tile">
-            <div>
-                <div class="stat-label">Item Bahan Aktif</div>
-                <div class="stat-value">{{ format_angka($totalBahanAktif) }}</div>
-                <div class="stat-note">Berdasarkan master bahan baku</div>
-            </div>
-            <span class="stat-icon"><i data-lucide="archive"></i></span>
-        </div>
-    </div>
-    @endif
-</div>
+@include('umkm.dashboard.partials.aktivitas-info')
 
 {{-- STOK MENIPIS + TRANSAKSI TERAKHIR --}}
 @if(modul_boleh('bahan_baku') || modul_boleh('penjualan'))
@@ -144,27 +103,12 @@
 </div>
 @endif
 
-{{-- GRAFIK --}}
-<div class="row g-3">
-    <div class="col-lg-8">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="panel-title mb-3">Tren Penjualan ({{ $labelRentang }})</h2>
-                <div class="dash-chart">
-                    <canvas id="chartSales7" role="img" aria-label="Grafik tren penjualan"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-lg-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h2 class="panel-title mb-3">Top 5 Produk ({{ $labelRentang }})</h2>
-                <div class="dash-chart">
-                    <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>
-                </div>
-            </div>
+{{-- PRODUK TERLARIS --}}
+<div class="card">
+    <div class="card-body">
+        <h2 class="panel-title mb-3">Top 5 Produk ({{ $labelRentang }})</h2>
+        <div class="dash-chart">
+            <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>
         </div>
     </div>
 </div>
@@ -198,29 +142,42 @@
     const tooltip = { backgroundColor: '#26364D', padding: 10, cornerRadius: 8, titleFont: { size: 13 }, bodyFont: { size: 13 } };
     const angka = new Intl.NumberFormat('id-ID', { notation: 'compact' });
 
-    // Penjualan Rentang Waktu
-    new Chart(document.getElementById('chartSales7'), {
+    // Activity: money in vs money out per day (cash account)
+    const harian = @json($harian);
+    const kanvasAktivitas = document.getElementById('chartAktivitas');
+    const isiGradasi = kanvasAktivitas.getContext('2d').createLinearGradient(0, 0, 0, 250);
+    isiGradasi.addColorStop(0, 'rgba(58, 107, 196, 0.28)');
+    isiGradasi.addColorStop(1, 'rgba(58, 107, 196, 0)');
+    new Chart(kanvasAktivitas, {
         type: 'line',
         data: {
             labels: labelsGrafik,
             datasets: [{
-                label: 'Total Penjualan',
-                data: dataGrafik,
-                tension: 0.35,
-                borderColor: '#233B63',
-                backgroundColor: 'rgba(82, 121, 185, 0.14)',
-                borderWidth: 2,
+                label: 'Pemasukan',
+                data: harian.masuk,
+                tension: 0.4,
+                borderColor: '#3A6BC4',
+                backgroundColor: isiGradasi,
+                borderWidth: 2.5,
                 fill: true,
-                pointBackgroundColor: '#fff',
-                pointBorderColor: '#233B63',
-                pointBorderWidth: 2,
-                pointRadius: 4,
-                pointHoverRadius: 6
+                pointRadius: 0,
+                pointHoverRadius: 5
+            }, {
+                label: 'Pengeluaran',
+                data: harian.keluar,
+                tension: 0.4,
+                borderColor: '#E8875F',
+                borderWidth: 2.5,
+                borderDash: [6, 4],
+                fill: false,
+                pointRadius: 0,
+                pointHoverRadius: 5
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
             plugins: {
                 legend: { display: false },
                 tooltip: Object.assign({
@@ -242,8 +199,8 @@
             datasets: [{
                 label: 'Qty Terjual',
                 data: topData,
-                backgroundColor: '#5279B9',
-                borderRadius: 6
+                backgroundColor: '#5B91E2',
+                borderRadius: 10
             }]
         },
         options: {

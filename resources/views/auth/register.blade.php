@@ -15,7 +15,7 @@
 
 @section('content')
 <main class="mn-center">
-	<img class="mn-center-logo" src="{{ asset('assets/img/logo.png') }}" alt="MINECT Logo">
+	<span class="mn-center-logo">@include('partials.logo', ['tinggi' => '48px'])</span>
 	<h1 class="mn-title">Daftar UMKM</h1>
 	<p class="mn-lead">Isi data usaha, lalu jawab kuesioner singkat.</p>
 
@@ -93,14 +93,15 @@
 			<div class="mn-field">
 				<span class="form-label" style="display: block;">Jenis usaha</span>
 				<div class="mn-choices">
-					<label class="mn-choice" for="rumpunBarang">
-						<input type="radio" name="rumpun" id="rumpunBarang" value="barang" @checked(old('rumpun') === 'barang') required>
-						<span>Barang (menjual produk)</span>
+					@foreach(\App\Models\RumpunUsaha::pilihan() as $r)
+					<label class="mn-choice" for="rumpun_{{ $r->kode }}">
+						<input type="radio" name="rumpun" id="rumpun_{{ $r->kode }}" value="{{ $r->kode }}"
+							data-tanya-produksi="{{ $r->tanyaProduksi() ? 1 : 0 }}"
+							data-tanya-persediaan="{{ $r->tanyaPersediaan() ? 1 : 0 }}"
+							@checked(old('rumpun') === $r->kode) @if($loop->first) required @endif>
+						<span>{{ $r->nama }}@if($r->deskripsi)<small class="d-block text-muted fw-normal">{{ $r->deskripsi }}</small>@endif</span>
 					</label>
-					<label class="mn-choice" for="rumpunJasa">
-						<input type="radio" name="rumpun" id="rumpunJasa" value="jasa" @checked(old('rumpun') === 'jasa')>
-						<span>Jasa (memberi layanan)</span>
-					</label>
+					@endforeach
 				</div>
 			</div>
 
@@ -116,7 +117,7 @@
 				<div class="form-text">Pilih jenis usaha lebih dulu.</div>
 			</div>
 
-			{{-- Jenis barang: tanya produksi --}}
+			{{-- Asked when the chosen type has produksi = tanya --}}
 			<div id="kotakBarang" class="mn-field" hidden>
 				<span class="form-label" style="display: block;">Apakah usaha Anda mengolah bahan menjadi produk?</span>
 				<div class="mn-choices">
@@ -131,7 +132,7 @@
 				</div>
 			</div>
 
-			{{-- Jenis jasa: tanya persediaan --}}
+			{{-- Asked when the chosen type has persediaan = tanya --}}
 			<div id="kotakJasa" class="mn-field" hidden>
 				<span class="form-label" style="display: block;">Apakah usaha Anda memiliki persediaan barang?</span>
 				<div class="mn-choices">

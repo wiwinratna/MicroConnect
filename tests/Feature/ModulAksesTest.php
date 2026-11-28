@@ -69,7 +69,7 @@ class ModulAksesTest extends TestCase
     {
         $u = $this->buatUmkm(['rumpun' => 'jasa', 'memiliki_persediaan' => false, 'melakukan_produksi' => false]);
 
-        $this->ke($u, self::URL['profil'])->assertOk()->assertDontSee('Metode Penilaian Persediaan');
+        $this->ke($u, self::URL['profil'])->assertOk()->assertDontSee('Bagaimana harga modal barang dihitung?');
 
         $this->sebagai($u)->put('/umkm/profile', [
             'name' => 'Pemilik', 'email' => $u->email, 'inventory_method' => 'LIFO',
@@ -84,7 +84,7 @@ class ModulAksesTest extends TestCase
 
         $this->ke($u, '/umkm/dashboard')
             ->assertOk()
-            ->assertDontSee('Item Bahan Aktif')
+            ->assertDontSee('Stok Bahan Menipis')
             ->assertDontSee('Stok Bahan Menipis');
     }
 
@@ -103,9 +103,9 @@ class ModulAksesTest extends TestCase
 
         $this->assertTersedia($u, self::URL['bahan']);
         $this->assertTersedia($u, self::URL['kartu']); // laporan Berkembang ke atas (Tabel 3.9)
-        $this->ke($u, self::URL['profil'])->assertSee('Metode Penilaian Persediaan');
+        $this->ke($u, self::URL['profil'])->assertSee('Bagaimana harga modal barang dihitung?');
         $this->ke($u, self::URL['sidebar'])->assertSee('/umkm/bahan-baku', false)->assertSee('/umkm/kartu-stok', false);
-        $this->ke($u, '/umkm/dashboard')->assertSee('Item Bahan Aktif');
+        $this->ke($u, '/umkm/dashboard')->assertSee('Stok Bahan Menipis');
     }
 
     public function test_service_never_shows_production(): void
@@ -133,17 +133,18 @@ class ModulAksesTest extends TestCase
     {
         $u = $this->buatUmkm(['rumpun' => 'barang', 'memiliki_persediaan' => true, 'melakukan_produksi' => true], 'L3');
 
-        // Halaman produksi ditutup untuk semua (MVP), walau aturan modul mengizinkan.
-        $this->assertDiblokir($u, self::URL['produksi']);
+        // 2026-11-29: production is open for UMKM that process materials.
+        $this->assertTersedia($u, self::URL['produksi']);
         $this->assertTersedia($u, self::URL['bahan']);
         $this->ke($u, self::URL['sidebar'])->assertSee('Produk')->assertDontSee('Daftar Layanan Jasa');
     }
 
-    public function test_production_also_needs_top_level_even_when_rumpun_allows_it(): void
+    public function test_production_is_open_for_every_level_when_processing(): void
     {
-        $u = $this->buatUmkm(['rumpun' => 'barang', 'memiliki_persediaan' => true, 'melakukan_produksi' => true], 'L2');
-
-        $this->assertDiblokir($u, self::URL['produksi']); // level + rumpun berlaku bersama
+        foreach (['L1', 'L2'] as $level) {
+            $u = $this->buatUmkm(['rumpun' => 'barang', 'memiliki_persediaan' => true, 'melakukan_produksi' => true], $level);
+            $this->assertTersedia($u, self::URL['produksi']);
+        }
     }
 
     // ---------- UMKM lama (BR-14) ----------
@@ -156,8 +157,8 @@ class ModulAksesTest extends TestCase
             $this->assertTersedia($u, self::URL[$kunci]);
         }
 
-        $this->ke($u, self::URL['profil'])->assertSee('Metode Penilaian Persediaan');
-        $this->ke($u, '/umkm/dashboard')->assertSee('Item Bahan Aktif')->assertSee('Stok Bahan Menipis');
+        $this->ke($u, self::URL['profil'])->assertSee('Bagaimana harga modal barang dihitung?');
+        $this->ke($u, '/umkm/dashboard')->assertSee('Stok Bahan Menipis')->assertSee('Stok Bahan Menipis');
         $this->ke($u, self::URL['sidebar'])->assertSee('Produk Jadi'); // label v1.0 tetap
     }
 

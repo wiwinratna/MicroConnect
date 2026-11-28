@@ -97,6 +97,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
     Route::post('/kategori-usaha', [\App\Http\Controllers\Admin\KategoriUsahaController::class, 'store'])->name('kategori-usaha.store');
     Route::put('/kategori-usaha/{id}', [\App\Http\Controllers\Admin\KategoriUsahaController::class, 'update'])->name('kategori-usaha.update');
     Route::patch('/kategori-usaha/{id}/status', [\App\Http\Controllers\Admin\KategoriUsahaController::class, 'ubahStatus'])->name('kategori-usaha.status');
+    // Module Management: business types (jenis usaha)
+    Route::get('/jenis-usaha', [\App\Http\Controllers\Admin\RumpunUsahaController::class, 'index'])->name('jenis-usaha.index');
+    Route::post('/jenis-usaha', [\App\Http\Controllers\Admin\RumpunUsahaController::class, 'store'])->name('jenis-usaha.store');
+    Route::put('/jenis-usaha/{id}', [\App\Http\Controllers\Admin\RumpunUsahaController::class, 'update'])->name('jenis-usaha.update');
+    Route::patch('/jenis-usaha/{id}/status', [\App\Http\Controllers\Admin\RumpunUsahaController::class, 'ubahStatus'])->name('jenis-usaha.status');
     Route::get('/aturan-modul', [\App\Http\Controllers\Admin\AturanModulController::class, 'index'])->name('aturan-modul.index');
     Route::put('/aturan-modul', [\App\Http\Controllers\Admin\AturanModulController::class, 'update'])->name('aturan-modul.update');
     // Indikator penilaian dan batas skor level (FR-15)
@@ -132,7 +137,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
 
 
 // ================== UMKM AREA ==================
-Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.aktif', 'must_change_password'])->group(function () {
+Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.aktif', 'must_change_password', 'wajib.penilaian'])->group(function () {
 
     // Pilih Level ditutup di v1.1: level hanya ditetapkan Admin (BR-01).
 
@@ -168,6 +173,10 @@ Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.a
     Route::middleware('umkm.modul:produk')->group(function () {
     Route::resource('/produk', ProdukController::class)->names('produk')->except(['show']);
     Route::post('/produk/{produk}/hitung-hpp', [ProdukController::class, 'hitungHpp'])->name('produk.hitungHpp');
+    // Product stock page: add stock directly (bought ready / opening stock), 2026-11-29
+    Route::get('/produk/{produk}/stok', [\App\Http\Controllers\ProdukStokController::class, 'index'])->name('produk.stok');
+    Route::post('/produk/{produk}/stok', [\App\Http\Controllers\ProdukStokController::class, 'store'])->name('produk.stok.store');
+    Route::delete('/produk/{produk}/stok/{mutasi}', [\App\Http\Controllers\ProdukStokController::class, 'destroy'])->name('produk.stok.destroy');
     });
 
     // Pembelian — modul pembelian
@@ -186,11 +195,12 @@ Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.a
     // Route::post('/anggaran', [UmkmAnggaranController::class, 'store'])->name('anggaran.store');
 
 
-    // Produksi — modul produksi (aturan rumpun + level Lanjutan)
+    // Produksi: module rule (processes materials); every level since 2026-11-29
     Route::middleware('umkm.modul:produksi')->group(function () {
     Route::get('/produksi', [ProduksiController::class, 'index'])->name('produksi.index');
     Route::get('/produksi/create', [ProduksiController::class, 'create'])->name('produksi.create');
     Route::post('/produksi', [ProduksiController::class, 'store'])->name('produksi.store');
+    Route::delete('/produksi/{id}', [ProduksiController::class, 'destroy'])->name('produksi.destroy');
     });
 
     // Penjualan — modul penjualan

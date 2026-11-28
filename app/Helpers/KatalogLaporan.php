@@ -11,6 +11,7 @@ class KatalogLaporan
 {
     /** kode => [nama, [kunci fitur]] */
     public const DAFTAR = [
+        'ringkasan_kas'     => ['Ringkasan Uang Masuk & Keluar', ['ringkasan_kas']],
         'jurnal_umum'       => ['Jurnal Umum', ['jurnal_umum', 'export_jurnal_umum']],
         'laporan_pembelian' => ['Laporan Pembelian', ['laporan_pembelian', 'export_laporan_pembelian']],
         'laporan_penjualan' => ['Laporan Penjualan', ['laporan_penjualan', 'export_laporan_penjualan']],
@@ -34,14 +35,30 @@ class KatalogLaporan
         return in_array(self::DAFTAR[$kode][1][0], $fitur, true);
     }
 
-    /** Terapkan pilihan laporan ke daftar fitur, tanpa menyentuh fitur di luar katalog. */
-    public static function terapkan(array $fitur, array $kodeAktif): array
+    /** Is the report placed under "Laporan lainnya" in this feature list? */
+    public static function diLainnya(string $kode, array $fitur): bool
     {
-        $fitur = array_values(array_diff($fitur, self::semuaKunci()));
+        return in_array(FeatureAccess::AWALAN_LAINNYA . $kode, $fitur, true);
+    }
+
+    /**
+     * Apply the report choice to a feature list without touching non-report features.
+     * $kodeLainnya: active reports to tuck under "Laporan lainnya".
+     */
+    public static function terapkan(array $fitur, array $kodeAktif, array $kodeLainnya = []): array
+    {
+        $fitur = array_values(array_filter(
+            array_diff($fitur, self::semuaKunci()),
+            fn ($k) => !str_starts_with($k, FeatureAccess::AWALAN_LAINNYA)
+        ));
 
         foreach ($kodeAktif as $kode) {
             if (isset(self::DAFTAR[$kode])) {
                 $fitur = array_merge($fitur, self::DAFTAR[$kode][1]);
+
+                if (in_array($kode, $kodeLainnya, true)) {
+                    $fitur[] = FeatureAccess::AWALAN_LAINNYA . $kode;
+                }
             }
         }
 

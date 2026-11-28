@@ -99,6 +99,17 @@ if (!function_exists('feature_level')) {
     }
 }
 
+if (!function_exists('laporan_lainnya')) {
+    /**
+     * Is this report tucked under "Laporan lainnya" for the logged-in UMKM level?
+     * Blade: @if(laporan_lainnya('jurnal_umum')) ... @endif
+     */
+    function laporan_lainnya(string $laporan): bool
+    {
+        return \App\Helpers\FeatureAccess::diLainnya($laporan);
+    }
+}
+
 if (!function_exists('modul_boleh')) {
     /**
      * Apakah UMKM yang login boleh memakai modul operasional ini (rumpun + level).

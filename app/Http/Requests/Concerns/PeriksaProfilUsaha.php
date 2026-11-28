@@ -5,6 +5,7 @@ namespace App\Http\Requests\Concerns;
 use App\Models\Indikator;
 use App\Models\JenisUsaha;
 use App\Models\PilihanJawaban;
+use App\Models\RumpunUsaha;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
@@ -17,7 +18,7 @@ trait PeriksaProfilUsaha
     protected function aturanProfilUsaha(): array
     {
         return [
-            'rumpun'           => ['required', Rule::in(['barang', 'jasa'])],
+            'rumpun'           => ['required', Rule::in(RumpunUsaha::kodeAktif())],
             'jenis_usaha_id'   => ['required', Rule::exists('jenis_usaha', 'id')->where('aktif', true)],
             'mengolah_bahan'   => ['nullable', Rule::in(['0', '1'])],
             'punya_persediaan' => ['nullable', Rule::in(['0', '1'])],
@@ -30,7 +31,7 @@ trait PeriksaProfilUsaha
     protected function pesanProfilUsaha(): array
     {
         return [
-            'rumpun.in'             => 'Jenis usaha harus Barang atau Jasa.',
+            'rumpun.in'             => 'Jenis usaha yang dipilih tidak tersedia.',
             'jenis_usaha_id.exists' => 'Kategori usaha yang dipilih tidak tersedia.',
             'jawaban.required'      => 'Kuesioner belum diisi.',
         ];
@@ -63,11 +64,13 @@ trait PeriksaProfilUsaha
             return;
         }
 
-        if ($jenis === 'barang' && !in_array($this->input('mengolah_bahan'), ['0', '1'], true)) {
+        $rumpun = $this->rumpunTerpilih();
+
+        if ($rumpun?->tanyaProduksi() && !in_array($this->input('mengolah_bahan'), ['0', '1'], true)) {
             $validator->errors()->add('mengolah_bahan', 'Jawab apakah usaha ini mengolah bahan menjadi produk.');
         }
 
-        if ($jenis === 'jasa' && !in_array($this->input('punya_persediaan'), ['0', '1'], true)) {
+        if ($rumpun?->tanyaPersediaan() && !in_array($this->input('punya_persediaan'), ['0', '1'], true)) {
             $validator->errors()->add('punya_persediaan', 'Jawab apakah usaha ini memiliki persediaan barang.');
         }
     }
@@ -92,18 +95,24 @@ trait PeriksaProfilUsaha
     }
 
     /**
-     * [memiliki_persediaan, melakukan_produksi] (Bagian 4A):
-     * barang: persediaan otomatis true, produksi dari jawaban;
-     * jasa: produksi false, persediaan dari jawaban.
+     * [memiliki_persediaan, melakukan_produksi] from the chosen business type
+     * (rumpun_usaha.persediaan / produksi) and the form answers. Seed data:
+     * barang = inventory always yes, production asked; jasa = inventory asked,
+     * production always no.
      *
      * @return array{0:bool,1:bool}
      */
     public function flagUsaha(): array
     {
-        if ($this->input('rumpun') === 'barang') {
-            return [true, $this->input('mengolah_bahan') === '1'];
-        }
+        $rumpun = $this->rumpunTerpilih();
 
-        return [$this->input('punya_persediaan') === '1', false];
+        return $rumpun
+            ? $rumpun->flag($this->input('punya_persediaan'), $this->input('mengolah_bahan'))
+            : [false, false];
+    }
+
+    private function rumpunTerpilih(): ?RumpunUsaha
+    {
+        return RumpunUsaha::where('kode', $this->input('rumpun'))->first();
     }
 }

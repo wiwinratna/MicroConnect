@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 0 54 54">
+  <defs>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DBB46"/><stop offset="1" stop-color="#0E9A8C"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3CAF66"/><stop offset="1" stop-color="#0F857D"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8DDA"/><stop offset="1" stop-color="#1A4C9F"/></linearGradient>
+  </defs>
+  <g stroke-width="1.4" stroke-linecap="round">
+    <line x1="10.3" y1="9.2" x2="37.4" y2="4.7" stroke="#1E4F95"/>
+    <line x1="10.3" y1="9.2" x2="31.2" y2="19.5" stroke="#2BA48A"/>
+    <line x1="31.2" y1="19.5" x2="37.4" y2="4.7" stroke="#2C9CC0"/>
+    <line x1="31.2" y1="19.5" x2="48.5" y2="11.7" stroke="#D8B33E"/>
+    <line x1="37.4" y1="4.7" x2="48.5" y2="11.7" stroke="#F49A3A"/>
+  </g>
+  <polygon points="4.7,13.4 11.6,16.4 11.2,50.6 0,53" fill="url(#k)"/>
+  <polygon points="8,13.8 15.6,16.8 28.6,40.4 22.4,50.4" fill="url(#d)"/>
+  <polygon points="20.4,50.6 30.4,37.6 49.7,17.6 49.7,30 30.6,50.6" fill="#173F8C"/>
+  <polygon points="36.8,27.9 49.7,17.6 49.7,50.8 36.8,50.8" fill="url(#b)"/>
+  <circle cx="10.3" cy="9.2" r="3.6" fill="#4CB848"/>
+  <circle cx="37.4" cy="4.7" r="4.6" fill="#2F86D3"/>
+  <circle cx="48.5" cy="11.7" r="2.8" fill="#F7941D"/>
+  <circle cx="31.2" cy="19.5" r="2" fill="#14A08F"/>
+</svg>

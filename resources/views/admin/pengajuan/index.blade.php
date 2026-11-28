@@ -30,7 +30,7 @@
               <td>{{ $p->nama_pemilik }}<div class="text-muted small">{{ $p->email }}</div></td>
               <td>{{ $p->nama_usaha }}</td>
               <td>{{ $p->jenisUsaha?->nama }}</td>
-              <td class="text-capitalize">{{ $p->rumpun }}</td>
+              <td>{{ \App\Models\RumpunUsaha::namaDari($p->rumpun) }}</td>
               <td>
                 {{ $p->penilaian?->levelRekomendasi?->nama_level }}
                 @if($p->perlu_keputusan_admin)

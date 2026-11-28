@@ -23,64 +23,66 @@
 <div class="card shadow-sm border-0">
     <div class="card-body">
         {{-- ===================== TAB NAV ===================== --}}
-        <ul class="nav nav-tabs border-bottom-0 gap-1 mb-3" id="laporanTab" role="tablist">
-            {{-- Level 1+ : Jurnal Umum --}}
-            @if(feature_can('jurnal_umum'))
-            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-jurnal">Jurnal Umum</button></li>
+        @php
+            // [report code, label, pane id]; reports placed under "Laporan lainnya" for this
+            // level (Laporan per Level setting) go into a collapsed second row.
+            $daftarTab = [
+                ['ringkasan_kas', 'Ringkasan Uang Masuk & Keluar', 'tab-ringkasan'],
+                ['jurnal_umum', 'Jurnal Umum', 'tab-jurnal'],
+                ['buku_besar', 'Buku Besar', 'tab-bukubesar'],
+                ['laba_rugi', 'Laba Rugi', 'tab-labarugi'],
+                ['perubahan_modal', 'Perubahan Modal', 'tab-modal'],
+                ['arus_kas', 'Arus Kas', 'tab-kas'],
+                ['kartu_stok', 'Rekap Mutasi Stok', 'tab-stok'],
+                ['laporan_pembelian', 'Laporan Pembelian', 'tab-beli'],
+                ['laporan_penjualan', 'Laporan Penjualan', 'tab-jual'],
+                ['piutang', 'Laporan Piutang', 'tab-piutang'],
+            ];
+            $tabUtama = [];
+            $tabLainnya = [];
+            foreach ($daftarTab as $t) {
+                if (!feature_can($t[0])) { continue; }
+                if (laporan_lainnya($t[0])) { $tabLainnya[] = $t; } else { $tabUtama[] = $t; }
+            }
+        @endphp
+        <ul class="nav nav-tabs border-bottom-0 gap-1 mb-2 flex-wrap" id="laporanTab" role="tablist">
+            @foreach($tabUtama as [$kode, $label, $pane])
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}" data-tab-utama>{{ $label }}</button></li>
+            @endforeach
+            @if(feature_can('kartu_stok') && !laporan_lainnya('kartu_stok'))
+                <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok (FIFO/LIFO/Average) &rarr;</a></li>
             @endif
-
-            {{-- Level 1+ : Laporan Pembelian & Penjualan (via Lainnya dropdown) --}}
-
-            {{-- Level 2+ : Buku Besar --}}
-            @if(feature_can('buku_besar'))
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-bukubesar">Buku Besar</button></li>
+            @if($tabLainnya)
+                <li class="nav-item ms-auto">
+                    <button class="btn btn-sm btn-outline-secondary mt-1" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#laporanLainnya" aria-expanded="false" aria-controls="laporanLainnya">
+                        Laporan lainnya ({{ count($tabLainnya) }}) &#9662;
+                    </button>
+                </li>
             @endif
-
-            {{-- Level 2+ : Laba Rugi --}}
-            @if(feature_can('laba_rugi'))
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-labarugi">Laba Rugi</button></li>
-            @endif
-
-            {{-- Level 3 : Perubahan Modal --}}
-            @if(feature_can('perubahan_modal'))
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-modal">Perubahan Modal</button></li>
-            @endif
-
-            {{-- Level 3 : Arus Kas --}}
-            @if(feature_can('arus_kas'))
-            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-kas">Arus Kas</button></li>
-            @endif
-
-            {{-- Level 2+ : Kartu Stok & Rekap Mutasi --}}
-            @if(feature_can('kartu_stok'))
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Persediaan Barang</a>
-                <ul class="dropdown-menu shadow-sm border-0">
-                    <li><button class="dropdown-item" data-bs-toggle="tab" data-bs-target="#tab-stok">Rekap Mutasi Stok</button></li>
-                    <li><a class="dropdown-item text-primary fw-semibold" href="{{ route('umkm.laporan.kartu_stok') }}">Lihat Kartu Stok (FIFO/LIFO/Avg)</a></li>
-                </ul>
-            </li>
-            @endif
-
-            {{-- Level 1+ : Laporan Penjualan, Pembelian — Level 2+ : tambah Piutang --}}
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Lainnya</a>
-                <ul class="dropdown-menu shadow-sm border-0">
-                    @if(feature_can('laporan_pembelian'))
-                    <li><button class="dropdown-item" data-bs-toggle="tab" data-bs-target="#tab-beli">Laporan Pembelian</button></li>
-                    @endif
-                    @if(feature_can('laporan_penjualan'))
-                    <li><button class="dropdown-item" data-bs-toggle="tab" data-bs-target="#tab-jual">Laporan Penjualan</button></li>
-                    @endif
-                    @if(feature_can('piutang'))
-                    <li><button class="dropdown-item" data-bs-toggle="tab" data-bs-target="#tab-piutang">Laporan Piutang</button></li>
-                    @endif
-                </ul>
-            </li>
         </ul>
+        @if($tabLainnya)
+            <div class="collapse" id="laporanLainnya">
+                <div class="bg-light rounded-3 p-2 mb-3">
+                    <div class="small text-muted px-2 mb-1">Laporan tambahan, boleh dibuka bila diperlukan.</div>
+                    <ul class="nav nav-pills gap-1 flex-wrap" role="tablist">
+                        @foreach($tabLainnya as [$kode, $label, $pane])
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
+                        @endforeach
+                        @if(feature_can('kartu_stok') && laporan_lainnya('kartu_stok'))
+                            <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
+                        @endif
+                    </ul>
+                </div>
+            </div>
+        @endif
+        <hr class="mt-0 mb-3">
 
         {{-- ===================== TAB CONTENT ===================== --}}
         <div class="tab-content" id="laporanTabContent">
+
+            {{-- 0. RINGKASAN UANG MASUK & KELUAR --}}
+            @include('umkm.laporan.partials.ringkasan-kas')
 
             {{-- 1. JURNAL UMUM --}}
             @include('umkm.laporan.partials.jurnal')
@@ -119,6 +121,11 @@
 .nav-tabs .nav-link { border-radius: 8px 8px 0 0; color: var(--mn-text-muted); font-weight: 500; }
 .nav-tabs .nav-link.active { font-weight: 700; color: var(--mn-primary); border-bottom-color: transparent; }
 .table-sm td, .table-sm th { padding: 0.5rem; }
+.ringkasan-kartu { border: 1px solid var(--mn-border, #e5e7eb); border-left-width: 5px; border-radius: 12px; padding: 1rem; height: 100%; background: #fff; }
+.ringkasan-label { font-size: .95rem; color: var(--mn-text-muted); margin-bottom: .25rem; }
+.ringkasan-angka { font-size: clamp(1.05rem, 0.6rem + 1.1vw, 1.45rem); font-weight: 700; white-space: nowrap; }
+.ringkasan-bar { height: 8px; background: #f1f3f5; border-radius: 99px; margin-top: .5rem; overflow: hidden; }
+.ringkasan-bar span { display: block; height: 100%; border-radius: 99px; }
 
 @if(auth()->user()->user_group === 'admin')
 /* Hide all export functionality and external UMKM routes that aren't mapped for Admin */
@@ -129,12 +136,28 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // restore last active tab from hash
-    let hash = window.location.hash;
-    if (hash) {
-        let triggerEl = document.querySelector(`.nav-tabs button[data-bs-target="${hash}"]`);
-        if (triggerEl) new bootstrap.Tab(triggerEl).show();
+    // Restore the last tab from the hash, otherwise open the first main report.
+    const hash = window.location.hash;
+    let triggerEl = hash ? document.querySelector(`button[data-bs-toggle="tab"][data-bs-target="${hash}"]`) : null;
+    if (triggerEl && triggerEl.closest('#laporanLainnya')) {
+        new bootstrap.Collapse('#laporanLainnya', { toggle: false }).show();
     }
+    triggerEl = triggerEl || document.querySelector('button[data-tab-utama]') || document.querySelector('button[data-bs-toggle="tab"]');
+    if (triggerEl) new bootstrap.Tab(triggerEl).show();
+
+    // The tabs live in two rows; Bootstrap only switches within one row, so clear the other row
+    // (button and pane) by hand to keep a single report visible.
+    document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(btn => {
+        btn.addEventListener('show.bs.tab', e => {
+            document.querySelectorAll('button[data-bs-toggle="tab"].active').forEach(b => {
+                if (b === e.target || b.parentElement.parentElement === e.target.parentElement.parentElement) return;
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+                const pane = document.querySelector(b.getAttribute('data-bs-target'));
+                if (pane) pane.classList.remove('active', 'show');
+            });
+        });
+    });
     
     // update hash on tab change
     document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(btn => {

@@ -18,8 +18,8 @@
         ['label' => 'Data UMKM', 'icon' => 'database', 'items' => [
             $link('Daftar UMKM', 'users', 'admin.umkm.index', 'admin.umkm.*'),
             $link('Kategori Usaha', 'tag', 'admin.kategori-usaha.index', 'admin.kategori-usaha.*'),
-            $link('Aturan Modul', 'sliders-horizontal', 'admin.aturan-modul.index', 'admin.aturan-modul.*'),
-            $link('Laporan per Level', 'file-text', 'admin.laporan-level.index', 'admin.laporan-level.*'),
+            ['label' => 'Manajemen Modul', 'icon' => 'sliders-horizontal', 'url' => route('admin.jenis-usaha.index'),
+             'active' => request()->routeIs('admin.jenis-usaha.*', 'admin.aturan-modul.*', 'admin.laporan-level.*'), 'badge' => null],
         ]],
         ['label' => 'Keuangan', 'icon' => 'wallet', 'items' => [
             $link('Iuran Periode', 'credit-card', 'admin.iuran-periode.index', 'admin.iuran-periode.*'),
@@ -33,7 +33,7 @@
 <nav id="sidebar" class="sidebar js-sidebar" aria-label="Menu utama">
     <div class="sidebar-content js-simplebar">
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('admin.dashboard') }}">
-            <img src="{{ asset('assets/img/logo-white.png') }}" alt="KADIN Panel Logo">
+            @include('partials.logo', ['varian' => 'putih', 'tinggi' => '42px'])
         </a>
 
         @include('partials.sidebar-menu', ['menu' => $menu])

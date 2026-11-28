@@ -12,7 +12,7 @@ class ProduksiDetail extends Model
     protected $table = 'produksi_detail';
 
     protected $fillable = [
-        'produksi_id','produk_id','qty_hasil','hpp_per_unit','hpp_total'
+        'produksi_id','produk_id','qty_produksi','qty_hasil','hpp_per_unit','hpp_total'
     ];
 
     public function produksi()

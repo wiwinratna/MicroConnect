@@ -28,6 +28,7 @@ class Umkm extends Model
         'persetujuan_data_pribadi',
         'tanggal_persetujuan',
         'tanggal_aktivasi',
+        'profil_dikonfirmasi_pada',
         'no_whatsapp',
         'recording_method',
         'inventory_method',
@@ -43,6 +44,21 @@ class Umkm extends Model
     ];
 
     // ===================== HELPERS =====================
+
+    /**
+     * Uses production (2026-11-29): only when the owner explicitly said the business
+     * processes materials. Empty (legacy) stays on the old recipe-at-sale behaviour.
+     */
+    public function pakaiProduksi(): bool
+    {
+        return (string) $this->melakukan_produksi === '1' && \App\Helpers\ModulAccess::boleh('produksi', $this);
+    }
+
+    /** True until the owner saves the Profil UMKM form for the first time. */
+    public function profilPerluDilengkapi(): bool
+    {
+        return $this->profil_dikonfirmasi_pada === null;
+    }
 
     public static function getKodeUmkm(): string
     {

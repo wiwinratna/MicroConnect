@@ -17,4 +17,15 @@ return [
     // Driver notifikasi: 'simulasi' (default) atau 'whatsapp'.
     'notif_driver' => env('NOTIF_DRIVER', 'simulasi'),
 
+    // WhatsApp gateway (Fonnte), used when NOTIF_DRIVER=whatsapp. Token only from .env.
+    'fonnte' => [
+        'token'   => env('FONNTE_TOKEN', ''),
+        'url'     => env('FONNTE_URL', 'https://api.fonnte.com/send'),
+        'timeout' => (int) env('FONNTE_TIMEOUT', 10),
+    ],
+
+    // Admin is reminded on the dashboard when no reassessment period exists for the
+    // current year once this month is reached (1 = January).
+    'bulan_pengingat_penilaian' => (int) env('BULAN_PENGINGAT_PENILAIAN', 1),
+
 ];

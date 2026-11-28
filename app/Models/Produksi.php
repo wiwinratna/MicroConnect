@@ -11,7 +11,7 @@ class Produksi extends Model
 
     protected $table = 'produksi';
 
-    protected $fillable = ['umkm_id', 'kode_produksi', 'tanggal', 'catatan'];
+    protected $fillable = ['umkm_id', 'kode_produksi', 'tanggal', 'catatan', 'nilai_bahan', 'biaya_lain'];
 
     public function details()
     {

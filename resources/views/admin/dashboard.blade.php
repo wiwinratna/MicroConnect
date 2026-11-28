@@ -21,6 +21,8 @@
     </form>
   </div>
 
+  @include('partials.admin.pengingat-periode')
+
   {{-- 1. SUMMARY CARDS --}}
   <div class="stat-grid">
     <div class="card">

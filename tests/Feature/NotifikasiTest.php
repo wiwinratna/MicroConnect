@@ -61,7 +61,7 @@ class NotifikasiTest extends TestCase
         $this->assertSame($p->id, $wa->pengajuan_id);
         $this->assertNull($wa->umkm_id); // calon belum punya akun
         $this->assertSame(
-            'Halo Budi Santoso, registrasi Warung Budi di MINECT telah kami terima. Mohon menunggu verifikasi dari Admin KADIN.',
+            'Halo Budi Santoso, terima kasih sudah mendaftarkan Warung Budi di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
             $wa->isi
         );
 
@@ -85,17 +85,47 @@ class NotifikasiTest extends TestCase
         $this->assertSame(1, \App\Models\PengajuanPendaftaran::count()); // pendaftaran tetap tersimpan
     }
 
-    public function test_default_driver_is_simulation_and_whatsapp_driver_is_a_failing_skeleton(): void
+    public function test_default_driver_is_simulation_and_whatsapp_driver_without_token_fails_safely(): void
     {
         $this->assertInstanceOf(SimulasiDriver::class, app(NotifikasiDriver::class));
 
-        config(['minect.notif_driver' => 'whatsapp']);
+        config(['minect.notif_driver' => 'whatsapp', 'minect.fonnte.token' => '']);
+        \Illuminate\Support\Facades\Http::fake();
         $this->ajukan();
 
         $wa = $this->baris('registrasi_diterima', 'whatsapp');
         $this->assertSame('gagal', $wa->status);
-        $this->assertStringContainsString('belum dikonfigurasi', $wa->pesan_galat);
+        $this->assertStringContainsString('Token Fonnte belum diisi', $wa->pesan_galat);
         $this->assertNotNull($this->baris('registrasi_diterima', 'aplikasi'));
+        \Illuminate\Support\Facades\Http::assertNothingSent();
+    }
+
+    public function test_whatsapp_driver_sends_through_fonnte_with_token_from_config(): void
+    {
+        config(['minect.notif_driver' => 'whatsapp', 'minect.fonnte.token' => 'token-uji', 'minect.fonnte.url' => 'https://api.fonnte.test/send']);
+        \Illuminate\Support\Facades\Http::fake(['api.fonnte.test/*' => \Illuminate\Support\Facades\Http::response(['status' => true, 'id' => ['1']])]);
+
+        $this->ajukan();
+
+        $wa = $this->baris('registrasi_diterima', 'whatsapp');
+        $this->assertSame('terkirim', $wa->status);
+        \Illuminate\Support\Facades\Http::assertSent(fn ($req) => $req->url() === 'https://api.fonnte.test/send'
+            && $req->hasHeader('Authorization', 'token-uji')
+            && $req['target'] === '6281234567890'
+            && str_contains($req['message'], 'terima kasih sudah mendaftarkan Warung Budi'));
+    }
+
+    public function test_whatsapp_driver_records_fonnte_refusal_without_blocking(): void
+    {
+        config(['minect.notif_driver' => 'whatsapp', 'minect.fonnte.token' => 'token-uji', 'minect.fonnte.url' => 'https://api.fonnte.test/send']);
+        \Illuminate\Support\Facades\Http::fake(['api.fonnte.test/*' => \Illuminate\Support\Facades\Http::response(['status' => false, 'reason' => 'invalid token'])]);
+
+        $this->ajukan(); // registration still succeeds
+
+        $wa = $this->baris('registrasi_diterima', 'whatsapp');
+        $this->assertSame('gagal', $wa->status);
+        $this->assertStringContainsString('invalid token', $wa->pesan_galat);
+        $this->assertSame('terkirim', $this->baris('registrasi_diterima', 'aplikasi')->status);
     }
 
     // ---------- FR-12: akun aktif dan penolakan ----------
@@ -109,7 +139,9 @@ class NotifikasiTest extends TestCase
 
         $wa = $this->baris('akun_aktif', 'whatsapp');
         $this->assertSame(
-            'Akun MINECT Warung Budi telah aktif. Email: budi.baru@example.test. Kata sandi awal: ' . self::SANDI_AWAL . '. Silakan ganti kata sandi saat login pertama.',
+            'Selamat, akun MINECT Warung Budi sudah aktif dan bisa digunakan. Masuk di ' . route('umkm.login')
+                . ' dengan Email: budi.baru@example.test. Kata sandi awal: ' . self::SANDI_AWAL
+                . '. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
             $wa->isi
         );
         $this->assertSame('terkirim', $wa->status);
@@ -209,7 +241,7 @@ class NotifikasiTest extends TestCase
     public function test_templates_match_master_prompt_section_8(): void
     {
         $this->assertSame(
-            'Halo A, registrasi B di MINECT telah kami terima. Mohon menunggu verifikasi dari Admin KADIN.',
+            'Halo A, terima kasih sudah mendaftarkan B di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
             TemplatPesan::render('registrasi_diterima', ['nama_pemilik' => 'A', 'nama_usaha' => 'B'])
         );
         $this->assertSame(

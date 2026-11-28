@@ -1,121 +1,147 @@
 @extends('layouts.umkm')
 
-@section('title', 'Tambah Produksi')
+@section('title', 'Catat Produksi')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="dash-head">
     <div>
-        <h1 class="h3 mb-1"><strong>Tambah</strong> Produksi</h1>
-        <p class="text-muted mb-0">Pilih produk & jumlah hasil. Sistem akan mengurangi bahan sesuai resep (BOM).</p>
+        <h1>Catat Produksi</h1>
+        <p>Pilih produk yang dibuat dan jumlah hasilnya. Bahan dihitung otomatis dari resep produk.</p>
     </div>
-    <a href="{{ route('umkm.produksi.index') }}" class="btn btn-outline-secondary">&larr; Kembali</a>
+    <a href="{{ route('umkm.produksi.index') }}" class="btn btn-light">&larr; Kembali</a>
 </div>
 
-@if($errors->any())
-    <div class="alert alert-danger">
-        <ul class="mb-0">
-            @foreach($errors->all() as $err) <li>{{ $err }}</li> @endforeach
-        </ul>
+@if($produk->isEmpty())
+    <div class="alert alert-warning">
+        Belum ada produk yang punya resep bahan. Atur resep di menu <a href="{{ route('umkm.produk.index') }}">Produk</a> lebih dulu.
     </div>
+@else
+<form method="POST" action="{{ route('umkm.produksi.store') }}" id="formProduksi">
+    @csrf
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3 mb-2">
+                        <div class="col-md-5">
+                            <label class="form-label" for="tanggal">Tanggal produksi <span class="text-danger">*</span></label>
+                            <input type="date" name="tanggal" id="tanggal" class="form-control" required max="{{ now()->toDateString() }}"
+                                   value="{{ old('tanggal', now()->toDateString()) }}">
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label" for="biaya_lain">Biaya lain (upah, gas, listrik)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">Rp</span>
+                                <input type="number" name="biaya_lain" id="biaya_lain" class="form-control" min="0" step="100"
+                                       value="{{ old('biaya_lain', 0) }}">
+                            </div>
+                            <div class="form-text">Dibayar tunai; ikut menjadi harga pokok produk.</div>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mt-3 mb-2">Hasil produksi</h6>
+                    <div id="barisProduksi">
+                        @foreach(old('produk_id', ['']) as $i => $lama)
+                            <div class="row g-2 align-items-end mb-2 baris">
+                                <div class="col-md-7">
+                                    <label class="form-label small">Produk</label>
+                                    <select name="produk_id[]" class="form-select pilih-produk" required>
+                                        <option value="">-- Pilih produk --</option>
+                                        @foreach($produk as $p)
+                                            <option value="{{ $p->id }}" @selected((string) $lama === (string) $p->id)>{{ $p->nama_produk }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small">Jumlah hasil</label>
+                                    <input type="number" name="qty_hasil[]" class="form-control jumlah" min="0.001" step="any" required
+                                           value="{{ old('qty_hasil.' . $i) }}">
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <button type="button" class="btn btn-outline-secondary hapus-baris" aria-label="Hapus baris">Hapus</button>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="tambahBaris">+ Tambah produk</button>
+
+                    <div class="mt-3">
+                        <label class="form-label" for="catatan">Catatan</label>
+                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="500" value="{{ old('catatan') }}"
+                               placeholder="Contoh: produksi pagi">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-2">Bahan yang akan terpakai</h6>
+                    <ul class="list-unstyled small mb-3" id="ringkasanBahan"><li class="text-muted">Pilih produk dan isi jumlahnya.</li></ul>
+                    <p class="small text-muted mb-3">Stok bahan dicek lagi saat disimpan. Nilai bahan dihitung dengan metode persediaan Anda.</p>
+                    <button type="submit" class="btn btn-primary w-100">Simpan Produksi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
 @endif
-
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <form method="POST" action="{{ route('umkm.produksi.store') }}">
-            @csrf
-
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <label class="form-label">Kode Produksi (Auto)</label>
-                    <input type="text" class="form-control" value="{{ $kode ?? '-' }}" readonly>
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label">Tanggal</label>
-                    <input type="date" name="tanggal" class="form-control" value="{{ old('tanggal', now()->toDateString()) }}" required>
-                </div>
-                <div class="col-md-12">
-                    <label class="form-label">Catatan</label>
-                    <textarea name="catatan" class="form-control" rows="2">{{ old('catatan') }}</textarea>
-                </div>
-            </div>
-
-            <hr class="my-4">
-
-            <h5 class="mb-2">Detail Produksi</h5>
-            <p class="text-muted small mb-3">Isi produk apa yang diproduksi dan jumlah hasilnya. Bisa tambah banyak baris.</p>
-
-            <div id="detail-wrapper">
-                <div class="row g-2 detail-row mb-2">
-                    <div class="col-md-8">
-                        <label class="form-label small mb-1">Produk</label>
-                        <select name="produk_id[]" class="form-select">
-                            <option value="">-- pilih produk --</option>
-                            @foreach($produk as $pr)
-                                <option value="{{ $pr->id }}">{{ $pr->nama_produk }} ({{ $pr->kode_produk }})</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label small mb-1">Qty Hasil</label>
-                        <input type="number" step="0.001" name="qty_hasil[]" class="form-control" placeholder="contoh: 50">
-                    </div>
-                    <div class="col-md-1 d-flex align-items-end">
-                        <button type="button" class="btn btn-danger w-100 remove-row">×</button>
-                    </div>
-                </div>
-            </div>
-
-            <button type="button" class="btn btn-outline-primary mt-2" id="add-row">+ Tambah Baris</button>
-
-            <div class="mt-4 d-flex justify-content-end">
-                <button class="btn btn-primary btn-lg">Simpan Produksi</button>
-            </div>
-        </form>
-    </div>
-</div>
 @endsection
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function(){
-    const wrapper = document.getElementById('detail-wrapper');
-    const addBtn  = document.getElementById('add-row');
+(function () {
+    const form = document.getElementById('formProduksi');
+    if (!form) return;
 
-    function newRow(){
-        const div = document.createElement('div');
-        div.className = 'row g-2 detail-row mb-2';
-        div.innerHTML = `
-            <div class="col-md-8">
-                <label class="form-label small mb-1">Produk</label>
-                <select name="produk_id[]" class="form-select">
-                    <option value="">-- pilih produk --</option>
-                    @foreach($produk as $pr)
-                        <option value="{{ $pr->id }}">{{ $pr->nama_produk }} ({{ $pr->kode_produk }})</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-3">
-                <label class="form-label small mb-1">Qty Hasil</label>
-                <input type="number" step="0.001" name="qty_hasil[]" class="form-control" placeholder="contoh: 50">
-            </div>
-            <div class="col-md-1 d-flex align-items-end">
-                <button type="button" class="btn btn-danger w-100 remove-row">×</button>
-            </div>
-        `;
-        return div;
-    }
+    // Recipe per product: [{nama, qty, satuan}] for the live material estimate.
+    const resep = @json($resep);
+    const wadah = document.getElementById('barisProduksi');
+    const contoh = wadah.querySelector('.baris').cloneNode(true);
 
-    addBtn.addEventListener('click', () => wrapper.appendChild(newRow()));
-
-    wrapper.addEventListener('click', (e) => {
-        if (!e.target.classList.contains('remove-row')) return;
-        const rows = wrapper.querySelectorAll('.detail-row');
-        if (rows.length === 1) {
-            rows[0].querySelectorAll('input,select').forEach(el => el.value = '');
+    function hitung() {
+        const total = {};
+        wadah.querySelectorAll('.baris').forEach(function (b) {
+            const id = b.querySelector('.pilih-produk').value;
+            const jumlah = parseFloat(b.querySelector('.jumlah').value) || 0;
+            (resep[id] || []).forEach(function (r) {
+                const kunci = r.nama + '|' + r.satuan;
+                total[kunci] = (total[kunci] || 0) + r.qty * jumlah;
+            });
+        });
+        const ul = document.getElementById('ringkasanBahan');
+        ul.innerHTML = '';
+        const isi = Object.keys(total);
+        if (isi.length === 0) {
+            ul.innerHTML = '<li class="text-muted">Pilih produk dan isi jumlahnya.</li>';
             return;
         }
-        e.target.closest('.detail-row').remove();
+        isi.forEach(function (k) {
+            const [nama, satuan] = k.split('|');
+            const li = document.createElement('li');
+            li.className = 'd-flex justify-content-between border-bottom py-1';
+            li.innerHTML = '<span></span><b></b>';
+            li.firstChild.textContent = nama;
+            li.lastChild.textContent = total[k].toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' ' + satuan;
+            ul.appendChild(li);
+        });
+    }
+
+    document.getElementById('tambahBaris').addEventListener('click', function () {
+        const baru = contoh.cloneNode(true);
+        baru.querySelectorAll('input, select').forEach(function (el) { el.value = ''; });
+        wadah.appendChild(baru);
     });
-});
+    wadah.addEventListener('click', function (e) {
+        if (e.target.classList.contains('hapus-baris') && wadah.querySelectorAll('.baris').length > 1) {
+            e.target.closest('.baris').remove();
+            hitung();
+        }
+    });
+    wadah.addEventListener('input', hitung);
+    wadah.addEventListener('change', hitung);
+    hitung();
+})();
 </script>
 @endpush

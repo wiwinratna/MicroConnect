@@ -8,8 +8,11 @@
                     <label class="form-label small fw-bold text-dark" for="rumpun">Jenis usaha <span class="text-danger">*</span></label>
                     <select name="rumpun" id="rumpun" class="form-select" required>
                         <option value="">-- Pilih jenis usaha --</option>
-                        <option value="barang" @selected(old('rumpun') === 'barang')>Barang</option>
-                        <option value="jasa" @selected(old('rumpun') === 'jasa')>Jasa</option>
+                        @foreach(\App\Models\RumpunUsaha::pilihan() as $r)
+                            <option value="{{ $r->kode }}" data-tanya-produksi="{{ $r->tanyaProduksi() ? 1 : 0 }}"
+                                    data-tanya-persediaan="{{ $r->tanyaPersediaan() ? 1 : 0 }}"
+                                    @selected(old('rumpun') === $r->kode)>{{ $r->nama }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-md-6">
@@ -21,7 +24,7 @@
                         @endforeach
                     </select>
                 </div>
-                @foreach(['barang' => ['mengolah_bahan', 'Apakah usaha ini mengolah bahan menjadi produk?'], 'jasa' => ['punya_persediaan', 'Apakah usaha ini memiliki persediaan barang?']] as $jenis => [$nama, $tanya])
+                @foreach(['produksi' => ['mengolah_bahan', 'Apakah usaha ini mengolah bahan menjadi produk?'], 'persediaan' => ['punya_persediaan', 'Apakah usaha ini memiliki persediaan barang?']] as $jenis => [$nama, $tanya])
                     <div class="col-md-6" data-lanjutan="{{ $jenis }}" hidden>
                         <label class="form-label small fw-bold text-dark" for="{{ $nama }}">{{ $tanya }} <span class="text-danger">*</span></label>
                         <select name="{{ $nama }}" id="{{ $nama }}" class="form-select" required disabled>
@@ -101,8 +104,11 @@
     // Pertanyaan lanjutan mengikuti jenis usaha; yang tersembunyi tidak ikut terkirim.
     function segarkanJenis() {
         saringKategori(jenis.value);
+        const opsi = jenis.selectedOptions[0];
         document.querySelectorAll('[data-lanjutan]').forEach(function (kotak) {
-            const tampil = kotak.dataset.lanjutan === jenis.value;
+            // Follow-up questions come from the business type settings (data-tanya-*).
+            const kunci = kotak.dataset.lanjutan === 'produksi' ? 'tanyaProduksi' : 'tanyaPersediaan';
+            const tampil = !!opsi && opsi.dataset[kunci] === '1';
             kotak.hidden = !tampil;
             kotak.querySelector('select').disabled = !tampil;
         });

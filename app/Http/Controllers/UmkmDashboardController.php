@@ -126,6 +126,13 @@ class UmkmDashboardController extends Controller
         $iuranBulanIni = app(\App\Services\IuranService::class)->getOrCreate($umkm->id);
         $iuranBelumLunas = ($iuranBulanIni && $iuranBulanIni->status !== 'lunas') ? $iuranBulanIni : null;
 
+        // Modern dashboard figures: totals with trend, money out per day, reminders.
+        $layanan = app(\App\Services\DashboardUmkmService::class);
+        $ringkasan = $layanan->ringkasan($umkm, $start, $end);
+        $harian = $layanan->harian($umkm, $start, $end);
+        $tanggalAkhirLabel = $end->translatedFormat('d M Y');
+        $informasi = $layanan->informasi($umkm, $iuranBelumLunas, modul_boleh('bahan_baku') ? $bahanMenipis->count() : 0);
+
         return view('umkm.dashboard.index', compact(
             'daterange',
             'labelRentang',
@@ -138,7 +145,12 @@ class UmkmDashboardController extends Controller
             'topData',
             'bahanMenipis',
             'penjualanTerakhir',
-            'iuranBelumLunas'
+            'iuranBelumLunas',
+            'umkm',
+            'ringkasan',
+            'harian',
+            'tanggalAkhirLabel',
+            'informasi'
         ));
     }
 }

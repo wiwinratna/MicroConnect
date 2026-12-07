@@ -32,6 +32,6 @@ class AkunAktif
             return response()->json(['message' => self::PESAN], 403);
         }
 
-        return redirect()->route('umkm.login')->withErrors(['email' => self::PESAN]);
+        return redirect()->route('login')->withErrors(['email' => self::PESAN]);
     }
 }

@@ -27,7 +27,7 @@
                     <strong>{{ $hasil['nama_usaha'] }}: disetujui.</strong><br>
                     Akun aktif sejak {{ $hasil['tanggal_verifikasi'] }}. Silakan masuk memakai email yang Anda daftarkan.
                 </div>
-                <a href="{{ route('umkm.login') }}" class="mn-submit mn-link-button">Ke halaman masuk</a>
+                <a href="{{ route('login') }}" class="mn-submit mn-link-button">Ke halaman masuk</a>
             @else
                 <div class="mn-notice mn-notice-warn" role="status">
                     <strong>{{ $hasil['nama_usaha'] }}: belum dapat disetujui.</strong><br>
@@ -57,7 +57,7 @@
 
         <p class="mn-below">
             Belum mendaftar? <a href="{{ route('register') }}">Daftar UMKM</a> ·
-            <a href="{{ route('umkm.login') }}">Masuk</a>
+            <a href="{{ route('login') }}">Masuk</a>
         </p>
     </div>
 </main>

@@ -21,7 +21,7 @@
             Hasil verifikasi bisa Anda lihat kapan saja di halaman
             <a href="{{ route('register.status') }}">Cek status pendaftaran</a>.
         </p>
-        <a href="{{ route('umkm.login') }}" class="mn-submit"
+        <a href="{{ route('login') }}" class="mn-submit"
            style="display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;">Ke halaman masuk</a>
     </div>
 </main>

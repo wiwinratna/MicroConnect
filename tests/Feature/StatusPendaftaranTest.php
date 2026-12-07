@@ -32,7 +32,7 @@ class StatusPendaftaranTest extends TestCase
     public function test_status_page_is_public_and_linked_from_login(): void
     {
         $this->get(route('register.status'))->assertOk()->assertSee('Cek status pendaftaran');
-        $this->get(route('umkm.login'))->assertSee(route('register.status'), false);
+        $this->get(route('login'))->assertSee(route('register.status'), false);
     }
 
     public function test_waiting_submission_is_reported_as_waiting(): void

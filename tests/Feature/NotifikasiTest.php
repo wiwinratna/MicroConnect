@@ -139,7 +139,7 @@ class NotifikasiTest extends TestCase
 
         $wa = $this->baris('akun_aktif', 'whatsapp');
         $this->assertSame(
-            'Selamat, akun MINECT Warung Budi sudah aktif dan bisa digunakan. Masuk di ' . route('umkm.login')
+            'Selamat, akun MINECT Warung Budi sudah aktif dan bisa digunakan. Masuk di ' . route('login')
                 . ' dengan Email: budi.baru@example.test. Kata sandi awal: ' . self::SANDI_AWAL
                 . '. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
             $wa->isi

@@ -26,11 +26,15 @@ Route::get('/', function () {
 
 // ================== GUEST ==================
 Route::middleware('guest')->group(function () {
-    Route::get('/umkm/login', [AuthController::class, 'showUmkmLoginForm'])->name('umkm.login');
-    Route::post('/umkm/login', [AuthController::class, 'loginUmkm'])->middleware('throttle:login')->name('umkm.login.process');
+    // One login page for admin and UMKM; the account's user_group decides the dashboard.
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.process');
 
-    Route::get('/admin/login', [AuthController::class, 'showAdminLoginForm'])->name('admin.login');
-    Route::post('/admin/login', [AuthController::class, 'loginAdmin'])->middleware('throttle:login')->name('admin.login.process');
+    // Old addresses keep working: GET opens the matching tab, POST logs in the same way.
+    Route::get('/umkm/login', [AuthController::class, 'redirectUmkmLogin'])->name('umkm.login');
+    Route::post('/umkm/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('umkm.login.process');
+    Route::get('/admin/login', [AuthController::class, 'redirectAdminLogin'])->name('admin.login');
+    Route::post('/admin/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('admin.login.process');
 
     // Pendaftaran mandiri calon UMKM (v1.1): tanpa akun, dibatasi 10 kiriman/menit
     Route::get('/register', [\App\Http\Controllers\PendaftaranController::class, 'create'])->name('register');
@@ -40,8 +44,6 @@ Route::middleware('guest')->group(function () {
     Route::get('/register/status', [\App\Http\Controllers\StatusPendaftaranController::class, 'create'])->name('register.status');
     Route::post('/register/status', [\App\Http\Controllers\StatusPendaftaranController::class, 'cek'])
         ->middleware('throttle:10,1')->name('register.status.cek');
-
-    Route::get('/login', fn () => redirect()->route('umkm.login'))->name('login');
 });
 
 // ================== LOGOUT ==================

@@ -28,7 +28,7 @@ class TemplatPesan
             : (self::TEMPLAT[$jenis] ?? throw new InvalidArgumentException("Jenis notifikasi tidak dikenal: {$jenis}"));
 
         // Login address for the account message; filled automatically when not given.
-        $data += ['alamat_login' => route('umkm.login')];
+        $data += ['alamat_login' => route('login')];
 
         // Jika penampung langsung diikuti titik di templat, titik penutup pada nilainya dibuang
         // supaya tidak jadi dua titik ("alasan.." -> "alasan.").

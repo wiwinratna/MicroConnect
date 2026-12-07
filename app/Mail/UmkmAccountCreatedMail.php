@@ -46,7 +46,7 @@ class UmkmAccountCreatedMail extends Mailable
                 'user'         => $this->user,
                 'umkm'         => $this->umkm,
                 'tempPassword' => $this->tempPassword,
-                'loginUrl'     => route('umkm.login'),
+                'loginUrl'     => route('login'),
             ],
         );
     }

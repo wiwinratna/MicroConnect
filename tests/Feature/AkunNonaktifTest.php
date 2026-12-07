@@ -33,7 +33,7 @@ class AkunNonaktifTest extends TestCase
         $this->nonaktifkan();
 
         $this->sebagai($this->user)->get('/umkm/dashboard')
-            ->assertRedirect(route('umkm.login'))
+            ->assertRedirect(route('login'))
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
@@ -45,7 +45,7 @@ class AkunNonaktifTest extends TestCase
 
         $this->sebagai($this->user)->put(route('umkm.profile.update'), [
             'name' => 'Diubah', 'email' => $this->user->email,
-        ])->assertRedirect(route('umkm.login'));
+        ])->assertRedirect(route('login'));
 
         $this->assertNotSame('Diubah', $this->user->fresh()->name);
     }
@@ -64,7 +64,7 @@ class AkunNonaktifTest extends TestCase
 
         $this->sebagai($this->user)->post(route('password.change.update'), [
             'current_password' => 'rahasia123', 'password' => 'sandibaru1', 'password_confirmation' => 'sandibaru1',
-        ])->assertRedirect(route('umkm.login'));
+        ])->assertRedirect(route('login'));
 
         $this->assertTrue(Hash::check('rahasia123', $this->user->fresh()->password));
     }

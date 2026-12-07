@@ -12,27 +12,39 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     // =========================
-    // FORM LOGIN
+    // FORM LOGIN (one page, role tab)
     // =========================
-    public function showUmkmLoginForm()
+
+    /**
+     * One login page for admin and UMKM. The tab (?peran=admin) only picks the look;
+     * where the user lands is decided by the account's user_group.
+     */
+    public function showLoginForm(Request $request)
     {
-        return view('auth.login', [
-            'formAction' => route('umkm.login.process'),
-            'title'      => 'Login UMKM',
-            'subtitle'   => 'Login untuk pelaku usaha',
-        ]);
+        $peran = old('peran', $request->query('peran')) === 'admin' ? 'admin' : 'umkm';
+
+        return view('auth.login', ['peran' => $peran]);
     }
 
-
-    public function showAdminLoginForm()
+    // Old addresses stay valid (bookmarks, sent messages) and open the matching tab.
+    public function redirectUmkmLogin()
     {
-        return view('auth.admin-login'); // login Admin
+        session()->reflash();
+
+        return redirect()->route('login');
+    }
+
+    public function redirectAdminLogin()
+    {
+        session()->reflash();
+
+        return redirect()->route('login', ['peran' => 'admin']);
     }
 
     // =========================
-    // LOGIN UMKM
+    // LOGIN (admin and UMKM)
     // =========================
-    public function loginUmkm(Request $request)
+    public function login(Request $request)
     {
         $request->validate([
             'email'    => 'required|email',
@@ -52,32 +64,25 @@ class AuthController extends Controller
                     'ditolak'  => 'Pendaftaran Anda belum disetujui. Lihat alasannya di halaman Cek status pendaftaran.',
                     default    => 'Email atau password salah.',
                 },
-            ])->onlyInput('email');
+            ])->onlyInput('email', 'peran');
         }
 
         $request->session()->regenerate();
 
-        // cegah admin login lewat halaman UMKM
-        if (auth()->user()->user_group !== 'pelakuusaha') {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
+        // The account decides the destination, whatever tab was chosen.
+        $grup = auth()->user()->user_group;
+        if ($grup === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
 
-            return back()->withErrors([
-                'email' => 'Akun ini bukan akun UMKM.',
-            ])->onlyInput('email');
+        if ($grup !== 'pelakuusaha') {
+            return $this->tolakLogin($request, 'Akun ini tidak memiliki akses ke MINECT.');
         }
 
         // FR-07 / BR-07: hanya akun UMKM berstatus aktif yang boleh login.
         $umkm = auth()->user()->umkm;
         if ($umkm && $umkm->status !== 'aktif') {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return back()->withErrors([
-                'email' => 'Akun Anda sedang nonaktif. Hubungi Admin KADIN.',
-            ])->onlyInput('email');
+            return $this->tolakLogin($request, 'Akun Anda sedang nonaktif. Hubungi Admin KADIN.');
         }
 
         // Jika user harus ganti password sementara
@@ -103,36 +108,14 @@ class AuthController extends Controller
         return $tujuan;
     }
 
-    // =========================
-    // LOGIN ADMIN
-    // =========================
-    public function loginAdmin(Request $request)
+    /** Signs the user out again and returns to the login page with the reason. */
+    private function tolakLogin(Request $request, string $pesan)
     {
-        $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required|min:6',
-        ]);
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-        if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
-            return back()->withErrors([
-                'email' => 'Email atau password salah.',
-            ])->onlyInput('email');
-        }
-
-        $request->session()->regenerate();
-
-        // cegah UMKM login lewat halaman admin
-        if (auth()->user()->user_group !== 'admin') {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return back()->withErrors([
-                'email' => 'Akun ini bukan akun Admin.',
-            ])->onlyInput('email');
-        }
-
-        return redirect()->route('admin.dashboard');
+        return back()->withErrors(['email' => $pesan])->onlyInput('email', 'peran');
     }
 
     // =========================
@@ -151,12 +134,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        // arahkan sesuai role terakhir
-        if ($role === 'admin') {
-            return redirect()->route('admin.login');
-        }
-
-        return redirect()->route('umkm.login');
+        // Back to the one login page, on the tab of the last role.
+        return redirect()->route('login', $role === 'admin' ? ['peran' => 'admin'] : []);
     }
 
     // =========================

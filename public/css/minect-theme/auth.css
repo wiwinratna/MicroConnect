@@ -29,6 +29,32 @@ body.mn-auth {
 .mn-brand p { max-width: 320px; margin: 0; font-size: 0.9rem; color: var(--mn-soft-accent); }
 .mn-pane { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem; }
 
+/* One login page: the role tab shows only the parts of the chosen role */
+[data-peran="umkm"] .mn-only-admin,
+[data-peran="admin"] .mn-only-umkm { display: none !important; }
+.mn-brand > .mn-only-umkm, .mn-brand > .mn-only-admin { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.mn-role-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  padding: 4px;
+  border-radius: var(--mn-radius-md);
+  background: var(--mn-bg-soft);
+}
+.mn-role-tabs a {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--mn-radius-sm);
+  color: var(--mn-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: none;
+  transition: var(--mn-transition);
+}
+.mn-role-tabs a:hover { color: var(--mn-primary); }
+.mn-role-tabs a[aria-selected="true"] { background: var(--mn-surface); color: var(--mn-primary-hover); box-shadow: var(--mn-shadow-sm); }
+.mn-role-tabs a:focus-visible { outline: none; box-shadow: var(--mn-focus-ring); }
+
 /* Panels */
 .mn-panel {
   width: 100%;

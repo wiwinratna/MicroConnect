@@ -24,7 +24,7 @@
                 <a href="#about" class="nav-link">Tentang</a>
                 <a href="#fitur" class="nav-link">Fitur</a>
                 <a href="#workflow" class="nav-link">Alur Kerja</a>
-                <a href="{{ route('umkm.login') }}" class="btn btn-primary">Masuk Sistem</a>
+                <a href="{{ route('login') }}" class="btn btn-primary">Masuk Sistem</a>
             </div>
         </div>
     </nav>
@@ -217,7 +217,7 @@
         <div class="container reveal">
             <h2>Lebih Efektif, Terintegrasi, dan Berkelanjutan.</h2>
             <p>MINECT hadir sebagai fondasi digital untuk mewujudkan tata kelola bisnis kecil dan menengah yang transparan. Bersama membangun pertumbuhan kewirausahaan di Bengkalis.</p>
-            <a href="{{ route('umkm.login') }}" class="btn btn-invert">Masuk ke Platform <i data-lucide="arrow-right"></i></a>
+            <a href="{{ route('login') }}" class="btn btn-invert">Masuk ke Platform <i data-lucide="arrow-right"></i></a>
         </div>
     </section>
 

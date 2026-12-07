@@ -198,7 +198,7 @@
 		</div>
 	</form>
 
-	<p class="mn-below">Sudah punya akun? <a href="{{ route('umkm.login') }}">Masuk</a></p>
+	<p class="mn-below">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
 </main>
 @endsection
 

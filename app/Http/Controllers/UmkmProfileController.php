@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\NomorWa;
 use App\Models\Umkm;
+use App\Rules\NibBelumDipakai;
+use App\Rules\NomorWaBelumDipakai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -33,17 +36,20 @@ class UmkmProfileController extends Controller
     {
         $user = Auth::user();
 
+        // Same WhatsApp rule as registration: stored as 62xxxxxxxxxx, one number per account.
+        $request->merge(['no_whatsapp' => NomorWa::normalisasi($request->input('no_whatsapp')) ?: null]);
+
         $request->validate([
             'name'              => 'required|string|max:255',
             'email'             => 'required|email|unique:users,email,' . $user->id,
             'password'          => 'nullable|string|min:6|confirmed',
             'current_password'  => 'nullable|required_with:password|current_password',
             'nama_usaha'        => 'nullable|string|max:255',
-            'nib'               => 'nullable|string|max:100',
+            'nib'               => ['nullable', 'string', 'max:100', new NibBelumDipakai($user->umkm?->id)],
             'alamat'            => 'nullable|string|max:500',
             'no_telepon'        => 'nullable|string|max:50',
             'jenis_usaha'       => 'nullable|string|max:50',
-            'no_whatsapp'       => 'nullable|string|max:20',
+            'no_whatsapp'       => ['nullable', 'regex:/^62[0-9]{8,13}$/', new NomorWaBelumDipakai($user->id)],
             'recording_method'  => 'nullable|in:periodik,perpetual',
             'inventory_method'  => 'nullable|in:FIFO,LIFO,Average',
             'logo'              => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
@@ -51,11 +57,14 @@ class UmkmProfileController extends Controller
         ], [
             'current_password.required_with'    => 'Isi password lama untuk mengganti password.',
             'current_password.current_password' => 'Password lama salah.',
+            'no_whatsapp.regex'                 => 'Nomor WhatsApp tidak benar. Contoh: 081234567890.',
         ]);
 
         // Update akun user
         $user->name  = $request->name;
         $user->email = $request->email;
+        // Notifications read the account number first, so keep it in step with the profile.
+        $user->no_wa = $request->no_whatsapp;
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
         }

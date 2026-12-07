@@ -53,6 +53,7 @@ class BuatUmkmAdminService
             $user = User::create([
                 'name'                 => $data['name'],
                 'email'                => $data['email'],
+                'no_wa'                => $data['no_whatsapp'] ?? null,
                 'password'             => Hash::make($sandiAwal),
                 'user_group'           => 'pelakuusaha',
                 'must_change_password' => (bool) config('minect.force_change_initial_password'),

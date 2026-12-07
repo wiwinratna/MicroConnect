@@ -48,6 +48,7 @@
 	</div>
 
 	<script src="{{ asset('js/app.js') }}"></script>
+	<script src="{{ asset('js/tanggal-id.js') }}"></script>
 	<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 	<script src="{{ asset('js/layout.js') }}"></script>
 	<script src="{{ asset('js/ukuran-huruf.js') }}"></script>

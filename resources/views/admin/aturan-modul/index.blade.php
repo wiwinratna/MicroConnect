@@ -9,8 +9,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Aturan <strong>Modul</strong></h1>
     <p class="text-muted small mb-0">
-      Menentukan modul yang tampil untuk UMKM menurut jenis usaha. Perubahan langsung memengaruhi menu dan akses UMKM.
-      UMKM lama yang jenis usaha atau datanya belum dilengkapi tidak disembunyikan fitur apa pun.
+      Menentukan modul yang tampil untuk UMKM menurut jenis produk. Perubahan langsung memengaruhi menu dan akses UMKM.
+      UMKM lama yang jenis produk atau datanya belum dilengkapi tidak disembunyikan fitur apa pun.
     </p>
   </div>
 

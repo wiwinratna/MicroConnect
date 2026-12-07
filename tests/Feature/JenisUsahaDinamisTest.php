@@ -144,7 +144,7 @@ class JenisUsahaDinamisTest extends TestCase
 
         // The success message is shown as a small notification (toast), as plain text.
         $this->get(route('admin.jenis-usaha.index'))->assertOk()
-            ->assertSee('titleText: "Jenis usaha disimpan."', false);
+            ->assertSee('titleText: "Jenis produk disimpan."', false);
     }
 
     public function test_validation_error_is_shown_as_toast(): void
@@ -155,7 +155,7 @@ class JenisUsahaDinamisTest extends TestCase
 
         $this->get(route('admin.jenis-usaha.index'))->assertOk()
             ->assertSee('Ada isian yang perlu diperbaiki.')
-            ->assertSee('Nama jenis usaha wajib diisi.');
+            ->assertSee('Nama jenis produk wajib diisi.');
     }
 
     public function test_only_admin_can_manage_types(): void

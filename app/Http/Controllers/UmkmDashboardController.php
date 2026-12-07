@@ -16,11 +16,13 @@ class UmkmDashboardController extends Controller
         $umkm = auth()->user()->umkm;
 
         $daterange = $request->get('daterange');
-        $startDateStr = now()->subDays(6)->toDateString();
+        // Default: the current month so far, so the figures are rarely empty.
+        $startDateStr = now()->startOfMonth()->toDateString();
         $endDateStr = now()->toDateString();
         
-        if ($daterange && str_contains($daterange, ' to ')) {
-            $parts = explode(' to ', $daterange);
+        // Range separator: "to" (old links) or "sampai" (Indonesian date picker).
+        if ($daterange && preg_match('/\s+(?:to|sampai)\s+/', $daterange)) {
+            $parts = preg_split('/\s+(?:to|sampai)\s+/', $daterange);
             $startDateStr = trim($parts[0]);
             $endDateStr = trim($parts[1] ?? $startDateStr);
         } elseif ($daterange) {
@@ -38,6 +40,8 @@ class UmkmDashboardController extends Controller
 
         $tanggalMulai = $start->toDateString();
         $tanggalAkhir = $end->toDateString();
+        // The picker always shows the range in use, including the default one.
+        $daterange = $tanggalMulai . ' sampai ' . $tanggalAkhir;
         
         $labelRentang = $start->translatedFormat('d M') . ' - ' . $end->translatedFormat('d M Y');
         if ($start->isSameDay($end)) {

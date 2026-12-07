@@ -52,6 +52,7 @@
             </form>
 
             <p class="mn-below">Belum mendaftar? <a href="{{ route('register') }}">Buat akun UMKM</a></p>
+            <p class="mn-below" style="margin-top: 0.25rem;">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek status pendaftaran</a></p>
             <p class="mn-copy">© {{ date('Y') }} MINECT · MicroConnect</p>
         </div>
     </main>

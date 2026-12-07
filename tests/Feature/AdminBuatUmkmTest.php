@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Mail;
 use Tests\Concerns\DataPendaftaran;
 use Tests\TestCase;
 
-/** Admin menambah UMKM: jenis usaha, kategori, kuesioner, level, dan sandi awal. */
+/** Admin menambah UMKM: jenis produk, kategori, kuesioner, level, dan sandi awal. */
 class AdminBuatUmkmTest extends TestCase
 {
     use RefreshDatabase, DataPendaftaran;
@@ -53,7 +53,8 @@ class AdminBuatUmkmTest extends TestCase
     public function test_form_shows_business_type_and_questions(): void
     {
         $this->actingAs($this->admin)->get(route('admin.umkm.create'))->assertOk()
-            ->assertSee('Jenis usaha')->assertSee('Kategori usaha')->assertSee('Kuesioner');
+            ->assertSee('Jenis produk')->assertSee('Kategori usaha')->assertSee('Kuesioner')
+            ->assertSee('Email usaha (dipakai untuk masuk)')->assertSee('Nomor WhatsApp usaha');
     }
 
     public function test_creates_umkm_with_profile_recommended_level_and_history(): void
@@ -122,6 +123,36 @@ class AdminBuatUmkmTest extends TestCase
 
         $this->kirim($this->data())->assertSessionHasErrors('email');
 
+        $this->assertSame(0, Umkm::count());
+    }
+
+    public function test_whatsapp_is_normalised_and_saved_to_account_too(): void
+    {
+        $this->kirim($this->data(['no_whatsapp' => '0812-1111-2222']))->assertSessionHasNoErrors();
+
+        $user = User::where('email', 'baru@example.test')->firstOrFail();
+        $this->assertSame('6281211112222', $user->no_wa);
+        $this->assertSame('6281211112222', $user->umkm->no_whatsapp);
+    }
+
+    public function test_whatsapp_used_by_other_account_or_waiting_submission_is_rejected(): void
+    {
+        User::create(['name' => 'Lain', 'email' => 'lain@example.test', 'password' => 'rahasia123',
+            'user_group' => 'pelakuusaha', 'no_wa' => '6281211112222']);
+        DB::table('pengajuan_pendaftaran')->insert([
+            'nama_pemilik' => 'Calon', 'email' => 'calon@example.test', 'no_wa' => '6281233334444',
+            'nama_usaha' => 'Calon Usaha', 'alamat' => 'Jl. Uji', 'status' => 'menunggu', 'rumpun' => 'jasa',
+            'jenis_usaha_id' => $this->jenisId('Jasa perorangan'),
+            'memiliki_persediaan' => false, 'melakukan_produksi' => false, 'persetujuan_data_pribadi' => true,
+            'tanggal_pengajuan' => now(), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $this->kirim($this->data(['no_whatsapp' => '081211112222']))
+            ->assertSessionHasErrors(['no_whatsapp' => 'Nomor WhatsApp ini sudah dipakai akun lain.']);
+        $this->kirim($this->data(['no_whatsapp' => '+62 812 3333 4444']))->assertSessionHasErrors(
+            ['no_whatsapp' => 'Nomor WhatsApp ini sudah dipakai pendaftaran lain yang sedang menunggu verifikasi.']
+        );
+        $this->kirim($this->data(['no_whatsapp' => '12']))->assertSessionHasErrors('no_whatsapp');
         $this->assertSame(0, Umkm::count());
     }
 }

@@ -54,6 +54,15 @@ class PendaftaranTest extends TestCase
             ->assertSee('Jasa boga');
     }
 
+    public function test_form_explains_one_account_per_business(): void
+    {
+        $this->get('/register')
+            ->assertOk()
+            ->assertSeeInOrder(['Data pemilik', 'Akun usaha', 'Data usaha'])
+            ->assertSee('Email usaha (dipakai untuk masuk)')
+            ->assertSee('Daftarkan masing-masing dengan email dan nomor WhatsApp yang berbeda');
+    }
+
     // ---------- FR-01 ----------
 
     public function test_valid_submission_saves_pengajuan_without_account(): void

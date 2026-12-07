@@ -125,7 +125,12 @@
             mode: "range",
             maxDate: "today",
             dateFormat: "Y-m-d",
-            defaultDate: "{{ $daterange ?? '' }}"
+            altInput: true,
+            altFormat: "d/m/Y",
+            locale: window.MINECT_LOCALE_ID || "default",
+            defaultDate: @json(explode(' sampai ', $daterange ?? '')),
+            // The visible field must fit "01/11/2026 sampai 30/11/2026".
+            onReady: function (_, __, fp) { if (fp.altInput) fp.altInput.style.width = '270px'; }
         });
     });
 

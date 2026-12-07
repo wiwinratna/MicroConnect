@@ -10,6 +10,8 @@
     'hasil_penilaian'     => 'Hasil penilaian',
   ];
   $warnaStatus = ['terkirim' => 'success', 'gagal' => 'danger', 'antri' => 'secondary'];
+  // In simulation mode nothing leaves the system, so a WhatsApp row is only "recorded".
+  $simulasi = config('minect.notif_driver') !== 'whatsapp';
 @endphp
 
 @section('content')
@@ -17,10 +19,15 @@
 
   <div class="mb-4">
     <h1 class="h3 mb-1">Kotak <strong>Notifikasi</strong></h1>
-    <p class="text-muted small mb-0">
-      Semua notifikasi sistem. Driver simulasi tidak mengirim apa pun ke luar; pesan WhatsApp hanya tercatat di sini.
-    </p>
+    <p class="text-muted small mb-0">Semua notifikasi sistem.</p>
   </div>
+
+  @if($simulasi)
+    <div class="alert alert-info small">
+      <strong>Mode simulasi.</strong> Pesan WhatsApp hanya dicatat di sini dan <strong>tidak dikirim</strong> ke nomor tujuan.
+      Untuk mengabari pendaftar, buka detail pengajuan lalu pakai tombol <em>Kirim lewat WhatsApp</em>.
+    </div>
+  @endif
 
   <form method="GET" class="row g-2 mb-3">
     <div class="col-md-4">
@@ -73,7 +80,11 @@
               <td class="text-nowrap">{{ $n->no_tujuan }}</td>
               <td style="min-width: 280px;">{{ $n->isiTersamar() }}</td>
               <td>
-                <span class="badge bg-{{ $warnaStatus[$n->status] ?? 'secondary' }}">{{ ucfirst($n->status) }}</span>
+                @if($simulasi && $n->saluran === 'whatsapp' && $n->status === 'terkirim')
+                  <span class="badge bg-secondary">Dicatat (simulasi)</span>
+                @else
+                  <span class="badge bg-{{ $warnaStatus[$n->status] ?? 'secondary' }}">{{ ucfirst($n->status) }}</span>
+                @endif
                 @if($n->pesan_galat)
                   <div class="text-danger small mt-1">{{ $n->pesan_galat }}</div>
                 @endif

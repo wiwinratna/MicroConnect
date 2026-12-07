@@ -12,7 +12,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Admin mengelola kategori usaha beserta jenis usahanya (FR-16).
+ * Admin mengelola kategori usaha beserta jenis produknya (FR-16).
  * Kategori tidak dihapus, hanya dinonaktifkan, agar data lama tetap utuh.
  */
 class KategoriUsahaController extends Controller
@@ -75,8 +75,8 @@ class KategoriUsahaController extends Controller
             'nama.required'          => 'Nama kategori wajib diisi.',
             'nama.max'               => 'Nama kategori terlalu panjang (maksimal 150 karakter).',
             'nama.unique'            => 'Nama kategori ini sudah ada.',
-            'rumpun_bawaan.required' => 'Pilih jenis usaha untuk kategori ini.',
-            'rumpun_bawaan.in'       => 'Jenis usaha tidak valid.',
+            'rumpun_bawaan.required' => 'Pilih jenis produk untuk kategori ini.',
+            'rumpun_bawaan.in'       => 'Jenis produk tidak valid.',
         ]);
     }
 

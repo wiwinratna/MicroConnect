@@ -20,7 +20,7 @@
 	<p class="mn-lead">Isi data usaha, lalu jawab kuesioner singkat.</p>
 
 	<ol class="mn-steps" aria-label="Langkah pendaftaran">
-		<li id="tanda1" @unless($bukaLangkah2) aria-current="step" @endunless><b>1</b><span>Data pemilik dan usaha</span></li>
+		<li id="tanda1" @unless($bukaLangkah2) aria-current="step" @endunless><b>1</b><span>Data pemilik, akun, dan usaha</span></li>
 		<li id="tanda2" @if($bukaLangkah2) aria-current="step" @endif><b>2</b><span>Kuesioner</span></li>
 	</ol>
 
@@ -48,17 +48,25 @@
 					<input type="text" id="nama_pemilik" name="nama_pemilik" class="form-control"
 						value="{{ old('nama_pemilik') }}" maxlength="150" required>
 				</div>
+			</div>
 
+			<h2 class="mn-section-title">Akun usaha</h2>
+			<p class="form-text" style="margin: -.25rem 0 .75rem;">
+				Satu akun untuk satu usaha. Punya lebih dari satu usaha?
+				Daftarkan masing-masing dengan email dan nomor WhatsApp yang berbeda.
+			</p>
+			<div class="mn-grid">
 				<div class="mn-field">
-					<label class="form-label" for="email">Email (dipakai untuk masuk)</label>
+					<label class="form-label" for="email">Email usaha (dipakai untuk masuk)</label>
 					<input type="email" id="email" name="email" class="form-control"
 						value="{{ old('email') }}" maxlength="150" required>
 				</div>
 
 				<div class="mn-field">
-					<label class="form-label" for="no_wa">Nomor WhatsApp</label>
+					<label class="form-label" for="no_wa">Nomor WhatsApp usaha</label>
 					<input type="tel" id="no_wa" name="no_wa" class="form-control"
 						value="{{ old('no_wa') }}" placeholder="081234567890" maxlength="20" required>
+					<div class="form-text">Untuk kabar hasil verifikasi.</div>
 				</div>
 			</div>
 
@@ -91,7 +99,7 @@
 			</div>
 
 			<div class="mn-field">
-				<span class="form-label" style="display: block;">Jenis usaha</span>
+				<span class="form-label" style="display: block;">Jenis produk</span>
 				<div class="mn-choices">
 					@foreach(\App\Models\RumpunUsaha::pilihan() as $r)
 					<label class="mn-choice" for="rumpun_{{ $r->kode }}">
@@ -114,7 +122,7 @@
 							@selected(old('jenis_usaha_id') == $j->id)>{{ $j->nama }}</option>
 					@endforeach
 				</select>
-				<div class="form-text">Pilih jenis usaha lebih dulu.</div>
+				<div class="form-text">Pilih jenis produk lebih dulu.</div>
 			</div>
 
 			{{-- Asked when the chosen type has produksi = tanya --}}

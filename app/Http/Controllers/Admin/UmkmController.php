@@ -151,7 +151,7 @@ class UmkmController extends Controller
     }
 
     /**
-     * FR-27: Admin melengkapi jenis usaha, kategori, persediaan, dan produksi UMKM
+     * FR-27: Admin melengkapi jenis produk, kategori, persediaan, dan produksi UMKM
      * (terutama UMKM lama). Setelah terisi, aturan modul berlaku untuk UMKM itu.
      * The business type settings (rumpun_usaha.persediaan / produksi) decide which
      * answers are required; 'selalu' and 'tidak' are filled automatically.
@@ -164,9 +164,9 @@ class UmkmController extends Controller
             'melakukan_produksi'  => ['nullable', Rule::in(['0', '1'])],
             'memiliki_persediaan' => ['nullable', Rule::in(['0', '1'])],
         ], [
-            'rumpun.required'              => 'Pilih jenis usaha.',
-            'rumpun.exists'                => 'Jenis usaha tidak valid.',
-            'rumpun.in'                    => 'Jenis usaha tidak valid.',
+            'rumpun.required'              => 'Pilih jenis produk.',
+            'rumpun.exists'                => 'Jenis produk tidak valid.',
+            'rumpun.in'                    => 'Jenis produk tidak valid.',
             'jenis_usaha_id.exists'        => 'Kategori usaha yang dipilih tidak tersedia.',
             'melakukan_produksi.required_if'  => 'Jawab apakah usaha ini mengolah bahan menjadi produk.',
             'memiliki_persediaan.required_if' => 'Jawab apakah usaha ini memiliki persediaan barang.',
@@ -174,11 +174,11 @@ class UmkmController extends Controller
 
         $umkm = Umkm::findOrFail($id);
 
-        // Kategori baru, atau kategori lama bila tidak diubah, harus sesuai jenis usaha.
+        // Kategori baru, atau kategori lama bila tidak diubah, harus sesuai jenis produk.
         $kategori = JenisUsaha::find($data['jenis_usaha_id'] ?? $umkm->jenis_usaha_id);
         if ($kategori && !$kategori->cocokDengan($data['rumpun'])) {
             throw ValidationException::withMessages([
-                'jenis_usaha_id' => 'Pilih kategori usaha yang sesuai dengan jenis usaha.',
+                'jenis_usaha_id' => 'Pilih kategori usaha yang sesuai dengan jenis produk.',
             ]);
         }
 

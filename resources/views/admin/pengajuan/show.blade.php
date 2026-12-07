@@ -21,8 +21,11 @@
         </span>
       </p>
     </div>
-    <a href="{{ route('admin.pengajuan.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
+    <a href="{{ route($menunggu ? 'admin.pengajuan.index' : 'admin.pengajuan.riwayat') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
   </div>
+
+  @include('admin.pengajuan._kirim-whatsapp')
+  @include('admin.pengajuan._riwayat-data-sama')
 
   @if($pengajuan->perlu_keputusan_admin)
     <div class="alert alert-warning">
@@ -45,7 +48,7 @@
             <dt class="col-sm-5">Alamat</dt><dd class="col-sm-7">{{ $pengajuan->alamat }}</dd>
             <dt class="col-sm-5">Telepon usaha</dt><dd class="col-sm-7">{{ $pengajuan->no_telepon ?: '-' }}</dd>
             <dt class="col-sm-5">Kategori usaha</dt><dd class="col-sm-7">{{ $pengajuan->jenisUsaha?->nama }}</dd>
-            <dt class="col-sm-5">Jenis usaha</dt><dd class="col-sm-7">{{ \App\Models\RumpunUsaha::namaDari($pengajuan->rumpun) }}</dd>
+            <dt class="col-sm-5">Jenis produk</dt><dd class="col-sm-7">{{ \App\Models\RumpunUsaha::namaDari($pengajuan->rumpun) }}</dd>
             <dt class="col-sm-5">Memiliki persediaan</dt><dd class="col-sm-7">{{ $ya($pengajuan->memiliki_persediaan) }}</dd>
             <dt class="col-sm-5">Melakukan produksi</dt><dd class="col-sm-7">{{ $ya($pengajuan->melakukan_produksi) }}</dd>
             <dt class="col-sm-5">Setuju data pribadi</dt><dd class="col-sm-7">{{ $ya($pengajuan->persetujuan_data_pribadi) }}</dd>
@@ -143,7 +146,13 @@
     <div class="card border-0 shadow-sm mt-3">
       <div class="card-body">
         <h2 class="h5 mb-2">Keputusan</h2>
-        <p class="mb-1">Diputuskan pada {{ $pengajuan->tanggal_verifikasi?->format('d/m/Y H:i') }}.</p>
+        <p class="mb-1">
+          Diputuskan pada {{ $pengajuan->tanggal_verifikasi?->format('d/m/Y H:i') }}
+          oleh {{ $pengajuan->verifikator?->name ?? 'admin yang sudah tidak terdaftar' }}.
+        </p>
+        @if($pengajuan->status === 'disetujui')
+          <p class="mb-0">Level akhir: {{ $penilaian?->levelAkhir?->nama_level ?? '-' }}</p>
+        @endif
         @if($pengajuan->status === 'ditolak')
           <p class="mb-0">Alasan penolakan: {{ $pengajuan->alasan_penolakan }}</p>
         @endif

@@ -1,13 +1,13 @@
-{{-- Jenis usaha, kuesioner, penetapan level, dan persetujuan pada formulir Admin. --}}
+{{-- Jenis produk, kuesioner, penetapan level, dan persetujuan pada formulir Admin. --}}
 <div class="col-12">
     <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Jenis usaha</h5></div>
+        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Jenis produk</h5></div>
         <div class="card-body p-4">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark" for="rumpun">Jenis usaha <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-bold text-dark" for="rumpun">Jenis produk <span class="text-danger">*</span></label>
                     <select name="rumpun" id="rumpun" class="form-select" required>
-                        <option value="">-- Pilih jenis usaha --</option>
+                        <option value="">-- Pilih jenis produk --</option>
                         @foreach(\App\Models\RumpunUsaha::pilihan() as $r)
                             <option value="{{ $r->kode }}" data-tanya-produksi="{{ $r->tanyaProduksi() ? 1 : 0 }}"
                                     data-tanya-persediaan="{{ $r->tanyaPersediaan() ? 1 : 0 }}"
@@ -101,7 +101,7 @@
     const jenis = document.getElementById('rumpun');
     const saringKategori = buatSaringKategori(document.getElementById('jenis_usaha_id'));
 
-    // Pertanyaan lanjutan mengikuti jenis usaha; yang tersembunyi tidak ikut terkirim.
+    // Pertanyaan lanjutan mengikuti jenis produk; yang tersembunyi tidak ikut terkirim.
     function segarkanJenis() {
         saringKategori(jenis.value);
         const opsi = jenis.selectedOptions[0];

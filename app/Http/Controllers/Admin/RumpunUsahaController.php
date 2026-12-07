@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Admin manages business types (jenis usaha, table rumpun_usaha) under Module
+ * Admin manages business types (jenis produk, table rumpun_usaha) under Module
  * Management. A new type copies the module rules of an existing type, which Admin
  * then adjusts on the Aturan Modul tab. Types are never deleted, only deactivated
  * (BR-10); a deactivated type disappears from new forms but existing UMKM keep it.
@@ -35,12 +35,12 @@ class RumpunUsahaController extends Controller
     {
         $data = $this->validasi($request) + $request->validate([
             'salin_dari' => ['required', Rule::exists('rumpun_usaha', 'kode')],
-        ], ['salin_dari.required' => 'Pilih jenis usaha yang aturannya disalin.']);
+        ], ['salin_dari.required' => 'Pilih jenis produk yang aturannya disalin.']);
 
         $kode = Str::of($data['nama'])->lower()->ascii()->replaceMatches('/[^a-z0-9]+/', '_')->trim('_')->limit(30, '')->value();
 
         if ($kode === '' || RumpunUsaha::where('kode', $kode)->exists()) {
-            throw ValidationException::withMessages(['nama' => 'Jenis usaha dengan nama ini sudah ada.']);
+            throw ValidationException::withMessages(['nama' => 'Jenis produk dengan nama ini sudah ada.']);
         }
 
         DB::transaction(function () use ($data, $kode, $request) {
@@ -66,7 +66,7 @@ class RumpunUsahaController extends Controller
         });
 
         return redirect()->route('admin.jenis-usaha.index')
-            ->with('success', 'Jenis usaha ditambahkan. Atur modulnya di tab Aturan Modul.');
+            ->with('success', 'Jenis produk ditambahkan. Atur modulnya di tab Aturan Modul.');
     }
 
     public function update(Request $request, $id)
@@ -78,7 +78,7 @@ class RumpunUsahaController extends Controller
         $rumpun->update($data);
         $this->catat($request, 'rumpun_usaha.ubah', $rumpun->id, $lama, $rumpun->only(array_keys($lama)));
 
-        return redirect()->route('admin.jenis-usaha.index')->with('success', 'Jenis usaha disimpan.');
+        return redirect()->route('admin.jenis-usaha.index')->with('success', 'Jenis produk disimpan.');
     }
 
     public function ubahStatus(Request $request, $id)
@@ -86,15 +86,15 @@ class RumpunUsahaController extends Controller
         $rumpun = RumpunUsaha::findOrFail($id);
 
         if ($rumpun->aktif && RumpunUsaha::aktif()->count() <= 1) {
-            return back()->with('error', 'Minimal harus ada satu jenis usaha yang aktif.');
+            return back()->with('error', 'Minimal harus ada satu jenis produk yang aktif.');
         }
 
         $rumpun->update(['aktif' => !$rumpun->aktif]);
         $this->catat($request, 'rumpun_usaha.status', $rumpun->id, ['aktif' => !$rumpun->aktif], ['aktif' => $rumpun->aktif]);
 
         return back()->with('success', $rumpun->aktif
-            ? 'Jenis usaha diaktifkan kembali.'
-            : 'Jenis usaha dinonaktifkan. UMKM yang sudah memakainya tidak berubah.');
+            ? 'Jenis produk diaktifkan kembali.'
+            : 'Jenis produk dinonaktifkan. UMKM yang sudah memakainya tidak berubah.');
     }
 
     private function validasi(Request $request, ?int $abaikanId = null): array
@@ -105,9 +105,9 @@ class RumpunUsahaController extends Controller
             'persediaan' => ['required', Rule::in(array_keys(RumpunUsaha::CARA_ISI))],
             'produksi'   => ['required', Rule::in(array_keys(RumpunUsaha::CARA_ISI))],
         ], [
-            'nama.required' => 'Nama jenis usaha wajib diisi.',
-            'nama.unique'   => 'Jenis usaha dengan nama ini sudah ada.',
-            'nama.max'      => 'Nama jenis usaha terlalu panjang (maksimal 100 karakter).',
+            'nama.required' => 'Nama jenis produk wajib diisi.',
+            'nama.unique'   => 'Jenis produk dengan nama ini sudah ada.',
+            'nama.max'      => 'Nama jenis produk terlalu panjang (maksimal 100 karakter).',
             'persediaan.*'  => 'Pilih cara mengisi data persediaan.',
             'produksi.*'    => 'Pilih cara mengisi data produksi.',
         ]);

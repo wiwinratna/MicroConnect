@@ -59,10 +59,11 @@
 
                             {{-- EMAIL --}}
                             <div class="mb-3">
-                                <label class="form-label">Email</label>
+                                <label class="form-label">Email usaha (dipakai untuk masuk)</label>
                                 <input type="email" name="email"
                                        class="form-control"
                                        value="{{ old('email', $user->email) }}" required>
+                                <div class="form-text">Satu email untuk satu usaha.</div>
                             </div>
 
                             <hr>
@@ -157,7 +158,7 @@
 
                             {{-- NO WHATSAPP --}}
                             <div class="mb-3">
-                                <label class="form-label">No. WhatsApp Pemilik</label>
+                                <label class="form-label">Nomor WhatsApp usaha</label>
                                 <input type="text" name="no_whatsapp" class="form-control"
                                        value="{{ old('no_whatsapp', $umkm->no_whatsapp) }}"
                                        placeholder="08xxxxxxxxxx">

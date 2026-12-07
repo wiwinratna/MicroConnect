@@ -71,7 +71,7 @@ class PengajuanAdminTest extends TestCase
         $admin = $this->buatAdmin();
 
         $this->setujui($p, $this->level('L1'), null, $admin)
-            ->assertRedirect(route('admin.pengajuan.index'))
+            ->assertRedirect(route('admin.pengajuan.show', $p->id))
             ->assertSessionHas('success');
 
         $p->refresh();
@@ -126,7 +126,7 @@ class PengajuanAdminTest extends TestCase
 
         $this->actingAs($admin)
             ->post(route('admin.pengajuan.tolak', $p->id), ['alasan_penolakan' => 'Data usaha tidak jelas.'])
-            ->assertRedirect(route('admin.pengajuan.index'));
+            ->assertRedirect(route('admin.pengajuan.show', $p->id));
 
         $p->refresh();
         $this->assertSame('ditolak', $p->status);

@@ -7,6 +7,7 @@ use App\Models\PenilaianLevel;
 use App\Models\Umkm;
 use App\Models\UmkmLevel;
 use App\Models\User;
+use App\Rules\NibBelumDipakai;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -58,6 +59,10 @@ class PersetujuanPengajuanService
                 throw new DomainException(
                     'Email atau nomor WhatsApp pengajuan ini sudah dipakai akun lain, sehingga tidak dapat disetujui.'
                 );
+            }
+
+            if (filled($pengajuan->nib) && NibBelumDipakai::dipakaiUmkm($pengajuan->nib)) {
+                throw new DomainException('NIB pengajuan ini sudah terdaftar pada UMKM lain, sehingga tidak dapat disetujui.');
             }
 
             $user = User::create([

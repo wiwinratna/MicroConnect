@@ -41,14 +41,17 @@ class AuthController extends Controller
 
         if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             // Calon UMKM belum punya akun: beri tahu bahwa pendaftarannya masih menunggu.
-            $menunggu = PengajuanPendaftaran::where('status', 'menunggu')
-                ->where('email', strtolower(trim((string) $request->email)))
-                ->exists();
+            // The latest submission decides; the rejection reason itself is shown only on the
+            // status page, which also needs the WhatsApp number.
+            $statusTerakhir = PengajuanPendaftaran::where('email', strtolower(trim((string) $request->email)))
+                ->latest('id')->value('status');
 
             return back()->withErrors([
-                'email' => $menunggu
-                    ? 'Pendaftaran Anda masih menunggu verifikasi Admin.'
-                    : 'Email atau password salah.',
+                'email' => match ($statusTerakhir) {
+                    'menunggu' => 'Pendaftaran Anda masih menunggu verifikasi Admin.',
+                    'ditolak'  => 'Pendaftaran Anda belum disetujui. Lihat alasannya di halaman Cek status pendaftaran.',
+                    default    => 'Email atau password salah.',
+                },
             ])->onlyInput('email');
         }
 

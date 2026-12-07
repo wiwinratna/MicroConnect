@@ -30,7 +30,7 @@
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                         <div class="card-header bg-white border-bottom py-3">
                             <h5 class="card-title mb-0 d-flex align-items-center">
-                                <i data-feather="lock" class="me-2 text-primary" style="width: 16px;"></i> Akun Pengguna
+                                <i data-feather="lock" class="me-2 text-primary" style="width: 16px;"></i> Akun Usaha
                             </h5>
                         </div>
                         <div class="card-body p-4">
@@ -39,8 +39,9 @@
                                 <input type="text" name="name" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" required value="{{ old('name') }}" placeholder="Nama sesuai KTP">
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-dark">Email Login <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-bold text-dark">Email usaha (dipakai untuk masuk) <span class="text-danger">*</span></label>
                                 <input type="email" name="email" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" required value="{{ old('email') }}" placeholder="email@contoh.com">
+                                <div class="form-text">Satu email untuk satu usaha.</div>
                             </div>
                             <div class="p-3 bg-primary-subtle rounded-3 mt-4 border border-primary border-opacity-10">
                                 <div class="d-flex small text-primary">
@@ -67,7 +68,7 @@
                                     <input type="text" name="nama_usaha" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('nama_usaha') }}" placeholder="Contoh: Kedai Kopi Makmur">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Kontak WhatsApp</label>
+                                    <label class="form-label small fw-bold text-dark">Nomor WhatsApp usaha</label>
                                     <input type="text" name="no_whatsapp" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('no_whatsapp') }}" placeholder="08XXXXXXXXXX">
                                 </div>
                                 <div class="col-md-12">

@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Helpers\NomorWa;
 use App\Http\Requests\Concerns\PeriksaProfilUsaha;
 use App\Models\Umkm;
+use App\Rules\NibBelumDipakai;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -53,7 +54,7 @@ class PendaftaranRequest extends FormRequest
             ],
             'nama_usaha'   => ['required', 'string', 'max:150'],
             'alamat'       => ['required', 'string', 'max:500'],
-            'nib'          => ['nullable', 'digits:13'],
+            'nib'          => ['nullable', 'digits:13', new NibBelumDipakai()],
             'no_telepon'   => ['nullable', 'regex:/^[0-9+\-\s]{6,20}$/'],
         ];
     }

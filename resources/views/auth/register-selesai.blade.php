@@ -17,6 +17,10 @@
             Setelah disetujui, akun Anda akan diaktifkan. Silakan masuk memakai
             email yang Anda daftarkan.
         </p>
+        <p class="mn-lead">
+            Hasil verifikasi bisa Anda lihat kapan saja di halaman
+            <a href="{{ route('register.status') }}">Cek status pendaftaran</a>.
+        </p>
         <a href="{{ route('umkm.login') }}" class="mn-submit"
            style="display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;">Ke halaman masuk</a>
     </div>

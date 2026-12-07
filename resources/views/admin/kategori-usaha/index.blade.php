@@ -7,7 +7,7 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Kategori <strong>Usaha</strong></h1>
     <p class="text-muted small mb-0">
-      Pilihan kategori pada formulir pendaftaran. Kategori muncul sesuai jenis usaha yang dipilih (jenis usaha diatur di menu Manajemen Modul).
+      Pilihan kategori pada formulir pendaftaran. Kategori muncul sesuai jenis produk yang dipilih (jenis produk diatur di menu Manajemen Modul).
       Kategori yang dinonaktifkan tidak muncul lagi, sedangkan data UMKM yang sudah memakainya tetap utuh.
     </p>
   </div>
@@ -29,7 +29,7 @@
                  placeholder="Contoh: Manufaktur" value="{{ old('nama') }}" required>
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="rumpun_bawaan">Jenis usaha</label>
+          <label class="form-label" for="rumpun_bawaan">Jenis produk</label>
           <select name="rumpun_bawaan" id="rumpun_bawaan" class="form-select" required>
             <option value="">-- Pilih --</option>
             @foreach($untuk as $nilai => $label)
@@ -50,7 +50,7 @@
         <thead class="table-light">
           <tr>
             <th>Nama kategori</th>
-            <th style="width:26%; min-width:190px">Jenis usaha</th>
+            <th style="width:26%; min-width:190px">Jenis produk</th>
             <th style="width:10%">Status</th>
             <th class="text-end" style="width:22%">Aksi</th>
           </tr>
@@ -63,7 +63,7 @@
                        maxlength="150" value="{{ $k->nama }}" required aria-label="Nama kategori">
               </td>
               <td>
-                <select name="rumpun_bawaan" form="ubah{{ $k->id }}" class="form-select form-select-sm" aria-label="Jenis usaha">
+                <select name="rumpun_bawaan" form="ubah{{ $k->id }}" class="form-select form-select-sm" aria-label="Jenis produk">
                   @foreach($untuk as $nilai => $label)
                     <option value="{{ $nilai }}" @selected($k->rumpun_bawaan === $nilai)>{{ $label }}</option>
                   @endforeach

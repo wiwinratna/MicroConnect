@@ -112,6 +112,10 @@ body.mn-auth {
 }
 .mn-notice-error { background: var(--mn-danger-bg); border-color: var(--mn-danger-border); color: var(--mn-danger-text); }
 .mn-notice-warn { background: var(--mn-warning-bg); border-color: var(--mn-warning-border); color: var(--mn-warning-text); }
+.mn-notice-ok { background: var(--mn-success-bg); border-color: var(--mn-success-border); color: var(--mn-success-text); }
+.mn-notice-info { background: var(--mn-info-bg); border-color: var(--mn-info-border); color: var(--mn-info-text); }
+.mn-link-button { display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; margin-bottom: 0.5rem; }
+.mn-link-button:hover { color: #fff; }
 
 .mn-below { margin: 1.25rem 0 0; text-align: center; font-size: 0.85rem; color: var(--mn-text-muted); }
 .mn-below a { display: inline-block; padding: 0.25rem 0; }

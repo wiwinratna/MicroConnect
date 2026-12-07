@@ -37,6 +37,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [\App\Http\Controllers\PendaftaranController::class, 'store'])
         ->middleware('throttle:10,1')->name('register.process');
     Route::get('/register/selesai', [\App\Http\Controllers\PendaftaranController::class, 'selesai'])->name('register.selesai');
+    Route::get('/register/status', [\App\Http\Controllers\StatusPendaftaranController::class, 'create'])->name('register.status');
+    Route::post('/register/status', [\App\Http\Controllers\StatusPendaftaranController::class, 'cek'])
+        ->middleware('throttle:10,1')->name('register.status.cek');
 
     Route::get('/login', fn () => redirect()->route('umkm.login'))->name('login');
 });
@@ -76,7 +79,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
     // ==================== PENGAJUAN PENDAFTARAN (v1.1) ====================
     Route::prefix('pengajuan')->name('pengajuan.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\PengajuanController::class, 'index'])->name('index');
-        Route::get('/{id}', [\App\Http\Controllers\Admin\PengajuanController::class, 'show'])->name('show');
+        Route::get('/riwayat', [\App\Http\Controllers\Admin\PengajuanController::class, 'riwayat'])->name('riwayat');
+        Route::get('/{id}', [\App\Http\Controllers\Admin\PengajuanController::class, 'show'])->whereNumber('id')->name('show');
         Route::post('/{id}/setujui', [\App\Http\Controllers\Admin\PengajuanController::class, 'setujui'])->name('setujui');
         Route::post('/{id}/tolak', [\App\Http\Controllers\Admin\PengajuanController::class, 'tolak'])->name('tolak');
     });

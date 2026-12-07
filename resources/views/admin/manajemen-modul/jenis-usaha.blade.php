@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Jenis Usaha')
+@section('title', 'Jenis Produk')
 
 @section('content')
 <div class="container-fluid p-0">
@@ -9,9 +9,9 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Jenis <strong>Usaha</strong></h1>
     <p class="text-muted small mb-0">
-      Jenis usaha menentukan pertanyaan lanjutan di formulir pendaftaran dan modul yang tampil untuk UMKM.
+      Jenis produk menentukan pertanyaan lanjutan di formulir pendaftaran dan modul yang tampil untuk UMKM.
       Jenis baru menyalin aturan modul dari jenis yang dipilih, lalu bisa diatur di tab <b>Aturan Modul</b>.
-      Jenis usaha tidak bisa dihapus, hanya dinonaktifkan.
+      Jenis produk tidak bisa dihapus, hanya dinonaktifkan.
     </p>
   </div>
 
@@ -26,7 +26,7 @@
       <table class="table align-middle mb-0">
         <thead class="table-light">
           <tr>
-            <th style="min-width:240px">Jenis usaha</th>
+            <th style="min-width:240px">Jenis produk</th>
             <th style="min-width:170px">Data persediaan</th>
             <th style="min-width:170px">Data produksi</th>
             <th class="text-center">UMKM</th>
@@ -42,7 +42,7 @@
                   @csrf @method('PUT')
                 </form>
                 <input type="text" name="nama" form="ubahJenis{{ $r->id }}" class="form-control form-control-sm fw-semibold mb-1"
-                       value="{{ $r->nama }}" maxlength="100" required aria-label="Nama jenis usaha">
+                       value="{{ $r->nama }}" maxlength="100" required aria-label="Nama jenis produk">
                 <input type="text" name="deskripsi" form="ubahJenis{{ $r->id }}" class="form-control form-control-sm"
                        value="{{ $r->deskripsi }}" maxlength="255" placeholder="Keterangan singkat" aria-label="Keterangan">
               </td>
@@ -83,11 +83,11 @@
 
   <div class="card border-0 shadow-sm">
     <div class="card-body">
-      <h5 class="card-title mb-3">Tambah jenis usaha</h5>
+      <h5 class="card-title mb-3">Tambah jenis produk</h5>
       <form method="POST" action="{{ route('admin.jenis-usaha.store') }}" class="row g-3 align-items-end">
         @csrf
         <div class="col-md-4">
-          <label class="form-label" for="nama">Nama jenis usaha <span class="text-danger">*</span></label>
+          <label class="form-label" for="nama">Nama jenis produk <span class="text-danger">*</span></label>
           <input type="text" name="nama" id="nama" class="form-control" maxlength="100" value="{{ old('nama') }}"
                  placeholder="Contoh: Manufaktur" required>
         </div>
@@ -121,7 +121,7 @@
           </select>
         </div>
         <div class="col-12">
-          <button type="submit" class="btn btn-primary">Tambah jenis usaha</button>
+          <button type="submit" class="btn btn-primary">Tambah jenis produk</button>
         </div>
       </form>
     </div>

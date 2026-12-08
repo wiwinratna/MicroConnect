@@ -2,6 +2,7 @@
 
 namespace Database\Seeders\Demo;
 
+use App\Models\UmkmLevel;
 use App\Models\User;
 use App\Services\PersetujuanPengajuanService;
 use Carbon\Carbon;
@@ -33,8 +34,9 @@ class EnamUmkmSeeder extends DemoSeeder
         $hariIni = Carbon::now()->startOfDay();
         $bulan = array_map(fn ($n) => $hariIni->copy()->startOfMonth()->subMonthsNoOverflow($n), [2, 1, 0]);
         // One builder for all six: its second counter keeps time-based codes unique across UMKM.
-        // Hour 9 so codes do not collide with older demo data made at hour 8.
-        $transaksi = new PembuatTransaksi(9);
+        // Hour 9 so codes do not collide with older demo data made at hour 8. When re-seeding
+        // some of the six later, pick a free hour: DEMO_JAM=10 php artisan db:seed --class=...
+        $transaksi = new PembuatTransaksi((int) (getenv('DEMO_JAM') ?: 9));
 
         $tanpaProteksi = Model::isUnguarded();
         Model::reguard();
@@ -50,11 +52,13 @@ class EnamUmkmSeeder extends DemoSeeder
                     Carbon::setTestNow($bulan[0]->copy()->setTime(7, 0));
                     $pengajuan = $this->daftarkan($data['daftar']);
 
+                    // Level by code (L1-L3), not by id: ids differ between databases.
+                    $levelId = UmkmLevel::where('kode', 'L' . $data['level'])->firstOrFail()->id;
                     $rekomendasi = (int) $pengajuan->penilaian->level_rekomendasi_id;
-                    $alasan = $rekomendasi === $data['level'] ? null : 'Data dummy latihan: level ditetapkan sesuai kombinasi.';
+                    $alasan = $rekomendasi === $levelId ? null : 'Data dummy latihan: level ditetapkan sesuai kombinasi.';
 
                     $umkm = app(PersetujuanPengajuanService::class)
-                        ->setujui($pengajuan->id, $data['level'], $alasan, $admin);
+                        ->setujui($pengajuan->id, $levelId, $alasan, $admin);
 
                     $transaksi->isi($umkm, $data, $bulan, $hariIni);
                 });

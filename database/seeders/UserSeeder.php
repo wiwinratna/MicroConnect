@@ -20,18 +20,13 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // ================================================================
-        // 1. AKUN ADMIN
+        // 1. AKUN ADMIN (single admin: KADIN manager who decides submissions)
         // ================================================================
         $admins = [
             [
-                'name'     => 'Super Admin',
-                'email'    => 'admin@minnect.id',
-                'password' => 'Admin@1234',
-            ],
-            [
-                'name'     => 'Admin Kadin',
-                'email'    => 'kadin@minnect.id',
-                'password' => 'Kadin@1234',
+                'name'     => 'Evi Susiana',
+                'email'    => 'evi@kadin.test',
+                'password' => config('minect.initial_password') ?: '12345678',
             ],
         ];
 
@@ -147,11 +142,8 @@ class UserSeeder extends Seeder
         $this->command->info('========================================');
         $this->command->info('');
         $this->command->info('[ ADMIN ]');
-        $this->command->info('  Email   : admin@minnect.id');
-        $this->command->info('  Password: Admin@1234');
-        $this->command->info('  ----');
-        $this->command->info('  Email   : kadin@minnect.id');
-        $this->command->info('  Password: Kadin@1234');
+        $this->command->info('  Email   : evi@kadin.test');
+        $this->command->info('  Password: initial password (INITIAL_PASSWORD in .env)');
         $this->command->info('');
         $this->command->info('[ UMKM ]');
         $this->command->info('  Email   : budi@minnect.id');

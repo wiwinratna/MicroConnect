@@ -13,6 +13,7 @@ use App\Models\Pelanggan;
 use App\Models\Produk;
 use App\Models\Umkm;
 use App\Services\PenjualanService;
+use App\Services\ProdukStokService;
 use App\Services\ProduksiService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -48,6 +49,8 @@ class PembuatTransaksi
 
         $bahan  = $this->buatBahan($umkm, $data['bahan']);
         $produk = $this->buatProduk($umkm, $data['produk'], $bahan);
+        $dagang = $data['dagang'] ?? [];
+        $produk += $this->buatDagang($umkm, $dagang, $awal);
 
         foreach ($bulan as $i => $b) {
             $tanggal = fn (int $hari) => $b->copy()->day($hari)->min($hariIni);
@@ -63,13 +66,20 @@ class PembuatTransaksi
                 ]);
             }
 
+            // Goods bought ready-made are restocked through Produk > Stok (Dr 115 / Cr 111).
+            foreach ($dagang as $nama => [, , $harga, $beli]) {
+                $this->pada($tanggal(3));
+                app(ProdukStokService::class)->tambah($umkm, Produk::findOrFail($produk[$nama]), 'beli',
+                    $tanggal(3)->toDateString(), $beli, $harga, 'Pemasok Contoh');
+            }
+
             // Producing UMKM (2026-11-29) make their goods first; sales then use finished goods.
             if ($umkm->pakaiProduksi()) {
                 $this->produksi($umkm, $data, $produk, $tanggal(3), $i === array_key_last($bulan));
             }
 
             foreach ($data['jual'] as [$hari, $nama, $jumlah]) {
-                $this->jual($umkm, $produk[$nama], $jumlah, $tanggal($hari));
+                $this->jual($umkm, $this->item($produk, $nama, $jumlah), $tanggal($hari));
             }
 
             if (isset($data['kredit']) && $i === array_key_last($bulan)) {
@@ -127,15 +137,48 @@ class PembuatTransaksi
         return $hasil;
     }
 
+    /**
+     * Goods bought ready-made: product with origin "dibeli" plus its opening stock
+     * (Dr 115 / Cr 311), the same as Produk > Stok > Stok awal.
+     *
+     * @return array<string,int> nama => id
+     */
+    private function buatDagang(Umkm $umkm, array $daftar, Carbon $awal): array
+    {
+        $hasil = [];
+
+        foreach ($daftar as $nama => [$satuan, $stokAwal, $harga, , $hargaJual]) {
+            $this->panggil(ProdukController::class, 'store', [
+                'nama_produk' => $nama, 'satuan_produk' => $satuan,
+                'harga_jual'  => $hargaJual, 'asal' => 'dibeli',
+            ]);
+            $p = Produk::where('umkm_id', $umkm->id)->where('nama_produk', $nama)->firstOrFail();
+            app(ProdukStokService::class)->tambah($umkm, $p, 'stok_awal', $awal->toDateString(), $stokAwal, $harga);
+            $hasil[$nama] = $p->id;
+        }
+
+        return $hasil;
+    }
+
+    /** Sale lines for one product name, or several names sold together (part + service). */
+    private function item(array $produk, string|array $nama, int $jumlah): array
+    {
+        return array_map(fn ($n) => ['produk_id' => $produk[$n], 'qty' => $jumlah], (array) $nama);
+    }
+
     /** One production per month for everything sold that month (cash and credit). */
     private function produksi(Umkm $umkm, array $data, array $produk, Carbon $tanggal, bool $adaKredit): void
     {
         $jumlah = [];
         foreach ($data['jual'] as [, $nama, $qty]) {
-            $jumlah[$nama] = ($jumlah[$nama] ?? 0) + $qty;
+            foreach ((array) $nama as $n) {
+                $jumlah[$n] = ($jumlah[$n] ?? 0) + $qty;
+            }
         }
         if ($adaKredit && isset($data['kredit'])) {
-            $jumlah[$data['kredit']['produk']] = ($jumlah[$data['kredit']['produk']] ?? 0) + $data['kredit']['jumlah'];
+            foreach ((array) $data['kredit']['produk'] as $n) {
+                $jumlah[$n] = ($jumlah[$n] ?? 0) + $data['kredit']['jumlah'];
+            }
         }
 
         $this->pada($tanggal);
@@ -148,12 +191,10 @@ class PembuatTransaksi
         );
     }
 
-    private function jual(Umkm $umkm, int $produkId, int $jumlah, Carbon $tanggal): void
+    private function jual(Umkm $umkm, array $items, Carbon $tanggal): void
     {
         $this->pada($tanggal);
-        app(PenjualanService::class)->prosesTransaksi(
-            $umkm, [['produk_id' => $produkId, 'qty' => $jumlah]], $tanggal->toDateString(), 'tunai'
-        );
+        app(PenjualanService::class)->prosesTransaksi($umkm, $items, $tanggal->toDateString(), 'tunai');
     }
 
     private function jualKredit(Umkm $umkm, array $kredit, array $produk, Carbon $tanggal): void
@@ -164,7 +205,7 @@ class PembuatTransaksi
 
         app(PenjualanService::class)->prosesTransaksi(
             $umkm,
-            [['produk_id' => $produk[$kredit['produk']], 'qty' => $kredit['jumlah']]],
+            $this->item($produk, $kredit['produk'], $kredit['jumlah']),
             $tanggal->toDateString(), 'piutang', $pelanggan->id,
             $tanggal->copy()->addDays(14)->toDateString(), $kredit['pelanggan']
         );

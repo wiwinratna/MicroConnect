@@ -9,6 +9,10 @@ namespace Database\Seeders\Demo;
  * (`.test` never belongs to anyone, so real email sending can't reach a stranger).
  * Shapes follow DataDemo: `bahan` nama => [satuan, stok awal, harga, beli per bulan],
  * `produk` nama => [harga jual, komposisi per unit, satuan], `jual` [hari, produk, jumlah].
+ * `dagang` nama => [satuan, stok awal, harga beli, beli per bulan, harga jual] are goods bought
+ * ready-made (Produk > Stok); `jual` may name several products sold together in one sale.
+ * Owner decision 2026-12-09: the material module is only for businesses that process
+ * materials, so trading and service businesses here use `dagang` or expenses instead.
  */
 final class DataEnamUmkm
 {
@@ -40,16 +44,13 @@ final class DataEnamUmkm
                 'beban' => [['612', 'Sewa tempat', 400000], ['610', 'Listrik', 100000]],
             ]),
             self::umkm(3, 2, 'Citra', 'Sembako Citra', 'sembakocitra', 'barang', 'Perdagangan barang', ['mengolah_bahan' => '0'], [
-                'modal' => 20000000,
-                'bahan' => [
-                    'Beras 5 kg'        => ['karung', 10, 70000, 40],
-                    'Minyak goreng 1 L' => ['botol', 20, 17000, 60],
-                    'Gula pasir 1 kg'   => ['kg', 20, 16000, 50],
-                ],
-                'produk' => [
-                    'Beras 5 kg'        => [78000, ['Beras 5 kg' => 1], 'karung'],
-                    'Minyak goreng 1 L' => [19000, ['Minyak goreng 1 L' => 1], 'botol'],
-                    'Gula pasir 1 kg'   => [18000, ['Gula pasir 1 kg' => 1], 'kg'],
+                'modal'  => 20000000,
+                'bahan'  => [],
+                'produk' => [],
+                'dagang' => [
+                    'Beras 5 kg'        => ['karung', 10, 70000, 40, 78000],
+                    'Minyak goreng 1 L' => ['botol', 20, 17000, 60, 19000],
+                    'Gula pasir 1 kg'   => ['kg', 20, 16000, 50, 18000],
                 ],
                 'jual'  => [
                     [10, 'Beras 5 kg', 15], [20, 'Beras 5 kg', 15],
@@ -58,19 +59,19 @@ final class DataEnamUmkm
                 ],
                 'beban' => [['612', 'Sewa toko', 800000], ['610', 'Listrik', 200000]],
             ]),
-            self::umkm(4, 2, 'Dewi', 'Laundry Dewi', 'laundrydewi', 'jasa', 'Jasa perorangan', ['punya_persediaan' => '1'], [
-                'modal' => 6000000,
-                'bahan' => [
-                    'Deterjen'        => ['kg', 5, 25000, 20],
-                    'Pewangi'         => ['liter', 2, 30000, 6],
-                    'Plastik laundry' => ['pcs', 20, 300, 60],
-                ],
+            self::umkm(4, 2, 'Dewi', 'Laundry Dewi', 'laundrydewi', 'jasa', 'Jasa perorangan', ['punya_persediaan' => '0'], [
+                'modal'  => 6000000,
+                'bahan'  => [],
+                // Consumables (detergent, softener, bags) are used up in the service: monthly expense.
                 'produk' => [
-                    'Cuci Setrika' => [7000, ['Deterjen' => 0.05, 'Pewangi' => 0.02, 'Plastik laundry' => 0.2], 'kg'],
-                    'Cuci Kering'  => [5000, ['Deterjen' => 0.05], 'kg'],
+                    'Cuci Setrika' => [7000, [], 'kg'],
+                    'Cuci Kering'  => [5000, [], 'kg'],
                 ],
                 'jual'  => [[10, 'Cuci Setrika', 150], [20, 'Cuci Setrika', 130], [20, 'Cuci Kering', 80]],
-                'beban' => [['610', 'Listrik', 350000], ['613', 'Upah pekerja', 1200000]],
+                'beban' => [
+                    ['610', 'Listrik', 350000], ['613', 'Upah pekerja', 1200000],
+                    ['699', 'Perlengkapan laundry (deterjen, pewangi, plastik)', 698000],
+                ],
             ]),
             self::umkm(5, 3, 'Eka', 'Bolu Eka', 'bolueka', 'barang', 'Jasa boga', ['mengolah_bahan' => '1'], [
                 'modal' => 15000000,
@@ -90,20 +91,26 @@ final class DataEnamUmkm
                 'kredit' => ['pelanggan' => 'Kedai Kopi Pak Harun', 'produk' => 'Bolu Kemojo', 'jumlah' => 10],
             ]),
             self::umkm(6, 3, 'Fajar', 'Bengkel Fajar', 'bengkelfajar', 'jasa', 'Jasa perorangan', ['punya_persediaan' => '1'], [
-                'modal' => 10000000,
-                'bahan' => [
-                    'Oli mesin'  => ['botol', 5, 45000, 20],
-                    'Kampas rem' => ['pcs', 4, 40000, 8],
-                    'Busi'       => ['pcs', 4, 20000, 10],
+                'modal'  => 10000000,
+                'bahan'  => [],
+                // Parts are sold to the customer (bought ready-made); the labour is a separate service.
+                // Part + service keep the old service price: 55k+20k, 60k+30k, 25k+10k.
+                'dagang' => [
+                    'Oli mesin'  => ['botol', 5, 45000, 20, 55000],
+                    'Kampas rem' => ['pcs', 4, 40000, 8, 60000],
+                    'Busi'       => ['pcs', 4, 20000, 10, 25000],
                 ],
                 'produk' => [
-                    'Jasa Ganti Oli'        => [75000, ['Oli mesin' => 1], 'jasa'],
-                    'Jasa Ganti Kampas Rem' => [90000, ['Kampas rem' => 1], 'jasa'],
-                    'Jasa Ganti Busi'       => [35000, ['Busi' => 1], 'jasa'],
+                    'Jasa Ganti Oli'        => [20000, [], 'jasa'],
+                    'Jasa Ganti Kampas Rem' => [30000, [], 'jasa'],
+                    'Jasa Ganti Busi'       => [10000, [], 'jasa'],
                 ],
-                'jual'   => [[10, 'Jasa Ganti Oli', 10], [20, 'Jasa Ganti Oli', 8], [20, 'Jasa Ganti Kampas Rem', 6], [20, 'Jasa Ganti Busi', 8]],
+                'jual'   => [
+                    [10, ['Oli mesin', 'Jasa Ganti Oli'], 10], [20, ['Oli mesin', 'Jasa Ganti Oli'], 8],
+                    [20, ['Kampas rem', 'Jasa Ganti Kampas Rem'], 6], [20, ['Busi', 'Jasa Ganti Busi'], 8],
+                ],
                 'beban'  => [['612', 'Sewa tempat', 600000], ['610', 'Listrik', 150000]],
-                'kredit' => ['pelanggan' => 'Pangkalan Ojek Simpang', 'produk' => 'Jasa Ganti Oli', 'jumlah' => 5],
+                'kredit' => ['pelanggan' => 'Pangkalan Ojek Simpang', 'produk' => ['Oli mesin', 'Jasa Ganti Oli'], 'jumlah' => 5],
             ]),
         ];
     }

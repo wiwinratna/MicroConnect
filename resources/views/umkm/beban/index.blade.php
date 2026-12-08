@@ -10,7 +10,7 @@
     .table-premium tr:hover td { background: var(--mn-bg-body); }
 
     /* ── Summary Card ── */
-    .summary-card { border-radius: 16px; transition: transform 0.2s; background: #fff; }
+    .summary-card { border-radius: 16px; transition: transform 0.2s; background: var(--mn-surface); }
     .summary-card:hover { transform: translateY(-3px); }
 
     /* ── Icon Circle ── */
@@ -109,7 +109,7 @@
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="icon-circle bg-light text-primary border shadow-sm" style="background: #fff !important;">
+                                    <div class="icon-circle bg-light text-primary border shadow-sm" style="background: var(--mn-surface) !important;">
                                         <i data-feather="{{ $icon }}" style="width: 16px; height: 16px;"></i>
                                     </div>
                                     <div>

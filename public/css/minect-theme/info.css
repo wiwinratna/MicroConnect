@@ -1,0 +1,42 @@
+/* (i) hint from partials/info.blade.php: the text appears on hover, focus or tap */
+.mn-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 0.3rem;
+  padding: 0;
+  border: 1px solid var(--mn-border-strong);
+  border-radius: 50%;
+  background: var(--mn-surface);
+  color: var(--mn-text-muted);
+  font: italic 700 11px/1 Georgia, serif;
+  vertical-align: middle;
+  cursor: help;
+}
+.mn-info:hover, .mn-info:focus-visible { border-color: var(--mn-secondary); color: var(--mn-secondary); outline: none; }
+.mn-info::after {
+  content: attr(data-info);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 1070;
+  width: max-content;
+  max-width: 260px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.6rem;
+  background: #16243F;
+  color: #F1F5FC;
+  font: 400 0.8rem/1.45 var(--mn-font);
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+.mn-info:hover::after, .mn-info:focus::after { opacity: 1; transform: translate(-50%, 0); }
+html[data-tema="gelap"] .mn-info::after { background: #E3E9F4; color: #0A1324; }

@@ -1,0 +1,93 @@
+/* LANDING: bento feature grid, coloured hero, dark mode. Loads after landing.css. */
+:root { --mn-navy: #172B4D; }
+
+/* Coloured backgrounds behind the glass panels (grain layer comes from .mn-grain) */
+.hero.mn-grain {
+  background-image: var(--mn-grain),
+    radial-gradient(600px 340px at 8% 10%, rgba(127, 169, 236, 0.45) 0%, rgba(127, 169, 236, 0) 70%),
+    radial-gradient(520px 320px at 95% 90%, rgba(76, 130, 218, 0.35) 0%, rgba(76, 130, 218, 0) 70%),
+    linear-gradient(180deg, var(--mn-bg-soft), var(--mn-bg-body));
+}
+.fitur-bento .badge { background: rgba(255, 255, 255, 0.92); color: #1F4C9E; }
+.fitur-bento .section-title { color: #fff !important; }
+.fitur-bento .section-subtitle { color: rgba(255, 255, 255, 0.9); }
+
+/* Bento: 4 equal columns, equal gaps, one large tile */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(170px, auto);
+  gap: 1rem;
+}
+.bento-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.35rem;
+  border-radius: 1.25rem;
+  color: var(--mn-text-main);
+}
+.bento-tile .icon-box { margin-bottom: 0.6rem; background: rgba(35, 59, 99, 0.08); }
+.bento-tile h3 { font-size: 1.02rem; }
+.bento-tile p { color: var(--mn-kaca-teks, #46546B); font-size: 0.88rem; line-height: 1.5; }
+.bento-utama { grid-column: span 2; grid-row: span 2; padding: 1.75rem; }
+.bento-utama h3 { font-size: 1.4rem; }
+.bento-utama p { font-size: 0.95rem; }
+.bento-lebar { grid-column: span 2; }
+
+.bento-baris { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; height: 100%; }
+.bento-grafik { align-self: flex-end; display: flex; align-items: flex-end; gap: 6px; height: 96px; flex-shrink: 0; }
+.bento-grafik span { width: 14px; height: var(--t); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #5B91E2, #2F5FB8); }
+
+/* Mini report in the large tile (sample figures, labelled "contoh") */
+.bento-laporan {
+  margin: 1rem 0 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--mn-border-color);
+  border-radius: 0.9rem;
+  background: var(--mn-surface);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.bento-laporan > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; }
+.bento-laporan b { font-weight: 600; white-space: nowrap; }
+.bento-laporan .bento-laporan-judul { padding-top: 0; font-weight: 700; }
+.bento-laporan-judul small { color: var(--mn-text-muted); font-weight: 500; }
+.bento-laporan .is-total { margin-top: 0.25rem; border-top: 1px solid var(--mn-border-strong); font-weight: 700; color: #14714C; }
+.bento-chip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; list-style: none; }
+.bento-chip li { padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--mn-primary-soft); color: var(--mn-primary); font-size: 0.78rem; font-weight: 600; }
+
+/* Navbar toggle sits with the links */
+.nav-links .js-tema { width: 40px; height: 40px; border: 1px solid var(--mn-border-color); border-radius: 0.8rem; background: var(--mn-surface); color: var(--mn-text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.nav-links .js-tema svg { width: 18px; height: 18px; }
+
+/* Brand navy blocks stay navy in both modes */
+.solution-box, .closing { background: var(--mn-navy); }
+.btn-invert, .btn-invert:hover { color: var(--mn-navy); }
+
+/* Dark mode for the landing page */
+html[data-tema="gelap"] .navbar { background: rgba(10, 19, 36, 0.86); border-color: var(--mn-border-color); }
+html[data-tema="gelap"] .bento-tile .icon-box { background: rgba(127, 166, 234, 0.14); color: #A9C6F5; }
+html[data-tema="gelap"] .icon-box { background: var(--mn-primary-soft); color: #A9C6F5; }
+html[data-tema="gelap"] .icon-box.warn { background: var(--mn-warning-bg); color: var(--mn-warning-text); }
+html[data-tema="gelap"] .bento-laporan .is-total { color: var(--mn-success-text); }
+html[data-tema="gelap"] .bento-chip li { color: var(--mn-link); }
+html[data-tema="gelap"] .hero-title .text-primary { color: var(--mn-secondary) !important; }
+html[data-tema="gelap"] .btn-outline { color: var(--mn-link); }
+html[data-tema="gelap"] .badge { background: var(--mn-primary-soft); color: var(--mn-link); }
+html[data-tema="gelap"] .fitur-bento .badge { background: rgba(255, 255, 255, 0.12); color: #fff; }
+html[data-tema="gelap"] .benefit-list svg { color: var(--mn-link); }
+html[data-tema="gelap"] .solution-box, html[data-tema="gelap"] .closing { background: #0F1E3D; }
+html[data-tema="gelap"] .footer-bottom { background: #070E1C; }
+
+@media (max-width: 991.98px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-utama { grid-row: auto; }
+}
+@media (max-width: 575.98px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento-utama, .bento-lebar { grid-column: auto; }
+  .bento-baris { flex-direction: column; align-items: flex-start; }
+}
+html[data-tema="gelap"] .bento-tile p { color: var(--mn-text-muted); }

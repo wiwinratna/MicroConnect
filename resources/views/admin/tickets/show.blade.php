@@ -57,7 +57,7 @@
                             @endphp
                             
                             <div class="d-flex mb-4 {{ $isAdmin ? 'justify-content-end' : 'justify-content-start' }}">
-                                <div class="card border mb-0 shadow-sm" style="max-width: 75%; border-radius: 12px; {{ $isAdmin ? 'background-color: #dcf8c6; border-color: #c4e5ac;' : 'background-color: #ffffff; border-color: var(--mn-border-color);' }}">
+                                <div class="card border mb-0 shadow-sm" style="max-width: 75%; border-radius: 12px; {{ $isAdmin ? 'background-color: #dcf8c6; border-color: #c4e5ac;' : 'background-color: var(--mn-surface); border-color: var(--mn-border-color);' }}">
                                     <div class="card-header py-2 px-3 border-bottom-0 bg-transparent">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <span class="fw-bold mb-0 text-dark">

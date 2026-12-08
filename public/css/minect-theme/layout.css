@@ -109,3 +109,11 @@ body.mn-app { overflow: hidden; }
   .navbar.mn-topbar { padding: 0.5rem 0.875rem !important; gap: 0.5rem; }
   .mn-app .footer { display: none; }
 }
+
+/* Role chip in the top bar: tells UMKM and KADIN accounts apart at a glance */
+.mn-peran { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border: 1px solid; border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.mn-peran svg { width: 14px; height: 14px; }
+.mn-peran-umkm { background: #E6F6EE; border-color: #A7DFC1; color: #0F5F38; }
+.mn-peran-kadin { background: #FFF4D6; border-color: #F0D28A; color: #6E4500; }
+html[data-tema="gelap"] .mn-peran-umkm { background: rgba(46,180,110,.15); border-color: rgba(126,220,168,.35); color: #8FE3B4; }
+html[data-tema="gelap"] .mn-peran-kadin { background: rgba(242,190,60,.14); border-color: rgba(245,207,115,.35); color: #F5CF73; }

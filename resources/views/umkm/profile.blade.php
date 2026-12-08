@@ -282,7 +282,7 @@
 
     .profile-card {
         border-radius: 22px;
-        background: #ffffff;
+        background: var(--mn-surface);
         border: 1px solid var(--mn-border-color);
         box-shadow: 0 6px 18px rgba(38, 54, 77, 0.08);
     }

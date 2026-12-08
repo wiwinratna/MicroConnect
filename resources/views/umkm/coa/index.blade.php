@@ -67,7 +67,7 @@
                 </div>
                 
                 <div class="dropdown">
-                    <button class="btn btn-light d-flex align-items-center gap-2 shadow-sm" type="button" data-bs-toggle="dropdown" style="border-radius: 8px; border: 1px solid var(--mn-border-color); height: 38px; padding: 0 1rem; background: #fff;" title="Filter Kategori">
+                    <button class="btn btn-light d-flex align-items-center gap-2 shadow-sm" type="button" data-bs-toggle="dropdown" style="border-radius: 8px; border: 1px solid var(--mn-border-color); height: 38px; padding: 0 1rem; background: var(--mn-surface);" title="Filter Kategori">
                         <i data-feather="filter" style="width: 16px; height: 16px; color: {{ request('filter_header') ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};"></i>
                         <span style="font-size: 0.85rem; font-weight: 500; color: {{ request('filter_header') ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">Filter</span>
                     </button>

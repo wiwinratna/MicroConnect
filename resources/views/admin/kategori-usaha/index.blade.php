@@ -37,7 +37,7 @@
             @endforeach
           </select>
         </div>
-        <div class="col-md-2 d-grid">
+        <div class="col-md-auto">
           <button type="submit" class="btn btn-primary">Tambah</button>
         </div>
       </form>

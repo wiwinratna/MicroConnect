@@ -17,7 +17,7 @@
     .btn-action-pay:hover { background: var(--mn-warning-bg); border-color: var(--mn-warning-border); color: var(--mn-warning-text); }
 
     /* ── Summary Card ── */
-    .summary-card { border-radius: 16px; transition: transform 0.2s; background: #fff; }
+    .summary-card { border-radius: 16px; transition: transform 0.2s; background: var(--mn-surface); }
     .summary-card:hover { transform: translateY(-3px); }
 
     /* ── Dialog Design ── */
@@ -38,7 +38,7 @@
 {{-- Summary Section --}}
 <div class="row g-3 mb-4">
     <div class="col-md-4 col-sm-6">
-        <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:20px; background: #fff;">
+        <div class="card border-0 shadow-sm overflow-hidden" style="border-radius:20px; background: var(--mn-surface);">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
@@ -100,7 +100,7 @@
 
             {{-- Right: Actions - Moved here for NEATER look --}}
             <div class="d-flex gap-2 pb-3 pb-md-0">
-                <a href="{{ route('umkm.etalase.pelanggan.index') }}" class="btn btn-white btn-sm border shadow-none" style="border-radius:8px; padding: 0.4rem 0.8rem; font-size: 0.78rem; font-weight: 500; background:#fff;">
+                <a href="{{ route('umkm.etalase.pelanggan.index') }}" class="btn btn-white btn-sm border shadow-none" style="border-radius:8px; padding: 0.4rem 0.8rem; font-size: 0.78rem; font-weight: 500; background:var(--mn-surface);">
                     <i data-feather="users" style="width:13px; height:13px; margin-right:4px;"></i> Pelanggan
                 </a>
                 <a href="{{ route('umkm.piutang.create') }}" class="btn btn-primary btn-sm shadow-sm" style="border-radius:8px; padding: 0.4rem 0.8rem; font-size: 0.78rem; font-weight: 600;">

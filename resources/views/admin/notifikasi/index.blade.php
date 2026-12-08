@@ -53,7 +53,7 @@
         @endforeach
       </select>
     </div>
-    <div class="col-md-2 d-grid">
+    <div class="col-md-auto">
       <button type="submit" class="btn btn-sm btn-primary">Terapkan</button>
     </div>
   </form>

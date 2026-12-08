@@ -147,7 +147,7 @@
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--mn-surface);
     border: 1px solid var(--mn-border-color);
     border-radius: 9px;
     box-shadow: 0 6px 20px rgba(38, 54, 77,.1);

@@ -63,7 +63,7 @@
                         <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: dari Toko Sumber Rezeki">
                     </div>
                     <div class="small text-muted mb-3" id="totalTambah"></div>
-                    <button type="submit" class="btn btn-primary w-100">Simpan</button>
+                    <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan</button></div>
                 </form>
             </div>
         </div>

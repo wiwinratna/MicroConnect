@@ -1,0 +1,99 @@
+/*
+ * GLASS PANELS, GRAIN AND THE DASHBOARD HERO
+ * .kaca      semi-transparent panel with a blurred backdrop and a thin border
+ * .mn-grain  adds a faint noise layer to an element's own background, so it
+ *            sits behind the text and never catches clicks
+ */
+:root {
+  --mn-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  --mn-kaca-bg: rgba(255, 255, 255, 0.82);
+  --mn-kaca-border: rgba(255, 255, 255, 0.7);
+  --mn-kaca-blur: blur(16px) saturate(150%);
+  --mn-hero-bg:
+    radial-gradient(520px 260px at 12% 0%, rgba(168, 198, 240, 0.85) 0%, rgba(168, 198, 240, 0) 70%),
+    radial-gradient(480px 300px at 92% 110%, rgba(108, 155, 232, 0.75) 0%, rgba(108, 155, 232, 0) 70%),
+    linear-gradient(135deg, #2F5FB8 0%, #4C82DA 55%, #7FA9EC 100%);
+}
+html[data-tema="gelap"] {
+  --mn-kaca-bg: rgba(16, 28, 51, 0.66);
+  --mn-kaca-border: rgba(143, 180, 242, 0.18);
+  --mn-hero-bg:
+    radial-gradient(520px 260px at 12% 0%, rgba(63, 112, 196, 0.55) 0%, rgba(63, 112, 196, 0) 70%),
+    radial-gradient(480px 300px at 92% 110%, rgba(45, 160, 150, 0.35) 0%, rgba(45, 160, 150, 0) 70%),
+    linear-gradient(135deg, #0F1E3D 0%, #132A55 60%, #10264A 100%);
+}
+
+.kaca {
+  background: var(--mn-kaca-bg) !important;
+  border: 1px solid var(--mn-kaca-border) !important;
+  -webkit-backdrop-filter: var(--mn-kaca-blur);
+  backdrop-filter: var(--mn-kaca-blur);
+  box-shadow: 0 10px 30px rgba(18, 36, 75, 0.12) !important;
+}
+
+/* Grain: an extra background layer, below the element's content */
+.mn-grain { background-image: var(--mn-grain), var(--mn-hero-bg); }
+.mn-app .content {
+  background-image: var(--mn-grain), radial-gradient(1200px 400px at 85% -10%, rgba(168, 198, 240, 0.45) 0%, rgba(168, 198, 240, 0) 60%) !important;
+  background-color: var(--mn-bg-body) !important;
+}
+html[data-tema="gelap"] .mn-app .content {
+  background-image: var(--mn-grain), radial-gradient(1200px 420px at 85% -10%, rgba(63, 112, 196, 0.22) 0%, rgba(63, 112, 196, 0) 60%) !important;
+}
+
+/* DASHBOARD HERO: coloured band with the greeting and the four glass figure cards */
+.dash-hero {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 1.4rem;
+  background-image: var(--mn-grain), var(--mn-hero-bg);
+  box-shadow: 0 18px 40px rgba(31, 59, 112, 0.18);
+}
+.dash-hero .dash-head { margin-bottom: 1rem; }
+.dash-hero .dash-head h1 { color: #fff !important; }
+.dash-hero .dash-head p { color: rgba(255, 255, 255, 0.9); }
+.dash-hero .kpi-level-pill { background: rgba(255, 255, 255, 0.92); color: #1F4C9E; }
+.dash-hero .dash-filter { border-radius: 1rem; box-shadow: none !important; }
+.dash-hero .kpi-kesimpulan { margin-bottom: 1rem; color: var(--mn-text-main); }
+.dash-hero .kpi-kesimpulan.is-untung { border-left: 4px solid #1E9E6A !important; }
+.dash-hero .kpi-kesimpulan.is-rugi { border-left: 4px solid #D9961A !important; }
+.dash-hero .kpi-kesimpulan a { color: var(--mn-link); }
+.dash-hero .kpi-grid { margin-bottom: 0; }
+
+/* Figure cards: label and icon on top, figure, trend, one short note; same height */
+.kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.kpi-card {
+  container-type: inline-size;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start;
+  gap: 0.3rem !important;
+  min-width: 0;
+  padding: 1rem 1.1rem !important;
+}
+.kpi-kepala { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.15rem; }
+.kpi-kepala .stat-label { margin: 0; font-size: 0.82rem; }
+.kpi-kepala .stat-icon { width: 34px !important; height: 34px !important; border-radius: 0.7rem !important; }
+.kpi-kepala .stat-icon svg { width: 17px; height: 17px; }
+.kpi-card .kpi-angka { font-size: clamp(1.05rem, 10.5cqi, 1.6rem); line-height: 1.2; }
+.kpi-card .kpi-tren,
+.kpi-card .kpi-catatan { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kpi-card .kpi-catatan { margin-top: auto; padding-top: 0.15rem; }
+.kpi-card.kpi-untung,
+.kpi-card.kpi-rugi { background: var(--mn-kaca-bg) !important; }
+.kpi-card.kpi-untung .kpi-angka { color: #14714C; }
+.kpi-card.kpi-rugi .kpi-angka { color: #9A5B00; }
+html[data-tema="gelap"] .kpi-card.kpi-untung .kpi-angka { color: var(--mn-success-text); }
+html[data-tema="gelap"] .kpi-card.kpi-rugi .kpi-angka { color: var(--mn-warning-text); }
+
+@media (max-width: 1199.98px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .dash-hero { padding: 1rem; border-radius: 1.1rem; }
+}
+
+/* Older browsers without backdrop-filter: keep the panel readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kaca { background: var(--mn-surface) !important; }
+}

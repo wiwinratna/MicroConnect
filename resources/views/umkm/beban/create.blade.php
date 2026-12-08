@@ -8,7 +8,7 @@
     
     .kategori-card-modern {
         border: 1px solid var(--mn-border-color);
-        background: #fff;
+        background: var(--mn-surface);
         border-radius: 12px;
         padding: 1.25rem 0.75rem;
         text-align: center;

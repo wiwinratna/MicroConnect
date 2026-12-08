@@ -47,7 +47,7 @@
 .ac-dropdown {
     display: none; position: absolute;
     top: calc(100% + 3px); left: 0; right: 0; z-index: 999;
-    background: #fff; border: 1px solid var(--mn-border-color);
+    background: var(--mn-surface); border: 1px solid var(--mn-border-color);
     border-radius: 9px; box-shadow: 0 6px 20px rgba(38, 54, 77,.1);
     max-height: 220px; overflow-y: auto;
 }
@@ -133,7 +133,7 @@
 .bahan-panel {
     position: absolute; top: calc(100% + 2px); left: 0; right: 0; z-index: 30;
     border-radius: 8px; border: 1px solid var(--mn-border-color);
-    box-shadow: 0 6px 18px rgba(38, 54, 77,.1); background: #fff;
+    box-shadow: 0 6px 18px rgba(38, 54, 77,.1); background: var(--mn-surface);
     max-height: 200px; overflow-y: auto; display: none;
 }
 .bahan-panel .bahan-opt {
@@ -157,7 +157,7 @@
 }
 .sim-overlay.open { display: flex; }
 .sim-modal {
-    background: #fff; border-radius: 16px;
+    background: var(--mn-surface); border-radius: 16px;
     width: 100%; max-width: 500px; max-height: 88vh;
     display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 24px 64px rgba(38, 54, 77,.22);

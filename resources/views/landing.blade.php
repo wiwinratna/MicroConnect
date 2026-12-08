@@ -9,7 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/theme.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/minect-theme/glass.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/minect-theme/dark.css') }}" rel="stylesheet">
     <link href="{{ asset('css/landing.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/landing-bento.css') }}" rel="stylesheet">
+    @include('partials.tema-awal')
 </head>
 <body>
 
@@ -24,24 +28,25 @@
                 <a href="#about" class="nav-link">Tentang</a>
                 <a href="#fitur" class="nav-link">Fitur</a>
                 <a href="#workflow" class="nav-link">Alur Kerja</a>
+                @include('partials.tombol-tema')
                 <a href="{{ route('login') }}" class="btn btn-primary">Masuk Sistem</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero" id="home">
+    <header class="hero mn-grain" id="home">
         <div class="container hero-inner">
             <div class="reveal">
                 <span class="badge">Sistem Monitoring Terpadu</span>
                 <h1 class="hero-title">Platform Pelaporan &amp; Pemantauan <span class="text-primary">UMKM Binaan</span></h1>
-                <p class="hero-desc">MINECT (Micro Connect) mengintegrasikan proses pendataan, pelaporan aktivitas usaha, dan evaluasi capaian UMKM binaan KADIN Bengkalis secara terpusat, real-time, dan akurat.</p>
+                <p class="hero-desc">Pencatatan usaha, laporan keuangan, dan pemantauan UMKM binaan KADIN Bengkalis dalam satu sistem.</p>
                 <div class="hero-actions">
                     <a href="#fitur" class="btn btn-primary">Lihat Fitur</a>
                     <a href="#about" class="btn btn-outline">Jelajahi Sistem</a>
                 </div>
             </div>
-            <div class="preview-frame reveal delay-1">
+            <div class="preview-frame kaca reveal delay-1">
                 <div class="preview-bar"><span></span><span></span><span></span></div>
                 <img src="{{ asset('assets/img/dashboard-preview.jpg') }}" alt="Tampilan dashboard UMKM di MINECT dengan data contoh">
             </div>
@@ -74,8 +79,8 @@
             <div class="about-text reveal delay-1">
                 <span class="badge">Tentang MINECT</span>
                 <h2>Latar Belakang Sistem</h2>
-                <p>MINECT dikembangkan untuk menjembatani kesenjangan informasi antara instansi pembina dan pelaku UMKM. Sebelumnya, proses pendataan dan pelaporan UMKM bersifat konvensional, tidak terpusat, dan evaluasi menjadi kurang efisien.</p>
-                <p>Kini, MINECT bertransformasi menjadi buku besar digital yang memastikan transparansi data operasional, inventori, hingga laporan keuangan, selaras dengan kebutuhan monitoring tingkat enterprise.</p>
+                <p>MINECT menghubungkan KADIN Bengkalis dengan UMKM binaan. Sebelumnya pendataan dan pelaporan masih manual dan tersebar.</p>
+                <p>Kini semua data usaha, stok, dan laporan keuangan tercatat rapi dan bisa dipantau.</p>
             </div>
         </div>
     </section>
@@ -85,7 +90,7 @@
         <div class="container">
             <div class="reveal">
                 <h2 class="section-title">Permasalahan Tata Kelola Konvensional</h2>
-                <p class="section-subtitle">Tantangan utama yang memicu kebutuhan akan digitalisasi sistem monitoring dan pelaporan terpusat.</p>
+                <p class="section-subtitle">Kenapa pencatatan dan pelaporan perlu dibuat terpusat.</p>
             </div>
             <div class="card-grid">
                 @foreach([
@@ -109,44 +114,19 @@
         <div class="container">
             <div class="solution-box reveal">
                 <h2>Sentralisasi dengan MINECT</h2>
-                <p>Kami merestrukturisasi alur informasi melalui satu ekosistem cloud terpadu. MINECT memastikan setiap transaksi usaha, manajemen produk, hingga penyusunan laporan keuangan terotomatisasi—mendukung kemudahan rekapitulasi bagi UMKM dan keakuratan monitoring bagi KADIN Bengkalis.</p>
+                <p>Transaksi, produk, dan laporan keuangan tercatat di satu tempat: mudah bagi UMKM, akurat bagi KADIN Bengkalis.</p>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="bg-alt" id="fitur">
-        <div class="container">
-            <div class="center reveal">
-                <span class="badge">Modul Sistem</span>
-                <h2 class="section-title">Fitur Penunjang Pengelolaan</h2>
-                <p class="section-subtitle">Struktur instrumen yang disediakan oleh MINECT mewakili siklus bisnis fungsional.</p>
-            </div>
-            <div class="card-grid">
-                @foreach([
-                    ['database', 'Manajemen Data UMKM', 'Penyimpanan profil entitas usaha secara mendetail, tingkat kelayakan, status keanggotaan, dan identifikasi kepemilikan.'],
-                    ['file-text', 'Pelaporan Usaha', 'Kemudahan pengiriman rekap progres usaha bulanan kepada instansi terkait dengan format yang diakui standar pembukuan.'],
-                    ['shopping-cart', 'Transaksi Jual & Beli', 'Pencatatan langsung (Point of Sale/E-Receipt) atas penjualan maupun kulakan bahan baku, terhubung langsung ke arus kas.'],
-                    ['box', 'Pengelolaan Persediaan', 'Sistem pencatatan kartu persediaan barang secara otomatis menggunakan model akuntansi inventori (FIFO/Average) yang akurat.'],
-                    ['clipboard', 'Pencatatan Beban', 'Otomasi pendataan pengeluaran operasional di luar HPP untuk memastikan perhitungan profit margin tanpa distorsi data.'],
-                    ['chart-column', 'Dashboard Monitoring', 'Akses pemantauan indikator kinerja utama (KPI), status kesehatan omzet, dan grafik transaksi real-time secara komprehensif.'],
-                    ['chart-pie', 'Laporan Keuangan', 'Penarikan data laporan laba rugi, jurnal umum, hingga ringkasan arus modal untuk analisis fundamental secara praktis.'],
-                ] as [$ikon, $judul, $isi])
-                    <div class="info-card reveal">
-                        <div class="icon-box"><i data-lucide="{{ $ikon }}"></i></div>
-                        <h3>{{ $judul }}</h3>
-                        <p>{{ $isi }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <!-- Features Section: bento grid -->
+    @include('partials.landing.fitur-bento')
 
     <!-- Workflow Section -->
     <section id="workflow">
         <div class="container">
             <h2 class="section-title reveal">Alur Kerja Sistem Integrasi</h2>
-            <p class="section-subtitle reveal">Proses ujung-ke-ujung (end-to-end) pengelolaan informasi pada platform MINECT.</p>
+            <p class="section-subtitle reveal">Dari pendataan sampai evaluasi.</p>
             <ol class="workflow reveal delay-1">
                 @foreach([
                     ['Pendataan', 'Registrasi & pemetaan UMKM baru'],
@@ -197,7 +177,7 @@
     <section id="preview">
         <div class="container center reveal">
             <h2 class="section-title">Antarmuka Pemantauan Cerdas</h2>
-            <p class="section-subtitle">Gambaran platform internal MINECT yang dirancang minimalis demi kenyamanan manajemen UMKM harian.</p>
+            <p class="section-subtitle">Tampilan pemantauan untuk KADIN Bengkalis.</p>
             <div class="preview-frame preview-wide">
                 <div class="preview-bar"><span></span><span></span><span></span></div>
                 <img src="{{ asset('assets/img/admin-preview.jpg') }}" alt="Tampilan dashboard pemantauan admin MINECT dengan data contoh" loading="lazy">
@@ -206,7 +186,7 @@
                 <div class="icon-box"><i data-lucide="cpu"></i></div>
                 <div>
                     <h3>Pendekatan Perancangan ADM TOGAF</h3>
-                    <p>Arsitektur informasi MINECT disusun berdasarkan kerangka kerja <strong>TOGAF ADM</strong> (The Open Group Architecture Framework). Hal ini menjamin setiap entitas data, logika aplikasi, dan landasan teknologi beroperasi selaras, memberikan skalabilitas nyata untuk menjawab dinamika kebutuhan bisnis KADIN di masa mendatang.</p>
+                    <p>Arsitektur MINECT disusun dengan kerangka <strong>TOGAF ADM</strong> agar data, aplikasi, dan teknologi selaras dan mudah dikembangkan.</p>
                 </div>
             </div>
         </div>
@@ -216,7 +196,7 @@
     <section class="closing">
         <div class="container reveal">
             <h2>Lebih Efektif, Terintegrasi, dan Berkelanjutan.</h2>
-            <p>MINECT hadir sebagai fondasi digital untuk mewujudkan tata kelola bisnis kecil dan menengah yang transparan. Bersama membangun pertumbuhan kewirausahaan di Bengkalis.</p>
+            <p>Tata kelola UMKM yang transparan untuk pertumbuhan usaha di Bengkalis.</p>
             <a href="{{ route('login') }}" class="btn btn-invert">Masuk ke Platform <i data-lucide="arrow-right"></i></a>
         </div>
     </section>
@@ -227,5 +207,6 @@
 
     <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <script src="{{ asset('js/landing.js') }}"></script>
+    <script src="{{ asset('js/tema.js') }}"></script>
 </body>
 </html>

@@ -1,0 +1,244 @@
+/*
+ * DARK MODE for the content area. Turned on by html[data-tema="gelap"]
+ * (set by public/js/tema.js). The sidebar keeps its own navy gradient.
+ * Printouts, PDF and the cashier receipt never set the attribute.
+ */
+html[data-tema="gelap"] {
+  color-scheme: dark;
+  --mn-deep: #F1F5FC;            /* used for strong text (headings, figures) */
+  --mn-primary: #3F70C4;         /* button fill: white text stays above 4.5:1 */
+  --mn-primary-hover: #345FAA;
+  --mn-secondary: #7FA6EA;
+  --mn-soft-accent: #3A5C93;
+  --mn-primary-soft: #1B2C4D;
+  --mn-bg-soft: #14213B;
+  --mn-bg-body: #0A1324;
+  --mn-surface: #101C33;
+  --mn-surface-2: #16243F;
+  --mn-text-main: #E3E9F4;
+  --mn-text-muted: #A3B1C8;
+  --mn-text-faint: #7D8BA6;
+  --mn-border-color: #223352;
+  --mn-border-strong: #304568;
+  --mn-link: #8FB4F2;
+
+  --mn-success-bg: #0F3125;
+  --mn-success-text: #72D6A9;
+  --mn-success-border: #1E5843;
+  --mn-warning-bg: #36290B;
+  --mn-warning-text: #F4C969;
+  --mn-warning-border: #5C4614;
+  --mn-danger-bg: #3A1618;
+  --mn-danger-text: #F59D95;
+  --mn-danger-border: #692829;
+  --mn-info-bg: #13274A;
+  --mn-info-text: #97BBF3;
+  --mn-info-border: #26426F;
+
+  --mn-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --mn-shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.45);
+
+  --bs-body-color: #E3E9F4;
+  --bs-body-bg: #0A1324;
+  --bs-border-color: #223352;
+  --bs-secondary-color: #A3B1C8;
+  --bs-tertiary-bg: #16243F;
+  --bs-link-color: #8FB4F2;
+  --bs-link-hover-color: #B5CEF7;
+  --bs-white-rgb: 16, 28, 51;
+  --bs-light-rgb: 22, 36, 63;
+  --bs-dark-rgb: 227, 233, 244;
+  --bs-emphasis-color: #F1F5FC;
+  --bs-heading-color: #F1F5FC;
+}
+
+/* Page background */
+html[data-tema="gelap"] body,
+html[data-tema="gelap"] .mn-app .main {
+  background: radial-gradient(1200px 420px at 85% -10%, rgba(63, 112, 196, 0.22) 0%, rgba(63, 112, 196, 0) 60%), var(--mn-bg-body) !important;
+  color: var(--mn-text-main);
+}
+
+/* Strong text and links that used the navy brand colour */
+html[data-tema="gelap"] .text-primary { color: var(--mn-link) !important; }
+html[data-tema="gelap"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):not(.nav-link) { color: var(--mn-link); }
+html[data-tema="gelap"] code { color: var(--mn-secondary); }
+html[data-tema="gelap"] .text-body,
+html[data-tema="gelap"] .text-black { color: var(--mn-text-main) !important; }
+html[data-tema="gelap"] .text-secondary { color: var(--mn-text-muted) !important; }
+html[data-tema="gelap"] .border, html[data-tema="gelap"] .border-top,
+html[data-tema="gelap"] .border-bottom, html[data-tema="gelap"] .border-start,
+html[data-tema="gelap"] .border-end { border-color: var(--mn-border-color) !important; }
+
+/* Top bar */
+html[data-tema="gelap"] .navbar.mn-topbar {
+  background: rgba(16, 28, 51, 0.72) !important;
+  border-color: rgba(48, 69, 104, 0.7) !important;
+}
+html[data-tema="gelap"] .mn-icon-btn { background: var(--mn-surface-2); color: var(--mn-text-main); }
+html[data-tema="gelap"] .mn-icon-btn:hover,
+html[data-tema="gelap"] .mn-user:hover { background: var(--mn-primary-soft); color: #fff; }
+html[data-tema="gelap"] .mn-cari input { background: var(--mn-surface-2); }
+html[data-tema="gelap"] .mn-cari input:focus { background: var(--mn-surface); }
+html[data-tema="gelap"] .mn-cari > svg { color: var(--mn-text-faint); }
+html[data-tema="gelap"] .mn-cari-hasil { background: var(--mn-surface); }
+html[data-tema="gelap"] .mn-cari-hasil a:hover,
+html[data-tema="gelap"] .mn-cari-hasil a.aktif { color: #fff; }
+html[data-tema="gelap"] .footer { background: transparent !important; }
+
+/* Cards, panels, dropdowns, modals */
+html[data-tema="gelap"] .card,
+html[data-tema="gelap"] .modal-content,
+html[data-tema="gelap"] .list-group-item,
+html[data-tema="gelap"] .accordion-item,
+html[data-tema="gelap"] .swal2-popup {
+  background-color: var(--mn-surface) !important;
+  border-color: var(--mn-border-color) !important;
+  color: var(--mn-text-main);
+}
+html[data-tema="gelap"] .card-header,
+html[data-tema="gelap"] .card-footer,
+html[data-tema="gelap"] .modal-header,
+html[data-tema="gelap"] .modal-footer {
+  background-color: transparent !important;
+  border-color: var(--mn-border-color) !important;
+}
+html[data-tema="gelap"] .card-title,
+html[data-tema="gelap"] .swal2-title { color: var(--mn-text-main) !important; }
+html[data-tema="gelap"] .swal2-html-container { color: var(--mn-text-muted) !important; }
+html[data-tema="gelap"] .dropdown-menu {
+  --bs-dropdown-bg: var(--mn-surface);
+  --bs-dropdown-color: var(--mn-text-main);
+  --bs-dropdown-link-color: var(--mn-text-main);
+  --bs-dropdown-link-hover-bg: var(--mn-primary-soft);
+  --bs-dropdown-link-hover-color: #fff;
+  --bs-dropdown-divider-bg: var(--mn-border-color);
+  background-color: var(--mn-surface) !important;
+}
+html[data-tema="gelap"] .dropdown-item { color: var(--mn-text-main); }
+html[data-tema="gelap"] .dropdown-item:hover { background: var(--mn-primary-soft); color: #fff; }
+html[data-tema="gelap"] .btn-close { filter: invert(1) grayscale(1) brightness(1.6); }
+
+/* Tables */
+html[data-tema="gelap"] .table {
+  --bs-table-color: var(--mn-text-main);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--mn-border-color);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-striped-color: var(--mn-text-main);
+  --bs-table-hover-bg: rgba(127, 166, 234, 0.08);
+  --bs-table-hover-color: var(--mn-text-main);
+  color: var(--mn-text-main);
+}
+html[data-tema="gelap"] .table > :not(caption) > * > * {
+  background-color: transparent;
+  color: inherit;
+  border-color: var(--mn-border-color) !important;
+}
+html[data-tema="gelap"] .table th,
+html[data-tema="gelap"] .table thead th,
+html[data-tema="gelap"] .table-light,
+html[data-tema="gelap"] .table-light > * > * {
+  background-color: var(--mn-surface-2) !important;
+  color: var(--mn-text-muted) !important;
+}
+html[data-tema="gelap"] .table tfoot td,
+html[data-tema="gelap"] .table tfoot th { background-color: var(--mn-bg-soft) !important; color: var(--mn-text-main) !important; }
+html[data-tema="gelap"] .table-hover tbody tr:hover > td { background-color: rgba(127, 166, 234, 0.08) !important; }
+
+/* Forms */
+html[data-tema="gelap"] .form-control,
+html[data-tema="gelap"] .form-select,
+html[data-tema="gelap"] .input-group-text,
+html[data-tema="gelap"] .ts-control,
+html[data-tema="gelap"] .flatpickr-input,
+html[data-tema="gelap"] .input-custom {
+  background-color: var(--mn-surface-2) !important;
+  border-color: var(--mn-border-strong) !important;
+  color: var(--mn-text-main) !important;
+}
+html[data-tema="gelap"] .form-control::placeholder { color: var(--mn-text-faint); }
+html[data-tema="gelap"] .form-control:disabled,
+html[data-tema="gelap"] .form-control[readonly] { background-color: var(--mn-bg-soft) !important; color: var(--mn-text-muted) !important; }
+html[data-tema="gelap"] .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23a3b1c8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+html[data-tema="gelap"] .form-check-input { background-color: var(--mn-surface-2); border-color: var(--mn-border-strong); }
+html[data-tema="gelap"] .form-check-input:checked { background-color: var(--mn-primary); border-color: var(--mn-primary); }
+html[data-tema="gelap"] .form-label,
+html[data-tema="gelap"] label { color: var(--mn-text-main); }
+html[data-tema="gelap"] .ts-dropdown { background: var(--mn-surface); color: var(--mn-text-main); border-color: var(--mn-border-color); }
+html[data-tema="gelap"] .ts-dropdown .active { background: var(--mn-primary-soft); color: #fff; }
+
+/* Buttons that were white or light grey */
+html[data-tema="gelap"] .btn-light,
+html[data-tema="gelap"] .btn-outline-secondary,
+html[data-tema="gelap"] .btn-white {
+  background-color: var(--mn-surface-2) !important;
+  border-color: var(--mn-border-strong) !important;
+  color: var(--mn-text-main) !important;
+}
+html[data-tema="gelap"] .btn-outline-primary { color: var(--mn-link) !important; border-color: var(--mn-soft-accent) !important; background: transparent !important; }
+html[data-tema="gelap"] .btn-outline-primary:hover { background: var(--mn-primary) !important; color: #fff !important; }
+
+/* Tabs and pills */
+html[data-tema="gelap"] .nav-tabs { border-color: var(--mn-border-color); }
+html[data-tema="gelap"] .nav-tabs .nav-link.active { background: var(--mn-surface) !important; color: var(--mn-link) !important; border-color: var(--mn-border-color) var(--mn-border-color) var(--mn-surface) !important; }
+html[data-tema="gelap"] .nav.laporan-tab .nav-link:not(.active) { background: var(--mn-surface-2) !important; color: var(--mn-text-main) !important; }
+html[data-tema="gelap"] .page-link { background: var(--mn-surface) !important; border-color: var(--mn-border-color) !important; color: var(--mn-link) !important; }
+html[data-tema="gelap"] .page-item.active .page-link { background: var(--mn-primary) !important; border-color: var(--mn-primary) !important; color: #fff !important; }
+html[data-tema="gelap"] .page-item.disabled .page-link { background: var(--mn-bg-soft); color: var(--mn-text-faint); }
+
+/* Dashboard pieces with light gradients */
+html[data-tema="gelap"] .stat-icon { background: rgba(127, 166, 234, 0.14) !important; color: #A9C6F5 !important; }
+html[data-tema="gelap"] .stat-icon.is-success { background: rgba(114, 214, 169, 0.14) !important; color: var(--mn-success-text) !important; }
+html[data-tema="gelap"] .stat-icon.is-warning { background: rgba(244, 201, 105, 0.14) !important; color: var(--mn-warning-text) !important; }
+html[data-tema="gelap"] .stat-icon.is-danger { background: rgba(245, 157, 149, 0.14) !important; color: var(--mn-danger-text) !important; }
+html[data-tema="gelap"] .kpi-tren.is-baik { color: var(--mn-success-text); }
+html[data-tema="gelap"] .kpi-tren.is-buruk { color: var(--mn-danger-text); }
+html[data-tema="gelap"] .kpi-level,
+html[data-tema="gelap"] .info-penting,
+html[data-tema="gelap"] .kpi-untung,
+html[data-tema="gelap"] .kpi-rugi { background: var(--mn-surface) !important; border-color: var(--mn-border-color) !important; }
+html[data-tema="gelap"] .kpi-bintang { background: var(--mn-surface-2); }
+html[data-tema="gelap"] .kpi-level-pill { background: var(--mn-primary-soft); color: var(--mn-link); }
+html[data-tema="gelap"] .kpi-kesimpulan.is-untung { background: var(--mn-success-bg); border-color: var(--mn-success-border); color: var(--mn-success-text); }
+html[data-tema="gelap"] .kpi-kesimpulan.is-rugi { background: var(--mn-warning-bg); border-color: var(--mn-warning-border); color: var(--mn-warning-text); }
+html[data-tema="gelap"] .kpi-kesimpulan.is-netral { background: var(--mn-bg-soft); }
+
+/* Alerts and badges keep their meaning colours */
+html[data-tema="gelap"] .alert-success { background: var(--mn-success-bg) !important; border-color: var(--mn-success-border) !important; color: var(--mn-success-text) !important; }
+html[data-tema="gelap"] .alert-warning { background: var(--mn-warning-bg) !important; border-color: var(--mn-warning-border) !important; color: var(--mn-warning-text) !important; }
+html[data-tema="gelap"] .alert-danger { background: var(--mn-danger-bg) !important; border-color: var(--mn-danger-border) !important; color: var(--mn-danger-text) !important; }
+html[data-tema="gelap"] .alert-info,
+html[data-tema="gelap"] .alert-primary,
+html[data-tema="gelap"] .alert-light,
+html[data-tema="gelap"] .alert-secondary { background: var(--mn-info-bg) !important; border-color: var(--mn-info-border) !important; color: var(--mn-info-text) !important; }
+html[data-tema="gelap"] .alert strong,
+html[data-tema="gelap"] .alert b { color: inherit; }
+html[data-tema="gelap"] .bg-light,
+html[data-tema="gelap"] .bg-body-tertiary { color: var(--mn-text-main); }
+html[data-tema="gelap"] .badge.bg-light { color: var(--mn-text-main) !important; }
+html[data-tema="gelap"] .badge.bg-primary-subtle,
+html[data-tema="gelap"] .rank-number,
+html[data-tema="gelap"] .btn-ghost { color: #A9C4F5 !important; }
+html[data-tema="gelap"] .badge.bg-primary-subtle { background: var(--mn-primary-soft) !important; }
+
+/* Flatpickr calendar */
+html[data-tema="gelap"] .flatpickr-calendar { background: var(--mn-surface); box-shadow: var(--mn-shadow-lg); }
+html[data-tema="gelap"] .flatpickr-day,
+html[data-tema="gelap"] .flatpickr-weekday,
+html[data-tema="gelap"] .flatpickr-current-month,
+html[data-tema="gelap"] .flatpickr-monthDropdown-months { color: var(--mn-text-main) !important; fill: var(--mn-text-main); }
+html[data-tema="gelap"] .flatpickr-day:hover { background: var(--mn-primary-soft); }
+html[data-tema="gelap"] .flatpickr-months .flatpickr-prev-month svg,
+html[data-tema="gelap"] .flatpickr-months .flatpickr-next-month svg { fill: var(--mn-text-main); }
+
+/* Theme toggle icon: show the moon in light mode, the sun in dark mode */
+.js-tema .ikon-terang { display: none; }
+html[data-tema="gelap"] .js-tema .ikon-gelap { display: none; }
+html[data-tema="gelap"] .js-tema .ikon-terang { display: inline-flex; }
+
+/* Option cards (Profil stock method, product origin) */
+html[data-tema="gelap"] .pilih-kartu { background: var(--mn-surface-2) !important; border-color: var(--mn-border-strong) !important; }
+html[data-tema="gelap"] .pilih-kartu.terpilih { background: var(--mn-primary-soft) !important; border-color: var(--mn-secondary) !important; }

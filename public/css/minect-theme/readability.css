@@ -29,6 +29,17 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .form-check-input:foc
 
 /* Larger text mode, toggled from the "Aa" button in the top bar (stored per browser). */
 html.mn-huruf-besar { font-size: 112.5%; }
+/* Compact scale (owner 2026-12-08): at 100% browser zoom on a 1280px-wide screen the app looked
+   oversized, so rem-based sizes in the UMKM/Admin app shrink to 87.5% (like 90% zoom).
+   The "Aa" button still enlarges text, back to the full size and above. */
+html:has(> body.mn-app) { font-size: 87.5%; }
+html.mn-huruf-besar:has(> body.mn-app) { font-size: 100%; }
+body.mn-app { font-size: 1rem; }
 html.mn-huruf-besar body { font-size: 1rem; }
 html.mn-huruf-besar .form-control, html.mn-huruf-besar .form-select { font-size: 1rem !important; }
 html.mn-huruf-besar .table td, html.mn-huruf-besar .table th { font-size: 0.95rem; }
+
+/* Boxes hug their text (owner 2026-12-09): month filters and selects inside tables are only as
+   wide as the value they show, instead of stretching across the column. */
+.mn-app input[type="month"]:not(.form-control-lg) { width: auto; max-width: 100%; field-sizing: content; }
+.mn-app table .form-select { width: auto; max-width: 100%; field-sizing: content; padding-right: 2.1rem; }

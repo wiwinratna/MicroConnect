@@ -18,6 +18,7 @@
     <link href="{{ asset('css/minect-theme/main.css') }}" rel="stylesheet">
 
 	<script>try { if (localStorage.getItem('mn-huruf-besar') === '1') document.documentElement.classList.add('mn-huruf-besar'); } catch (e) {}</script>
+	@include('partials.tema-awal')
 	@stack('styles')
 </head>
 <body class="mn-app">
@@ -48,6 +49,7 @@
 	<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 	<script src="{{ asset('js/layout.js') }}"></script>
 	<script src="{{ asset('js/ukuran-huruf.js') }}"></script>
+	<script src="{{ asset('js/tema.js') }}"></script>
 	<script src="{{ asset('js/cari-menu.js') }}"></script>
 	<script src="{{ asset('js/wajib.js') }}"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -8,7 +8,7 @@
 
 /* ── Search bar ── */
 .bb-search-card {
-    background: #fff;
+    background: var(--mn-surface);
     border: 1px solid var(--mn-border-color);
     border-radius: 10px;
     padding: 0.65rem 0.875rem;

@@ -27,7 +27,7 @@
     z-index: 9051;
     width: min(380px, calc(100vw - 2rem));
     max-height: calc(100vh - 4rem);
-    background: #fff;
+    background: var(--mn-surface);
     border-radius: 4px;
     box-shadow: 0 30px 60px rgba(0,0,0,0.22);
     overflow: hidden;
@@ -67,7 +67,7 @@
 .struk-footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: var(--mn-text-muted); }
 .struk-footer p { margin: 2px 0; }
 
-.struk-actions { position: sticky; bottom: 0; background: #fff; padding: 1rem 1.5rem; border-top: 1px solid var(--mn-bg-soft); display: flex; gap: 0.75rem; }
+.struk-actions { position: sticky; bottom: 0; background: var(--mn-surface); padding: 1rem 1.5rem; border-top: 1px solid var(--mn-bg-soft); display: flex; gap: 0.75rem; }
 .btn-struk-print { flex: 1; padding: 0.625rem; background: var(--mn-text-main); color: #fff; border: none; border-radius: 8px; font-weight: 600; font-family: sans-serif; font-size: 0.8125rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; transition: background 0.2s; }
 .btn-struk-print:hover { background: var(--mn-text-main); }
 .btn-struk-close { flex: 1; padding: 0.625rem; background: var(--mn-bg-soft); color: var(--mn-text-muted); border: 1px solid var(--mn-border-color); border-radius: 8px; font-weight: 600; font-family: sans-serif; font-size: 0.8125rem; cursor: pointer; }
@@ -178,7 +178,7 @@
                                     </button>
                                 @else
                                     <a href="{{ route('umkm.penjualan.edit', $d->id) }}"
-                                       class="btn-action-edit text-decoration-none" title="Edit Penjualan" style="border: 1px solid var(--mn-border-color); background: #fff;">
+                                       class="btn-action-edit text-decoration-none" title="Edit Penjualan" style="border: 1px solid var(--mn-border-color); background: var(--mn-surface);">
                                         <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                     </a>
                                     <form action="{{ route('umkm.penjualan.destroy', $d->id) }}" method="POST" class="d-inline-block m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus Riwayat Penjualan ini? Stok produk dan jurnal akan ditarik kembali.');">
@@ -335,6 +335,12 @@
     document.querySelectorAll('.btn-open-detail').forEach(function (btn) {
         btn.addEventListener('click', function () { openPopup(this); });
     });
+    // Opened from the dashboard (?lihat=KODE): show that sale's receipt straight away.
+    const lihat = new URLSearchParams(window.location.search).get('lihat');
+    if (lihat) {
+        const tombol = Array.from(document.querySelectorAll('.btn-open-detail')).find(function (b) { return b.dataset.kode === lihat; });
+        if (tombol) openPopup(tombol);
+    }
     document.getElementById('pb-close-bot').addEventListener('click', closePopup);
     overlay.addEventListener('click', closePopup);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });

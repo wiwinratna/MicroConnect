@@ -36,7 +36,7 @@
           <label class="form-label" for="tanggal_selesai">Tanggal selesai</label>
           <input type="date" id="tanggal_selesai" name="tanggal_selesai" class="form-control" value="{{ old('tanggal_selesai') }}" required>
         </div>
-        <div class="col-md-1 d-grid">
+        <div class="col-md-auto">
           <button type="submit" class="btn btn-primary">Buka</button>
         </div>
       </form>

@@ -5,7 +5,7 @@
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
       <h1 class="h3 mb-1"><strong>Jurnal</strong> Umum</h1>
-      <p class="text-muted mb-0">Riwayat pencatatan akuntansi seluruh transaksi sistem dan jurnal manual.</p>
+      <p class="text-muted mb-0">Semua catatan akuntansi, otomatis dan manual.</p>
     </div>
     <a href="{{ route('umkm.jurnal.create') }}" class="btn btn-primary">+ Jurnal Manual</a>
   </div>
@@ -66,7 +66,7 @@
                   @endif
                   <td class="font-monospace text-secondary small">{{ $j->kode_akun }}</td>
                   <td>
-                    {{ $j->nama_akun }}
+                    <span class="d-inline-block" @if($j->debit <= 0 && $j->kredit > 0) style="margin-left: 2rem;" @endif>{{ $j->nama_akun }}</span>
                   </td>
                   <td class="text-end fw-medium {{ $j->debit > 0 ? 'text-success' : 'text-muted' }}">
                     {{ $j->debit > 0 ? format_angka($j->debit) : '—' }}

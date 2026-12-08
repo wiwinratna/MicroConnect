@@ -31,7 +31,7 @@
                         value="{{ \Carbon\Carbon::parse($periode)->format('Y-m') }}">
             </div>
             <div class="col-md-2 d-flex align-items-end">
-                <button class="btn btn-outline-secondary w-100">Tampilkan</button>
+                <button class="btn btn-outline-secondary">Tampilkan</button>
             </div>
         </form>
 

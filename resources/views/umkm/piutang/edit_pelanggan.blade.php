@@ -3,7 +3,7 @@
 
 @push('styles')
 <style>
-.form-body { padding: 1.75rem; background: #fff; }
+.form-body { padding: 1.75rem; background: var(--mn-surface); }
 
 .section-label {
     font-size: .68rem; font-weight: 700; text-transform: uppercase;

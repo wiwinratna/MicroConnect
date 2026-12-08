@@ -18,7 +18,7 @@
             <p class="mn-lead">Anda boleh mengganti password sekarang atau nanti</p>
             <div class="mn-notice mn-notice-warn">
                 Akun Anda masih memakai password awal. Sebaiknya diganti, tetapi tidak wajib.
-                Kalau dilewati, Anda bisa mengganti kapan saja lewat menu <strong>Profil UMKM</strong>.
+                Kalau dilewati, Anda bisa mengganti kapan saja lewat menu <strong>{{ auth()->user()->user_group === 'admin' ? 'akun (pojok kanan atas) › Ganti Password' : 'Profil UMKM' }}</strong>.
             </div>
         @endif
 

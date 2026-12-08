@@ -9,7 +9,7 @@
     <label class="form-label">Skor</label>
     <input type="number" name="pilihan[{{ $i }}][skor]" class="form-control" min="0" max="25" required value="{{ $p['skor'] ?? 1 }}">
   </div>
-  <div class="col-6 col-md-2 d-grid">
+  <div class="col-6 col-md-2">
     <span class="form-label d-none d-md-block">&nbsp;</span>
     <button type="button" class="btn btn-outline-secondary hapus-pilihan">Buang</button>
   </div>

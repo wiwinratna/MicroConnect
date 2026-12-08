@@ -16,11 +16,8 @@
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
     <div>
-        <strong class="d-block mb-1">⚠️ Perhatian: Iuran Aplikasi Menunggu Pembayaran.</strong>
-        <span>Segera bayar iuran bulan <strong>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }}</strong> sebesar <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>.</span>
-        @if($iuranBelumLunas->jatuh_tempo)
-        <span class="mt-1 d-block small">Tenggat pembayaran: <strong>{{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}</strong>. Mohon diselesaikan untuk menghindari ganguan akses.</span>
-        @endif
+        <strong class="d-block mb-1">⚠️ Iuran Aplikasi Menunggu Pembayaran</strong>
+        <span>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }} · <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>@if($iuranBelumLunas->jatuh_tempo) · tenggat {{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}@endif</span>
     </div>
     <div>
         <a href="{{ route('umkm.iuran.index') }}" class="btn btn-warning">Bayar Sekarang &rarr;</a>
@@ -36,11 +33,12 @@
     @if(modul_boleh('bahan_baku'))
     <div class="col-xl-5">
         <div class="card h-100 mb-0">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
                     <span class="stat-icon is-warning"><i data-lucide="package"></i></span>
                     Stok Bahan Menipis
                 </h2>
+                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat bahan &rarr;</a>
             </div>
             @if($bahanMenipis->count())
                 <ul class="dash-list">
@@ -65,11 +63,12 @@
     @if(modul_boleh('penjualan'))
     <div class="{{ modul_boleh('bahan_baku') ? 'col-xl-7' : 'col-12' }}">
         <div class="card h-100 mb-0">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
                     <span class="stat-icon"><i data-lucide="receipt-text"></i></span>
                     Penjualan Terakhir
                 </h2>
+                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat semua &rarr;</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -83,9 +82,12 @@
                     </thead>
                     <tbody>
                         @forelse($penjualanTerakhir as $pj)
-                            <tr>
+                            <tr class="baris-klik">
                                 <td class="money">{{ \Carbon\Carbon::parse($pj->tanggal)->format('d/m/Y') }}</td>
-                                <td class="money fw-semibold text-primary">{{ $pj->kode_penjualan }}</td>
+                                <td class="money fw-semibold">
+                                    {{-- Opens the sales list filtered to this sale, with its receipt shown --}}
+                                    <a href="{{ route('umkm.penjualan.index', ['search' => $pj->kode_penjualan, 'lihat' => $pj->kode_penjualan]) }}" class="stretched-link text-primary" title="Lihat detail penjualan">{{ $pj->kode_penjualan }}</a>
+                                </td>
                                 <td>{{ $pj->pembeli ?? '-' }}</td>
                                 <td class="text-end fw-bold money">{{ rupiah($pj->total) }}</td>
                             </tr>
@@ -106,7 +108,10 @@
 {{-- PRODUK TERLARIS --}}
 <div class="card">
     <div class="card-body">
-        <h2 class="panel-title mb-3">Top 5 Produk ({{ $labelRentang }})</h2>
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="panel-title mb-0">Top 5 Produk ({{ $labelRentang }})</h2>
+            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat produk &rarr;</a>
+        </div>
         <div class="dash-chart">
             <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>
         </div>
@@ -129,8 +134,7 @@
             altFormat: "d/m/Y",
             locale: window.MINECT_LOCALE_ID || "default",
             defaultDate: @json(explode(' sampai ', $daterange ?? '')),
-            // The visible field must fit "01/11/2026 sampai 30/11/2026".
-            onReady: function (_, __, fp) { if (fp.altInput) fp.altInput.style.width = '270px'; }
+            // The visible field sizes itself to the dates it shows (field-sizing in dashboard.css).
         });
     });
 

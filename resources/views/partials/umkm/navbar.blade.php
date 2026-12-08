@@ -16,9 +16,15 @@
         <span style="font-weight:700; font-size:1rem; line-height:1">Aa</span>
     </button>
 
+    @include('partials.tombol-tema')
+
     <a class="mn-icon-btn" href="{{ route('umkm.notifikasi.index') }}" aria-label="Notifikasi" title="Notifikasi">
         <i data-lucide="bell"></i>
     </a>
+
+    <span class="mn-peran mn-peran-umkm" title="Anda masuk sebagai pelaku UMKM">
+        <i data-lucide="store"></i><span class="d-none d-sm-inline">Akun&nbsp;</span>UMKM
+    </span>
 
     <div class="dropdown">
         <button type="button" class="mn-user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">

@@ -4,14 +4,14 @@
 @push('styles')
 <style>
     /* ── Chat Container ── */
-    .chat-container { border-radius: 16px; min-height: 400px; display: flex; flex-direction: column; background: #fff; }
+    .chat-container { border-radius: 16px; min-height: 400px; display: flex; flex-direction: column; background: var(--mn-surface); }
     .chat-body { flex: 1; padding: 1.5rem; background: var(--mn-bg-body); overflow-y: auto; }
     
     /* ── Chat Bubbles ── */
     .bubble { max-width: 80%; padding: 1rem 1.25rem; border-radius: 18px; position: relative; font-size: 0.9rem; line-height: 1.5; margin-bottom: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
     
     /* Admin Bubble (Left) - KADIN */
-    .bubble-admin { background: #ffffff; border: 1px solid var(--mn-border-color); color: var(--mn-text-main); border-bottom-left-radius: 4px; align-self: flex-start; }
+    .bubble-admin { background: var(--mn-surface); border: 1px solid var(--mn-border-color); color: var(--mn-text-main); border-bottom-left-radius: 4px; align-self: flex-start; }
     
     /* User Bubble (Right) - UMKM */
     .bubble-user { background: var(--mn-primary); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
@@ -27,7 +27,7 @@
     .avatar-user { background: var(--mn-primary-soft); color: var(--mn-primary); border: 1px solid var(--mn-soft-accent); }
 
     /* ── Reply Form ── */
-    .reply-footer { padding: 1.25rem 1.5rem; background: #fff; border-top: 1px solid var(--mn-bg-soft); }
+    .reply-footer { padding: 1.25rem 1.5rem; background: var(--mn-surface); border-top: 1px solid var(--mn-bg-soft); }
     .form-control-chat { border-radius: 12px; border: 1px solid var(--mn-border-color); padding: 0.75rem 1rem; resize: none; font-size: 0.9rem; transition: border-color 0.2s; }
     .form-control-chat:focus { border-color: var(--mn-primary); box-shadow: 0 0 0 3px rgba(35, 59, 99, 0.08); outline: none; }
     

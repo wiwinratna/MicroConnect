@@ -33,7 +33,8 @@ class PengingatProfilTest extends TestCase
 
         $this->masuk($u)->assertRedirect(route('umkm.dashboard'))->assertSessionHas('ingatkan_profil', true);
         $this->get(route('umkm.dashboard'))->assertOk()
-            ->assertSee('Lengkapi Profil UMKM')->assertSee('Langkah pertama: lengkapi Profil UMKM');
+            ->assertSee('Lengkapi Profil UMKM')->assertSee('Langkah pertama: lengkapi Profil UMKM')
+            ->assertDontSee('@if(', false)->assertDontSee('@endif', false);
 
         $this->sebagai($u)->put(route('umkm.profile.update'), [
             'name' => $u->name, 'email' => $u->email, 'nama_usaha' => 'Toko Uji',

@@ -15,7 +15,7 @@
   border: 1px solid var(--mn-border-color);
   border-radius: var(--mn-radius-lg);
 }
-.dash-filter .form-control { width: 175px; max-width: 100%; }
+.dash-filter .form-control { width: auto !important; max-width: 100%; field-sizing: content; }
 .dash-filter > svg { width: 15px; height: 15px; color: var(--mn-text-faint); }
 
 /* Stat tiles */
@@ -79,3 +79,22 @@
   .dash-filter, .dash-head form { width: 100%; }
   .dash-filter .form-control { flex: 1 1 130px; width: auto; }
 }
+
+/* Admin growth table: numbers right-aligned, one line per cell; badges hug their text */
+.tabel-pertumbuhan th, .tabel-pertumbuhan td { white-space: nowrap; }
+.tabel-pertumbuhan td:first-child { white-space: normal; min-width: 170px; }
+.tabel-pertumbuhan .money { font-weight: 600; }
+.tabel-pertumbuhan .btn-action { padding: 0.3rem 0.7rem; }
+.tabel-pertumbuhan .btn-action svg { width: 15px; height: 15px; }
+
+/* Clickable cards and list rows: the whole card opens its detail (stretched link) */
+.kartu-klik, .baris-klik { position: relative; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.kartu-klik:hover { transform: translateY(-3px); border-color: var(--mn-secondary) !important; }
+.kartu-klik:has(.stretched-link:focus-visible) { box-shadow: var(--mn-focus-ring) !important; }
+.kartu-klik .stretched-link:focus-visible { outline: none; }
+.baris-klik:hover { background: var(--mn-bg-soft); }
+.baris-klik .stretched-link, .tautan-nama { color: var(--mn-text-main); text-decoration: none; }
+.baris-klik:hover .stretched-link, .tautan-nama:hover { color: var(--mn-link); }
+.dash-lihat { font-size: 0.8rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+#perlu-pemantauan { scroll-margin-top: 1rem; }
+#daftar-pertumbuhan { scroll-margin-top: 1rem; }

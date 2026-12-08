@@ -67,7 +67,7 @@
 .saldo-grid {
     display: grid; grid-template-columns: repeat(3, 1fr);
     border: 1px solid var(--mn-border-color); border-radius: 10px;
-    overflow: hidden; background: #fff;
+    overflow: hidden; background: var(--mn-surface);
 }
 .saldo-grid-item { padding: 0.7rem 1rem; border-right: 1px solid var(--mn-border-color); }
 .saldo-grid-item:last-child { border-right: none; }

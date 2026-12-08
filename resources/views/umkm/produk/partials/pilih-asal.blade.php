@@ -2,9 +2,9 @@
 @php
     $asalTerpilih = old('asal', $produk->asal ?? 'dibuat');
     $penjelasan = [
-        'dibuat'  => 'Stok bertambah lewat Produksi (usaha yang mengolah bahan) atau bahan langsung berkurang saat dijual.',
-        'dibeli'  => 'Barang jadi dari pemasok. Stok ditambah lewat tombol "Tambah stok" di daftar produk.',
-        'layanan' => 'Tidak memakai stok produk, mis. jasa potong rambut atau ongkos antar.',
+        'dibuat'  => ['Diolah dari bahan.', 'Stok bertambah lewat Produksi (usaha yang mengolah bahan) atau bahan langsung berkurang saat dijual.'],
+        'dibeli'  => ['Barang jadi dari pemasok.', 'Stok ditambah lewat tombol "Tambah stok" di daftar produk.'],
+        'layanan' => ['Tanpa stok.', 'Tidak memakai stok produk, mis. jasa potong rambut atau ongkos antar.'],
     ];
 @endphp
 <div class="card border-0 shadow-sm mb-3">
@@ -17,7 +17,8 @@
                     <label class="pilih-kartu h-100 {{ $asalTerpilih === $nilai ? 'terpilih' : '' }}">
                         <input type="radio" name="asal" value="{{ $nilai }}" class="form-check-input me-2 js-asal" @checked($asalTerpilih === $nilai)>
                         <span class="fw-semibold">{{ $label }}</span>
-                        <span class="d-block text-muted small mt-1">{{ $penjelasan[$nilai] }}</span>
+                        @include('partials.info', ['teks' => $penjelasan[$nilai][1]])
+                        <span class="d-block text-muted small mt-1">{{ $penjelasan[$nilai][0] }}</span>
                     </label>
                 </div>
             @endforeach
@@ -27,7 +28,7 @@
 
 @push('scripts')
 <style>
-.pilih-kartu { display: block; border: 2px solid var(--mn-border-color, #e3eaf5); border-radius: 12px; padding: .8rem 1rem; cursor: pointer; background: #fff; }
+.pilih-kartu { display: block; border: 2px solid var(--mn-border-color, #e3eaf5); border-radius: 12px; padding: .8rem 1rem; cursor: pointer; background: var(--mn-surface); }
 .pilih-kartu:hover, .pilih-kartu.terpilih { border-color: var(--mn-secondary, #4a7fd4); }
 .pilih-kartu.terpilih { background: var(--mn-primary-soft, #e3edfb); }
 </style>

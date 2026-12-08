@@ -53,7 +53,7 @@
                                 <textarea name="message" class="form-control" rows="6" placeholder="Jelaskan kendala Anda selengkap mungkin agar KADIN dapat membantu..." required>{{ old('message') }}</textarea>
                             </div>
 
-                            <button type="submit" class="btn btn-primary w-100"><i class="align-middle" data-feather="send"></i> Kirim Tiket</button>
+                            <div class="text-end"><button type="submit" class="btn btn-primary px-4"><i class="align-middle" data-feather="send"></i> Kirim Tiket</button></div>
                         </form>
                     </div>
                 </div>

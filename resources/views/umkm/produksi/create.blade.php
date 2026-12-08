@@ -80,7 +80,7 @@
                     <h6 class="fw-bold mb-2">Bahan yang akan terpakai</h6>
                     <ul class="list-unstyled small mb-3" id="ringkasanBahan"><li class="text-muted">Pilih produk dan isi jumlahnya.</li></ul>
                     <p class="small text-muted mb-3">Stok bahan dicek lagi saat disimpan. Nilai bahan dihitung dengan metode persediaan Anda.</p>
-                    <button type="submit" class="btn btn-primary w-100">Simpan Produksi</button>
+                    <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan Produksi</button></div>
                 </div>
             </div>
         </div>

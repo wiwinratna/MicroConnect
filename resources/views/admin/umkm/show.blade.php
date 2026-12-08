@@ -155,7 +155,7 @@
                                   placeholder="Alasan perubahan level (wajib)" aria-label="Alasan perubahan level" required>{{ old('alasan') }}</textarea>
                         @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
                         @error('level_id')<div class="text-danger small">{{ $message }}</div>@enderror
-                        <button type="submit" class="btn btn-primary px-3 fw-bold rounded-end-3" style="font-size: 12px;">SIMPAN PERUBAHAN</button>
+                        <button type="submit" class="btn btn-primary px-3 fw-bold rounded-end-3 align-self-end" style="font-size: 12px;">SIMPAN PERUBAHAN</button>
                     </div>
                 </div>
             </div>

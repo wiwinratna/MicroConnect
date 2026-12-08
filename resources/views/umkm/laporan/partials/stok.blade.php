@@ -15,9 +15,9 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Nama Bahan Baku</th>
-                                <th class="text-end">Kas Masuk (Beli)</th>
+                                <th class="text-end">Masuk (Beli)</th>
                                 <th class="text-end">Nilai Masuk (Rp)</th>
-                                <th class="text-end">Kas Keluar (Jual)</th>
+                                <th class="text-end">Keluar (Pakai/Jual)</th>
                                 <th class="text-end">Mutasi Bersih</th>
                             </tr>
                         </thead>
@@ -34,6 +34,16 @@
                             <tr><td colspan="5" class="text-center text-muted py-4">Tidak ada pergerakan stok bahan baku bulan ini.</td></tr>
                             @endforelse
                         </tbody>
+                        @if(count($stokPerBahan) > 0)
+                        {{-- Only the rupiah column is totalled: quantities use different units --}}
+                        <tfoot>
+                            <tr class="border-top fw-bold">
+                                <td colspan="2" class="text-end">Total Nilai Bahan Baku Masuk</td>
+                                <td class="text-end">{{ rupiah(collect($stokPerBahan)->sum('nilai_masuk')) }}</td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>

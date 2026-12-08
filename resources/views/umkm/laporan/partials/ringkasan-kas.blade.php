@@ -14,17 +14,17 @@
             @endphp
             <div class="tab-pane fade" id="tab-ringkasan">
                 <h5 class="fw-bold mb-1">Ringkasan Uang Masuk &amp; Keluar</h5>
-                <p class="text-muted mb-3">Gambaran singkat usaha Anda pada {{ $namaBulan }}. Angka dihitung otomatis dari transaksi yang sudah dicatat.</p>
+                <p class="text-muted mb-3">Usaha Anda pada {{ $namaBulan }}. @include('partials.info', ['teks' => 'Angka dihitung otomatis dari transaksi yang sudah dicatat.'])</p>
 
                 <div class="alert {{ $untung ? 'alert-success' : 'alert-warning' }} d-flex align-items-start gap-2 mb-4" role="status">
                     <span style="font-size:1.6rem; line-height:1">{{ $untung ? '😊' : '🤔' }}</span>
                     <div class="fs-6">
                         @if($kasIn == 0 && $kasOut == 0 && $totalPendapatan == 0)
-                            Belum ada transaksi di bulan ini. Catat penjualan, pembelian, atau beban agar ringkasan terisi.
+                            Belum ada transaksi di bulan ini.
                         @elseif($untung)
                             Bulan ini usaha Anda <b>untung {{ rupiah($labaBersih) }}</b>.
                         @else
-                            Bulan ini usaha Anda <b>rugi {{ rupiah(abs($labaBersih)) }}</b>. Coba periksa pengeluaran terbesar di bawah.
+                            Bulan ini usaha Anda <b>rugi {{ rupiah(abs($labaBersih)) }}</b>.
                         @endif
                     </div>
                 </div>
@@ -79,8 +79,8 @@
                 </div>
 
                 <p class="small text-muted mt-3 mb-0">
-                    Uang masuk dan keluar dihitung dari akun Kas. Laba atau rugi dihitung dari pendapatan dikurangi harga pokok dan beban,
-                    jadi angkanya bisa berbeda dengan sisa uang bila ada penjualan atau pembelian yang belum dibayar tunai.
+                    Kenapa laba beda dengan sisa uang?
+                    @include('partials.info', ['teks' => 'Uang masuk dan keluar dihitung dari akun Kas. Laba atau rugi dihitung dari pendapatan dikurangi harga pokok dan beban, jadi bisa berbeda bila ada penjualan atau pembelian yang belum dibayar tunai.'])
                 </p>
             </div>
             @endif

@@ -22,15 +22,23 @@
                             <tr>
                                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
                                 <td class="small text-muted">
-                                    @foreach($p->details as $d) {{ $d->bahan->nama_bahan ?? '?' }} ({{ $d->qty }}), @endforeach
+                                    {{ \App\Helpers\LaporanPembelian::teksItem($p) }}
                                 </td>
-                                <td>{{ $p->supplier ?? '-' }} <br><small class="text-muted">{{ $p->keterangan }}</small></td>
+                                <td>{{ $p->supplier ?: '-' }} <br><small class="text-muted">{{ $p->catatan }}</small></td>
                                 <td  class="text-end fw-semibold fw-medium">{{ rupiah($p->total) }}</td>
                             </tr>
                             @empty
                             <tr><td colspan="4" class="text-center text-muted">Tidak ada pembelian.</td></tr>
                             @endforelse
                         </tbody>
+                        @if(count($pembelianList) > 0)
+                        <tfoot>
+                            <tr class="border-top fw-bold">
+                                <td colspan="3" class="text-end">Total Pembelian</td>
+                                <td class="text-end text-danger">{{ rupiah($totalPembelian) }}</td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>

@@ -45,7 +45,7 @@
                 if (laporan_lainnya($t[0])) { $tabLainnya[] = $t; } else { $tabUtama[] = $t; }
             }
         @endphp
-        <ul class="nav nav-tabs border-bottom-0 gap-1 mb-2 flex-wrap" id="laporanTab" role="tablist">
+        <ul class="nav nav-tabs laporan-tab border-bottom-0 gap-2 mb-2 flex-wrap" id="laporanTab" role="tablist">
             @foreach($tabUtama as [$kode, $label, $pane])
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}" data-tab-utama>{{ $label }}</button></li>
             @endforeach
@@ -65,7 +65,7 @@
             <div class="collapse" id="laporanLainnya">
                 <div class="bg-light rounded-3 p-2 mb-3">
                     <div class="small text-muted px-2 mb-1">Laporan tambahan, boleh dibuka bila diperlukan.</div>
-                    <ul class="nav nav-pills gap-1 flex-wrap" role="tablist">
+                    <ul class="nav nav-pills laporan-tab gap-2 flex-wrap px-1" role="tablist">
                         @foreach($tabLainnya as [$kode, $label, $pane])
                             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
                         @endforeach
@@ -118,10 +118,12 @@
 
 @push('scripts')
 <style>
-.nav-tabs .nav-link { border-radius: 8px 8px 0 0; color: var(--mn-text-muted); font-weight: 500; }
-.nav-tabs .nav-link.active { font-weight: 700; color: var(--mn-primary); border-bottom-color: transparent; }
+/* Report tabs look like buttons so it is clear they can be clicked */
+.nav.laporan-tab .nav-link { border: 1px solid var(--mn-border-color, #d6dde8) !important; border-radius: 10px !important; background: var(--mn-surface); color: var(--mn-primary) !important; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s; }
+.nav.laporan-tab .nav-link:hover:not(.active) { background: rgba(58, 107, 196, .08); border-color: var(--mn-primary) !important; box-shadow: 0 2px 6px rgba(58, 107, 196, .15); }
+.nav.laporan-tab .nav-link.active { background: var(--mn-grad-active, var(--mn-primary)) !important; color: #fff !important; border-color: transparent !important; font-weight: 700; box-shadow: 0 6px 14px rgba(58, 107, 196, .3); }
 .table-sm td, .table-sm th { padding: 0.5rem; }
-.ringkasan-kartu { border: 1px solid var(--mn-border, #e5e7eb); border-left-width: 5px; border-radius: 12px; padding: 1rem; height: 100%; background: #fff; }
+.ringkasan-kartu { border: 1px solid var(--mn-border, #e5e7eb); border-left-width: 5px; border-radius: 12px; padding: 1rem; height: 100%; background: var(--mn-surface); }
 .ringkasan-label { font-size: .95rem; color: var(--mn-text-muted); margin-bottom: .25rem; }
 .ringkasan-angka { font-size: clamp(1.05rem, 0.6rem + 1.1vw, 1.45rem); font-weight: 700; white-space: nowrap; }
 .ringkasan-bar { height: 8px; background: #f1f3f5; border-radius: 99px; margin-top: .5rem; overflow: hidden; }

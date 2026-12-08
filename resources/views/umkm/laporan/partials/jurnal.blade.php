@@ -20,12 +20,14 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($jurnal as $j)
-                            <tr>
-                                <td>{{ \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') }}</td>
+                            {{-- Debit lines first, credit lines indented, date once per entry --}}
+                            @forelse(\App\Helpers\JurnalTampilan::baris($jurnal) as $i => $b)
+                            @php $j = $b['j']; @endphp
+                            <tr @if($b['awal'] && $i > 0) style="border-top: 1px solid var(--bs-border-color);" @endif>
+                                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') : '' }}</td>
                                 <td><span class="badge bg-secondary">{{ $j->kode_akun }}</span></td>
-                                <td>{{ $j->nama_akun }}</td>
-                                <td class="small text-muted">{{ $j->keterangan }}</td>
+                                <td><span class="d-inline-block" @if($b['kredit']) style="margin-left: 2rem;" @endif>{{ $j->nama_akun }}</span></td>
+                                <td class="small text-muted">{{ $b['awal'] ? $j->keterangan : '' }}</td>
                                 <td class="text-end text-success">{{ $j->debit > 0 ? format_angka($j->debit) : '-' }}</td>
                                 <td class="text-end text-danger">{{ $j->kredit > 0 ? format_angka($j->kredit) : '-' }}</td>
                             </tr>
@@ -33,6 +35,15 @@
                             <tr><td colspan="6" class="text-center text-muted py-4">Belum ada jurnal bulan ini.</td></tr>
                             @endforelse
                         </tbody>
+                        @if(count($jurnal) > 0)
+                        <tfoot>
+                            <tr class="border-top fw-bold">
+                                <td colspan="4" class="text-end">Total</td>
+                                <td class="text-end text-success">{{ format_angka(collect($jurnal)->sum('debit')) }}</td>
+                                <td class="text-end text-danger">{{ format_angka(collect($jurnal)->sum('kredit')) }}</td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>

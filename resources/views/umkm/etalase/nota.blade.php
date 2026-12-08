@@ -184,7 +184,7 @@
                 <div style="margin-bottom: 0.75rem;">
                     <div class="item-name">{{ $d->produk->nama_produk ?? 'Item Dihapus' }}</div>
                     <div class="item-row">
-                        <div>{{ $d->qty }} x {{ format_angka($d->harga) }}</div>
+                        <div>{{ format_angka($d->qty) }} x {{ format_angka($d->harga) }}</div>
                         <div style="font-weight: 700;">{{ format_angka($d->subtotal) }}</div>
                     </div>
                 </div>
@@ -223,14 +223,5 @@
         <a href="#" onclick="window.print(); return false;" class="btn-print">CETAK STRUK</a>
         <a href="{{ route('umkm.etalase.index') }}" class="btn-back">&larr; Kembali ke Kasir</a>
     </div>
-
-    <script>
-        // Auto-trigger print when loaded
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                window.print();
-            }, 500);
-        });
-    </script>
 </body>
 </html>

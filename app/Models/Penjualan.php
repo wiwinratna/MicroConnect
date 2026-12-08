@@ -9,7 +9,8 @@ class Penjualan extends Model
     protected $table = 'penjualan';
 
     protected $fillable = [
-        'umkm_id','tanggal','kode_penjualan','pembeli','catatan','total'
+        'umkm_id','tanggal','kode_penjualan','pembeli','catatan','total',
+        'uang_dibayar', // receipt only (cash handed over); journals use total
     ];
 
     protected $casts = [

@@ -19,11 +19,11 @@
             <tr>
                 <td class="text-center">{{ $no++ }}</td>
                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
-                <td>{{ $p->kode_pembelian }}</td>
-                <td>{{ $p->supplier ?: 'Umum (Tanpa Nama)' }}</td>
+                <td>{{ $p->kode }}</td>
+                <td>{{ $p->supplier ?: ($p->catatan === \App\Helpers\LaporanPembelian::KET_PRODUK ? '-' : 'Umum (Tanpa Nama)') }}</td>
                 <td style="font-size:10px;">
-                    @foreach($p->details as $d)
-                        <div>- {{ $d->bahan->nama_bahan ?? 'Bahan Dihapus' }} ({{ $d->qty }})</div>
+                    @foreach($p->items as $item)
+                        <div>- {{ $item }}</div>
                     @endforeach
                 </td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($p->total) }}</td>

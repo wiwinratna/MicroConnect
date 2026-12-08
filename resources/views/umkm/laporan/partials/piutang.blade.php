@@ -41,6 +41,17 @@
                             <tr><td colspan="6" class="text-center text-muted">Tidak ada data piutang.</td></tr>
                             @endforelse
                         </tbody>
+                        @if(count($piutangList) > 0)
+                        <tfoot>
+                            <tr class="border-top fw-bold">
+                                <td colspan="2" class="text-end">Total</td>
+                                <td class="text-end">{{ rupiah($totalPiutang) }}</td>
+                                <td class="text-end text-success">{{ rupiah($totalSudahDibayar) }}</td>
+                                <td class="text-end text-danger">{{ rupiah($totalSisaPiutang) }}</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>

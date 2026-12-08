@@ -130,3 +130,33 @@ if (!function_exists('modul_label')) {
         return \App\Helpers\ModulAccess::label($modul, $bawaan);
     }
 }
+
+if (!function_exists('jumlah_satuan')) {
+    /**
+     * Quantity with its master-data unit for reports: "1 kg", "1,5 kg", "15 bungkus".
+     */
+    function jumlah_satuan($qty, ?string $satuan): string
+    {
+        return trim(format_angka($qty) . ' ' . (string) $satuan);
+    }
+}
+
+if (!function_exists('daftar_item')) {
+    /**
+     * Item list for sales/purchase reports: "Timun (1 kg), Tomat (2 kg)".
+     *
+     * @param iterable $details  Detail rows (penjualan_detail or pembelian_detail)
+     * @param string   $relasi   Item relation on the detail: 'produk' or 'bahan'
+     * @param string   $field    Name field on the item: 'nama_produk' or 'nama_bahan'
+     */
+    function daftar_item(iterable $details, string $relasi, string $field): string
+    {
+        $baris = [];
+        foreach ($details as $d) {
+            $item = $d->{$relasi};
+            $baris[] = ($item->{$field} ?? 'Item dihapus') . ' (' . jumlah_satuan($d->qty, $item->satuan ?? null) . ')';
+        }
+
+        return implode(', ', $baris);
+    }
+}

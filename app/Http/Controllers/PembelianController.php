@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pembelian;
 use App\Models\PembelianDetail;
 use App\Models\BahanBaku;
+use App\Models\Produk;
 use Illuminate\Http\Request;
 
 class PembelianController extends Controller
@@ -34,8 +35,20 @@ class PembelianController extends Controller
 
         $bahan = BahanBaku::where('umkm_id', $umkm->id)->get();
         $kode = Pembelian::generateKode();
+        $adaBahan = $bahan->where('is_archived', false)->isNotEmpty();
 
-        return view('umkm.pembelian.create', compact('bahan', 'kode'));
+        // Ready-made products are bought through Produk > Stok, not this form; the
+        // form uses this list to point the user there when they type such a name.
+        $produkDibeli = Produk::where('umkm_id', $umkm->id)->where('asal', 'dibeli')
+            ->orderBy('nama_produk')->get(['id', 'nama_produk'])
+            ->map(fn ($p) => ['nama' => $p->nama_produk, 'url' => route('umkm.produk.stok', $p->id)])
+            ->values();
+
+        // Trading businesses that do not process materials have no material module;
+        // the page then guides them to Produk > Stok instead of a form they cannot use.
+        $bolehBahan = \App\Helpers\ModulAccess::boleh('bahan_baku', $umkm);
+
+        return view('umkm.pembelian.create', compact('bahan', 'kode', 'adaBahan', 'produkDibeli', 'bolehBahan'));
     }
 
     public function store(Request $request)
@@ -54,6 +67,13 @@ class PembelianController extends Controller
             'qty.*'         => 'nullable|numeric|min:0.001',
             'harga_beli.*'  => 'nullable|numeric|min:0',
         ]);
+
+        // A purchase needs at least one material picked from master data with a
+        // quantity and a price above zero; otherwise nothing is saved or journaled.
+        $salahBaris = $this->periksaBaris($request);
+        if ($salahBaris) {
+            return back()->withInput()->withErrors($salahBaris);
+        }
 
         $buktiPath = null;
         if ($request->hasFile('bukti_pembelian')) {
@@ -220,5 +240,43 @@ class PembelianController extends Controller
         return redirect()
             ->route('umkm.pembelian.index')
             ->with('success', 'Informasi Pembelian dan Bukti berhasil diperbarui (Isi barang tidak diubah demi menjaga integritas Kartu Stok).');
+    }
+
+    /**
+     * Row checks for a new purchase. Returns error messages keyed by field, or an
+     * empty array when at least one row is complete and no row is half filled.
+     */
+    private function periksaBaris(Request $request): array
+    {
+        $salah = [];
+        $adaItem = false;
+
+        foreach ($request->input('bahan_id', []) as $i => $bahanId) {
+            $qty   = (float) ($request->input("qty.$i") ?? 0);
+            $harga = (float) ($request->input("harga_beli.$i") ?? 0);
+            $no    = $i + 1;
+
+            if (!$bahanId) {
+                if ($qty > 0 || $harga > 0) {
+                    $salah["bahan_id.$i"] = "Baris {$no}: pilih bahan dari daftar Master Data Bahan.";
+                }
+                continue;
+            }
+            if ($qty <= 0) {
+                $salah["qty.$i"] = "Baris {$no}: jumlah harus lebih dari 0.";
+                continue;
+            }
+            if ($harga <= 0) {
+                $salah["harga_beli.$i"] = "Baris {$no}: harga beli harus lebih dari 0.";
+                continue;
+            }
+            $adaItem = true;
+        }
+
+        if (!$salah && !$adaItem) {
+            $salah['detail'] = 'Isi minimal satu bahan dari Master Data Bahan, lengkap dengan jumlah dan harga beli.';
+        }
+
+        return $salah;
     }
 }

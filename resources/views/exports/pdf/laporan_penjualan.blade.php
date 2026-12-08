@@ -24,7 +24,7 @@
                 <td>{{ $p->pembeli ?: 'Tunai / Umum' }}</td>
                 <td style="font-size:10px;">
                     @foreach($p->details as $d)
-                        <div>- {{ $d->produk->nama_produk ?? 'Dihapus' }} ({{ $d->qty }})</div>
+                        <div>- {{ $d->produk->nama_produk ?? 'Dihapus' }} ({{ jumlah_satuan($d->qty, $d->produk->satuan ?? null) }})</div>
                     @endforeach
                 </td>
                 <td style="font-size:10px;">{{ $p->catatan ?: '-' }}</td>

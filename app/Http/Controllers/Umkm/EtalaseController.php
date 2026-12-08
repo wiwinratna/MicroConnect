@@ -84,10 +84,11 @@ class EtalaseController extends Controller
 
             $penjualan = $result['penjualan'];
 
-            // Simpan uang dibayar ke session (flash) jika ada untuk nota
+            // Cash handed over, kept for the receipt only. The sale and its journal
+            // already use the item total; this never changes cash or revenue.
             $uangDibayar = (float) ($request->uang_dibayar ?? 0);
-            if ($uangDibayar > 0) {
-                session()->flash('uang_dibayar', $uangDibayar);
+            if ($uangDibayar >= (float) $penjualan->total && $uangDibayar > 0) {
+                $penjualan->update(['uang_dibayar' => $uangDibayar]);
             }
 
             return redirect()->route('umkm.etalase.nota', $penjualan->id)
@@ -115,7 +116,8 @@ class EtalaseController extends Controller
             ->with(['details.produk'])
             ->findOrFail($id);
 
-        $uangDibayar = session('uang_dibayar', $penjualan->total); // fallback ke total
+        // Older sales have no recorded cash: treat them as paid exactly.
+        $uangDibayar = (float) ($penjualan->uang_dibayar ?? $penjualan->total);
         $kembalian = max(0, $uangDibayar - $penjualan->total);
 
         return view('umkm.etalase.nota', compact('umkm', 'penjualan', 'uangDibayar', 'kembalian'));

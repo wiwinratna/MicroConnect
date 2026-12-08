@@ -23,7 +23,7 @@
                                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
                                 <td>{{ $p->pelanggan->nama_pelanggan ?? 'Umum/Kas' }}</td>
                                 <td class="small text-muted">
-                                    @foreach($p->details as $d) {{ $d->produk->nama_produk ?? '?' }} ({{ $d->qty }}), @endforeach
+                                    {{ daftar_item($p->details, 'produk', 'nama_produk') }}
                                 </td>
                                 <td  class="text-end fw-semibold fw-medium">{{ rupiah($p->total) }}</td>
                             </tr>
@@ -31,6 +31,14 @@
                             <tr><td colspan="4" class="text-center text-muted">Tidak ada penjualan.</td></tr>
                             @endforelse
                         </tbody>
+                        @if(count($penjualanList) > 0)
+                        <tfoot>
+                            <tr class="border-top fw-bold">
+                                <td colspan="3" class="text-end">Total Penjualan</td>
+                                <td class="text-end text-success">{{ rupiah($totalPenjualan) }}</td>
+                            </tr>
+                        </tfoot>
+                        @endif
                     </table>
                 </div>
             </div>

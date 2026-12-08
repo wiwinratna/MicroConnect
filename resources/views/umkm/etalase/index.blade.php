@@ -186,7 +186,7 @@
     
     /* Cart Items Styling */
     .cart-item-row {
-        background: #fff;
+        background: var(--mn-surface);
         border: 1px solid var(--mn-border-color);
         border-radius: 8px;
         padding: 10px;
@@ -226,7 +226,7 @@
         justify-content: center;
         padding: 0;
         border: none;
-        background: #fff;
+        background: var(--mn-surface);
         color: var(--kasir-primary);
         font-weight: 800;
         font-size: 1.1rem;

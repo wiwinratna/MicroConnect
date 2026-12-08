@@ -5,9 +5,9 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1 class="h3 mb-1"><strong>Pembelian</strong> Bahan Baku</h1>
+            <h1 class="h3 mb-1"><strong>Pembelian</strong> {{ $bolehBahan ? 'Bahan Baku' : 'Barang' }}</h1>
             <p class="text-muted mb-0">
-                Input transaksi pembelian per nota, stok akan ter-update otomatis.
+                {{ $bolehBahan ? 'Input transaksi pembelian per nota, stok akan ter-update otomatis.' : 'Barang yang dibeli jadi lalu dijual lagi dicatat lewat stok produknya.' }}
             </p>
         </div>
         <a href="{{ route('umkm.pembelian.index') }}" class="btn btn-outline-secondary">
@@ -25,7 +25,10 @@
         </div>
     @endif
 
-    <form action="{{ route('umkm.pembelian.store') }}" method="POST" enctype="multipart/form-data">
+    @unless($bolehBahan)
+        @include('umkm.pembelian.partials.panduan-dagang')
+    @else
+    <form action="{{ route('umkm.pembelian.store') }}" method="POST" enctype="multipart/form-data" id="form-pembelian">
         @csrf
 
         {{-- HEADER PEMBELIAN --}}
@@ -68,6 +71,16 @@
             </div>
         </div>
 
+        @unless($adaBahan)
+            <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2" id="pembelian-tanpa-bahan">
+                <div>
+                    <strong>Belum ada bahan di Master Data.</strong>
+                    Daftarkan bahan dulu, lalu catat pembeliannya di sini.
+                </div>
+                <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-warning">+ Tambah Bahan</a>
+            </div>
+        @endunless
+
         {{-- DETAIL PEMBELIAN --}}
         <div class="card shadow-sm border-0">
             <div class="card-header d-flex justify-content-between align-items-center">
@@ -77,7 +90,12 @@
                 </button>
             </div>
             <div class="card-body">
-                <div class="table-responsive">
+                <p class="small text-muted mb-2">
+                    Pilih bahan dari daftar Master Data Bahan. Barang yang dibeli jadi lalu dijual lagi
+                    dicatat lewat <strong>Master Data &rarr; Produk &rarr; Stok</strong>.
+                </p>
+                <div class="alert alert-danger py-2 d-none" id="pembelian-galat"></div>
+                <div class="table-responsive pembelian-detail">
                     <table class="table align-middle mb-0 table-hover table-borderless" id="detail-table">
                         <thead class="table-light">
                         <tr>
@@ -142,21 +160,32 @@
         </div>
 
         <div class="mt-4 d-flex justify-content-end">
-            <button type="submit" class="btn btn-primary btn-lg">
+            <button type="submit" class="btn btn-primary btn-lg" @unless($adaBahan) disabled @endunless>
                 Simpan Pembelian
             </button>
         </div>
     </form>
+    @endunless
 
 @endsection
 
+@if($bolehBahan)
 @push('scripts')
+<style>
+/* Let the material dropdown hang below the table instead of being clipped by it */
+@media (min-width: 768px) { .pembelian-detail.table-responsive { overflow: visible; } }
+</style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const tableBody   = document.querySelector('#detail-table tbody');
     const btnAddRow   = document.getElementById('btn-add-row');
     const grandTotalEl= document.getElementById('grand-total');
     const searchUrl   = '{{ route("umkm.bahan.search") }}';
+    const tambahBahanUrl = '{{ route("umkm.bahan.create") }}';
+    const produkDibeli   = @json($produkDibeli);
+    const form           = document.getElementById('form-pembelian');
+    const galatEl        = document.getElementById('pembelian-galat');
+    if (!form) return; // trading business: guide only, no form on the page
 
     function formatNumber(num) {
         return new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
@@ -193,46 +222,81 @@ document.addEventListener('DOMContentLoaded', function () {
         grandTotalEl.textContent = formatNumber(total);
     }
 
+    // Message row inside the search panel: the typed name is not a material.
+    function pesanTidakAda(panel, q) {
+        const kecil = q.toLowerCase();
+        const produk = produkDibeli.find(p => p.nama.toLowerCase().includes(kecil));
+        const box = document.createElement('div');
+        box.className = 'list-group-item small text-muted bg-light';
+        const teks = document.createElement('div');
+        const link = document.createElement('a');
+        if (produk) {
+            teks.textContent = '"' + produk.nama + '" terdaftar sebagai produk yang dibeli jadi. Catat pembeliannya lewat Produk → Stok.';
+            link.href = produk.url; link.textContent = 'Buka stok ' + produk.nama + ' →';
+        } else {
+            teks.textContent = '"' + q + '" belum ada di Master Data Bahan.';
+            link.href = tambahBahanUrl; link.textContent = '+ Tambah bahan';
+        }
+        link.className = 'fw-semibold';
+        box.append(teks, link);
+        panel.appendChild(box);
+        panel.style.display = 'block';
+    }
+
     function setupBahanAutocomplete(row) {
         const input  = row.querySelector('.bahan-search-input');
         const hidden = row.querySelector('.bahan-id-hidden');
         const panel  = row.querySelector('.bahan-search-panel');
         if (!input || !panel) return;
         let timer;
+
+        function cari(q) {
+            fetch(searchUrl + '?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+                .then(r => (r.ok ? r.json() : []))
+                .catch(() => [])
+                .then(data => {
+                    panel.innerHTML = '';
+                    if (!data.length) {
+                        if (q) pesanTidakAda(panel, q); else panel.style.display = 'none';
+                        return;
+                    }
+                    data.forEach(b => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'list-group-item list-group-item-action border-0 py-2 px-3';
+                        const nama = document.createElement('strong'); nama.textContent = b.nama;
+                        const sat = document.createElement('small'); sat.className = 'text-muted ms-1'; sat.textContent = b.satuan;
+                        btn.append(nama, sat);
+                        btn.addEventListener('click', () => {
+                            input.value  = b.nama;
+                            hidden.value = b.id;
+                            input.classList.remove('is-invalid');
+                            panel.style.display = 'none';
+                            if (b.harga > 0) {
+                                const hEl = row.querySelector('.harga-input');
+                                if (hEl && !hEl.dataset.raw) {
+                                    hEl.value = b.harga.toLocaleString('id-ID');
+                                    hEl.dataset.raw = Math.round(b.harga);
+                                    row.querySelector('.harga-display-text').textContent = 'Saldo awal: Rp ' + formatNumber(b.harga);
+                                }
+                            }
+                            recalcRow(row);
+                        });
+                        panel.appendChild(btn);
+                    });
+                    panel.style.display = 'block';
+                });
+        }
+
+        // Show the material list as soon as the field is clicked, no typing needed.
+        input.addEventListener('focus', function () {
+            if (!this.value.trim()) cari('');
+        });
         input.addEventListener('input', function () {
             clearTimeout(timer);
             const q = this.value.trim();
-            panel.innerHTML = ''; hidden.value = '';
-            if (!q) { panel.style.display = 'none'; return; }
-            timer = setTimeout(() => {
-                fetch(searchUrl + '?q=' + encodeURIComponent(q))
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.length) { panel.style.display = 'none'; return; }
-                        data.forEach(b => {
-                            const btn = document.createElement('button');
-                            btn.type = 'button';
-                            btn.className = 'list-group-item list-group-item-action border-0 py-2 px-3';
-                            btn.innerHTML = `<strong>${b.nama}</strong> <small class="text-muted">${b.satuan}</small>`;
-                            btn.addEventListener('click', () => {
-                                input.value  = b.nama;
-                                hidden.value = b.id;
-                                panel.style.display = 'none';
-                                if (b.harga > 0) {
-                                    const hEl = row.querySelector('.harga-input');
-                                    if (hEl && !hEl.dataset.raw) {
-                                        hEl.value = b.harga.toLocaleString('id-ID');
-                                        hEl.dataset.raw = Math.round(b.harga);
-                                        row.querySelector('.harga-display-text').textContent = 'Saldo awal: Rp ' + formatNumber(b.harga);
-                                    }
-                                }
-                                recalcRow(row);
-                            });
-                            panel.appendChild(btn);
-                        });
-                        panel.style.display = 'block';
-                    });
-            }, 280);
+            hidden.value = '';
+            timer = setTimeout(() => cari(q), 280);
         });
     }
 
@@ -269,15 +333,43 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    document.querySelector('form').addEventListener('submit', function() {
-        // Sync semua hidden harga_beli[] dari display input
-        tableBody.querySelectorAll('.detail-row').forEach(row => {
+    form.addEventListener('submit', function (e) {
+        const pesan = [];
+        let lengkap = 0;
+        tableBody.querySelectorAll('.detail-row').forEach((row, i) => {
+            // Sync hidden harga_beli[] from the formatted display input
             const display = row.querySelector('.harga-input');
             const rawHidden = row.querySelector('.harga-raw');
             if (display && rawHidden) {
                 rawHidden.value = (display.dataset.raw || display.value.replace(/\D/g, '')) || 0;
             }
+            const input = row.querySelector('.bahan-search-input');
+            const dipilih = row.querySelector('.bahan-id-hidden').value;
+            const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
+            const harga = parseFloat(rawHidden?.value) || 0;
+            const no = i + 1;
+            input.classList.remove('is-invalid');
+            if (!dipilih) {
+                if (input.value.trim() || qty > 0 || harga > 0) {
+                    input.classList.add('is-invalid');
+                    pesan.push('Baris ' + no + ': pilih bahan dari daftar Master Data Bahan.');
+                }
+                return;
+            }
+            if (qty <= 0) { pesan.push('Baris ' + no + ': jumlah harus lebih dari 0.'); return; }
+            if (harga <= 0) { pesan.push('Baris ' + no + ': harga beli harus lebih dari 0.'); return; }
+            lengkap++;
         });
+        if (!pesan.length && !lengkap) {
+            pesan.push('Isi minimal satu bahan dari Master Data Bahan, lengkap dengan jumlah dan harga beli.');
+        }
+        if (pesan.length) {
+            e.preventDefault();
+            galatEl.textContent = '';
+            pesan.forEach(t => { const d = document.createElement('div'); d.textContent = t; galatEl.appendChild(d); });
+            galatEl.classList.remove('d-none');
+            galatEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
     });
 
     attachEventsToRow(tableBody.querySelector('.detail-row'));
@@ -285,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
     btnAddRow.addEventListener('click', () => {
         const firstRow = tableBody.querySelector('.detail-row');
         const newRow   = firstRow.cloneNode(true);
-        newRow.querySelectorAll('input').forEach(el => el.value = '');
+        newRow.querySelectorAll('input').forEach(el => { el.value = ''; el.classList.remove('is-invalid'); delete el.dataset.raw; });
         newRow.querySelector('.bahan-search-panel').innerHTML = '';
         newRow.querySelector('.bahan-search-panel').style.display = 'none';
         newRow.querySelector('.subtotal-text').textContent = '—';
@@ -296,3 +388,4 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 @endpush
+@endif

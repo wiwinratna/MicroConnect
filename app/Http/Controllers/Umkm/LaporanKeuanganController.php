@@ -166,11 +166,8 @@ class LaporanKeuanganController extends Controller
         // ================================================================
         // LAPORAN PEMBELIAN (detail)
         // ================================================================
-        $pembelianList = Pembelian::where('umkm_id', $umkm->id)
-            ->whereBetween('tanggal', [$awal, $akhir])
-            ->with('details.bahan')
-            ->orderBy('tanggal')
-            ->get();
+        // Material purchases plus ready-made product purchases (Produk > Stok).
+        $pembelianList = \App\Helpers\LaporanPembelian::baris($umkm->id, $awal, $akhir);
         $totalPembelian = $pembelianList->sum('total');
 
         // ================================================================

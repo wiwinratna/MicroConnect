@@ -17,17 +17,19 @@
         @php 
             $tDebit = 0; $tKredit = 0; 
         @endphp
-        @forelse($jurnal as $j)
+        {{-- Debit lines first, credit lines indented, date once per entry --}}
+        @forelse(\App\Helpers\JurnalTampilan::baris($jurnal) as $b)
             @php 
+                $j = $b['j'];
                 $tDebit += $j->debit; 
                 $tKredit += $j->kredit; 
             @endphp
             <tr>
-                <td>{{ \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') }}</td>
-                <td>{{ $j->ref_tipe }}</td>
+                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') : '' }}</td>
+                <td>{{ $b['awal'] ? $j->ref_tipe : '' }}</td>
                 <td>{{ $j->kode_akun }}</td>
-                <td>{{ $j->nama_akun }}</td>
-                <td>{{ $j->keterangan }}</td>
+                <td style="{{ $b['kredit'] ? 'padding-left: 24px;' : '' }}">{{ $j->nama_akun }}</td>
+                <td>{{ $b['awal'] ? $j->keterangan : '' }}</td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($j->debit) }}</td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($j->kredit) }}</td>
             </tr>

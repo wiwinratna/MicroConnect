@@ -43,7 +43,7 @@
                         <input type="month" name="bulan" class="form-control" value="{{ $bulan }}" required>
                     </div>
                     <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary w-100">Tampilkan Data</button>
+                        <button type="submit" class="btn btn-primary">Tampilkan Data</button>
                     </div>
                 </form>
             </div>

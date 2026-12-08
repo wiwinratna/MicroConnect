@@ -37,7 +37,7 @@
     z-index: 9051;
     width: min(700px, calc(100vw - 2rem));
     max-height: calc(100vh - 3rem);
-    background: #fff;
+    background: var(--mn-surface);
     border-radius: 16px;
     box-shadow: 0 24px 80px rgba(38, 54, 77,.22), 0 4px 20px rgba(38, 54, 77,.1);
     overflow: hidden;
@@ -162,13 +162,13 @@
     justify-content: flex-end;
     gap: 0.5rem;
     flex-shrink: 0;
-    background: #fff;
+    background: var(--mn-surface);
 }
 .pb-btn-close {
     padding: 0.38rem 1.1rem;
     border-radius: 8px;
     border: 1px solid var(--mn-border-color);
-    background: #fff;
+    background: var(--mn-surface);
     color: var(--mn-text-muted);
     font-size: 0.8rem;
     font-weight: 500;

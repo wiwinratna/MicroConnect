@@ -48,13 +48,15 @@ class ExportController extends Controller
 
         if ($format === 'excel') {
             $headers = ['Tanggal', 'No. Referensi', 'Kode Akun', 'Nama Akun', 'Keterangan', 'Debit', 'Kredit'];
-            $data = $jurnal->map(function ($j) {
+            // Debit lines first, credit names indented, date once per entry.
+            $data = \App\Helpers\JurnalTampilan::baris($jurnal)->map(function ($b) {
+                $j = $b['j'];
                 return [
-                    $j->tanggal,
-                    $j->ref_tipe,
+                    $b['awal'] ? $j->tanggal : '',
+                    $b['awal'] ? $j->ref_tipe : '',
                     $j->kode_akun,
-                    $j->nama_akun,
-                    $j->keterangan,
+                    \App\Helpers\JurnalTampilan::namaAkun($j),
+                    $b['awal'] ? $j->keterangan : '',
                     $j->debit,
                     $j->kredit
                 ];
@@ -404,11 +406,8 @@ class ExportController extends Controller
         $umkm = Auth::user()->umkm;
         [$awal, $akhir, $bulan] = $this->getPeriode($request);
 
-        $pembelian = Pembelian::where('umkm_id', $umkm->id)
-            ->whereBetween('tanggal', [$awal, $akhir])
-            ->with('details.bahan')
-            ->orderBy('tanggal')
-            ->get();
+        // Material purchases plus ready-made product purchases (Produk > Stok).
+        $pembelian = \App\Helpers\LaporanPembelian::baris($umkm->id, $awal, $akhir);
 
         $format = $request->get('format', 'pdf');
         $title = "Laporan Pembelian - " . Carbon::parse($awal)->translatedFormat('F Y');
@@ -416,16 +415,13 @@ class ExportController extends Controller
 
         if ($format === 'excel') {
             $headers = ['Tanggal', 'No. Faktur', 'Supplier', 'Item Dibeli', 'Total (Rp)'];
-            $data = $pembelian->map(function ($p) {
-                $items = $p->details->map(fn($d) => ($d->bahan->nama_bahan ?? 'N/A') . ' (' . $d->qty . ')')->implode(', ');
-                return [
-                    $p->tanggal,
-                    $p->kode_pembelian,
-                    $p->supplier ?: 'Umum',
-                    $items,
-                    $p->total
-                ];
-            })->toArray();
+            $data = $pembelian->map(fn ($p) => [
+                Carbon::parse($p->tanggal)->toDateString(),
+                $p->kode,
+                $p->supplier ?: 'Umum',
+                \App\Helpers\LaporanPembelian::teksItem($p),
+                $p->total,
+            ])->toArray();
             return $this->exportService->toExcel($title, $headers, $data, $filename);
         }
 
@@ -453,7 +449,7 @@ class ExportController extends Controller
         if ($format === 'excel') {
             $headers = ['Tanggal', 'No. Transaksi', 'Pelanggan/Pembeli', 'Item Terjual', 'Catatan', 'Total (Rp)'];
             $data = $penjualan->map(function ($p) {
-                $items = $p->details->map(fn($d) => ($d->produk->nama_produk ?? 'N/A') . ' (' . $d->qty . ')')->implode(', ');
+                $items = daftar_item($p->details, 'produk', 'nama_produk');
                 return [
                     $p->tanggal,
                     $p->kode_penjualan,

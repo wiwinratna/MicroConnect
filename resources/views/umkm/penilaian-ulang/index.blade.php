@@ -74,7 +74,7 @@
 									<label class="form-check-label" for="p{{ $p->id }}">
 										{{ $p->teks }}
 										@if($p->contoh)
-											<span class="d-block text-muted small fst-italic">{{ $p->contoh }}</span>
+											<span class="d-block text-muted fst-italic" style="font-size:0.8rem;">{{ $p->contoh }}</span>
 										@endif
 									</label>
 								</div>

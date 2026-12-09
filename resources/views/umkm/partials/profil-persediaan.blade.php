@@ -34,7 +34,7 @@
                         <input type="radio" name="recording_method" value="{{ $nilai }}" class="form-check-input me-2" @checked($pilihPencatatan === $nilai)>
                         <span class="fw-semibold">{{ $judul }}</span>
                         @include('partials.info', ['teks' => $rinci])
-                        <span class="d-block text-muted small mt-1">{{ $penjelasan }}</span>
+                        <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan }}</span>
                     </label>
                 </div>
                 @endforeach
@@ -49,7 +49,7 @@
                         <span class="fw-semibold">{{ $judul }}</span>
                         @if($saran)<span class="badge bg-success ms-1">Disarankan</span>@endif
                         @include('partials.info', ['teks' => $rinci])
-                        <span class="d-block text-muted small mt-1">{{ $penjelasan }}</span>
+                        <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan }}</span>
                     </label>
                 </div>
                 @endforeach

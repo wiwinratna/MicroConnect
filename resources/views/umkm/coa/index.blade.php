@@ -21,7 +21,7 @@
 .btn-action-delete:hover { background: var(--mn-danger-bg); border-color: var(--mn-danger-border); color: var(--mn-danger-text); border: 1px solid var(--mn-danger-border); }
 
 .table-premium th {
-    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important;
     padding: 1rem 1.25rem; background: var(--mn-bg-body);
 }
@@ -72,7 +72,7 @@
                         <span style="font-size: 0.85rem; font-weight: 500; color: {{ request('filter_header') ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">Filter</span>
                     </button>
                     <ul class="dropdown-menu shadow border-0" style="border-radius: 10px; font-size: 0.85rem; padding: 0.5rem; min-width: 160px; margin-top: 5px;">
-                        <li><h6 class="dropdown-header text-uppercase fw-bold" style="font-size: 0.65rem; color: var(--mn-text-faint); letter-spacing: 0.5px;">Filter Berdasarkan</h6></li>
+                        <li><h6 class="dropdown-header text-uppercase fw-bold" style="font-size: 0.8rem; color: var(--mn-text-faint); letter-spacing: 0.5px;">Filter Berdasarkan</h6></li>
                         <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['search' => request('search')]) }}">Semua Header</a></li>
                         <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '1' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '1', 'search' => request('search')]) }}">1 - Aset</a></li>
                         <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '2' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '2', 'search' => request('search')]) }}">2 - Kewajiban</a></li>
@@ -123,9 +123,9 @@
                         </td>
                         <td>
                             @if($r->posisi_dr_cr == 'Debit')
-                                <span style="background: var(--mn-bg-soft); color: var(--mn-primary); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">Debit</span>
+                                <span style="background: var(--mn-bg-soft); color: var(--mn-primary); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">Debit</span>
                             @else
-                                <span style="background: var(--mn-info-bg); color: var(--mn-info-text); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">Kredit</span>
+                                <span style="background: var(--mn-info-bg); color: var(--mn-info-text); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">Kredit</span>
                             @endif
                         </td>
                         <td class="text-end">

@@ -7,11 +7,10 @@ use App\Http\Controllers\Umkm\Concerns\MembacaPeriode;
 use App\Models\JurnalUmum;
 use App\Models\Pembelian;
 use App\Models\Penjualan;
-use App\Models\StokMutasi;
 use App\Models\Piutang;
 use App\Models\Coa;
-use App\Models\BahanBaku;
 use App\Services\ExportService;
+use App\Services\KartuStokService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -147,37 +146,19 @@ class ExportController extends Controller
         $umkm = Auth::user()->umkm;
         [$awal, $akhir, $bulan] = $this->getPeriode($request);
 
-        $mutasiStok = StokMutasi::where('umkm_id', $umkm->id)
-            ->whereNotNull('bahan_id')
-            ->whereBetween('tanggal', [$awal, $akhir])
-            ->with('bahan')
-            ->orderBy('tanggal')
-            ->get();
-
-        $stokPerBahan = $mutasiStok->groupBy('bahan_id')->map(function ($items) {
-            $bahan   = $items->first()->bahan;
-            $masuk   = $items->where('jenis', 'MASUK')->sum('qty');
-            $keluar  = $items->where('jenis', 'KELUAR')->sum('qty');
-            $nilaiMasuk = $items->where('jenis', 'MASUK')->sum(fn($m) => $m->qty * (float)$m->harga_unit);
-            return (object) [
-                'nama_bahan'  => $bahan?->nama_bahan ?? 'N/A',
-                'satuan'      => $bahan?->satuan ?? '',
-                'masuk'       => $masuk,
-                'keluar'      => $keluar,
-                'saldo'       => $masuk - $keluar,
-                'nilai_masuk' => $nilaiMasuk,
-            ];
-        });
+        // Materials and products (2026-12-09).
+        $stokPerBahan = app(KartuStokService::class)->rekap($umkm, $awal, $akhir)->map(fn ($s) => (object) $s);
 
         $format = $request->get('format', 'pdf');
         $title = "Rekap Mutasi Stok - " . Carbon::parse($awal)->translatedFormat('F Y');
         $filename = "Rekap_Stok_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Nama Bahan Baku', 'Satuan', 'Total Masuk', 'Total Keluar', 'Saldo Berjalan', 'Nilai Masuk (Rp)'];
+            $headers = ['Jenis', 'Nama Barang', 'Satuan', 'Total Masuk', 'Total Keluar', 'Saldo Berjalan', 'Nilai Masuk (Rp)'];
             $data = $stokPerBahan->map(function ($s) {
                 return [
-                    $s->nama_bahan,
+                    $s->jenis,
+                    $s->nama,
                     $s->satuan,
                     $s->masuk,
                     $s->keluar,
@@ -198,17 +179,19 @@ class ExportController extends Controller
     {
         $umkm = Auth::user()->umkm;
         
-        $bahanId = $request->get('bahan_id');
+        // A material or a product card (2026-12-09).
+        $jenis = $request->filled('produk_id') ? 'produk' : 'bahan';
         $bulan   = $request->get('bulan', now()->format('Y-m'));
         [$year, $month] = explode('-', $bulan);
         $awal  = "$year-$month-01";
         $akhir = date('Y-m-t', strtotime($awal));
         $dateAkhirDb = $akhir . ' 23:59:59';
 
-        $bahan = BahanBaku::where('umkm_id', $umkm->id)->findOrFail($bahanId);
+        $item = app(KartuStokService::class)->item($umkm, $jenis, $request->get($jenis . '_id'));
+        abort_unless($item, 404);
 
         $invService = new \App\Services\InventoryService();
-        $ledgerResult = $invService->buildLedger($umkm, 'bahan', $bahanId, $dateAkhirDb);
+        $ledgerResult = $invService->buildLedger($umkm, $item->jenis, $item->id, $dateAkhirDb);
         $fullLedger = $ledgerResult['ledger'];
         $activeBatchesDb = $ledgerResult['activeBatches'];
         $methodStr = strtoupper($umkm->inventory_method ?? 'AVERAGE');
@@ -237,8 +220,8 @@ class ExportController extends Controller
         }
 
         $format = $request->get('format', 'pdf');
-        $title = "Kartu Stok: " . $bahan->nama_bahan . " - " . Carbon::parse($awal)->translatedFormat('F Y');
-        $filename = "Kartu_Stok_" . str_replace(' ', '_', $bahan->nama_bahan) . "_" . $bulan;
+        $title = "Kartu Stok: " . $item->nama . " - " . Carbon::parse($awal)->translatedFormat('F Y');
+        $filename = "Kartu_Stok_" . str_replace(' ', '_', $item->nama) . "_" . $bulan;
 
         if ($format === 'excel') {
             $headers = ['Tanggal', 'Transaksi', 'Msk Qty', 'Msk Harga', 'Msk Total', 'Klr Qty', 'Klr Harga', 'Klr Total', 'Sld Qty', 'Sld Harga', 'Sld Total'];
@@ -395,7 +378,7 @@ class ExportController extends Controller
             return $this->exportService->toExcel($title, $headers, $data, $filename);
         }
 
-        return $this->exportService->toPdf('exports.pdf.kartu_stok', compact('umkm', 'bahan', 'filteredLedger', 'awal', 'akhir', 'title', 'methodStr', 'saldoAwalQty', 'saldoAwalNilai', 'saldoAwalBatches', 'activeBatchesDb'), $filename, 'A4', 'landscape');
+        return $this->exportService->toPdf('exports.pdf.kartu_stok', compact('umkm', 'item', 'filteredLedger', 'awal', 'akhir', 'title', 'methodStr', 'saldoAwalQty', 'saldoAwalNilai', 'saldoAwalBatches', 'activeBatchesDb'), $filename, 'A4', 'landscape');
     }
 
     // ==========================================

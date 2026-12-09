@@ -2,8 +2,8 @@
 
 @section('content')
 <div style="margin-bottom: 20px;">
-    <strong>Bahan Baku:</strong> {{ $bahan->nama_bahan }}<br>
-    <strong>Satuan:</strong> {{ $bahan->satuan }}
+    <strong>{{ \App\Services\KartuStokService::JENIS[$item->jenis] }}:</strong> {{ $item->nama }}<br>
+    <strong>Satuan:</strong> {{ $item->satuan }}
 </div>
 
 <table class="table-sm table table-hover table-borderless align-middle">

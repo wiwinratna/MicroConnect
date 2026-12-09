@@ -67,7 +67,7 @@
                                                     <i class="align-middle text-primary" data-feather="user"></i> UMKM: {{ $ticket->umkm->nama_perusahaan ?? 'Admin' }}
                                                 @endif
                                             </span>
-                                            <small class="text-muted ms-3" style="font-size: 0.75rem;">
+                                            <small class="text-muted ms-3" style="font-size: 0.8rem;">
                                                 {{ \Carbon\Carbon::parse($msg->created_at)->format('d M Y, H:i') }}
                                             </small>
                                         </div>

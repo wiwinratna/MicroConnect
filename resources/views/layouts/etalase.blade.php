@@ -109,13 +109,14 @@
         ::-webkit-scrollbar-thumb:hover { background: var(--mn-text-faint); }
     </style>
     
+    <link href="{{ asset('css/kasir.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
 
 <body>
 
     {{-- NAVBAR --}}
-    <nav class="kasir-navbar position-relative w-100 d-flex justify-content-between align-items-center px-4" style="height: 72px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.04); z-index: 1000; position: sticky; top: 0;">
+    <nav class="kasir-navbar w-100 d-flex justify-content-between align-items-center px-4" style="height: 72px; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.04); z-index: 1000;">
         {{-- Kiri: Brand --}}
         <div style="flex: 1; min-width: 0;" class="d-flex align-items-center">
             <a class="kasir-brand d-inline-flex align-items-center gap-3 text-decoration-none text-dark" href="{{ route('umkm.etalase.index') }}">
@@ -128,7 +129,7 @@
                 @endif
                 <div class="d-flex flex-column" style="min-width: 0;">
                     <span class="fw-bold text-truncate" style="font-size: 1.05rem; line-height: 1.2;">{{ $umkm->nama_usaha ?? 'Kasir MINECT' }}</span>
-                    <span class="text-muted fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Mode Kasir</span>
+                    <span class="text-muted fw-semibold" style="font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase;">Mode Kasir</span>
                 </div>
             </a>
         </div>
@@ -152,6 +153,7 @@
     </main>
 
     <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/angka.js') }}"></script>
     <script>
         feather.replace();
     </script>

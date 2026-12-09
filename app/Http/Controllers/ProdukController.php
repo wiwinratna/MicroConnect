@@ -61,7 +61,9 @@ public function create()
 
     $satuanOptions = \App\Helpers\UnitConverter::getUiOptions();
 
-    return view('umkm.produk.create', compact('kode', 'bahanBaku', 'overheadPerUnit', 'satuanOptions'));
+    $asalBoleh = $this->asalBoleh();
+
+    return view('umkm.produk.create', compact('kode', 'bahanBaku', 'overheadPerUnit', 'satuanOptions', 'asalBoleh'));
 }
 
     public function store(Request $request)
@@ -166,7 +168,9 @@ public function create()
         $komposisi = $produk->komposisi()->with('bahan')->get();
         $satuanOptions = \App\Helpers\UnitConverter::getUiOptions();
 
-        return view('umkm.produk.edit', compact('produk', 'bahanBaku', 'komposisi', 'satuanOptions'));
+        $asalBoleh = $this->asalBoleh($produk);
+
+        return view('umkm.produk.edit', compact('produk', 'bahanBaku', 'komposisi', 'satuanOptions', 'asalBoleh'));
     }
 
     public function update(Request $request, Produk $produk)
@@ -345,7 +349,10 @@ public function hitungHpp(Produk $produk, Request $request)
 
     /**
      * Product origin from the form (2026-11-29). Without a choice (old forms, seeders) a
-     * product with a recipe is 'dibuat', otherwise 'layanan'. Made goods need a recipe.
+     * product with a recipe is 'dibuat', otherwise 'layanan'; if the business profile does
+     * not offer that origin, a service or else ready goods is used (2026-12-09). A chosen origin
+     * must fit the profile; an existing product may keep its current origin. Made goods
+     * need a recipe.
      */
     private function asalDari(Request $request, ?Produk $produk = null): string
     {
@@ -353,7 +360,18 @@ public function hitungHpp(Produk $produk, Request $request)
             fn ($id, $i) => $id && (float) ($request->qty[$i] ?? 0) > 0
         )->isNotEmpty();
 
-        $asal = $request->input('asal') ?: ($produk?->asal && !$request->has('bahan_id') ? $produk->asal : ($adaResep ? 'dibuat' : 'layanan'));
+        $boleh = $this->asalBoleh($produk);
+        $dipilih = $request->input('asal');
+
+        if ($dipilih && !in_array($dipilih, $boleh, true)) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'asal' => 'Asal produk ini tidak sesuai profil usaha Anda.',
+            ]);
+        }
+
+        $asal = $dipilih ?: ($produk?->asal && !$request->has('bahan_id') ? $produk->asal : ($adaResep ? 'dibuat' : 'layanan'));
+        // Not offered: a service keeps its recipe for use at sale, other goods become ready goods.
+        $asal = collect([$asal, 'layanan', 'dibeli'])->first(fn ($a) => in_array($a, $boleh, true)) ?? $boleh[0];
 
         if ($asal === 'dibuat' && !$adaResep) {
             throw \Illuminate\Validation\ValidationException::withMessages([
@@ -362,5 +380,17 @@ public function hitungHpp(Produk $produk, Request $request)
         }
 
         return $asal;
+    }
+
+    /** Origins the form offers: those of the business profile, plus the product's current one. */
+    private function asalBoleh(?Produk $produk = null): array
+    {
+        $boleh = Produk::asalBoleh(auth()->user()->umkm);
+
+        if ($produk?->asal && !in_array($produk->asal, $boleh, true)) {
+            $boleh[] = $produk->asal;
+        }
+
+        return $boleh;
     }
 }

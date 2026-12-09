@@ -52,7 +52,7 @@ svg { max-width: 100%; }
     gap: 4px;
     min-height: 30px;
     padding: 0.28rem 0.65rem !important;
-    font-size: 0.75rem !important;
+    font-size: 0.8rem !important;
     font-weight: 600 !important;
     border-radius: 8px !important;
     transition: var(--mn-transition) !important;

@@ -88,7 +88,7 @@
 </div>
 
 <style>
-    .x-small { font-size: 0.7rem; }
+    .x-small { font-size: 0.8rem; }
     .bg-primary-subtle { background-color: rgba(35, 59, 99, 0.1) !important; }
     .bg-success-subtle { background-color: rgba(22, 107, 76, 0.1) !important; }
     .bg-warning-subtle { background-color: rgba(133, 87, 0, 0.1) !important; }

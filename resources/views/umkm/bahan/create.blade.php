@@ -6,7 +6,7 @@
 <style>
 /* ── Section label divider ── */
 .form-section-label {
-    font-size: 0.63rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -65,7 +65,7 @@
 }
 .saldo-icon-box svg { width: 17px; height: 17px; }
 .saldo-section-title { font-size: 0.875rem; font-weight: 700; color: var(--mn-text-main); margin: 0 0 3px; }
-.saldo-section-desc  { font-size: 0.73rem; color: var(--mn-text-muted); margin: 0; line-height: 1.55; }
+.saldo-section-desc  { font-size: 0.8rem; color: var(--mn-text-muted); margin: 0; line-height: 1.55; }
 
 /* ── Saldo fields row ── */
 .saldo-fields {
@@ -77,8 +77,8 @@
 
 /* ── Field group (label + input stacked) ── */
 .field-group { display: flex; flex-direction: column; }
-.field-group .form-label { font-size: 0.75rem; font-weight: 600; color: var(--mn-text-muted); margin-bottom: 0.3rem; }
-.field-group .field-hint { font-size: 0.67rem; color: var(--mn-text-faint); margin-top: 4px; }
+.field-group .form-label { font-size: 0.8rem; font-weight: 600; color: var(--mn-text-muted); margin-bottom: 0.3rem; }
+.field-group .field-hint { font-size: 0.8rem; color: var(--mn-text-faint); margin-top: 4px; }
 
 /* ── Input group fix ── */
 .input-group-text {
@@ -101,7 +101,7 @@
     left: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--mn-text-faint);
     pointer-events: none;
@@ -124,7 +124,7 @@
     background: rgba(35, 59, 99,0.06);
     border: 1px solid rgba(35, 59, 99,0.18);
     border-radius: 8px;
-    font-size: 0.775rem;
+    font-size: 0.8rem;
 }
 .saldo-preview-bar.show { display: flex; }
 .saldo-preview-eq { color: var(--mn-text-muted); }
@@ -170,7 +170,7 @@
 .satuan-ac-option:hover,
 .satuan-ac-option.focused { background: var(--mn-bg-soft); color: var(--mn-primary-hover); }
 .satuan-ac-option .ac-badge {
-    font-size: 0.63rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--mn-text-faint);
     background: var(--mn-bg-soft);
@@ -197,7 +197,7 @@
     {{-- Page Header --}}
     <div class="mb-4">
         <a href="{{ route('umkm.bahan.index') }}"
-           style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.775rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:0.75rem;transition:color .15s;"
+           style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:0.75rem;transition:color .15s;"
            onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
             <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
             Kembali ke Daftar Bahan Baku
@@ -292,7 +292,7 @@
                     <div class="rp-input-wrap">
                         <span class="rp-prefix">Rp</span>
                         <input type="text" id="harga_display"
-                               class="form-control rp-input"
+                               class="form-control rp-input input-nominal"
                                placeholder="0"
                                inputmode="numeric"
                                autocomplete="off">
@@ -307,7 +307,7 @@
                     <div class="rp-input-wrap">
                         <span class="rp-prefix">Rp</span>
                         <input type="text" id="nilai_display"
-                               class="form-control rp-input"
+                               class="form-control rp-input input-nominal"
                                placeholder="0"
                                inputmode="numeric"
                                autocomplete="off">

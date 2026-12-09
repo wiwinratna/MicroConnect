@@ -119,9 +119,9 @@ class TampilanLaporanTest extends TestCase
 
         $this->sebagai($u)->get('/umkm/laporan?bulan=' . now()->format('Y-m'))->assertOk()
             ->assertSeeInOrder(['<tfoot>', '>Total</td>', 'Rp 150.000', 'Rp 40.000', 'Rp 110.000', '</tfoot>'], false)
-            ->assertSeeInOrder(['<tfoot>', 'Total Nilai Bahan Baku Masuk', 'Rp 22.000', '</tfoot>'], false)
+            ->assertSeeInOrder(['<tfoot>', 'Total Nilai Persediaan Masuk', 'Rp 22.000', '</tfoot>'], false)
             // Stock columns hold quantities, so they must not be labelled as cash.
-            ->assertSeeInOrder(['Masuk (Beli)', 'Keluar (Pakai/Jual)'])
+            ->assertSeeInOrder(['Mutasi Stok Persediaan', '>Masuk</th>', 'Keluar (Pakai/Jual)'], false)
             ->assertDontSee('Kas Masuk (Beli)');
     }
 }

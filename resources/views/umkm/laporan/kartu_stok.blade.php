@@ -9,60 +9,20 @@
     $namaBulan = Carbon::createFromFormat('Y-m', $bulan)->translatedFormat('F Y');
 @endphp
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <div>
-        <h1 class="h3 mb-1"><strong>Kartu Stok</strong> Bahan Baku</h1>
-        <p class="text-muted mb-0">Lacak riwayat masuk, keluar, dan nilai persediaan dengan metode <strong>{{ $methodStr }}</strong>.</p>
-    </div>
-</div>
-
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card shadow-sm border-0">
-            <div class="card-body">
-                <form method="GET" action="{{ route('umkm.laporan.kartu_stok') }}" class="row g-3 align-items-end">
-                    <div class="col-md-5">
-                        <label class="form-label small text-muted mb-1">Pilih Bahan Baku</label>
-                        {{-- Hidden id yang dikirim sebagai parameter --}}
-                        <input type="hidden" name="bahan_id" id="ks_bahan_id" value="{{ $bahanId ?? '' }}">
-                        <div class="position-relative">
-                            <input type="text"
-                                   id="ks_bahan_input"
-                                   class="form-control"
-                                   placeholder="Ketik nama atau kode bahan..."
-                                   value="{{ $selectedBahan ? $selectedBahan->nama_bahan . ' (' . $selectedBahan->satuan . ')' : '' }}"
-                                   autocomplete="off" required>
-                            <div id="ks_bahan_panel"
-                                 class="list-group shadow-sm"
-                                 style="position:absolute;z-index:50;top:100%;left:0;right:0;max-height:240px;overflow:auto;display:none;">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label small text-muted mb-1">Bulan</label>
-                        <input type="month" name="bulan" class="form-control" value="{{ $bulan }}" required>
-                    </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary">Tampilkan Data</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+@include('umkm.laporan.partials.kartu-stok-filter')
 
 
-@if($selectedBahan)
+@if($item)
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
         <div>
-            <h5 class="mb-0 fw-bold">{{ $selectedBahan->nama_bahan }}</h5>
-            <small class="text-muted">Satuan: {{ $selectedBahan->satuan }} | Periode: {{ $namaBulan }}</small>
+            <h5 class="mb-0 fw-bold">{{ $item->nama }}</h5>
+            <small class="text-muted">{{ \App\Services\KartuStokService::JENIS[$item->jenis] }} | Satuan: {{ $item->satuan }} | Periode: {{ $namaBulan }} | Metode: {{ ['FIFO' => 'FIFO', 'LIFO' => 'LIFO'][$methodStr] ?? 'Rata-rata (Average)' }}</small>
         </div>
         <div class="text-end d-flex flex-column align-items-end gap-2">
             <div class="d-flex gap-2 mt-1">
-                <a href="{{ route('umkm.export.kartu_stok', ['bahan_id' => $selectedBahan->id, 'bulan' => $bulan, 'format' => 'excel']) }}" class="btn btn-sm btn-action btn-action-excel" title="Unduh Excel"><i data-feather="file-text"></i> Excel</a>
-                <a href="{{ route('umkm.export.kartu_stok', ['bahan_id' => $selectedBahan->id, 'bulan' => $bulan, 'format' => 'pdf']) }}" class="btn btn-sm btn-action btn-action-pdf" title="Unduh PDF"><i data-feather="file"></i> PDF</a>
+                <a href="{{ route('umkm.export.kartu_stok', [$item->jenis . '_id' => $item->id, 'bulan' => $bulan, 'format' => 'excel']) }}" class="btn btn-sm btn-action btn-action-excel" title="Unduh Excel"><i data-feather="file-text"></i> Excel</a>
+                <a href="{{ route('umkm.export.kartu_stok', [$item->jenis . '_id' => $item->id, 'bulan' => $bulan, 'format' => 'pdf']) }}" class="btn btn-sm btn-action btn-action-pdf" title="Unduh PDF"><i data-feather="file"></i> PDF</a>
             </div>
         </div>
     </div>
@@ -254,12 +214,12 @@
                                 <td class="text-start text-muted border-end" rowspan="{{ $maxRows }}">{{ $tgl }}</td>
                                 <td class="border-end text-start" rowspan="{{ $maxRows }}">
                                     @if($isMasuk)
-                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill me-1" style="font-size:10px; padding: 3px 8px;">IN</span>
+                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-25 rounded-pill me-1" style="font-size:11px; padding: 3px 8px;">IN</span>
                                     @else
-                                        <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-25 rounded-pill me-1" style="font-size:10px; padding: 3px 8px;">OUT</span>
+                                        <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-25 rounded-pill me-1" style="font-size:11px; padding: 3px 8px;">OUT</span>
                                     @endif
                                     <span class="fw-medium text-dark">{{ $ketLabel }}</span>
-                                    <br><small class="text-muted" style="font-size:0.75rem;">{{ $refTipe }} #{{ $refId }}</small>
+                                    <br><small class="text-muted" style="font-size:0.8rem;">{{ $refTipe }} #{{ $refId }}</small>
                                 </td>
                             @endif
 
@@ -280,10 +240,10 @@
                                 <td class="text-end text-danger">
                                     {{ format_angka($inOut['harga']) }}
                                     @if(!empty($inOut['info']) && $methodStr !== 'AVERAGE')
-                                        <br><small class="text-muted" style="font-size:0.65rem; opacity:0.8;">Batch {{ $inOut['info'] }}</small>
+                                        <br><small class="text-muted" style="font-size:0.8rem; opacity:0.8;">Batch {{ $inOut['info'] }}</small>
                                     @endif
                                     @if(empty($inOut['info']) && count($keluarDetails) <= 1 && $methodStr === 'AVERAGE')
-                                        <br><small class="text-muted" style="font-size:0.65rem; opacity:0.8;">(Avg)</small>
+                                        <br><small class="text-muted" style="font-size:0.8rem; opacity:0.8;">(Avg)</small>
                                     @endif
                                 </td>
                                 <td class="text-end text-danger fw-semibold border-end">{{ format_angka($inOut['nilai']) }}</td>
@@ -299,7 +259,7 @@
                                 <td class="text-end text-dark fw-bold bg-light" style="{{ $sdo['qty'] <= 0 ? 'opacity:0.5;' : '' }}">
                                     {{ $sdo['qty'] > 0 ? format_angka($sdo['harga']) : '—' }}
                                     @if($methodStr === 'AVERAGE' && $i === 0 && count($saldoLayers) === 1 && $sdo['qty'] > 0)
-                                        <br><span class="opacity-50" style="font-size:0.70rem;">(Avg)</span>
+                                        <br><span class="opacity-50" style="font-size:0.8rem;">(Avg)</span>
                                     @endif
                                 </td>
                                 <td class="text-end text-dark fw-bold bg-light fw-bold" style="{{ $sdo['qty'] <= 0 ? 'opacity:0.5;' : '' }}">{{ format_angka($sdo['nilai']) }}</td>
@@ -314,7 +274,7 @@
                         <td colspan="11" class="text-center text-muted py-5 border-0">
                             <i data-feather="folder-minus" style="width: 40px; height: 40px; opacity: 0.3;" class="mb-2"></i>
                             <br>
-                            Tidak ada pergerakan / transaksi untuk bahan baku ini di bulan <strong>{{ $namaBulan }}</strong>.
+                            Tidak ada pergerakan / transaksi untuk {{ $item->jenis === 'produk' ? 'produk' : 'bahan baku' }} ini di bulan <strong>{{ $namaBulan }}</strong>.
                         </td>
                     </tr>
                 @endforelse
@@ -374,6 +334,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const panel  = document.getElementById('ks_bahan_panel');
     const searchUrl = '{{ route("umkm.bahan.search") }}';
     let debounceTimer;
+    if (typeof feather !== 'undefined') feather.replace();
+    if (!input) return; // product cards use a plain list
 
     input?.addEventListener('input', function () {
         clearTimeout(debounceTimer);

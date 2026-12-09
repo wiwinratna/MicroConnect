@@ -17,13 +17,15 @@ final class DataAkunUji
         // Penjualan kredit (piutang) baru tersedia mulai level 2.
         $produksiTanpaKredit = array_diff_key($produksi, ['kredit' => null]);
 
-        // Usaha dagang: tidak mengolah bahan, jadi tanpa bahan baku dan komposisi.
+        // Usaha dagang: tidak mengolah bahan, jadi barangnya dibeli jadi (stok awal + beli bulanan).
         $dagang = [
             'modal'  => 10000000,
             'bahan'  => [],
-            'produk' => [
-                'Beras 5 kg'      => [75000, [], 'karung'],
-                'Gula Pasir 1 kg' => [18000, [], 'bungkus'],
+            'produk' => [],
+            // nama => [satuan, stok awal, harga beli, beli per bulan, harga jual]
+            'dagang' => [
+                'Beras 5 kg'      => ['karung', 10, 70000, 40, 75000],
+                'Gula Pasir 1 kg' => ['bungkus', 20, 16000, 50, 18000],
             ],
             'jual'   => [[10, 'Beras 5 kg', 20], [20, 'Beras 5 kg', 15], [20, 'Gula Pasir 1 kg', 30]],
             'beban'  => [['612', 'Sewa tempat', 700000], ['610', 'Listrik', 150000]],

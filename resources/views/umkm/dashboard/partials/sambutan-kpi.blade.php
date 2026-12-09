@@ -8,7 +8,7 @@
         $naik = $persen >= 0;
         $baik = $naik === $naikBaik;
         return '<span class="kpi-tren ' . ($baik ? 'is-baik' : 'is-buruk') . '">' . ($naik ? '↑' : '↓') . ' '
-            . e(number_format(abs($persen), 1, ',', '.')) . '% <small>vs periode lalu</small></span>';
+            . e(number_format(abs($persen), 1, ',', '.')) . '% <span class="fw-normal">vs periode lalu</span></span>';
     };
     $namaSapa = \Illuminate\Support\Str::of(auth()->user()->name)->explode(' ')->first();
     $untung = $ringkasan['laba'] >= 0;

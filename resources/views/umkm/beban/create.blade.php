@@ -53,7 +53,7 @@
     }
 
     .card-title-cat { font-size: 0.8125rem; font-weight: 700; color: var(--mn-text-main); margin-bottom: 2px; }
-    .card-subtitle-cat { font-size: 0.65rem; color: var(--mn-text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-subtitle-cat { font-size: 0.8rem; color: var(--mn-text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
 
     .check-mark {
         position: absolute;
@@ -67,12 +67,12 @@
         display: none;
         align-items: center;
         justify-content: center;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     /* ── Form Styling ── */
     .form-group-modern { margin-bottom: 1.5rem; }
-    .form-label-premium { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mn-text-muted); margin-bottom: 0.5rem; display: block;}
+    .form-label-premium { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mn-text-muted); margin-bottom: 0.5rem; display: block;}
     .form-control-premium { border-radius: 10px; padding: 0.625rem 1rem; border: 1px solid var(--mn-border-color); font-size: 0.9rem; transition: border-color 0.2s; }
     .form-control-premium:focus { border-color: var(--mn-primary); box-shadow: 0 0 0 3px rgba(35, 59, 99, 0.1); outline: none; }
 </style>
@@ -114,8 +114,8 @@
                         <div class="col-md-3">
                             <label class="form-label-premium">Nominal Biaya (Rp) <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0 x-small fw-bold" style="border-radius:10px 0 0 10px; font-size:0.75rem;">RP</span>
-                                <input type="text" id="nominal_display" class="form-control form-control-premium border-start-0 ps-1 fw-bold text-dark"
+                                <span class="input-group-text bg-light border-end-0 x-small fw-bold" style="border-radius:10px 0 0 10px; font-size:0.8rem;">RP</span>
+                                <input type="text" id="nominal_display" class="form-control form-control-premium border-start-0 ps-1 fw-bold text-dark input-nominal"
                                        placeholder="0" value="{{ old('nominal') }}" required inputmode="numeric" style="border-radius:0 10px 10px 0;">
                             </div>
                             <input type="hidden" name="nominal" id="nominal_hidden" value="{{ old('nominal') }}">
@@ -135,7 +135,7 @@
         <div class="col-lg-12">
             <div class="mb-2 d-flex justify-content-between align-items-center">
                 <label class="form-label-premium mb-0">Pilih Kategori Beban <span class="text-danger">*</span></label>
-                <div class="badge bg-light text-muted border px-2 py-1 x-small" id="selected-hint" style="font-size: 0.65rem;">BELUM DIPILIH</div>
+                <div class="badge bg-light text-muted border px-2 py-1 x-small" id="selected-hint" style="font-size: 0.8rem;">BELUM DIPILIH</div>
             </div>
             
             <div class="row g-3">

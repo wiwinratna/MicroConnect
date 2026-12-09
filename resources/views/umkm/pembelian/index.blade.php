@@ -10,7 +10,7 @@
 .btn-action-view { width: 32px; height: 32px; border-radius: 8px; background: var(--mn-bg-body); border: 1px solid var(--mn-border-color); color: var(--mn-text-muted); display: inline-flex; align-items: center; justify-content: center; transition: all .2s; }
 .btn-action-view:hover { background: var(--mn-info-bg); border-color: var(--mn-info-border); color: var(--mn-info-text); }
 
-.table-premium th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
+.table-premium th { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
 .table-premium td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--mn-bg-soft); vertical-align: middle; }
 .table-premium tr:last-child td { border-bottom: none; }
 .table-premium tr:hover td { background: var(--mn-bg-body); }
@@ -63,7 +63,7 @@
     flex-shrink: 0;
 }
 .pb-eyebrow {
-    font-size: 0.65rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -105,10 +105,10 @@
 .pb-meta-item {
     padding: 0.6rem 1.25rem;
     border-right: 1px solid var(--mn-border-color);
-    font-size: 0.77rem;
+    font-size: 0.8rem;
 }
 .pb-meta-item:last-child { border-right: none; margin-left: auto; }
-.pb-meta-label { color: var(--mn-text-faint); display: block; font-size: 0.68rem; margin-bottom: 1px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.pb-meta-label { color: var(--mn-text-faint); display: block; font-size: 0.8rem; margin-bottom: 1px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 .pb-meta-value { color: var(--mn-text-main); font-weight: 600; }
 .pb-meta-total .pb-meta-value { color: var(--mn-primary); font-size: 1rem; font-weight: 800; }
 
@@ -128,7 +128,7 @@
     top: 0;
     background: var(--mn-bg-body);
     padding: 0.6rem 1.25rem;
-    font-size: 0.63rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -146,10 +146,10 @@
 .pb-table tbody tr:last-child { border-bottom: none; }
 .pb-table tbody tr:hover { background: var(--mn-bg-body); }
 .pb-table tbody td { padding: 0.65rem 1.25rem; vertical-align: middle; }
-.pb-table tbody td.td-no { color: var(--mn-border-strong); font-size: 0.72rem; font-weight: 600; text-align: left; }
+.pb-table tbody td.td-no { color: var(--mn-border-strong); font-size: 0.8rem; font-weight: 600; text-align: left; }
 .pb-table tbody td.td-nama { font-weight: 600; color: var(--mn-text-main); }
 .pb-table tbody td.td-qty { text-align: center; color: var(--mn-text-muted); }
-.pb-table tbody td.td-satuan { font-size: 0.7rem; color: var(--mn-text-faint); }
+.pb-table tbody td.td-satuan { font-size: 0.8rem; color: var(--mn-text-faint); }
 .pb-table tbody td.td-harga { text-align: right; color: var(--mn-text-muted); }
 .pb-table tbody td.td-sub { text-align: right; font-weight: 700; color: var(--mn-text-main); }
 
@@ -191,14 +191,14 @@
     <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
         <form action="{{ route('umkm.pembelian.index') }}" method="GET" class="d-flex align-items-center gap-2" style="position:relative; width: 300px;">
             <i data-feather="search" style="width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mn-text-faint);"></i>
-            <input type="text" name="search" class="form-control" placeholder="Cari nomor nota atau supplier..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color); border-radius: 8px;">
+            <input type="text" name="search" class="form-control" placeholder="Cari nota, supplier, atau nama barang..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color); border-radius: 8px;">
         </form>
         <a href="{{ route('umkm.pembelian.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
             <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Pembelian Baru
         </a>
     </div>
     <div class="table-responsive">
-        @if($data->isEmpty())
+        @if($data->isEmpty() && $produkBeli->isEmpty())
             <div class="py-5 text-center">
                 <div class="mb-3">
                     <div style="width: 64px; height: 64px; background: var(--mn-bg-soft); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
@@ -207,7 +207,14 @@
                 </div>
                 <p class="text-muted mb-0">Belum ada transaksi pembelian. Klik <strong>+ Pembelian Baru</strong> untuk menambahkan.</p>
             </div>
+        @elseif($data->isEmpty())
+            @if($bolehBahan)
+                <p class="text-muted px-3 py-3 mb-0" style="font-size:.85rem;">Belum ada pembelian bahan baku.</p>
+            @endif
         @else
+            @if($produkBeli->isNotEmpty())
+                <h2 class="h6 fw-bold px-3 pt-3 mb-2">Pembelian Bahan Baku</h2>
+            @endif
             <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
                     <tr>
@@ -243,7 +250,7 @@
                                     @if($row->bukti_pembelian)
                                         <a href="{{ asset('storage/' . $row->bukti_pembelian) }}" target="_blank"
                                            class="ms-2 badge bg-primary text-white text-decoration-none shadow-sm"
-                                           style="font-size:0.65rem; border-radius: 6px;">
+                                           style="font-size:0.8rem; border-radius: 6px;">
                                             Lihat Bukti
                                         </a>
                                     @endif
@@ -256,7 +263,7 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <span style="background: var(--mn-primary-soft); color: var(--mn-primary); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
+                                    <span style="background: var(--mn-primary-soft); color: var(--mn-primary); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
                                         {{ $row->details->count() }} item
                                     </span>
                                 </td>
@@ -304,6 +311,9 @@
                 </table>
             @endif
         </div>
+        @if($produkBeli->isNotEmpty())
+            @include('umkm.pembelian.partials.riwayat-produk')
+        @endif
     </div>
 
 @if($data->hasPages())

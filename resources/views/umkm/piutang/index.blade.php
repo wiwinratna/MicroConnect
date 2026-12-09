@@ -4,7 +4,7 @@
 @push('styles')
 <style>
     /* ── Table Premium Styling ── */
-    .table-premium th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
+    .table-premium th { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
     .table-premium td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--mn-bg-soft); vertical-align: middle; }
     .table-premium tr:last-child td { border-bottom: none; }
     .table-premium tr:hover td { background: var(--mn-bg-body); }
@@ -42,7 +42,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Piutang Aktif</p>
+                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Piutang Aktif</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalSisa) }}</h3>
                     </div>
                     <div class="p-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
@@ -53,7 +53,7 @@
                     <div class="progress" style="height: 4px; background-color: var(--mn-bg-soft);">
                         <div class="progress-bar bg-danger" role="progressbar" style="width: 100%; border-radius: 2px;"></div>
                     </div>
-                    <p class="text-muted mt-2 mb-0" style="font-size: 0.75rem;">Total tagihan yang harus ditagih</p>
+                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Total tagihan yang harus ditagih</p>
                 </div>
             </div>
         </div>
@@ -141,7 +141,7 @@
                         @endphp
                         <tr class="{{ $isLewat ? 'bg-danger bg-opacity-10' : '' }}">
                             <td class="ps-4">
-                                <span class="badge bg-light text-dark border" style="font-family: monospace; font-size: 0.75rem;">{{ $p->kode_piutang }}</span>
+                                <span class="badge bg-light text-dark border" style="font-family: monospace; font-size: 0.8rem;">{{ $p->kode_piutang }}</span>
                             </td>
                             <td>
                                 <div class="fw-bold text-dark">{{ $p->pelanggan->nama_pelanggan }}</div>
@@ -155,10 +155,10 @@
                                 <div class="small fw-semibold {{ $isLewat ? 'text-danger' : 'text-dark' }}">
                                     {{ $p->jatuh_tempo->format('d M Y') }}
                                 </div>
-                                @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.6rem;">Lewat Tempo</span> @endif
+                                @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.8rem;">Lewat Tempo</span> @endif
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-{{ $variant }} {{ $variant === 'warning' ? 'text-dark' : '' }} border-0 shadow-none" style="font-size: 0.7rem; border-radius: 6px; padding: 0.4rem 0.6rem;">
+                                <span class="badge bg-{{ $variant }} {{ $variant === 'warning' ? 'text-dark' : '' }} border-0 shadow-none" style="font-size: 0.8rem; border-radius: 6px; padding: 0.4rem 0.6rem;">
                                     {{ \Illuminate\Support\Str::title(str_replace('_', ' ', $p->status)) }}
                                 </span>
                             </td>
@@ -219,7 +219,7 @@
                     <label class="form-label small fw-bold">Nominal Bayar</label>
                     <div class="input-group">
                         <span class="input-group-text border-end-0 bg-light small">Rp</span>
-                        <input type="text" id="jumlahBayarDisplay" class="form-control border-start-0 fw-bold" placeholder="0" required>
+                        <input type="text" id="jumlahBayarDisplay" class="form-control border-start-0 fw-bold input-nominal" inputmode="numeric" placeholder="0" required>
                         <input type="hidden" name="jumlah_bayar" id="jumlahBayarInput">
                     </div>
                 </div>

@@ -43,7 +43,7 @@
 .bb-search-clear:hover { color: var(--mn-text-muted); }
 .bb-search-btn {
     padding: 0.28rem 0.85rem;
-    font-size: 0.775rem;
+    font-size: 0.8rem;
     border-radius: 6px;
     border: 1px solid var(--mn-border-color);
     background: var(--mn-bg-body);
@@ -58,7 +58,7 @@
 /* ── Table tweaks ── */
 .kode-chip {
     font-family: 'SF Mono', 'Fira Code', monospace;
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     color: var(--mn-text-muted);
     background: var(--mn-bg-soft);
     border-radius: 5px;
@@ -134,9 +134,9 @@
                                 </td>
                                 <td class="text-center">
                                     @if($item->is_archived)
-                                        <span class="badge bg-secondary" style="font-size:0.65rem;">Nonaktif</span>
+                                        <span class="badge bg-secondary" style="font-size:0.8rem;">Nonaktif</span>
                                     @else
-                                        <span class="badge bg-success-subtle text-success" style="font-size:0.65rem;">Aktif</span>
+                                        <span class="badge bg-success-subtle text-success" style="font-size:0.8rem;">Aktif</span>
                                     @endif
                                 </td>
                                 <td class="text-center">

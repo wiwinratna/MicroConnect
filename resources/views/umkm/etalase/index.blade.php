@@ -4,11 +4,9 @@
 
 {{-- Inject Search Bar to Navbar Center --}}
 @section('navbar_center')
-<div class="position-relative w-100" style="max-width: 480px;">
-    <i data-feather="search" class="position-absolute text-muted" style="left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px;"></i>
-    <input type="text" id="searchInput" class="form-control rounded-pill border-0 bg-light w-100" 
-           style="padding-left: 44px; padding-right: 16px; height: 44px; box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);" 
-           placeholder="Cari nama produk...">
+<div class="kasir-cari">
+    <i data-feather="search"></i>
+    <input type="search" id="searchInput" class="form-control w-100" placeholder="Cari nama produk..." aria-label="Cari nama produk">
 </div>
 @endsection
 
@@ -28,9 +26,9 @@
         
 
         {{-- Grid Produk --}}
-        <div class="row g-4" id="productGrid">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 row-cols-xxl-5 g-3" id="productGrid">
             @forelse($produk as $p)
-                <div class="col-12 col-sm-6 col-md-4 col-xl-3 product-item" data-name="{{ strtolower($p->nama_produk) }}">
+                <div class="col product-item" data-name="{{ strtolower($p->nama_produk) }}">
                     <div class="card h-100 product-card shadow-sm border-0 d-flex flex-column" onclick="addToCart({{ $p->id }}, '{{ addslashes($p->nama_produk) }}', {{ $p->harga_jual }}, '{{ $p->foto_path ? asset('storage/'.$p->foto_path) : '' }}')">
                         <div class="product-img-wrapper position-relative" style="background-color: var(--kasir-primary-light);">
                             @if($p->foto_path)
@@ -42,9 +40,9 @@
                             @endif
                         </div>
                         <div class="card-body p-3 d-flex flex-column flex-grow-1">
-                            <h6 class="product-title mb-2 fw-bold text-dark fs-5">{{ $p->nama_produk }}</h6>
+                            <h6 class="product-title mb-2 fw-bold text-dark">{{ $p->nama_produk }}</h6>
                             <div class="mt-auto">
-                                <div class="product-price text-theme fw-bolder mb-3 fs-5">{{ rupiah($p->harga_jual) }}</div>
+                                <div class="product-price text-theme fw-bolder mb-2">{{ rupiah($p->harga_jual) }}</div>
                                 <button type="button" class="btn btn-theme w-100 fw-bold d-flex justify-content-center align-items-center gap-2 py-2 fs-6">
                                     <i data-feather="shopping-cart" style="width: 18px; height: 18px;"></i> Tambah
                                 </button>
@@ -66,11 +64,10 @@
 
     {{-- KOLOM KANAN: KERANJANG BELANJA --}}
     <div class="col-xl-3 col-lg-4">
-        <div class="cart-container bg-white shadow-sm rounded-4 border p-0 position-sticky d-flex flex-column" 
-             style="top: 88px; height: calc(100vh - 110px); overflow: hidden;">
+        <div class="cart-container bg-white shadow-sm rounded-4 border p-0 position-sticky d-flex flex-column">
             
             {{-- Cart Header --}}
-            <div class="p-3 border-bottom bg-light bg-opacity-50">
+            <div class="cart-head px-3 py-2 border-bottom bg-light bg-opacity-50">
                 <div class="d-flex justify-content-between align-items-center">
                     <h6 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
                         <i data-feather="shopping-bag" class="text-theme" style="width:18px;"></i> Keranjang
@@ -80,15 +77,15 @@
             </div>
 
             {{-- Cart Items --}}
-            <div id="emptyCartMsg" class="text-center text-muted flex-grow-1 d-flex flex-column align-items-center justify-content-center p-4">
-                <div class="bg-light rounded-circle p-4 mb-3">
+            <div id="emptyCartMsg" class="cart-body cart-kosong text-center text-muted d-flex flex-column align-items-center justify-content-center p-3">
+                <div class="cart-kosong-ikon bg-light rounded-circle mb-2">
                     <i data-feather="shopping-cart" style="width:32px;height:32px;opacity:0.4;"></i>
                 </div>
                 <h6 class="fw-semibold text-dark">Keranjang Kosong</h6>
                 <p class="small mb-0">Klik produk untuk mulai transaksi.</p>
             </div>
 
-            <div class="cart-items flex-grow-1 overflow-auto p-2 d-none" id="cartItems">
+            <div class="cart-body cart-items p-2 d-none" id="cartItems">
                 <!-- Data di-inject via JS -->
             </div>
 
@@ -113,15 +110,15 @@
                     </div>
                     
                     <div class="mb-2 position-relative">
-                        <label class="form-label text-muted" style="font-size:0.7rem; font-weight:700; margin-bottom:4px;">TUNAI / UANG DIBAYAR</label>
-                        <div class="input-group shadow-sm rounded-3">
+                        <label class="form-label text-muted" style="font-size:0.8rem; font-weight:700; margin-bottom:4px;">TUNAI / UANG DIBAYAR</label>
+                        <div class="input-group uang-group">
                             <span class="input-group-text bg-white fw-bold text-muted border-end-0 py-1">Rp</span>
                             <input type="text" id="uangDibayarDisplay" 
-                                   class="form-control border-start-0 fw-bolder text-end fs-5 py-1" 
-                                   placeholder="0" style="color: var(--kasir-primary);" required inputmode="numeric">
+                                   class="form-control fw-bolder text-end py-1 input-nominal" 
+                                   placeholder="0" required inputmode="numeric">
                             <input type="hidden" name="uang_dibayar" id="uangDibayar">
                         </div>
-                        <div class="mt-1 text-danger fw-semibold d-none" style="font-size:0.75rem;" id="uangError"><i data-feather="alert-circle" style="width:12px; margin-top:-2px;"></i> Uang kurang!</div>
+                        <div class="mt-1 text-danger fw-semibold d-none" style="font-size:0.8rem;" id="uangError"><i data-feather="alert-circle" style="width:12px; margin-top:-2px;"></i> Uang kurang!</div>
                         <div class="mt-2 py-1 px-2 bg-success bg-opacity-10 text-success fw-bold rounded-3 d-none d-flex justify-content-between" style="font-size:0.85rem;" id="kembaliText">
                             <span>Kembali:</span> <span id="kembaliVal">Rp 0</span>
                         </div>
@@ -139,121 +136,6 @@
 
 @endsection
 
-@push('styles')
-<style>
-    /* Card Styles */
-    .product-card {
-        cursor: pointer;
-        transition: all 0.2s ease-in-out;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-    .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
-        border-color: var(--kasir-primary-light) !important;
-    }
-    .product-img-wrapper {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        border-bottom: 1px solid rgba(0,0,0,0.03);
-    }
-    .product-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-    }
-    .product-card:hover .product-img {
-        transform: scale(1.05);
-    }
-    .fallback-img {
-        font-size: 4rem;
-        opacity: 0.8;
-    }
-    .product-title {
-        line-height: 1.3;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    
-    /* Cart Items Styling */
-    .cart-item-row {
-        background: var(--mn-surface);
-        border: 1px solid var(--mn-border-color);
-        border-radius: 8px;
-        padding: 10px;
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-    }
-    .cart-item-img {
-        width: 44px;
-        height: 44px;
-        border-radius: 8px;
-        object-fit: cover;
-        background-color: var(--kasir-primary-light);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--kasir-primary);
-        font-weight: bold;
-        font-size: 1rem;
-        flex-shrink: 0;
-    }
-    .qty-control {
-        display: flex;
-        align-items: center;
-        background: var(--mn-bg-body);
-        border-radius: 6px;
-        border: 1px solid var(--mn-border-color);
-        overflow: hidden;
-    }
-    .qty-btn {
-        width: 28px;
-        height: 28px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: none;
-        background: var(--mn-surface);
-        color: var(--kasir-primary);
-        font-weight: 800;
-        font-size: 1.1rem;
-        cursor: pointer;
-        transition: background 0.1s;
-    }
-    .qty-btn:hover { background: var(--kasir-primary-light); }
-    .qty-val {
-        width: 32px;
-        text-align: center;
-        font-weight: bold;
-        font-size: 0.95rem;
-        background: var(--mn-bg-body);
-        color: var(--mn-text-main);
-    }
-
-    /* Input Uang Hide arrows */
-    input[type=number]::-webkit-inner-spin-button, 
-    input[type=number]::-webkit-outer-spin-button { 
-        -webkit-appearance: none; 
-        margin: 0; 
-    }
-    input[type=number] {
-        -moz-appearance: textfield;
-    }
-</style>
-@endpush
 
 @push('scripts')
 <script>

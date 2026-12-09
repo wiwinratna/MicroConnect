@@ -146,7 +146,7 @@
 .info-daftar .stat-icon { width: 40px !important; height: 40px !important; border-radius: 0.8rem !important; }
 .info-daftar .stat-icon svg { width: 18px; height: 18px; }
 .dash-filter { border-radius: 1rem !important; box-shadow: var(--mn-shadow-sm); }
-.kpi-catatan { margin-top: 0.1rem; font-size: 0.75rem; color: var(--mn-text-muted); }
+.kpi-catatan { margin-top: 0.1rem; font-size: 0.8125rem; color: var(--mn-text-muted); }
 .kpi-untung { background: linear-gradient(135deg, #FFFFFF 40%, #E7F6EF 100%) !important; }
 .kpi-rugi { background: linear-gradient(135deg, #FFFFFF 40%, #FFF3DF 100%) !important; }
 .kpi-level-pill { display: inline-flex; align-items: center; gap: 0.25rem; margin-left: 0.35rem; padding: 0.15rem 0.65rem; border-radius: 999px; background: linear-gradient(135deg, #EAF2FE, #D7E6FB); color: #1F4C9E; font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }

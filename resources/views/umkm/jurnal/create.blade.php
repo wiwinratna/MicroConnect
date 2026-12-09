@@ -52,12 +52,12 @@
         </div>
         <div class="col-md-3">
           <label class="form-label small mb-1">Debit (Rp)</label>
-          <input type="text" class="form-control input-dr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+          <input type="text" class="form-control input-dr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
           <input type="hidden" name="debit[]" class="input-dr" value="0">
         </div>
         <div class="col-md-3">
           <label class="form-label small mb-1">Kredit (Rp)</label>
-          <input type="text" class="form-control input-cr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+          <input type="text" class="form-control input-cr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
           <input type="hidden" name="kredit[]" class="input-cr" value="0">
         </div>
         <div class="col-md-1 d-flex align-items-end">
@@ -76,11 +76,11 @@
           </select>
         </div>
         <div class="col-md-3">
-          <input type="text" class="form-control input-dr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+          <input type="text" class="form-control input-dr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
           <input type="hidden" name="debit[]" class="input-dr" value="0">
         </div>
         <div class="col-md-3">
-          <input type="text" class="form-control input-cr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+          <input type="text" class="form-control input-cr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
           <input type="hidden" name="kredit[]" class="input-cr" value="0">
         </div>
         <div class="col-md-1 d-flex">
@@ -123,11 +123,11 @@ function addRow() {
         </select>
     </div>
     <div class="col-md-3">
-        <input type="text" class="form-control input-dr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+        <input type="text" class="form-control input-dr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
         <input type="hidden" name="debit[]" class="input-dr" value="0">
     </div>
     <div class="col-md-3">
-        <input type="text" class="form-control input-cr-display" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
+        <input type="text" class="form-control input-cr-display input-nominal" placeholder="0" oninput="handleCurrencyInput(this)" required inputmode="numeric">
         <input type="hidden" name="kredit[]" class="input-cr" value="0">
     </div>
     <div class="col-md-1 d-flex">

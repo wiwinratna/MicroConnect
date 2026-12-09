@@ -4,7 +4,7 @@
 @push('styles')
 <style>
     /* ── Premium Table ── */
-    .table-premium th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
+    .table-premium th { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
     .table-premium td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--mn-bg-soft); vertical-align: middle; }
     .table-premium tr:last-child td { border-bottom: none; }
     .table-premium tr:hover td { background: var(--mn-bg-body); }
@@ -32,7 +32,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Beban Bulan Ini</p>
+                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Beban Bulan Ini</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalBeban) }}</h3>
                     </div>
                     <div class="p-3 bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
@@ -43,7 +43,7 @@
                     <div class="progress" style="height: 4px; background-color: var(--mn-bg-soft);">
                         <div class="progress-bar bg-warning" role="progressbar" style="width: 100%; border-radius: 2px;"></div>
                     </div>
-                    <p class="text-muted mt-2 mb-0" style="font-size: 0.75rem;">Biaya operasional mencakup 6xx di Jurnal</p>
+                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Biaya operasional mencakup 6xx di Jurnal</p>
                 </div>
             </div>
         </div>
@@ -59,7 +59,7 @@
             <div class="d-flex gap-2">
                 <form action="{{ route('umkm.beban.index') }}" method="GET" class="d-flex gap-2 align-items-center">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-light border-end-0 text-muted" style="font-size: 0.75rem;"><i data-feather="calendar" style="width:12px; height:12px;"></i></span>
+                        <span class="input-group-text bg-light border-end-0 text-muted" style="font-size: 0.8rem;"><i data-feather="calendar" style="width:12px; height:12px;"></i></span>
                         <input type="month" name="bulan" class="form-control form-control-sm border-start-0 ps-0 shadow-none" 
                                style="width:175px; border-radius: 0 8px 8px 0; font-size:0.8rem;" 
                                value="{{ $bulan }}" onchange="this.form.submit()">
@@ -105,7 +105,7 @@
                         <tr>
                             <td class="ps-4">
                                 <div class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($b->tanggal)->format('d M') }}</div>
-                                <div class="text-muted x-small" style="font-size: 0.7rem;">{{ \Carbon\Carbon::parse($b->tanggal)->format('Y') }}</div>
+                                <div class="text-muted x-small" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($b->tanggal)->format('Y') }}</div>
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
@@ -114,7 +114,7 @@
                                     </div>
                                     <div>
                                         <div class="fw-bold text-dark small">{{ $b->nama_akun }}</div>
-                                        <div class="text-muted x-small" style="font-size:0.7rem;">Kode {{ $b->kode_akun }}</div>
+                                        <div class="text-muted x-small" style="font-size:0.8rem;">Kode {{ $b->kode_akun }}</div>
                                     </div>
                                 </div>
                             </td>

@@ -9,7 +9,7 @@
 }
 .btn:focus-visible { box-shadow: var(--mn-focus-ring) !important; }
 .btn:disabled, .btn.disabled { opacity: 0.55; }
-.btn-sm { padding: 0.32rem 0.75rem !important; min-height: 32px; font-size: 0.775rem !important; }
+.btn-sm { padding: 0.32rem 0.75rem !important; min-height: 32px; font-size: 0.8125rem !important; }
 .btn-lg { padding: 0.7rem 1.4rem !important; min-height: 46px; font-size: 0.95rem !important; }
 
 .btn-primary {

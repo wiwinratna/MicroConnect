@@ -5,7 +5,8 @@
     <thead class="table-light">
         <tr>
             <th>No</th>
-            <th>Nama Bahan Baku</th>
+            <th>Jenis</th>
+            <th>Nama Barang</th>
             <th>Satuan</th>
             <th class="text-right">Total Masuk</th>
             <th class="text-right">Total Keluar</th>
@@ -19,7 +20,8 @@
             @php $totalNilaiMasuk += $s->nilai_masuk; @endphp
             <tr>
                 <td class="text-center">{{ $no++ }}</td>
-                <td>{{ $s->nama_bahan }}</td>
+                <td>{{ $s->jenis }}</td>
+                <td>{{ $s->nama }}</td>
                 <td class="text-center">{{ $s->satuan }}</td>
                 <td class="text-right text-bold" style="color:#2e7d32;">{{ $s->masuk }}</td>
                 <td class="text-right text-bold" style="color:#d32f2f;">{{ $s->keluar }}</td>
@@ -27,12 +29,12 @@
                 <td  class="text-right text-end fw-medium">{{ format_angka($s->nilai_masuk) }}</td>
             </tr>
         @empty
-            <tr><td colspan="7" class="text-center">Tidak ada mutasi stok di periode ini.</td></tr>
+            <tr><td colspan="8" class="text-center">Tidak ada mutasi stok di periode ini.</td></tr>
         @endforelse
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="6" class="text-right">Total Nilai Bahan Baku Masuk</th>
+            <th colspan="7" class="text-right">Total Nilai Persediaan Masuk</th>
             <th class="text-right">{{ format_angka($totalNilaiMasuk) }}</th>
         </tr>
     </tfoot>

@@ -137,7 +137,7 @@
             <div class="row align-items-center">
                 <div class="col-md-7 mb-3 mb-md-0">
                     <div class="d-flex align-items-center mb-1">
-                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 10px;">LEVEL ACTIVE</span>
+                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">LEVEL ACTIVE</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
                     <p class="text-muted small mb-0">Kode Akses: <code>{{ $umkm->level->kode ?? '-' }}</code> &bull; Penyesuaian ini berdampak pada fitur & iuran bulanan.</p>
@@ -261,10 +261,10 @@
                       <form method="POST" action="{{ route('admin.umkm.konfirmasiIuran', $umkm->id) }}">
                         @csrf
                         <input type="hidden" name="iuran_id" value="{{ $iuran->id }}">
-                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 py-1 shadow-sm border-0 fw-bold" style="font-size: 10px;">SELESAIKAN TAGIHAN</button>
+                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 py-1 shadow-sm border-0 fw-bold" style="font-size: 11px;">SELESAIKAN TAGIHAN</button>
                       </form>
                     @else
-                      <div class="text-muted italic" style="font-size: 10px;">
+                      <div class="text-muted italic" style="font-size: 11px;">
                         <i data-feather="check-circle" class="me-1 text-success" style="width: 12px;"></i> Terverifikasi {{ $iuran->dibayar_pada?->format('d/m/y') }}
                       </div>
                     @endif
@@ -284,7 +284,7 @@
 </div>
 
 <style>
-    .x-small { font-size: 0.72rem; }
+    .x-small { font-size: 0.8rem; }
     .bg-primary-subtle { background-color: rgba(35, 59, 99, 0.1) !important; }
     .bg-success-subtle { background-color: rgba(22, 107, 76, 0.1) !important; }
     .bg-danger-subtle { background-color: rgba(174, 42, 32, 0.1) !important; }

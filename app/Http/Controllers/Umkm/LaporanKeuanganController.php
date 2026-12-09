@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\JurnalUmum;
 use App\Models\Pembelian;
 use App\Models\Penjualan;
-use App\Models\StokMutasi;
 use App\Models\Piutang;
 use App\Models\PiutangPembayaran;
 use App\Models\Coa;
@@ -181,29 +180,9 @@ class LaporanKeuanganController extends Controller
         $totalPenjualan = $penjualanList->sum('total');
 
         // ================================================================
-        // LAPORAN PERSEDIAAN / STOK BAHAN
+        // LAPORAN PERSEDIAAN / STOK: materials and products (2026-12-09)
         // ================================================================
-        $mutasiStok = StokMutasi::where('umkm_id', $umkm->id)
-            ->whereNotNull('bahan_id')
-            ->whereBetween('tanggal', [$awal, $akhir])
-            ->with('bahan')
-            ->orderBy('tanggal')
-            ->get();
-
-        $stokPerBahan = $mutasiStok->groupBy('bahan_id')->map(function ($items) {
-            $bahan   = $items->first()->bahan;
-            $masuk   = $items->where('jenis', 'MASUK')->sum('qty');
-            $keluar  = $items->where('jenis', 'KELUAR')->sum('qty');
-            $nilaiMasuk = $items->where('jenis', 'MASUK')->sum(fn($m) => $m->qty * (float)$m->harga_unit);
-            return [
-                'nama_bahan'  => $bahan?->nama_bahan ?? 'N/A',
-                'satuan'      => $bahan?->satuan ?? '',
-                'masuk'       => $masuk,
-                'keluar'      => $keluar,
-                'saldo'       => $masuk - $keluar,
-                'nilai_masuk' => $nilaiMasuk,
-            ];
-        });
+        $stokPerBahan = app(\App\Services\KartuStokService::class)->rekap($umkm, $awal, $akhir);
 
         // ================================================================
         // LAPORAN PIUTANG & PEMBAYARAN

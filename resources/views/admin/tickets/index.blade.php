@@ -68,17 +68,17 @@
                                 <td>
                                     <div class="fw-bold text-dark mb-0">{{ $t->umkm->nama_usaha ?? '-' }}</div>
                                     <div class="text-dark small small-text mb-1">{{ Str::limit($t->judul, 45) }}</div>
-                                    <span class="badge bg-light text-muted border fw-normal" style="font-size: 9px;">
+                                    <span class="badge bg-light text-muted border fw-normal" style="font-size: 11px;">
                                         {{ $t->kategori }}
                                     </span>
                                 </td>
                                 <td class="text-center">
                                     @if($t->status === 'Open')
-                                        <span class="badge bg-warning-subtle text-warning rounded-pill px-2" style="font-size: 10px;">Menunggu</span>
+                                        <span class="badge bg-warning-subtle text-warning rounded-pill px-2" style="font-size: 11px;">Menunggu</span>
                                     @elseif($t->status === 'In Progress')
-                                        <span class="badge bg-info-subtle text-info rounded-pill px-2" style="font-size: 10px;">Diproses</span>
+                                        <span class="badge bg-info-subtle text-info rounded-pill px-2" style="font-size: 11px;">Diproses</span>
                                     @else
-                                        <span class="badge bg-success-subtle text-success rounded-pill px-2" style="font-size: 10px;">Selesai</span>
+                                        <span class="badge bg-success-subtle text-success rounded-pill px-2" style="font-size: 11px;">Selesai</span>
                                     @endif
                                 </td>
                                 <td class="text-end pe-4">
@@ -99,7 +99,7 @@
 </div>
 
 <style>
-    .x-small { font-size: 0.7rem; }
+    .x-small { font-size: 0.8rem; }
     .bg-primary-subtle { background-color: rgba(35, 59, 99, 0.1) !important; }
     .bg-success-subtle { background-color: rgba(22, 107, 76, 0.1) !important; }
     .bg-warning-subtle { background-color: rgba(133, 87, 0, 0.1) !important; }

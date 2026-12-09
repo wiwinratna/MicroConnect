@@ -129,7 +129,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text text-muted small">Rp</span>
                                     <input type="text" name="harga_beli_display[]"
-                                           class="form-control harga-input"
+                                           class="form-control harga-input input-nominal"
                                            placeholder="0"
                                            inputmode="numeric">
                                 </div>

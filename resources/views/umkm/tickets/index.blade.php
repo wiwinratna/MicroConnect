@@ -4,14 +4,14 @@
 @push('styles')
 <style>
     /* ── Premium Table Integration ── */
-    .table-premium th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
+    .table-premium th { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
     .table-premium td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--mn-bg-soft); vertical-align: middle; }
     .table-premium tr:last-child td { border-bottom: none; }
     .table-premium tr:hover td { background: var(--mn-bg-body); }
 
     /* ── High-Contrast Status Badges ── */
     .status-badge { 
-        font-size: 0.65rem; 
+        font-size: 0.8rem; 
         font-weight: 800; 
         padding: 4px 10px; 
         border-radius: 50px; 
@@ -21,7 +21,7 @@
         align-items: center;
         gap: 5px;
     }
-    .status-badge i { font-size: 8px; }
+    .status-badge i { font-size: 11px; }
     
     .badge-open { background-color: var(--mn-warning-bg); color: var(--mn-warning-text); border: 1px solid var(--mn-warning-border); }
     .badge-progress { background-color: var(--mn-primary-soft); color: var(--mn-primary-hover); border: 1px solid var(--mn-soft-accent); }
@@ -68,7 +68,7 @@
                         </td>
                         <td>
                             <div class="text-dark fw-semibold small">{{ \Carbon\Carbon::parse($t->created_at)->format('d M Y') }}</div>
-                            <div class="text-muted" style="font-size: 0.7rem;">{{ \Carbon\Carbon::parse($t->created_at)->format('H:i') }} WIB</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($t->created_at)->format('H:i') }} WIB</div>
                         </td>
                         <td>
                             <span class="text-muted small fw-medium">{{ $t->kategori }}</span>
@@ -88,7 +88,7 @@
                             @endif
                         </td>
                         <td class="text-center pe-4">
-                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-action btn-action-view" style="font-size: 0.75rem; border-radius: 6px;">
+                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-action btn-action-view" style="font-size: 0.8rem; border-radius: 6px;">
                                 <i data-feather="message-square" style="width:12px; height:12px; margin-right:4px;"></i> Detail Percakapan
                             </a>
                         </td>

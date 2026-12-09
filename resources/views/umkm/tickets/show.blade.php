@@ -17,7 +17,7 @@
     .bubble-user { background: var(--mn-primary); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
     
     /* Meta info below/above bubbles */
-    .chat-meta { font-size: 0.7rem; color: var(--mn-text-faint); margin-bottom: 1.25rem; }
+    .chat-meta { font-size: 0.8rem; color: var(--mn-text-faint); margin-bottom: 1.25rem; }
     .meta-user { text-align: right; }
     .meta-admin { text-align: left; }
 
@@ -32,7 +32,7 @@
     .form-control-chat:focus { border-color: var(--mn-primary); box-shadow: 0 0 0 3px rgba(35, 59, 99, 0.08); outline: none; }
     
     /* ── Header Metadata ── */
-    .ticket-header-pill { background: var(--mn-bg-soft); border: 1px solid var(--mn-border-color); border-radius: 30px; padding: 4px 12px; font-size: 0.75rem; color: var(--mn-text-muted); font-weight: 600; }
+    .ticket-header-pill { background: var(--mn-bg-soft); border: 1px solid var(--mn-border-color); border-radius: 30px; padding: 4px 12px; font-size: 0.8rem; color: var(--mn-text-muted); font-weight: 600; }
 </style>
 @endpush
 
@@ -51,11 +51,11 @@
         </div>
         <div class="text-end">
             @if($ticket->status === 'Open')
-                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius:30px; font-size:0.75rem;">Status: Menunggu</span>
+                <span class="badge bg-warning text-dark px-3 py-2" style="border-radius:30px; font-size:0.8rem;">Status: Menunggu</span>
             @elseif($ticket->status === 'In Progress')
-                <span class="badge bg-info text-dark px-3 py-2" style="border-radius:30px; font-size:0.75rem;">Status: Diproses</span>
+                <span class="badge bg-info text-dark px-3 py-2" style="border-radius:30px; font-size:0.8rem;">Status: Diproses</span>
             @else
-                <span class="badge bg-success px-3 py-2" style="border-radius:30px; font-size:0.75rem;">Status: Selesai</span>
+                <span class="badge bg-success px-3 py-2" style="border-radius:30px; font-size:0.8rem;">Status: Selesai</span>
             @endif
         </div>
     </div>

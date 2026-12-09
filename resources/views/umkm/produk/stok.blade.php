@@ -55,7 +55,7 @@
                         </div>
                         <div class="col-6">
                             <label class="form-label" for="harga_unit">Harga beli / unit <span class="text-danger">*</span></label>
-                            <input type="number" name="harga_unit" id="harga_unit" class="form-control" min="0" step="any" required value="{{ old('harga_unit') }}">
+                            <input type="number" name="harga_unit" id="harga_unit" class="form-control" data-rupiah min="0" step="any" required value="{{ old('harga_unit') }}">
                         </div>
                     </div>
                     <div class="mb-3">
@@ -111,7 +111,7 @@
 (function () {
     const qty = document.getElementById('qty'), harga = document.getElementById('harga_unit'), out = document.getElementById('totalTambah');
     function hitung() {
-        const total = (parseFloat(qty.value) || 0) * (parseFloat(harga.value) || 0);
+        const total = (parseFloat(qty.value) || 0) * window.angkaDari(harga.value);
         out.textContent = total > 0 ? 'Total nilai: Rp ' + Math.round(total).toLocaleString('id-ID') : '';
     }
     qty.addEventListener('input', hitung);

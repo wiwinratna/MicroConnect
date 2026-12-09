@@ -6,7 +6,7 @@
 .form-body { padding: 1.75rem; background: var(--mn-surface); }
 
 .section-label {
-    font-size: .68rem; font-weight: 700; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: .1em; color: var(--mn-text-faint); margin-bottom: 1.25rem;
     display: flex; align-items: center; gap: .5rem;
 }
@@ -36,7 +36,7 @@
 {{-- Page Header --}}
 <div class="mb-4">
     <a href="{{ route('umkm.etalase.pelanggan.index') }}"
-       style="display:inline-flex;align-items:center;gap:.35rem;font-size:.775rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
+       style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
         Kembali ke Daftar Pelanggan
@@ -95,7 +95,7 @@
                                 <div class="placeholder-content">
                                     <i data-feather="upload-cloud" style="width:24px;height:24px;color:var(--mn-text-faint);margin-bottom:.5rem;"></i>
                                     <div style="font-size:.78rem;font-weight:600;color:var(--mn-text-muted);">Klik / Seret foto baru</div>
-                                    <div style="font-size:.7rem;color:var(--mn-text-faint);">Abaikan jika tidak ingin mengubah</div>
+                                    <div style="font-size:0.8rem;color:var(--mn-text-faint);">Abaikan jika tidak ingin mengubah</div>
                                 </div>
                                 <img src="{{ $pelanggan->foto_ktp ? asset('storage/'.$pelanggan->foto_ktp) : '' }}" class="preview-img" id="ktpPreview" alt="Preview KTP">
                             </div>

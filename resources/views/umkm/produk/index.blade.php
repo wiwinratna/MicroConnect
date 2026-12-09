@@ -5,6 +5,8 @@
     $umkmLogin = auth()->user()->umkm;
     // Show the stock column when at least one product takes finished goods from stock.
     $pakaiProduksi = $data->contains(fn ($p) => $p->pakaiStokProduk($umkmLogin));
+    // Cost column only when some product has a cost; pure services have none (2026-12-09).
+    $perluHpp = $data->contains(fn ($p) => $p->punyaHpp());
 @endphp
 @section('title', $labelProduk)
 
@@ -37,7 +39,9 @@
                             <th>Produk</th>
                             <th>Satuan</th>
                             @if($pakaiProduksi)<th class="text-end" title="Bertambah lewat Produksi, berkurang saat penjualan">Stok</th>@endif
-                            <th class="text-end" title="Resep x harga beli terakhir bahan">Estimasi HPP (Rp)</th>
+                            @if($perluHpp)
+                                <th class="text-end" title="Dibuat sendiri: resep x harga beli terakhir bahan (estimasi). Dibeli jadi: rata-rata nilai stok.">HPP / unit (Rp)</th>
+                            @endif
                             <th class="text-end">Harga Jual (Rp)</th>
                             <th width="130" class="text-center">Aksi</th>
                         </tr>
@@ -75,14 +79,18 @@
                                         <td class="text-end text-muted">-</td>
                                     @endif
                                 @endif
-                                @php $hpp = $p->estimasiHpp(); @endphp
-                                <td class="text-end fw-medium">
-                                    @if($hpp === null)
-                                        <span class="text-muted fw-normal" title="Isi resep dan catat pembelian semua bahannya">Belum ada</span>
-                                    @else
-                                        {{ rupiah($hpp) }}
-                                    @endif
-                                </td>
+                                @if($perluHpp)
+                                    @php $hpp = $p->asal === 'dibeli' ? $p->hargaPokokStok($umkmLogin) : ($p->punyaHpp() ? $p->estimasiHpp() : false); @endphp
+                                    <td class="text-end fw-medium">
+                                        @if($hpp === false)
+                                            <span class="text-muted fw-normal" title="Layanan tanpa bahan tidak punya HPP">Tanpa HPP</span>
+                                        @elseif($hpp === null)
+                                            <span class="text-muted fw-normal" title="{{ $p->asal === 'dibeli' ? 'Tambah stok dulu lewat tombol Stok' : 'Isi resep dan catat pembelian semua bahannya' }}">Belum ada</span>
+                                        @else
+                                            {{ rupiah($hpp) }}
+                                        @endif
+                                    </td>
+                                @endif
                                 <td  class="text-end fw-medium">{{ rupiah($p->harga_jual) }}
                                 </td>
                                 <td class="text-center">

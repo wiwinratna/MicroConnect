@@ -2,7 +2,7 @@
 .badge {
   padding: 0.35em 0.7em !important;
   font-weight: 600 !important;
-  font-size: 0.7rem !important;
+  font-size: 0.78rem !important;
   border-radius: var(--mn-radius-pill) !important;
 }
 /* Theme colours that still honour Bootstrap's .bg-opacity-* (soft boxes such as the cashier change). */

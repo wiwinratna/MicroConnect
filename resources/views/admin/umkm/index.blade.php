@@ -163,7 +163,7 @@
 </div>
 
 <style>
-    .x-small { font-size: 0.7rem; }
+    .x-small { font-size: 0.8rem; }
     .bg-primary-subtle { background-color: rgba(35, 59, 99, 0.1) !important; }
     .bg-success-subtle { background-color: rgba(22, 107, 76, 0.1) !important; }
     .bg-danger-subtle { background-color: rgba(174, 42, 32, 0.1) !important; }

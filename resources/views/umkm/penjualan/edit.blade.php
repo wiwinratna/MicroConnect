@@ -10,7 +10,7 @@
 
     /* ── Form Cards ── */
     .premium-card { background: var(--mn-surface); border-radius: 16px; border: 1px solid var(--mn-bg-soft); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05); overflow: hidden; }
-    .card-section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
     .card-section-title i { width: 14px; height: 14px; color: var(--mn-primary); }
 
     /* ── Form Controls ── */

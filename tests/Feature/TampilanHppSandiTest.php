@@ -86,7 +86,8 @@ class TampilanHppSandiTest extends TestCase
         $this->produk('Kosong', []);
 
         $this->sebagai($this->user)->get(route('umkm.produk.index'))->assertOk()
-            ->assertSee(rupiah(3000))->assertSee('Belum ada')->assertDontSee('>Stok</th>', false);
+            // 'Kosong' is a service without a recipe: no cost (2026-12-09).
+            ->assertSee(rupiah(3000))->assertSee('Tanpa HPP')->assertDontSee('>Stok</th>', false);
     }
 
     public function test_estimate_button_still_returns_same_value(): void

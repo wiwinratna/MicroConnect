@@ -53,6 +53,32 @@ class Produk extends Model
     ];
 
     /**
+     * Origins this UMKM may choose, from its registration profile (owner decision 2026-12-09):
+     * 'dibuat' if it processes materials, 'dibeli' if it keeps stock, 'layanan' if its business
+     * type does not always keep stock (services). Goods that process may mix made and ready
+     * goods. An incomplete profile (no type or an empty flag) hides nothing (BR-14).
+     *
+     * @return list<string> keys of self::ASAL, in display order
+     */
+    public static function asalBoleh(?Umkm $umkm): array
+    {
+        $semua = array_keys(self::ASAL);
+
+        if (!$umkm?->rumpun || $umkm->memiliki_persediaan === null || $umkm->melakukan_produksi === null) {
+            return $semua;
+        }
+
+        $selaluStok = RumpunUsaha::where('kode', $umkm->rumpun)->value('persediaan') === 'selalu';
+        $boleh = array_values(array_filter([
+            (bool) $umkm->melakukan_produksi ? 'dibuat' : null,
+            (bool) $umkm->memiliki_persediaan ? 'dibeli' : null,
+            !$selaluStok ? 'layanan' : null,
+        ]));
+
+        return $boleh ?: $semua;
+    }
+
+    /**
      * Does a sale of this product take finished goods from stock? Bought-ready goods always
      * do; made goods do when the UMKM uses production. Otherwise the recipe is used at sale.
      */
@@ -114,6 +140,35 @@ class Produk extends Model
         }
 
         return round(array_sum(array_column($rincian, 'biaya')), 2);
+    }
+
+    /**
+     * Cost per unit of a ready-made product, for display (2026-12-09): average value of the
+     * stock on hand, or the last stock-in price when none is left; null before any stock-in.
+     */
+    public function hargaPokokStok(?Umkm $umkm = null): ?float
+    {
+        $umkm ??= $this->umkm;
+        $ledger = app(\App\Services\InventoryService::class)->buildLedger($umkm, 'produk', $this->id);
+
+        if ($ledger['totalSaldoQty'] > 0) {
+            return round($ledger['totalSaldoNilai'] / $ledger['totalSaldoQty'], 2);
+        }
+
+        $terakhir = StokMutasi::where('umkm_id', $umkm->id)->where('produk_id', $this->id)->where('jenis', 'MASUK')
+            ->orderByDesc('tanggal')->orderByDesc('id')->value('harga_unit');
+
+        return $terakhir === null ? null : (float) $terakhir;
+    }
+
+    /** Does this product have a cost to show? Services without a recipe have none. */
+    public function punyaHpp(): bool
+    {
+        if ($this->asal !== 'layanan') {
+            return true;
+        }
+
+        return $this->relationLoaded('komposisi') ? $this->komposisi->isNotEmpty() : $this->komposisi()->exists();
     }
 
     public function recalculateHpp(): float

@@ -10,7 +10,7 @@
 .btn-action-view { width: 32px; height: 32px; border-radius: 8px; background: var(--mn-bg-body); border: 1px solid var(--mn-border-color); color: var(--mn-text-muted); display: inline-flex; align-items: center; justify-content: center; transition: all .2s; }
 .btn-action-view:hover { background: var(--mn-info-bg); border-color: var(--mn-info-border); color: var(--mn-info-text); }
 
-.table-premium th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
+.table-premium th { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important; padding: 1rem 1.25rem; background: var(--mn-bg-body); }
 .table-premium td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--mn-bg-soft); vertical-align: middle; }
 .table-premium tr:last-child td { border-bottom: none; }
 .table-premium tr:hover td { background: var(--mn-bg-body); }
@@ -47,7 +47,7 @@
 .struk-header { text-align: center; margin-bottom: 1.25rem; }
 .struk-logo { max-width: 60px; filter: grayscale(100%); margin-bottom: 0.75rem; }
 .struk-brand { font-size: 1.15rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.25rem; line-height: 1.2; }
-.struk-address { font-size: 0.75rem; color: var(--mn-text-muted); font-family: sans-serif; }
+.struk-address { font-size: 0.8rem; color: var(--mn-text-muted); font-family: sans-serif; }
 
 .struk-divider { border-top: 1px dashed var(--mn-border-strong); margin: 1rem 0; }
 
@@ -57,14 +57,14 @@
 
 .struk-table { width: 100%; font-size: 0.8rem; border-collapse: collapse; margin-bottom: 1rem; }
 .struk-item-name { display: block; font-weight: 700; margin-bottom: 1px; }
-.struk-item-calc { display: block; font-size: 0.75rem; color: var(--mn-text-muted); }
+.struk-item-calc { display: block; font-size: 0.8rem; color: var(--mn-text-muted); }
 .struk-item-row td { padding: 0.4rem 0; vertical-align: top; }
 
 .struk-total-area { border-top: 1.5px solid var(--mn-text-main); padding-top: 0.75rem; }
 .struk-total-row { display: flex; justify-content: space-between; margin-bottom: 0.25rem; font-size: 0.85rem; }
 .struk-grand-total { font-weight: 700; font-size: 1.05rem; border-top: 1px dashed var(--mn-border-strong); margin-top: 0.5rem; padding-top: 0.5rem; }
 
-.struk-footer { text-align: center; margin-top: 2rem; font-size: 0.75rem; color: var(--mn-text-muted); }
+.struk-footer { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--mn-text-muted); }
 .struk-footer p { margin: 2px 0; }
 
 .struk-actions { position: sticky; bottom: 0; background: var(--mn-surface); padding: 1rem 1.5rem; border-top: 1px solid var(--mn-bg-soft); display: flex; gap: 0.75rem; }
@@ -255,7 +255,7 @@
         <div class="struk-footer">
             <p>TERIMA KASIH</p>
             <p style="margin-top:4px;">Barang dibeli tidak dapat ditukar/dikembalikan.</p>
-            <p style="font-style:italic; font-size: 0.65rem; margin-top:8px;">Powered by MINECT</p>
+            <p style="font-style:italic; font-size: 0.8rem; margin-top:8px;">Powered by MINECT</p>
         </div>
     </div>
 

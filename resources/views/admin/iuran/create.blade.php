@@ -36,17 +36,17 @@
                             <label class="form-label fw-bold text-dark small">Periode Tagihan <span class="text-danger">*</span></label>
                             <input type="month" name="periode" class="form-control form-control-lg border-0 bg-light rounded-3 shadow-none custom-input" required
                                    value="{{ old('periode') }}">
-                            <div class="text-muted mt-1" style="font-size: 10px;">Format: Bulan / Tahun Pajak</div>
+                            <div class="text-muted mt-1" style="font-size: 11px;">Format: Bulan / Tahun Pajak</div>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold text-dark small">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-0 rounded-start-3 text-muted">Rp</span>
-                                <input type="number" name="nominal_default" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" required
+                                <input type="number" name="nominal_default" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" data-rupiah required
                                        value="{{ old('nominal_default', 50000) }}" min="1000" step="1000">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 10px;">UMKM berlevel mengikuti iuran levelnya (saat ini Rp50.000 untuk semua level).</div>
+                            <div class="text-muted mt-1" style="font-size: 11px;">UMKM berlevel mengikuti iuran levelnya (saat ini Rp50.000 untuk semua level).</div>
                         </div>
 
                         <div class="col-md-12">
@@ -56,7 +56,7 @@
                                 <input type="date" name="jatuh_tempo" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" required
                                        value="{{ old('jatuh_tempo') }}">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 10px;">Setelah melewati tanggal ini, status akan otomatis "Terlambat"</div>
+                            <div class="text-muted mt-1" style="font-size: 11px;">Setelah melewati tanggal ini, status akan otomatis "Terlambat"</div>
                         </div>
 
                         <div class="col-12">

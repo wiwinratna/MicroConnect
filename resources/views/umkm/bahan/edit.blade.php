@@ -6,7 +6,7 @@
 <style>
 /* ── Section label divider ── */
 .form-section-label {
-    font-size: 0.63rem; font-weight: 700; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.1em; color: var(--mn-text-faint); margin-bottom: 0.875rem;
     display: flex; align-items: center; gap: 0.5rem;
 }
@@ -40,7 +40,7 @@
 }
 .saldo-icon-box svg { width: 17px; height: 17px; }
 .saldo-section-title { font-size: 0.875rem; font-weight: 700; color: var(--mn-text-main); margin: 0 0 3px; }
-.saldo-section-desc  { font-size: 0.73rem; color: var(--mn-text-muted); margin: 0; line-height: 1.55; }
+.saldo-section-desc  { font-size: 0.8rem; color: var(--mn-text-muted); margin: 0; line-height: 1.55; }
 
 /* ── Saldo fields CSS grid ── */
 .saldo-fields {
@@ -50,8 +50,8 @@
     align-items: start;
 }
 .field-group { display: flex; flex-direction: column; }
-.field-group .form-label { font-size: 0.75rem; font-weight: 600; color: var(--mn-text-muted); margin-bottom: 0.3rem; }
-.field-group .field-hint { font-size: 0.67rem; color: var(--mn-text-faint); margin-top: 4px; }
+.field-group .form-label { font-size: 0.8rem; font-weight: 600; color: var(--mn-text-muted); margin-bottom: 0.3rem; }
+.field-group .field-hint { font-size: 0.8rem; color: var(--mn-text-faint); margin-top: 4px; }
 
 /* ── Saldo locked (read-only grid) ── */
 .saldo-locked-section {
@@ -71,14 +71,14 @@
 }
 .saldo-grid-item { padding: 0.7rem 1rem; border-right: 1px solid var(--mn-border-color); }
 .saldo-grid-item:last-child { border-right: none; }
-.saldo-grid-label { font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mn-text-faint); display: block; margin-bottom: 3px; }
+.saldo-grid-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mn-text-faint); display: block; margin-bottom: 3px; }
 .saldo-grid-value { font-size: 0.88rem; font-weight: 700; color: var(--mn-text-main); }
 .saldo-grid-value.accent { color: var(--mn-primary); }
 
 /* ── Lock notice ── */
 .saldo-lock-notice {
     display: flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem;
-    font-size: 0.73rem; color: var(--mn-warning-text); background: var(--mn-warning-bg);
+    font-size: 0.8rem; color: var(--mn-warning-text); background: var(--mn-warning-bg);
     border: 1px solid var(--mn-warning-border); border-radius: 7px; padding: 0.45rem 0.75rem;
 }
 
@@ -87,7 +87,7 @@
     display: none; align-items: center; gap: 0.6rem;
     margin-top: 0.875rem; padding: 0.55rem 0.875rem;
     background: rgba(35, 59, 99,0.06); border: 1px solid rgba(35, 59, 99,0.18);
-    border-radius: 8px; font-size: 0.775rem;
+    border-radius: 8px; font-size: 0.8rem;
 }
 .saldo-preview-bar.show { display: flex; }
 .saldo-preview-eq { color: var(--mn-text-muted); }
@@ -242,7 +242,7 @@
                         <label class="form-label">Harga / Unit</label>
                         <div class="input-group">
                             <span class="input-group-text">Rp</span>
-                            <input type="text" id="harga_display" class="form-control"
+                            <input type="text" id="harga_display" class="form-control input-nominal"
                                    placeholder="0" inputmode="numeric" autocomplete="off">
                             <input type="hidden" name="harga_unit_awal" id="harga_unit_awal"
                                    value="{{ old('harga_unit_awal', $mutasiSaldoAwal?->harga_unit ?? 0) }}">
@@ -253,7 +253,7 @@
                         <label class="form-label">Total Nilai</label>
                         <div class="input-group">
                             <span class="input-group-text">Rp</span>
-                            <input type="text" id="nilai_display" class="form-control"
+                            <input type="text" id="nilai_display" class="form-control input-nominal"
                                    placeholder="0" inputmode="numeric" autocomplete="off">
                             <input type="hidden" id="total_nilai_awal">
                         </div>

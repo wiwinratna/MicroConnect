@@ -9,7 +9,7 @@
 {{-- Page Header --}}
 <div class="mb-4">
     <a href="{{ route('umkm.produk.index') }}"
-       style="display:inline-flex;align-items:center;gap:.35rem;font-size:.775rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
+       style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
         Kembali ke Daftar Produk
@@ -35,7 +35,7 @@
             <p class="section-label">
                 Informasi Produk
                 @if(isset($kode))
-                    <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:.68rem;color:var(--mn-border-strong);font-family:monospace;">{{ $kode }}</span>
+                    <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-border-strong);font-family:monospace;">{{ $kode }}</span>
                 @endif
             </p>
 
@@ -66,13 +66,14 @@
                     <label class="form-label">Harga Jual <span class="text-danger">*</span></label>
                     <div class="rp-wrap">
                         <span class="rp-pfx">Rp</span>
-                        <input type="text" id="harga_jual_display" class="form-control"
+                        <input type="text" id="harga_jual_display" class="form-control input-nominal"
                                inputmode="numeric" autocomplete="off"
                                value="{{ old('harga_jual') ? number_format(old('harga_jual'),0,',','.') : '' }}"
                                placeholder="0">
                         <input type="hidden" name="harga_jual" id="harga_jual" value="{{ old('harga_jual') }}">
                         <input type="hidden" name="harga_pokok" id="harga_pokok" value="{{ old('harga_pokok') }}">
                     </div>
+                    <div class="js-hpp-estimasi">
                     <div class="hpp-chip" id="hppChip" style="{{ old('harga_pokok') ? '' : 'display:none;' }} flex-wrap:wrap;">
                         <span>Est. HPP: <strong id="harga_pokok_display">{{ old('harga_pokok') ? 'Rp '.number_format(old('harga_pokok'),0,',','.') : '—' }}</strong></span>
                         <button type="button" class="btn-sim-link" id="btnSimulasi">
@@ -86,6 +87,7 @@
                             <i data-feather="bar-chart-2" style="width:11px;height:11px;"></i>
                             Hitung Estimasi HPP
                         </button>
+                    </div>
                     </div>
                 </div>
 
@@ -126,7 +128,7 @@
     <div class="card border-0 shadow-sm mb-3" id="kartuResep">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">Komposisi / Resep
-                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:.7rem;color:var(--mn-text-faint);">per 1 unit produk</span>
+                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">per 1 unit produk</span>
             </p>
 
 

@@ -52,6 +52,7 @@
 	<script src="{{ asset('js/tema.js') }}"></script>
 	<script src="{{ asset('js/cari-menu.js') }}"></script>
 	<script src="{{ asset('js/wajib.js') }}"></script>
+	<script src="{{ asset('js/angka.js') }}"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 	@include('partials.toast')
 	<script>

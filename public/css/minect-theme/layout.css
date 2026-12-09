@@ -1,4 +1,5 @@
-/* APP SHELL: fixed sidebar and topbar, scrolling content */
+/* APP SHELL: fixed sidebar and topbar, scrolling content.
+   Owner 2026-12-09: the top bar always stays on screen; only the content scrolls. */
 html, body { height: 100%; }
 body.mn-app { overflow: hidden; }
 .mn-app .wrapper { height: 100vh; height: 100dvh; overflow: hidden; display: flex; width: 100%; }
@@ -99,8 +100,9 @@ body.mn-app { overflow: hidden; }
   padding: 0.65rem 1.5rem;
   background: var(--mn-surface);
   border-top: 1px solid var(--mn-border-color);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
+.footer small { font-size: inherit; }
 
 .section-mb { margin-bottom: 1.25rem !important; }
 
@@ -111,7 +113,7 @@ body.mn-app { overflow: hidden; }
 }
 
 /* Role chip in the top bar: tells UMKM and KADIN accounts apart at a glance */
-.mn-peran { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border: 1px solid; border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.mn-peran { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border: 1px solid; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .mn-peran svg { width: 14px; height: 14px; }
 .mn-peran-umkm { background: #E6F6EE; border-color: #A7DFC1; color: #0F5F38; }
 .mn-peran-kadin { background: #FFF4D6; border-color: #F0D28A; color: #6E4500; }

@@ -62,8 +62,8 @@
       {{-- Nominal --}}
       <div class="col-md-4">
         <label class="form-label">Nominal Piutang (Rp) <span class="text-danger">*</span></label>
-        <input type="number" name="nominal_awal" class="form-control" required min="1" step="1000"
-               value="{{ old('nominal_awal') }}" placeholder="Contoh: 150000">
+        <input type="number" name="nominal_awal" class="form-control" data-rupiah required min="1" step="1000"
+               value="{{ old('nominal_awal') }}" placeholder="Contoh: 150.000">
       </div>
 
       {{-- Catatan --}}

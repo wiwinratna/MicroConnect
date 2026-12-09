@@ -27,7 +27,7 @@
             // [report code, label, pane id]; reports placed under "Laporan lainnya" for this
             // level (Laporan per Level setting) go into a collapsed second row.
             $daftarTab = [
-                ['ringkasan_kas', 'Ringkasan Uang Masuk & Keluar', 'tab-ringkasan'],
+                ['ringkasan_kas', 'Ringkasan Kas', 'tab-ringkasan'],
                 ['jurnal_umum', 'Jurnal Umum', 'tab-jurnal'],
                 ['buku_besar', 'Buku Besar', 'tab-bukubesar'],
                 ['laba_rugi', 'Laba Rugi', 'tab-labarugi'],
@@ -38,10 +38,12 @@
                 ['laporan_penjualan', 'Laporan Penjualan', 'tab-jual'],
                 ['piutang', 'Laporan Piutang', 'tab-piutang'],
             ];
+            // Stock reports also follow the business profile: services without stock have none (2026-12-09).
+            $bolehStok = feature_can('kartu_stok') && modul_boleh('kartu_stok');
             $tabUtama = [];
             $tabLainnya = [];
             foreach ($daftarTab as $t) {
-                if (!feature_can($t[0])) { continue; }
+                if (!feature_can($t[0]) || ($t[0] === 'kartu_stok' && !$bolehStok)) { continue; }
                 if (laporan_lainnya($t[0])) { $tabLainnya[] = $t; } else { $tabUtama[] = $t; }
             }
         @endphp
@@ -49,8 +51,8 @@
             @foreach($tabUtama as [$kode, $label, $pane])
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}" data-tab-utama>{{ $label }}</button></li>
             @endforeach
-            @if(feature_can('kartu_stok') && !laporan_lainnya('kartu_stok'))
-                <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok (FIFO/LIFO/Average) &rarr;</a></li>
+            @if($bolehStok && !laporan_lainnya('kartu_stok'))
+                <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
             @endif
             @if($tabLainnya)
                 <li class="nav-item ms-auto">
@@ -69,7 +71,7 @@
                         @foreach($tabLainnya as [$kode, $label, $pane])
                             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
                         @endforeach
-                        @if(feature_can('kartu_stok') && laporan_lainnya('kartu_stok'))
+                        @if($bolehStok && laporan_lainnya('kartu_stok'))
                             <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
                         @endif
                     </ul>

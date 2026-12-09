@@ -88,7 +88,7 @@
                 <i data-feather="copy" style="width: 18px;"></i>
               </button>
             </div>
-            <div class="text-muted small mt-2 text-center" style="font-size: 0.75rem;">
+            <div class="text-muted small mt-2 text-center" style="font-size: 0.8rem;">
               Pesan WA otomatis akan terbuka dengan format pengingat tagihan.
             </div>
           @else
@@ -169,7 +169,7 @@
             </div>
             <div class="col-md-4">
               <label class="form-label small">Jumlah (Rp)</label>
-              <input type="number" name="jumlah_bayar" class="form-control form-control-sm" required
+              <input type="number" name="jumlah_bayar" class="form-control form-control-sm" data-rupiah required
                      min="1" max="{{ $piutang->sisa }}" step="1000"
                      placeholder="Maks: {{ format_angka($piutang->sisa) }}">
             </div>

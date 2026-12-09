@@ -32,7 +32,7 @@
                             <label class="form-label" for="biaya_lain">Biaya lain (upah, gas, listrik)</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
-                                <input type="number" name="biaya_lain" id="biaya_lain" class="form-control" min="0" step="100"
+                                <input type="number" name="biaya_lain" id="biaya_lain" class="form-control" data-rupiah min="0" step="100"
                                        value="{{ old('biaya_lain', 0) }}">
                             </div>
                             <div class="form-text">Dibayar tunai; ikut menjadi harga pokok produk.</div>

@@ -30,7 +30,7 @@
 }
 
 .table-premium th {
-    font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.05em; color: var(--mn-text-faint); border-bottom: 1px solid var(--mn-border-color) !important;
     padding: 1rem 1.25rem; background: var(--mn-bg-body);
 }
@@ -120,7 +120,7 @@
                                             {{ $p->alamat }}
                                         </span>
                                     @else
-                                        <span class="text-muted" style="font-size: 0.75rem; font-style: italic; margin-top: 1px;">Pelanggan Reguler</span>
+                                        <span class="text-muted" style="font-size: 0.8rem; font-style: italic; margin-top: 1px;">Pelanggan Reguler</span>
                                     @endif
                                 </div>
                             </div>
@@ -160,11 +160,11 @@
                         </td>
                         <td>
                             @if($total > 0)
-                                <span style="background: var(--mn-danger-bg); color: var(--mn-danger-text); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
+                                <span style="background: var(--mn-danger-bg); color: var(--mn-danger-text); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
                                     Ada Piutang
                                 </span>
                             @else
-                                <span style="background: var(--mn-success-bg); color: var(--mn-success-text); font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
+                                <span style="background: var(--mn-success-bg); color: var(--mn-success-text); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
                                     Lunas / Bersih
                                 </span>
                             @endif

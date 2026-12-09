@@ -9,7 +9,7 @@
 {{-- Page Header --}}
 <div class="mb-4">
     <a href="{{ route('umkm.produk.index') }}"
-       style="display:inline-flex;align-items:center;gap:.35rem;font-size:.775rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
+       style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
         Kembali ke Daftar Produk
@@ -68,13 +68,13 @@
                     <div class="rp-wrap">
                         <span class="rp-pfx">Rp</span>
                         {{-- Display: formatted (text), Hidden: raw number --}}
-                        <input type="text" id="harga_display" class="form-control"
+                        <input type="text" id="harga_display" class="form-control input-nominal"
                                inputmode="numeric" autocomplete="off"
                                placeholder="0">
                         <input type="hidden" name="harga_jual" id="harga_jual_raw"
                                value="{{ old('harga_jual', $produk->harga_jual) }}">
                     </div>
-                    <div class="hpp-hint">
+                    <div class="hpp-hint js-hpp-estimasi">
                         <span class="hpp-hint-text">Est. HPP: <strong id="text_hpp_now">{{ rupiah($produk->harga_pokok ?? 0) }}</strong></span>
                         <span class="hpp-est-badge">Estimasi</span>
                         <button type="button" class="btn-sim" onclick="openSim()">
@@ -130,7 +130,7 @@
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
                 Komposisi / Resep
-                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:.7rem;color:var(--mn-text-faint);">per 1 unit produk</span>
+                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">per 1 unit produk</span>
             </p>
 
             @if($komposisi->isEmpty())
@@ -248,7 +248,7 @@
                     <div class="sc indigo">
                         <span class="sl">Margin Aktual</span>
                         <span class="sv" id="res_margin_aktual">—</span>
-                        <div style="font-size:.7rem;color:var(--mn-text-muted);margin-top:3px;">dari <span id="res_harga_now">—</span></div>
+                        <div style="font-size:0.8rem;color:var(--mn-text-muted);margin-top:3px;">dari <span id="res_harga_now">—</span></div>
                     </div>
                 </div>
             </div>

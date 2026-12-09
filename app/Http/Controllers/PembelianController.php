@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pembelian;
 use App\Models\PembelianDetail;
 use App\Models\BahanBaku;
+use App\Models\StokMutasi;
 use App\Models\Produk;
 use Illuminate\Http\Request;
 
@@ -26,7 +27,19 @@ class PembelianController extends Controller
 
         $data = $query->orderByDesc('tanggal')->paginate(15)->withQueryString();
 
-        return view('umkm.pembelian.index', compact('data'));
+        // Ready-made products bought through Produk > Stok (owner 2026-12-09): listed here too,
+        // from the same rows as the purchase report. Display only; each row links to its stock page.
+        $produkBeli = StokMutasi::where('umkm_id', $umkm->id)
+            ->where('ref_tipe', 'pembelian_produk')
+            ->with('produk:id,nama_produk,satuan')
+            ->when($request->filled('search'), fn ($q) => $q->whereHas('produk',
+                fn ($p) => $p->where('nama_produk', 'like', '%' . $request->search . '%')))
+            ->orderByDesc('tanggal')->orderByDesc('id')
+            ->paginate(15, ['*'], 'hal_produk')->withQueryString();
+
+        $bolehBahan = \App\Helpers\ModulAccess::boleh('bahan_baku', $umkm);
+
+        return view('umkm.pembelian.index', compact('data', 'produkBeli', 'bolehBahan'));
     }
 
     public function create()

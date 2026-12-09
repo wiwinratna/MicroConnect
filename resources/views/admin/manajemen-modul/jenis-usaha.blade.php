@@ -22,7 +22,7 @@
 
   <div class="card border-0 shadow-sm mb-3">
     <div class="table-responsive">
-      <table class="table align-middle mb-0">
+      <table class="tabel-aksi table align-middle mb-0">
         <thead class="table-light">
           <tr>
             <th style="min-width:240px">Jenis produk</th>

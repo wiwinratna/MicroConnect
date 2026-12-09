@@ -15,7 +15,7 @@
 
 <div class="card">
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table class="tabel-aksi table table-hover align-middle mb-0">
             <thead>
                 <tr>
                     <th>Tanggal</th>

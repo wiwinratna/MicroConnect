@@ -31,7 +31,7 @@
             <tr>
               <th style="width:18%">Modul</th>
               @foreach($rumpun as $r)
-                <th>Jenis {{ strtolower($r->nama) }}@unless($r->aktif) <span class="badge bg-secondary">nonaktif</span>@endunless</th>
+                <th>Jenis {{ strtolower($r->nama) }}@unless($r->aktif) <span class="badge bg-secondary">Nonaktif</span>@endunless</th>
               @endforeach
             </tr>
           </thead>

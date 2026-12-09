@@ -90,7 +90,7 @@
         </div>
     </div>
     <div class="table-responsive">
-        <table class="table table-borderless table-premium mb-0" style="min-width: 800px;">
+        <table class="tabel-aksi table table-borderless table-premium mb-0" style="min-width: 800px;">
             <thead>
                 <tr>
                     <th style="width: 120px;">Header</th>

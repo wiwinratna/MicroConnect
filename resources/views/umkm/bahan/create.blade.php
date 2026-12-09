@@ -242,7 +242,7 @@
                                    id="satuan_input"
                                    class="form-control @error('satuan') is-invalid @enderror"
                                    value="{{ old('satuan') }}"
-                                   placeholder="mis. kg"
+                                   placeholder="Mis. kg"
                                    autocomplete="off"
                                    required>
                             <div class="satuan-ac-dropdown" id="satuanDropdown"></div>

@@ -111,7 +111,7 @@
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table align-middle mb-0 table-borderless table-premium">
+            <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium">
                 <thead>
                     <tr>
                         <th class="ps-4">Kode</th>
@@ -153,7 +153,7 @@
                             </td>
                             <td>
                                 <div class="small fw-semibold {{ $isLewat ? 'text-danger' : 'text-dark' }}">
-                                    {{ $p->jatuh_tempo->format('d M Y') }}
+                                    {{ $p->jatuh_tempo->translatedFormat('d M Y') }}
                                 </div>
                                 @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.8rem;">Lewat Tempo</span> @endif
                             </td>

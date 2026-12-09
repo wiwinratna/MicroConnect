@@ -128,7 +128,7 @@
     <div class="card border-0 shadow-sm mb-3" id="kartuResep">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">Komposisi / Resep
-                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">per 1 unit produk</span>
+                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">Per 1 unit produk</span>
             </p>
 
 

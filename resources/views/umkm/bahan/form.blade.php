@@ -18,7 +18,7 @@
     <div class="col-md-4 mb-3">
         <label class="form-label">Satuan</label>
         <input type="text" name="satuan" class="form-control"
-               value="{{ old('satuan', $bahan->satuan ?? '') }}" placeholder="kg, pcs, liter">
+               value="{{ old('satuan', $bahan->satuan ?? '') }}" placeholder="Contoh: kg, pcs, liter">
     </div>
 </div>
 

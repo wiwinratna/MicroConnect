@@ -11,7 +11,7 @@
         </div>
     </div>
     <div class="table-responsive">
-        <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 720px;">
+        <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 720px;">
             <thead>
                 <tr>
                     <th style="width:110px">Tanggal</th>

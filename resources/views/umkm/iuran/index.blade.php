@@ -16,7 +16,7 @@
   <div class="card-header bg-transparent fw-semibold">Riwayat Iuran</div>
   <div class="card-body p-0">
     <div class="table-responsive">
-    <table class="table table-hover mb-0 table-borderless align-middle text-nowrap">
+    <table class="tabel-aksi table table-hover mb-0 table-borderless align-middle text-nowrap">
       <thead class="table-light">
         <tr>
           <th>Periode</th>

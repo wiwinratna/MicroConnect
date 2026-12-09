@@ -49,7 +49,7 @@
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0 table-borderless align-middle">
+                    <table class="tabel-aksi table table-hover mb-0 table-borderless align-middle">
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-4">Nomor Tiket</th>

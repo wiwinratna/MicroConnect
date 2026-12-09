@@ -34,3 +34,33 @@
 .table td { vertical-align: middle !important; }
 .table tbody tr { transition: var(--mn-transition); }
 .table-hover tbody tr:hover > td { background-color: #F3F7FD !important; }
+
+/* Tables with an action column (class tabel-aksi, action column last):
+   the action column takes only the room its buttons need and sits centred,
+   the outer cells get the same breathing room on both sides, and the space
+   left goes to the data columns. */
+.tabel-aksi > thead > tr > th:last-child,
+.tabel-aksi > tbody > tr > td:last-child:not([colspan]) {
+  width: 1% !important;
+  white-space: nowrap;
+  text-align: center !important;
+  padding-left: 1.25rem !important;
+}
+.tabel-aksi > tbody > tr > td:last-child:not([colspan]) > .d-flex { justify-content: center !important; }
+.tabel-aksi > tbody > tr > td[colspan] { padding-left: 1rem !important; padding-right: 1rem !important; }
+
+/* One table look across UMKM and KADIN pages (reference: Periode Iuran):
+   the card's own rounded corners clip the navy header (no second curve when
+   a toolbar sits above the table), the same breathing room at
+   both outer edges, and a faint line between rows in every table. */
+.table > :not(caption) > tr > :first-child { padding-left: 1.25rem !important; }
+.table > :not(caption) > tr > :last-child { padding-right: 1.25rem !important; }
+/* Clip only when the table starts at the card's top edge, so a toolbar
+   dropdown above a table is never cut off. */
+.card:has(> .table-responsive:first-child > .table),
+.card:has(> .table:first-child),
+.card:has(> .card-body:first-child > .table-responsive:only-child) { overflow: hidden; }
+/* A card holding only a table shows it edge to edge, like Periode Iuran. */
+.card > .card-body:has(> .table-responsive:only-child) { padding: 0 !important; }
+.table.table-borderless > tbody > tr > td { border-bottom: 1px solid var(--mn-border-color) !important; }
+.table > tbody > tr:last-child > td { border-bottom: 0 !important; }

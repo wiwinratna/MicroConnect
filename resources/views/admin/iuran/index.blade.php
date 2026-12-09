@@ -15,7 +15,7 @@
 
     <div class="card border-0 shadow-sm overflow-hidden">
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 table-borderless">
+            <table class="tabel-aksi table table-hover align-middle mb-0 table-borderless">
                 <thead class="table-light">
                     <tr>
                         <th class="ps-4">Periode Tagihan</th>
@@ -35,11 +35,11 @@
                                 <div class="fw-bold text-dark">
                                     {{ \Carbon\Carbon::createFromFormat('Y-m', $periode->periode)->translatedFormat('F Y') }}
                                 </div>
-                                <div class="text-muted small x-small text-uppercase">Tax Period</div>
+                                <div class="text-muted small">Iuran bulanan</div>
                             </td>
                             <td class="fw-bold">{{ rupiah($periode->nominal_default) }}</td>
                             <td>
-                                <div class="text-dark small"><i data-feather="calendar" class="me-1 text-muted" style="width: 12px;"></i>{{ $periode->jatuh_tempo->format('d M Y') }}</div>
+                                <div class="text-dark small"><i data-feather="calendar" class="me-1 text-muted" style="width: 12px;"></i>{{ $periode->jatuh_tempo->translatedFormat('d M Y') }}</div>
                             </td>
                             <td class="text-center">
                                 @if($periode->status === 'terbit')

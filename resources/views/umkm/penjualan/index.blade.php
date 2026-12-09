@@ -118,7 +118,7 @@
                 <p class="text-muted mb-0">Belum ada penjualan.</p>
             </div>
         @else
-            <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
+            <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
                     <tr>
                         <th style="width:170px">Kode</th>

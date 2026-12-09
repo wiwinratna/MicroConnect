@@ -213,7 +213,7 @@
             @if($produkBeli->isNotEmpty())
                 <h2 class="h6 fw-bold px-3 pt-3 mb-2">Pembelian per Nota</h2>
             @endif
-            <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
+            <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
                     <tr>
                         <th style="width:110px">Tanggal</th>

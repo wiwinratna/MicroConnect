@@ -33,7 +33,7 @@
                 </p>
             @else
                 <div class="table-responsive">
-                    <table class="table align-middle mb-0 table-hover table-borderless">
+                    <table class="tabel-aksi table align-middle mb-0 table-hover table-borderless">
                         <thead class="table-light">
                         <tr>
                             <th>Produk</th>

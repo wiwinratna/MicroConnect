@@ -43,7 +43,7 @@
                 </td>
                 <td class="text-end">
                   @if($r->id === $pengajuan->id)
-                    <span class="text-muted small">sedang dibuka</span>
+                    <span class="text-muted small">Sedang dibuka</span>
                   @else
                     <a href="{{ route('admin.pengajuan.show', $r->id) }}" class="btn btn-sm btn-outline-secondary">Lihat</a>
                   @endif

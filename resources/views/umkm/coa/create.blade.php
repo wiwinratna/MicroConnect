@@ -46,7 +46,7 @@
             class="form-control"
             value="{{ old('nama_akun') }}"
             required
-            placeholder="contoh: Kas">
+            placeholder="Contoh: Kas">
         </div>
 
         <div class="col-md-2">

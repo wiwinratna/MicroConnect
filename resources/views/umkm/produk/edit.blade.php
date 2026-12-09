@@ -130,7 +130,7 @@
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
                 Komposisi / Resep
-                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">per 1 unit produk</span>
+                <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">Per 1 unit produk</span>
             </p>
 
             @if($komposisi->isEmpty())
@@ -247,7 +247,7 @@
                     <div class="sc indigo">
                         <span class="sl">Margin Aktual</span>
                         <span class="sv" id="res_margin_aktual">—</span>
-                        <div style="font-size:0.8rem;color:var(--mn-text-muted);margin-top:3px;">dari <span id="res_harga_now">—</span></div>
+                        <div style="font-size:0.8rem;color:var(--mn-text-muted);margin-top:3px;">Dari <span id="res_harga_now">—</span></div>
                     </div>
                 </div>
             </div>

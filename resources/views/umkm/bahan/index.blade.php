@@ -101,7 +101,7 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table mb-0 table-hover table-borderless align-middle">
+                <table class="tabel-aksi table mb-0 table-hover table-borderless align-middle">
                     <thead class="table-light">
                         <tr>
                             <th style="width:110px; padding-left:1.25rem;">Kode</th>

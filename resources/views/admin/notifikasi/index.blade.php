@@ -76,7 +76,7 @@
             <tr>
               <td class="text-nowrap">{{ $n->created_at?->format('d/m/Y H:i') }}</td>
               <td>{{ $labelJenis[$n->jenis] ?? $n->jenis }}</td>
-              <td class="text-capitalize">{{ $n->saluran }}</td>
+              <td>{{ ['whatsapp' => 'WhatsApp', 'aplikasi' => 'Aplikasi'][$n->saluran] ?? ucfirst($n->saluran) }}</td>
               <td class="text-nowrap">{{ $n->no_tujuan }}</td>
               <td style="min-width: 280px;">{{ $n->isiTersamar() }}</td>
               <td>

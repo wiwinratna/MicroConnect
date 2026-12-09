@@ -49,7 +49,7 @@
 
     <div class="card-body p-0">
         <div class="table-responsive">
-            <table class="table align-middle mb-0 table-borderless table-premium">
+            <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium">
                 <thead>
                     <tr>
                         <th class="ps-4">No. Tiket</th>
@@ -67,7 +67,7 @@
                             <span class="fw-bold text-primary" style="font-family: 'Courier Prime', monospace; letter-spacing: 1px;">{{ $t->kode_ticket }}</span>
                         </td>
                         <td>
-                            <div class="text-dark fw-semibold small">{{ \Carbon\Carbon::parse($t->created_at)->format('d M Y') }}</div>
+                            <div class="text-dark fw-semibold small">{{ \Carbon\Carbon::parse($t->created_at)->translatedFormat('d M Y') }}</div>
                             <div class="text-muted" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($t->created_at)->format('H:i') }} WIB</div>
                         </td>
                         <td>

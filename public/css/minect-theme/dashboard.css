@@ -16,6 +16,7 @@
   border-radius: var(--mn-radius-lg);
 }
 .dash-filter .form-control { width: auto !important; max-width: 100%; field-sizing: content; }
+.dash-filter .form-select { width: auto !important; max-width: 100%; }
 .dash-filter > svg { width: 15px; height: 15px; color: var(--mn-text-faint); }
 
 /* Stat tiles */

@@ -29,6 +29,19 @@ class UmkmDashboardController extends Controller
             $startDateStr = $daterange;
             $endDateStr = $daterange;
         }
+
+        // Filter form (same shape as the KADIN dashboard): start and end date fields.
+        $request->validate([
+            'tanggal_mulai' => 'nullable|date_format:Y-m-d',
+            'tanggal_akhir' => 'nullable|date_format:Y-m-d',
+        ]);
+        if ($request->filled('tanggal_mulai') || $request->filled('tanggal_akhir')) {
+            $startDateStr = $request->input('tanggal_mulai') ?: $request->input('tanggal_akhir');
+            $endDateStr = $request->input('tanggal_akhir') ?: $startDateStr;
+            if ($startDateStr > $endDateStr) {
+                [$startDateStr, $endDateStr] = [$endDateStr, $startDateStr];
+            }
+        }
         
         $start = \Carbon\Carbon::parse($startDateStr)->startOfDay();
         $end = \Carbon\Carbon::parse($endDateStr)->endOfDay();
@@ -139,6 +152,8 @@ class UmkmDashboardController extends Controller
 
         return view('umkm.dashboard.index', compact(
             'daterange',
+            'tanggalMulai',
+            'tanggalAkhir',
             'labelRentang',
             'penjualanRentang',
             'trxRentang',

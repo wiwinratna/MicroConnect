@@ -13,6 +13,10 @@ class DashboardController extends Controller
 {
     public function index(\Illuminate\Http\Request $request)
     {
+        $request->validate([
+            'start_month' => 'nullable|date_format:Y-m',
+            'end_month'   => 'nullable|date_format:Y-m',
+        ]);
         $startMonth = $request->get('start_month', date('Y-m'));
         $endMonth   = $request->get('end_month', date('Y-m'));
 
@@ -28,6 +32,20 @@ class DashboardController extends Controller
         $startLabel = Carbon::parse($startMonth . '-01')->translatedFormat('F Y');
         $endLabel   = Carbon::parse($endMonth . '-01')->translatedFormat('F Y');
         $periodeString = ($startMonth === $endMonth) ? $startLabel : "$startLabel - $endLabel";
+
+        // Month choices for the filter, in Indonesian ("Desember 2026"): the last 24 months,
+        // plus a chosen month that is older than that.
+        $pilihanBulan = [];
+        for ($i = 0; $i < 24; $i++) {
+            $bulan = now()->startOfMonth()->subMonths($i);
+            $pilihanBulan[$bulan->format('Y-m')] = $bulan->translatedFormat('F Y');
+        }
+        foreach ([$startMonth, $endMonth] as $dipilih) {
+            if (!isset($pilihanBulan[$dipilih])) {
+                $pilihanBulan[$dipilih] = Carbon::parse($dipilih . '-01')->translatedFormat('F Y');
+            }
+        }
+        krsort($pilihanBulan);
 
         $thresholdMargin = 10;      // batas margin laba operasional (%)
 
@@ -146,7 +164,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'totalUmkmAktif', 'levelCounts', 'totalOmzet', 'umkmNolTrx', 'openTickets',
             'topUmkm', 'warningUmkm', 'allUmkm',
-            'startMonth', 'endMonth', 'periodeString'
+            'startMonth', 'endMonth', 'periodeString', 'pilihanBulan'
         ));
     }
 }

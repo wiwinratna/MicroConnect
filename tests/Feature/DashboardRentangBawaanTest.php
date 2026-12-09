@@ -48,6 +48,22 @@ class DashboardRentangBawaanTest extends TestCase
             ->assertViewHas('daterange', '2026-11-07 sampai 2026-11-07');
     }
 
+    public function test_filter_form_uses_start_and_end_date_fields(): void
+    {
+        $u = $this->buatUmkm(['nama_usaha' => 'Toko Uji'], 'L2');
+
+        $this->ke($u, '/umkm/dashboard')->assertOk()
+            ->assertSee('name="tanggal_mulai"', false)
+            ->assertSee('name="tanggal_akhir"', false);
+
+        $this->ke($u, '/umkm/dashboard?tanggal_mulai=2026-11-05&tanggal_akhir=2026-11-10')->assertOk()
+            ->assertViewHas('daterange', '2026-11-05 sampai 2026-11-10');
+
+        // Swapped dates are put back in order, as on the KADIN dashboard.
+        $this->ke($u, '/umkm/dashboard?tanggal_mulai=2026-11-10&tanggal_akhir=2026-11-05')->assertOk()
+            ->assertViewHas('daterange', '2026-11-05 sampai 2026-11-10');
+    }
+
     public function test_layouts_load_the_indonesian_date_picker(): void
     {
         $u = $this->buatUmkm(['nama_usaha' => 'Toko Uji'], 'L2');

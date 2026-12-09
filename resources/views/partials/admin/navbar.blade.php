@@ -18,10 +18,6 @@
         <i data-lucide="bell"></i>
     </a>
 
-    <span class="mn-peran mn-peran-kadin" title="Anda masuk sebagai admin KADIN">
-        <i data-lucide="shield-check"></i><span class="d-none d-sm-inline">Akun&nbsp;</span>KADIN
-    </span>
-
     <div class="dropdown">
         <button type="button" class="mn-user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
             <span class="mn-avatar">{{ strtoupper(substr($namaNav, 0, 2)) }}</span>

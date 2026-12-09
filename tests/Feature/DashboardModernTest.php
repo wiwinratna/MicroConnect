@@ -105,7 +105,7 @@ class DashboardModernTest extends TestCase
         $u = $this->buatUmkm(['nama_usaha' => 'Toko Uji'], 'L2');
 
         $this->ke($u, '/umkm/dashboard')->assertOk()
-            ->assertSee('Halo, Pemilik')
+            ->assertSee('Selamat datang, Pemilik!')
             ->assertSee('Pemasukan')->assertSee('Pengeluaran')->assertSee('Laba (untung)')->assertSee('Sisa kas')
             ->assertSee('Belum ada transaksi')
             ->assertSee('Level 2')->assertSee('Berkembang')

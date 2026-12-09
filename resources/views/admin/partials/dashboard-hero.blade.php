@@ -7,17 +7,18 @@
 <section class="dash-hero mn-grain">
   <div class="dash-head">
     <div>
-      <h1>Halo, {{ $namaSapa }}</h1>
-      <p>
-        UMKM binaan, {{ $periodeString }}.
-        <a href="{{ route('admin.umkm.index', ['status' => 'aktif']) }}" class="kpi-level-pill">{{ format_angka($totalUmkmAktif) }} UMKM aktif</a>
-      </p>
+      <h1>Selamat datang, {{ $namaSapa }}! <span aria-hidden="true">👋</span><span class="visually-hidden mn-peran-kadin">Akun KADIN</span></h1>
     </div>
     <form method="GET" action="{{ route('admin.dashboard') }}" class="dash-filter kaca">
       <i data-lucide="calendar"></i>
-      <input type="month" name="start_month" class="form-control form-control-sm" aria-label="Bulan awal" value="{{ $startMonth }}" required>
-      <i data-lucide="arrow-right"></i>
-      <input type="month" name="end_month" class="form-control form-control-sm" aria-label="Bulan akhir" value="{{ $endMonth }}" required>
+      @foreach(['start_month' => ['Bulan awal', $startMonth], 'end_month' => ['Bulan akhir', $endMonth]] as $namaBulan => [$labelBulan, $nilaiBulan])
+        @if(!$loop->first)<i data-lucide="arrow-right"></i>@endif
+        <select name="{{ $namaBulan }}" class="form-select form-select-sm" aria-label="{{ $labelBulan }}" required>
+          @foreach($pilihanBulan as $kodeBulan => $namaTampil)
+            <option value="{{ $kodeBulan }}" @selected($kodeBulan === $nilaiBulan)>{{ $namaTampil }}</option>
+          @endforeach
+        </select>
+      @endforeach
       <button type="submit" class="btn btn-sm btn-primary">Terapkan</button>
       <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-light" title="Kembali ke periode bawaan" aria-label="Kembali ke periode bawaan"><i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i></a>
     </form>
@@ -43,7 +44,7 @@
       </div>
       <div class="kpi-angka">{{ rupiah($totalOmzet) }}</div>
       <span class="kpi-tren is-netral">{{ $periodeString }}</span>
-      <div class="kpi-catatan">semua UMKM binaan</div>
+      <div class="kpi-catatan">Semua UMKM binaan</div>
       <a href="#daftar-pertumbuhan" class="stretched-link"><span class="visually-hidden">Lihat omzet per UMKM</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik">
@@ -52,12 +53,12 @@
         <span class="stat-icon"><i data-lucide="users"></i></span>
       </div>
       <div class="kpi-angka">{{ format_angka($totalUmkmAktif) }}</div>
-      <span class="kpi-tren is-netral">
+      <span class="kpi-tren kpi-tren-chips is-netral">
         @forelse($levelCounts as $kode => $total)
-          @if($kode)<span class="badge bg-primary-subtle me-1">{{ $kode }}: {{ $total }}</span>@endif
+          @if($kode)<span class="badge bg-primary-subtle">{{ label_level($kode) }}: {{ $total }}</span>@endif
         @empty — @endforelse
       </span>
-      <div class="kpi-catatan">per level usaha</div>
+      <div class="kpi-catatan">Per level usaha</div>
       <a href="{{ route('admin.umkm.index', ['status' => 'aktif']) }}" class="stretched-link"><span class="visually-hidden">Lihat daftar UMKM aktif</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik">
@@ -66,8 +67,8 @@
         <span class="stat-icon is-warning"><i data-lucide="activity"></i></span>
       </div>
       <div class="kpi-angka">{{ format_angka($umkmNolTrx) }} <small>UMKM</small></div>
-      <span class="kpi-tren is-netral">belum mencatat</span>
-      <div class="kpi-catatan">pada periode terpilih</div>
+      <span class="kpi-tren is-netral">Belum mencatat</span>
+      <div class="kpi-catatan">Pada periode terpilih</div>
       <a href="#perlu-pemantauan" class="stretched-link"><span class="visually-hidden">Lihat UMKM yang perlu dipantau</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik">
@@ -76,8 +77,8 @@
         <span class="stat-icon is-danger"><i data-lucide="message-circle"></i></span>
       </div>
       <div class="kpi-angka">{{ format_angka($openTickets) }}</div>
-      <span class="kpi-tren is-netral">pengaduan &amp; konsultasi</span>
-      <div class="kpi-catatan">menunggu tindak lanjut</div>
+      <span class="kpi-tren is-netral">Pengaduan &amp; konsultasi</span>
+      <div class="kpi-catatan">Menunggu tindak lanjut</div>
       <a href="{{ route('admin.tickets.index', ['status' => 'Open']) }}" class="stretched-link"><span class="visually-hidden">Lihat tiket pengaduan terbuka</span></a>
     </div>
   </div>

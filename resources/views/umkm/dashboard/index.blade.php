@@ -3,8 +3,6 @@
 @section('title', 'Dashboard UMKM')
 
 @push('styles')
-{{-- Flatpickr CSS --}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="{{ asset('css/minect-theme/dashboard.css') }}">
 @endpush
 
@@ -120,24 +118,10 @@
 @endsection
 
 @push('scripts')
-{{-- Chart.js & Flatpickr CDN --}}
+{{-- Chart.js CDN --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        flatpickr("#daterangePicker", {
-            mode: "range",
-            maxDate: "today",
-            dateFormat: "Y-m-d",
-            altInput: true,
-            altFormat: "d/m/Y",
-            locale: window.MINECT_LOCALE_ID || "default",
-            defaultDate: @json(explode(' sampai ', $daterange ?? '')),
-            // The visible field sizes itself to the dates it shows (field-sizing in dashboard.css).
-        });
-    });
-
     const labelsGrafik = @json($labelsGrafik);
     const dataGrafik   = @json($dataGrafik);
 

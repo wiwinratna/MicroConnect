@@ -23,6 +23,8 @@
 .form-control:disabled, .form-select:disabled, .form-control[readonly] {
   background-color: var(--mn-bg-soft);
 }
+/* A date field that is picked from the calendar (not typed) is still an active field. */
+input.flatpickr-input + .form-control[readonly]:not(:disabled) { background-color: #fff; cursor: pointer; }
 .form-control.is-invalid, .form-select.is-invalid { border-color: var(--mn-danger-text) !important; }
 .invalid-feedback { color: var(--mn-danger-text); font-weight: 500; }
 
@@ -57,3 +59,9 @@ label, .form-label {
 
 /* Money inputs (2026-12-09): whole rupiah with thousand dots (js/angka.js), right-aligned. */
 .input-nominal { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Per-level report settings: one choice per cell, tinted by its state. */
+.pilihan-laporan { width: auto !important; min-width: 168px; margin: 0 auto; font-weight: 600; }
+.pilihan-laporan:has(option[value="tampil"]:checked) { background-color: #E6F6EE; border-color: #A7DFC1 !important; color: #0F5F38 !important; }
+.pilihan-laporan:has(option[value="lainnya"]:checked) { background-color: #EAF2FE; border-color: #B9D3F5 !important; color: #1F4C9E !important; }
+.pilihan-laporan:has(option[value="tidak"]:checked) { background-color: var(--mn-bg-soft); color: var(--mn-text-muted) !important; }

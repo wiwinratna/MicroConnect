@@ -28,18 +28,20 @@
 <section class="dash-hero mn-grain">
 <div class="dash-head">
     <div>
-        <h1>Halo, {{ $namaSapa }}</h1>
-        <p>
-            Ringkasan {{ $labelRentang }}.
-            @if($level)
-                <a href="{{ route('umkm.penilaian.index') }}" class="kpi-level-pill">Level {{ preg_replace('/\D/', '', $level->kode) }} · {{ preg_replace('/^Level\s*\d+\s*-\s*/', '', $level->nama_level) }}</a>
-            @endif
-        </p>
+        <h1>Selamat datang, {{ $namaSapa }}! <span aria-hidden="true">👋</span><span class="visually-hidden mn-peran-umkm">Akun UMKM</span></h1>
+        @if($level)
+            <p>
+                <a href="{{ route('umkm.penilaian.index') }}" class="kpi-level-pill" title="Lihat hasil penilaian level"><i data-lucide="star"></i>Level {{ preg_replace('/\D/', '', $level->kode) }} · {{ preg_replace('/^Level\s*\d+\s*-\s*/', '', $level->nama_level) }}<i data-lucide="chevron-right"></i></a>
+            </p>
+        @endif
     </div>
     <form method="GET" action="{{ route('umkm.dashboard') }}" class="dash-filter kaca">
         <i data-lucide="calendar"></i>
-        <input type="text" id="daterangePicker" name="daterange" class="form-control form-control-sm" placeholder="Pilih tanggal" aria-label="Rentang tanggal" value="{{ $daterange }}">
-        <button type="submit" class="btn btn-primary btn-sm">Terapkan</button>
+        <input type="date" name="tanggal_mulai" class="form-control form-control-sm" data-tanggal-format="d M Y" aria-label="Tanggal awal" value="{{ $tanggalMulai }}" max="{{ now()->toDateString() }}" required>
+        <i data-lucide="arrow-right"></i>
+        <input type="date" name="tanggal_akhir" class="form-control form-control-sm" data-tanggal-format="d M Y" aria-label="Tanggal akhir" value="{{ $tanggalAkhir }}" max="{{ now()->toDateString() }}" required>
+        <button type="submit" class="btn btn-sm btn-primary">Terapkan</button>
+        <a href="{{ route('umkm.dashboard') }}" class="btn btn-sm btn-light" title="Kembali ke periode bawaan" aria-label="Kembali ke periode bawaan"><i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i></a>
     </form>
 </div>
 
@@ -65,7 +67,7 @@
         </div>
         <div class="kpi-angka">{{ rupiah($ringkasan['pemasukan']) }}</div>
         {!! $tren($ringkasan['trenPemasukan']) !!}
-        <div class="kpi-catatan">dari {{ format_angka($ringkasan['transaksi']) }} penjualan</div>
+        <div class="kpi-catatan">Dari {{ format_angka($ringkasan['transaksi']) }} penjualan</div>
         <a href="{{ $tautanKpi['Pemasukan'] }}" class="stretched-link"><span class="visually-hidden">Lihat rincian Pemasukan</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik">
@@ -75,7 +77,7 @@
         </div>
         <div class="kpi-angka">{{ rupiah($ringkasan['pengeluaran']) }}</div>
         {!! $tren($ringkasan['trenPengeluaran'], false) !!}
-        <div class="kpi-catatan">pembelian + beban dibayar</div>
+        <div class="kpi-catatan">Pembelian + beban dibayar</div>
         <a href="{{ $tautanKpi['Pengeluaran'] }}" class="stretched-link"><span class="visually-hidden">Lihat rincian Pengeluaran</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik {{ $untung ? 'kpi-untung' : 'kpi-rugi' }}">
@@ -85,7 +87,7 @@
         </div>
         <div class="kpi-angka">{{ rupiah(abs($ringkasan['laba'])) }}</div>
         {!! $tren($ringkasan['trenLaba']) !!}
-        <div class="kpi-catatan">pendapatan − semua biaya</div>
+        <div class="kpi-catatan">Pendapatan − semua biaya</div>
         <a href="{{ $tautanKpi['Laba'] }}" class="stretched-link"><span class="visually-hidden">Lihat rincian {{ $untung ? 'Laba' : 'Rugi' }}</span></a>
     </div>
     <div class="card kpi-card kaca kartu-klik">
@@ -94,8 +96,8 @@
             <span class="stat-icon"><i data-lucide="landmark"></i></span>
         </div>
         <div class="kpi-angka">{{ rupiah($ringkasan['sisaKas']) }}</div>
-        <span class="kpi-tren is-netral">per {{ $tanggalAkhirLabel }}</span>
-        <div class="kpi-catatan">uang tunai tercatat</div>
+        <span class="kpi-tren is-netral">Per {{ $tanggalAkhirLabel }}</span>
+        <div class="kpi-catatan">Uang tunai tercatat</div>
         <a href="{{ $tautanKpi['Sisa kas'] }}" class="stretched-link"><span class="visually-hidden">Lihat rincian Sisa kas</span></a>
     </div>
 </div>

@@ -5,6 +5,8 @@
  * an English browser). This turns them into a flatpickr calendar that always
  * shows dd/mm/yyyy with Indonesian month and day names. The submitted value
  * stays Y-m-d, so controllers and validation are unchanged.
+ * A field may ask for another display with data-tanggal-format (flatpickr
+ * tokens, e.g. "d M Y" gives "01 Des 2026"); such a field is picked, not typed.
  * Month inputs (type="month") are left native: the bundled flatpickr has no
  * month picker.
  */
@@ -50,12 +52,13 @@
         if (input._flatpickr || input.dataset.tanggalNative !== undefined || typeof window.flatpickr !== 'function') {
             return;
         }
+        var format = input.dataset.tanggalFormat || '';
         var fp = window.flatpickr(input, {
             locale: LOCALE,
             dateFormat: 'Y-m-d',
             altInput: true,
-            altFormat: 'd/m/Y',
-            allowInput: true,
+            altFormat: format || 'd/m/Y',
+            allowInput: !format,
             disableMobile: true,
             minDate: input.getAttribute('min') || null,
             maxDate: input.getAttribute('max') || null,
@@ -64,8 +67,8 @@
             static: !!input.closest('dialog')
         });
         if (!fp || !fp.altInput) return;
-        fp.altInput.placeholder = 'hh/bb/tttt';
-        fp.altInput.setAttribute('inputmode', 'numeric');
+        fp.altInput.placeholder = format ? 'Pilih tanggal' : 'hh/bb/tttt';
+        if (!format) fp.altInput.setAttribute('inputmode', 'numeric');
         fp.altInput.setAttribute('autocomplete', 'off');
         mirror(input, fp);
     }

@@ -53,7 +53,10 @@ html[data-tema="gelap"] .mn-app .content {
 .dash-hero .dash-head { margin-bottom: 1rem; }
 .dash-hero .dash-head h1 { color: #fff !important; }
 .dash-hero .dash-head p { color: rgba(255, 255, 255, 0.9); }
-.dash-hero .kpi-level-pill { background: rgba(255, 255, 255, 0.92); color: #1F4C9E; }
+/* The level chip under the greeting is clickable glass. */
+.dash-hero .dash-head .kpi-level-pill { gap: 0.35rem; margin: 0.2rem 0 0; height: 28px; padding: 0 0.6rem 0 0.7rem; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); color: #fff; font-size: 0.78rem; font-weight: 600; text-decoration: none; backdrop-filter: blur(6px); transition: background .15s ease; }
+.dash-hero .dash-head .kpi-level-pill svg { width: 14px; height: 14px; }
+.dash-hero .dash-head .kpi-level-pill:hover, .dash-hero .dash-head .kpi-level-pill:focus-visible { background: rgba(255, 255, 255, 0.28); color: #fff; }
 .dash-hero .dash-filter { border-radius: 1rem; box-shadow: none !important; }
 .dash-hero .kpi-kesimpulan { margin-bottom: 1rem; color: var(--mn-text-main); }
 .dash-hero .kpi-kesimpulan.is-untung { border-left: 4px solid #1E9E6A !important; }
@@ -80,6 +83,8 @@ html[data-tema="gelap"] .mn-app .content {
 .kpi-card .kpi-tren,
 .kpi-card .kpi-catatan { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .kpi-card .kpi-catatan { margin-top: auto; padding-top: 0.15rem; }
+/* Level chips ("Level 1: 3") wrap instead of being cut off. */
+.kpi-card .kpi-tren.kpi-tren-chips { display: flex; flex-wrap: wrap; gap: 0.25rem; white-space: normal; }
 .kpi-card.kpi-untung,
 .kpi-card.kpi-rugi { background: var(--mn-kaca-bg) !important; }
 .kpi-card.kpi-untung .kpi-angka { color: #14714C; }

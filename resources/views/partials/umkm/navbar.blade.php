@@ -22,10 +22,6 @@
         <i data-lucide="bell"></i>
     </a>
 
-    <span class="mn-peran mn-peran-umkm" title="Anda masuk sebagai pelaku UMKM">
-        <i data-lucide="store"></i><span class="d-none d-sm-inline">Akun&nbsp;</span>UMKM
-    </span>
-
     <div class="dropdown">
         <button type="button" class="mn-user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun">
             @if($umkmNav && $umkmNav->logo_path)

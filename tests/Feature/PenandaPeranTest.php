@@ -7,7 +7,8 @@ use Tests\Concerns\SiapkanModul;
 use Tests\TestCase;
 
 /**
- * Owner request 2026-12-09: the top bar shows which kind of account is signed in,
+ * Owner request 2026-12-09: the dashboard greeting shows which kind of account is signed in
+ * (role icon before "Halo"),
  * so a UMKM account and a KADIN admin account are easy to tell apart.
  */
 class PenandaPeranTest extends TestCase

@@ -61,7 +61,7 @@ html[data-tema="gelap"] .mn-app .main {
 
 /* Strong text and links that used the navy brand colour */
 html[data-tema="gelap"] .text-primary { color: var(--mn-link) !important; }
-html[data-tema="gelap"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):not(.nav-link) { color: var(--mn-link); }
+html[data-tema="gelap"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):not(.nav-link):not(.kpi-level-pill) { color: var(--mn-link); }
 html[data-tema="gelap"] code { color: var(--mn-secondary); }
 html[data-tema="gelap"] .text-body,
 html[data-tema="gelap"] .text-black { color: var(--mn-text-main) !important; }
@@ -160,6 +160,7 @@ html[data-tema="gelap"] .input-custom {
 html[data-tema="gelap"] .form-control::placeholder { color: var(--mn-text-faint); }
 html[data-tema="gelap"] .form-control:disabled,
 html[data-tema="gelap"] .form-control[readonly] { background-color: var(--mn-bg-soft) !important; color: var(--mn-text-muted) !important; }
+html[data-tema="gelap"] input.flatpickr-input + .form-control[readonly]:not(:disabled) { background-color: var(--mn-surface-2) !important; color: var(--mn-text-main) !important; }
 html[data-tema="gelap"] .form-select {
   --bs-form-select-bg-img: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23a3b1c8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -246,3 +247,5 @@ html[data-tema="gelap"] .pilih-kartu.terpilih { background: var(--mn-primary-sof
 /* Column headers stay navy in dark mode (owner 2026-12-09). */
 html[data-tema="gelap"] .table thead th,
 html[data-tema="gelap"] .table-light > tr > th { background-color: #1B3360 !important; color: #E3E9F4 !important; }
+html[data-tema="gelap"] .pilihan-laporan:has(option[value="tampil"]:checked) { background-color: rgba(46,180,110,.15) !important; color: #8FE3B4 !important; }
+html[data-tema="gelap"] .pilihan-laporan:has(option[value="lainnya"]:checked) { background-color: rgba(91,145,226,.18) !important; color: #A9C8F5 !important; }

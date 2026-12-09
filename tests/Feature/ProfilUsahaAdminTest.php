@@ -32,7 +32,7 @@ class ProfilUsahaAdminTest extends TestCase
         $this->sebagai($this->buatAdminK3())->get(route('admin.umkm.show', $u->umkm->id))
             ->assertOk()
             ->assertSee('Profil Usaha')
-            ->assertSee('Jenis produk belum dilengkapi')
+            ->assertSee('Jenis produk belum diisi')
             ->assertSee('Jasa boga');
     }
 

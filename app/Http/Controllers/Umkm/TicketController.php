@@ -49,7 +49,7 @@ class TicketController extends Controller
             ]);
         });
 
-        return redirect()->route('umkm.tickets.index')->with('success', 'Tiket pengaduan/konsultasi berhasil dibuat.');
+        return redirect()->route('umkm.tickets.index')->with('success', 'Tiket terkirim.');
     }
 
     public function show(Ticket $ticket)
@@ -91,6 +91,6 @@ class TicketController extends Controller
         // Touch ticket updated_at so it bumps to top
         $ticket->touch();
 
-        return back()->with('success', 'Balasan berhasil dikirim.');
+        return back()->with('success', 'Balasan dikirim.');
     }
 }

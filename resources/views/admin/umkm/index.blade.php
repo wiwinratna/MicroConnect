@@ -7,7 +7,7 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h1 class="h3 mb-1">Kelola <strong>UMKM</strong></h1>
-      <p class="text-muted small mb-0">Manajemen data dan status operasional UMKM binaan.</p>
+      <p class="text-muted small mb-0">Data dan status UMKM binaan.</p>
     </div>
     <a href="{{ route('admin.umkm.create') }}" class="btn btn-primary px-3 rounded-pill">
         <i data-feather="plus" class="me-1" style="width: 16px;"></i> Daftarkan UMKM Baru
@@ -144,7 +144,7 @@
           @empty
             <tr><td colspan="8" class="text-center text-muted py-5">
                 <i data-feather="info" class="mb-2" style="width: 32px; height: 32px; opacity: 0.3;"></i><br>
-                Belum ada data UMKM yang sesuai dengan kriteria.
+                Tidak ada UMKM yang cocok.
             </td></tr>
           @endforelse
         </tbody>

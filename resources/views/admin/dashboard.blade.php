@@ -38,7 +38,7 @@
         @else
           <div class="dash-empty">
             <i data-lucide="circle-check"></i>
-            <div>Luar biasa! Tidak ada UMKM yang butuh perhatian serius.</div>
+            <div>Tidak ada UMKM yang perlu perhatian.</div>
           </div>
         @endif
         <div class="card-footer text-center mt-auto">
@@ -80,7 +80,7 @@
         @else
           <div class="dash-empty">
             <i data-lucide="chart-column"></i>
-            <div>Belum ada UMKM dengan performa "Sehat" pada periode ini.</div>
+            <div>Belum ada UMKM berstatus sehat.</div>
           </div>
         @endif
       </div>
@@ -130,7 +130,7 @@
           @empty
             <tr><td colspan="8" class="dash-empty">
               <i data-lucide="database"></i><br>
-              Belum ada data rekaman UMKM yang valid.
+              Belum ada data UMKM.
             </td></tr>
           @endforelse
         </tbody>

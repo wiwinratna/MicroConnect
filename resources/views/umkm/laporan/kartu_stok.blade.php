@@ -274,7 +274,7 @@
                         <td colspan="11" class="text-center text-muted py-5 border-0">
                             <i data-feather="folder-minus" style="width: 40px; height: 40px; opacity: 0.3;" class="mb-2"></i>
                             <br>
-                            Tidak ada pergerakan / transaksi untuk {{ $item->jenis === 'produk' ? 'produk' : 'bahan baku' }} ini di bulan <strong>{{ $namaBulan }}</strong>.
+                            Tidak ada pergerakan stok di <strong>{{ $namaBulan }}</strong>.
                         </td>
                     </tr>
                 @endforelse

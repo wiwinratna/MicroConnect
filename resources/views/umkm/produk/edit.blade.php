@@ -14,8 +14,8 @@
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
         Kembali ke Daftar Produk
     </a>
-    <h1 class="h3 mb-0">Edit <strong>Produk</strong></h1>
-    <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Perbarui informasi produk dan komposisi resep.</p>
+    <h1 class="h3 mb-0">Ubah <strong>Produk</strong></h1>
+    <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Data produk dan resepnya.</p>
 </div>
 
 @if($errors->any())
@@ -108,7 +108,7 @@
                     @if($produk->foto_path)
                         <div class="foto-existing">
                             <img src="{{ asset('storage/'.$produk->foto_path) }}" alt="Foto produk">
-                            <span class="foto-existing-label">Foto saat ini.<br>Unggah baru untuk mengganti.</span>
+                            <span class="foto-existing-label">Foto saat ini</span>
                         </div>
                     @endif
                 </div>
@@ -223,8 +223,7 @@
         </div>
         <div class="sim-body">
             <p class="sim-note">
-                <strong>Estimasi saja.</strong> Dihitung dari harga beli terakhir bahan resep — bukan HPP aktual.
-                Tidak dicatat di jurnal. Simpan perubahan resep sebelum simulasi.
+                <strong>Perkiraan</strong> dari harga beli terakhir bahan, tidak masuk jurnal. Simpan resep dulu.
             </p>
             <div class="d-flex align-items-end gap-3">
                 <div style="flex:1;">

@@ -9,9 +9,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Jenis <strong>Usaha</strong></h1>
     <p class="text-muted small mb-0">
-      Jenis produk menentukan pertanyaan lanjutan di formulir pendaftaran dan modul yang tampil untuk UMKM.
-      Jenis baru menyalin aturan modul dari jenis yang dipilih, lalu bisa diatur di tab <b>Aturan Modul</b>.
-      Jenis produk tidak bisa dihapus, hanya dinonaktifkan.
+      Menentukan pertanyaan pendaftaran dan modul yang tampil.
+      @include('partials.info', ['teks' => 'Jenis baru menyalin aturan modul dari jenis yang dipilih. Jenis tidak bisa dihapus, hanya dinonaktifkan.'])
     </p>
   </div>
 
@@ -73,13 +72,10 @@
     </div>
   </div>
 
-  <div class="alert alert-light border small mb-3">
-    <b>Cara membaca pengaturan:</b>
-    <i>Selalu ya</i> = otomatis dianggap punya (mis. usaha barang pasti punya persediaan);
-    <i>Ditanyakan ke UMKM</i> = muncul pertanyaan Ya/Tidak di formulir pendaftaran;
-    <i>Selalu tidak</i> = otomatis dianggap tidak punya.
-    Mengubah pengaturan ini hanya berlaku untuk pendaftaran baru; data UMKM lama diubah lewat halaman Detail UMKM.
-  </div>
+  <p class="small text-muted mb-3">
+    Selalu ya, ditanyakan, atau selalu tidak. Berlaku untuk pendaftaran baru.
+    @include('partials.info', ['teks' => 'Ditanyakan = muncul pertanyaan Ya/Tidak di formulir pendaftaran. Data UMKM lama diubah lewat Detail UMKM.'])
+  </p>
 
   <div class="card border-0 shadow-sm">
     <div class="card-body">
@@ -94,7 +90,7 @@
         <div class="col-md-8">
           <label class="form-label" for="deskripsi">Keterangan</label>
           <input type="text" name="deskripsi" id="deskripsi" class="form-control" maxlength="255" value="{{ old('deskripsi') }}"
-                 placeholder="Contoh: Mengolah bahan menjadi barang jadi dalam jumlah banyak">
+                 placeholder="Mengolah bahan jadi barang">
         </div>
         <div class="col-md-4">
           <label class="form-label" for="persediaan">Data persediaan <span class="text-danger">*</span></label>

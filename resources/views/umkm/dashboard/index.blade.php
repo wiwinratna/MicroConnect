@@ -16,11 +16,11 @@
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
     <div>
-        <strong class="d-block mb-1">⚠️ Iuran Aplikasi Menunggu Pembayaran</strong>
+        <strong class="d-block mb-1">⚠️ Iuran belum dibayar</strong>
         <span>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }} · <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>@if($iuranBelumLunas->jatuh_tempo) · tenggat {{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}@endif</span>
     </div>
     <div>
-        <a href="{{ route('umkm.iuran.index') }}" class="btn btn-warning">Bayar Sekarang &rarr;</a>
+        <a href="{{ route('umkm.iuran.index') }}" class="btn btn-warning">Bayar</a>
     </div>
 </div>
 @endif
@@ -52,7 +52,7 @@
             @else
                 <div class="card-body">
                     <div class="dash-calm">
-                        <span aria-hidden="true">✅</span> Stok bahan baku terpantau aman.
+                        <span aria-hidden="true">✅</span> Stok bahan aman.
                     </div>
                 </div>
             @endif

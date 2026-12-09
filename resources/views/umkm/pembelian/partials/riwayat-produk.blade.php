@@ -6,7 +6,7 @@
         <div>
             <h2 class="h6 fw-bold mb-0">Pembelian Produk Jadi (catatan lama)</h2>
             <p class="text-muted mb-0" style="font-size:.85rem;">
-                Dicatat lewat <em>Tambah stok</em> sebelum pembelian produk disatukan ke form Pembelian.
+                Dicatat lewat halaman stok produk sebelum 9 Desember 2026.
             </p>
         </div>
     </div>

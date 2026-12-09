@@ -149,7 +149,7 @@ public function create()
 
         return redirect()
             ->route('umkm.produk.index')
-            ->with('success', 'Produk & komposisinya berhasil ditambahkan.');
+            ->with('success', 'Produk ditambahkan.');
     }
 
     public function edit(Produk $produk)
@@ -265,7 +265,7 @@ public function create()
 
         return redirect()
             ->route('umkm.produk.index')
-            ->with('success', 'Produk & komposisinya berhasil diperbarui.');
+            ->with('success', 'Produk diperbarui.');
     }
 
     public function destroy(Produk $produk)
@@ -284,7 +284,7 @@ public function create()
 
         return redirect()
             ->route('umkm.produk.index')
-            ->with('success', 'Produk berhasil dihapus.');
+            ->with('success', 'Produk dihapus.');
     }
 
 public function hitungHpp(Produk $produk, Request $request)

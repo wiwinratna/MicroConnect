@@ -11,7 +11,7 @@
             </a>
             <div>
                 <h1 class="h3 mb-1">Daftarkan <strong>UMKM Baru</strong></h1>
-                <p class="text-muted small mb-0">Lengkapi data akun dan profil usaha UMKM binaan dalam satu langkah.</p>
+                <p class="text-muted small mb-0">Akun dan profil usaha sekaligus.</p>
             </div>
         </div>
 
@@ -46,7 +46,7 @@
                             <div class="p-3 bg-primary-subtle rounded-3 mt-4 border border-primary border-opacity-10">
                                 <div class="d-flex small text-primary">
                                     <i data-feather="key" class="me-2" style="width: 14px; flex-shrink: 0;"></i>
-                                    <div>Akun memakai kata sandi awal yang sama dengan akun dari pendaftaran, dan dikirim ke email di atas.</div>
+                                    <div>Kata sandi awal dikirim ke email di atas.</div>
                                 </div>
                             </div>
                         </div>

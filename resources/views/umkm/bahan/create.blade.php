@@ -203,7 +203,7 @@
             Kembali ke Daftar Bahan Baku
         </a>
         <h1 class="h3 mb-0">Tambah Bahan Baku <strong>Baru</strong></h1>
-        <p class="text-muted mb-0" style="font-size:0.78rem;margin-top:2px;">Isi informasi bahan baku dan stok awal bila tersedia.</p>
+        <p class="text-muted mb-0" style="font-size:0.78rem;margin-top:2px;">Data bahan dan stok awal, bila ada.</p>
     </div>
 
     @if($errors->any())
@@ -268,7 +268,7 @@
                 </div>
                 <div>
                     <p class="saldo-section-title">Saldo Awal Persediaan</p>
-                    <p class="saldo-section-desc">Isi Qty dan salah satu: Harga/Unit atau Total Nilai.</p>
+                    <p class="saldo-section-desc">Isi jumlah, lalu harga per unit atau total nilai.</p>
                 </div>
             </div>
 

@@ -5,10 +5,10 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1 class="h3 mb-1"><strong>Edit</strong> Pembelian #{{ $pembelian->kode_pembelian }}</h1>
+            <h1 class="h3 mb-1"><strong>Ubah</strong> Pembelian #{{ $pembelian->kode_pembelian }}</h1>
             <p class="text-muted mb-0">
-                Ubah informasi nota, catatan, dan unggah lampiran bukti transaksi. 
-                <br><span class="text-danger fw-semibold"><i data-feather="lock" style="width:14px; height:14px;"></i> Qty dan Harga aset tidak dapat diubah setelah dicatat demi integritas logistik metode FIFO/Average.</span>
+                Ubah nota, catatan, dan bukti. 
+                <br><span class="text-danger fw-semibold"><i data-feather="lock" style="width:14px; height:14px;"></i> Barang, jumlah, dan harga tidak bisa diubah.</span>
             </p>
         </div>
         <a href="{{ route('umkm.pembelian.index') }}" class="btn btn-outline-secondary">
@@ -75,24 +75,24 @@
                     </div>
 
                     <div class="col-12 mt-4">
-                        <label class="form-label fw-bold">Unggah Bukti Transaksi/Struk (PDF/Gambar)</label>
+                        <label class="form-label fw-bold">Bukti pembelian (PDF/gambar)</label>
                         
                         @if($pembelian->bukti_pembelian)
                             <div class="mb-3 p-3 bg-light rounded d-flex justify-content-between align-items-center">
                                 <div>
                                     <i data-feather="check-circle" class="text-success me-2"></i>
-                                    <span class="fw-medium">Berkas saat ini telah tersimpan!</span>
+                                    <span class="fw-medium">Bukti sudah tersimpan</span>
                                 </div>
-                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat Berkas Aktif</a>
+                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat bukti</a>
                             </div>
                         @else
                             <div class="mb-3 p-3 bg-light rounded text-muted">
-                                <i data-feather="info" class="me-2" style="width:16px;"></i> Belum ada bukti transaksi yang diunggah.
+                                <i data-feather="info" class="me-2" style="width:16px;"></i> Belum ada bukti.
                             </div>
                         @endif
 
                         <input type="file" name="bukti_pembelian" class="form-control form-control-lg" accept=".jpg,.jpeg,.png,.pdf">
-                        <small class="text-muted mt-1 d-block">Maksimal 2MB. Mengunggah file baru akan menggantikan file sebelumnya.</small>
+                        <small class="text-muted mt-1 d-block">Maks. 2 MB. File baru menggantikan yang lama.</small>
                     </div>
                 </div>
             </div>

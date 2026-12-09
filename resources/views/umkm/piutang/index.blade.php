@@ -32,7 +32,7 @@
 {{-- Header Area - CLEAN --}}
 <div class="mb-4">
     <h1 class="h3 mb-1"><strong>Piutang</strong> Pelanggan</h1>
-    <p class="text-muted mb-0" style="font-size: 0.85rem;">Manajemen tagihan dan riwayat pembayaran pelanggan Anda.</p>
+    <p class="text-muted mb-0" style="font-size: 0.85rem;">Tagihan dan pembayaran pelanggan.</p>
 </div>
 
 {{-- Summary Section --}}
@@ -53,7 +53,7 @@
                     <div class="progress" style="height: 4px; background-color: var(--mn-bg-soft);">
                         <div class="progress-bar bg-danger" role="progressbar" style="width: 100%; border-radius: 2px;"></div>
                     </div>
-                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Total tagihan yang harus ditagih</p>
+                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Belum dibayar pelanggan</p>
                 </div>
             </div>
         </div>
@@ -181,7 +181,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center py-5 text-muted">Belum ada catatan piutang ditemukan.</td></tr>
+                        <tr><td colspan="7" class="text-center py-5 text-muted">Belum ada piutang.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -224,13 +224,13 @@
                     </div>
                 </div>
                 <div class="col-12 text-end">
-                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">✅ Bayar Lunas Penuh</button>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">Bayar lunas</button>
                 </div>
 
                 <div id="jatuhTempoBaruGroup" class="col-12" style="display:none;">
                     <label class="form-label small fw-bold text-danger">Jatuh Tempo Sisa Tagihan</label>
                     <input type="date" name="jatuh_tempo_baru" id="jatuhTempoBaruInput" class="form-control">
-                    <div class="small text-muted mt-1">Sisa tagihan akan jatuh tempo pada tanggal ini.</div>
+                    <div class="small text-muted mt-1">Tenggat untuk sisa tagihan.</div>
                 </div>
 
                 <div class="col-12">

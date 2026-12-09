@@ -44,13 +44,13 @@
 				<p class="mb-1">Level rekomendasi sistem: <strong>{{ $n->levelRekomendasi?->nama_level }}</strong></p>
 
 				@if($n->jenis === 'ulang')
-					<p class="mb-1">Arah rekomendasi dibanding level Anda saat itu: <strong>{{ ucfirst($n->arah_rekomendasi) }}</strong></p>
+					<p class="mb-1">Dibanding level sebelumnya: <strong>{{ ucfirst($n->arah_rekomendasi) }}</strong></p>
 				@endif
 
 				@if($n->levelAkhir)
 					<p class="mb-1">Level yang ditetapkan Admin: <strong>{{ $n->levelAkhir->nama_level }}</strong></p>
 				@else
-					<p class="mb-1 text-muted">Level akhir belum ditetapkan Admin.</p>
+					<p class="mb-1 text-muted">Menunggu tinjauan Admin.</p>
 				@endif
 
 				{{-- BR-02: alasan hanya tampil jika level akhir berbeda dari rekomendasi --}}
@@ -70,7 +70,7 @@
 		</div>
 	@empty
 		<div class="card">
-			<div class="card-body text-muted">Belum ada penilaian untuk akun ini.</div>
+			<div class="card-body text-muted">Belum ada penilaian.</div>
 		</div>
 	@endforelse
 @endsection

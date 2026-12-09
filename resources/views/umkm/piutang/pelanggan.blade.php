@@ -52,7 +52,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1">Data <strong>Pelanggan</strong></h1>
-        <p class="text-muted mb-0" style="font-size: .85rem;">Daftar pelanggan terdaftar untuk pencatatan piutang dan invoice.</p>
+        <p class="text-muted mb-0" style="font-size: .85rem;">Pelanggan untuk piutang dan tagihan.</p>
     </div>
     <div class="d-flex align-items-center">
         <a href="{{ route('umkm.piutang.index') }}" 
@@ -191,7 +191,7 @@
                                     <i data-feather="users" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">Belum Ada Pelanggan</h6>
+                            <h6 class="fw-bold text-dark mb-1">Belum ada pelanggan</h6>
                             <p class="text-muted small mb-4" style="max-width: 300px; margin: 0 auto;">Daftar pelanggan Anda masih kosong. Tambahkan pelanggan pertama untuk mulai mencatat histori piutang secara terstruktur.</p>
                             <a href="{{ route('umkm.etalase.pelanggan.create') }}" class="btn btn-primary px-4 shadow-sm" style="border-radius: 8px;">
                                 <i data-feather="plus" style="width:14px;height:14px; margin-right:4px;"></i> Tambah Pelanggan Pertama

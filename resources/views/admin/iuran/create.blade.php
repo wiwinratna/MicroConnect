@@ -11,7 +11,7 @@
             </a>
             <div>
                 <h1 class="h3 mb-1">Buat <strong>Periode Iuran</strong></h1>
-                <p class="text-muted small mb-0">System akan otomatis membuat tagihan ke seluruh peserta UMKM aktif.</p>
+                <p class="text-muted small mb-0">Tagihan dibuat untuk semua UMKM aktif.</p>
             </div>
         </div>
 
@@ -46,7 +46,7 @@
                                 <input type="number" name="nominal_default" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" data-rupiah required
                                        value="{{ old('nominal_default', 50000) }}" min="1000" step="1000">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 11px;">UMKM berlevel mengikuti iuran levelnya (saat ini Rp50.000 untuk semua level).</div>
+                            <div class="text-muted mt-1" style="font-size: 11px;">UMKM berlevel mengikuti iuran levelnya.</div>
                         </div>
 
                         <div class="col-md-12">
@@ -56,13 +56,13 @@
                                 <input type="date" name="jatuh_tempo" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" required
                                        value="{{ old('jatuh_tempo') }}">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 11px;">Setelah melewati tanggal ini, status akan otomatis "Terlambat"</div>
+                            <div class="text-muted mt-1" style="font-size: 11px;">Lewat tanggal ini, status jadi "Terlambat".</div>
                         </div>
 
                         <div class="col-12">
                             <label class="form-label fw-bold text-dark small">Keterangan Tambahan</label>
                             <textarea name="keterangan" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" rows="3"
-                                      placeholder="Tambahkan informasi pendukung iuran jika diperlukan...">{{ old('keterangan') }}</textarea>
+                                      placeholder="Catatan, bila perlu">{{ old('keterangan') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -71,7 +71,7 @@
             <div class="p-3 bg-primary-subtle rounded-4 mb-4 d-flex align-items-start border border-primary border-opacity-10">
                 <i data-feather="info" class="text-primary me-3 mt-1" style="flex-shrink: 0; width: 20px;"></i>
                 <div class="small text-primary">
-                    <strong>Konfirmasi Sistem:</strong> Dengan melanjutkan, data iuran akan dikirimkan secara massal ke dashboard masing-masing UMKM. Proses ini tidak dapat dibatalkan.
+                    Tagihan langsung terkirim ke semua UMKM dan tidak bisa dibatalkan.
                 </div>
             </div>
 

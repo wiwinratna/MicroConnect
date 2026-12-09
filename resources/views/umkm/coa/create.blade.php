@@ -23,7 +23,7 @@
               <option value="{{ $v }}" @selected(old('header_akun')=="$v")>{{ $l }}</option>
             @endforeach
           </select>
-          <small class="text-muted">Pilih kelompok akun, sistem akan isi kode & posisi otomatis.</small>
+          <small class="text-muted">Kode dan posisi terisi otomatis.</small>
         </div>
 
         <div class="col-md-3">
@@ -65,7 +65,7 @@
         <div class="alert alert-info py-2 mb-0">
           <div class="fw-semibold">Info</div>
           <div class="small" id="info_text">
-            Pilih header akun untuk mendapatkan kode akun berikutnya dan posisi normal (Debit/Kredit).
+            Pilih kelompok akun dulu.
           </div>
         </div>
       </div>

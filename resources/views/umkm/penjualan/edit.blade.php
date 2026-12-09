@@ -50,8 +50,8 @@
     <div class="col-xl-9">
         <div class="d-flex justify-content-between align-items-start page-header">
             <div>
-                <h1 class="page-title">Edit <strong>Penjualan</strong></h1>
-                <p class="page-subtitle">Menyesuaikan transaksi <strong>{{ $penjualan->kode_penjualan }}</strong>. Sistem akan merestorasi stok dan jurnal otomatis.</p>
+                <h1 class="page-title">Ubah <strong>Penjualan</strong></h1>
+                <p class="page-subtitle"><strong>{{ $penjualan->kode_penjualan }}</strong>. Stok dan jurnal menyesuaikan otomatis.</p>
             </div>
             <a href="{{ route('umkm.penjualan.index') }}" class="btn btn-light shadow-sm" style="border-radius: 10px; padding: 0.625rem 1.25rem; font-weight: 600; color: var(--mn-text-muted); font-size: 0.8125rem; display: flex; align-items: center; gap: 0.5rem;">
                 <i data-feather="arrow-left" style="width: 14px; height: 14px;"></i> Kembali
@@ -96,7 +96,7 @@
                         </div>
                         <div class="col-md-3">
                             <div class="form-group-custom">
-                                <label class="label-custom">Pembeli (Ketik Data Pelanggan/Baru)</label>
+                                <label class="label-custom">Pembeli</label>
                                 <select id="pembeli_tomselect" name="pembeli" class="input-custom" placeholder="Ketik nama / no. telp / instansi...">
                                     <option value="">Ketik nama / no. telp / instansi...</option>
                                     @php $currentTeks = old('pembeli', $penjualan->pembeli); @endphp
@@ -128,7 +128,7 @@
                         <div class="piutang-banner">
                             <i data-feather="alert-circle"></i>
                             <div style="font-size: 0.8125rem; line-height: 1.4;">
-                                <strong>Transaksi Kredit.</strong> Perubahan data di sini akan secara otomatis memperbarui catatan piutang terkait.
+                                <strong>Penjualan kredit.</strong> Piutangnya ikut diperbarui.
                             </div>
                         </div>
                         <div class="row">
@@ -190,7 +190,7 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="label-custom d-md-none">Qty</label>
+                                        <label class="label-custom d-md-none">Jumlah</label>
                                         <input type="number" step="0.001" name="qty[]" class="input-custom text-center" placeholder="0" required value="{{ $det->qty }}">
                                     </div>
                                     <div class="col-md-1 d-flex justify-content-end">
@@ -213,7 +213,7 @@
 
                 <div class="form-actions">
                     <div class="text-muted small">
-                        * Perubahan akan menghapus log stok lama & membuat log mutasi stok baru.
+                        Stok dihitung ulang saat disimpan.
                     </div>
                     <button type="submit" class="btn btn-primary btn-submit-premium">
                         Simpan Perubahan Penjualan

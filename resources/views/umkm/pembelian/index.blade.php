@@ -183,7 +183,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1">Riwayat <strong>Pembelian</strong></h1>
-        <p class="text-muted mb-0" style="font-size:.85rem;">Catatan pembelanjaan / restock suplai usaha Anda.</p>
+        <p class="text-muted mb-0" style="font-size:.85rem;">Semua belanja usaha Anda.</p>
     </div>
 </div>
 
@@ -205,7 +205,7 @@
                         <i data-feather="shopping-cart" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <p class="text-muted mb-0">Belum ada transaksi pembelian. Klik <strong>+ Pembelian Baru</strong> untuk menambahkan.</p>
+                <p class="text-muted mb-0">Belum ada pembelian.</p>
             </div>
         @elseif($data->isEmpty())
             <p class="text-muted px-3 py-3 mb-0" style="font-size:.85rem;">Belum ada pembelian per nota.</p>
@@ -282,10 +282,10 @@
                                         </button>
                                         
                                         @if($row->isUsed())
-                                            <button type="button" class="btn-action-edit border-0 bg-transparent text-muted" style="opacity:0.4; cursor:not-allowed;" title="Tidak bisa diedit karena stok sudah terpakai">
+                                            <button type="button" class="btn-action-edit border-0 bg-transparent text-muted" style="opacity:0.4; cursor:not-allowed;" title="Terkunci: barangnya sudah terpakai">
                                                 <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                             </button>
-                                            <button type="button" class="btn-action-edit border-0 bg-transparent text-muted" style="opacity:0.4; cursor:not-allowed;" title="Tidak bisa dihapus karena stok sudah terpakai">
+                                            <button type="button" class="btn-action-edit border-0 bg-transparent text-muted" style="opacity:0.4; cursor:not-allowed;" title="Terkunci: barangnya sudah terpakai">
                                                 <i data-feather="trash-2" style="width: 14px; height: 14px;"></i>
                                             </button>
                                         @else
@@ -354,7 +354,7 @@
                 <tr>
                     <th>#</th>
                     <th class="col-bahan">Nama Bahan</th>
-                    <th class="col-qty">Qty</th>
+                    <th class="col-qty">Jumlah</th>
                     <th class="col-harga">Harga / Satuan</th>
                     <th class="col-sub">Subtotal</th>
                 </tr>

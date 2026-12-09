@@ -7,10 +7,10 @@
 <section class="dash-hero mn-grain">
   <div class="dash-head">
     <div>
-      <h1>Selamat datang, {{ $namaSapa }}! <span aria-hidden="true">👋</span></h1>
+      <h1>Halo, {{ $namaSapa }}</h1>
       <p>
-        Pantauan UMKM binaan KADIN untuk {{ $periodeString }}.
-        <a href="{{ route('admin.umkm.index', ['status' => 'aktif']) }}" class="kpi-level-pill">🏪 {{ format_angka($totalUmkmAktif) }} UMKM aktif</a>
+        UMKM binaan, {{ $periodeString }}.
+        <a href="{{ route('admin.umkm.index', ['status' => 'aktif']) }}" class="kpi-level-pill">{{ format_angka($totalUmkmAktif) }} UMKM aktif</a>
       </p>
     </div>
     <form method="GET" action="{{ route('admin.dashboard') }}" class="dash-filter kaca">
@@ -24,7 +24,7 @@
   </div>
 
   <div class="kpi-kesimpulan kaca {{ $jumlahPantau ? 'is-rugi' : 'is-untung' }}" role="status">
-    <span class="kpi-kesimpulan-ikon" aria-hidden="true">{{ $jumlahPantau ? '🔎' : '🎉' }}</span>
+    <span class="kpi-kesimpulan-ikon" aria-hidden="true"><i data-lucide="{{ $jumlahPantau ? 'search' : 'circle-check' }}"></i></span>
     <div>
       @if($jumlahPantau)
         <b>{{ format_angka($jumlahPantau) }} UMKM</b> perlu dipantau pada periode ini.

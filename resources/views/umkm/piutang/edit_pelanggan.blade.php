@@ -41,8 +41,8 @@
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
         Kembali ke Daftar Pelanggan
     </a>
-    <h1 class="h3 mb-0">Edit <strong>Pelanggan</strong></h1>
-    <p class="text-muted" style="font-size:.78rem;margin-top:2px;">Perbarui data profil dan kontak pelanggan.</p>
+    <h1 class="h3 mb-0">Ubah <strong>Pelanggan</strong></h1>
+    <p class="text-muted" style="font-size:.78rem;margin-top:2px;">Data dan kontak pelanggan.</p>
 </div>
 
 @if($errors->any())
@@ -95,7 +95,7 @@
                                 <div class="placeholder-content">
                                     <i data-feather="upload-cloud" style="width:24px;height:24px;color:var(--mn-text-faint);margin-bottom:.5rem;"></i>
                                     <div style="font-size:.78rem;font-weight:600;color:var(--mn-text-muted);">Klik / Seret foto baru</div>
-                                    <div style="font-size:0.8rem;color:var(--mn-text-faint);">Abaikan jika tidak ingin mengubah</div>
+                                    <div style="font-size:0.8rem;color:var(--mn-text-faint);">Kosongkan bila tidak diganti</div>
                                 </div>
                                 <img src="{{ $pelanggan->foto_ktp ? asset('storage/'.$pelanggan->foto_ktp) : '' }}" class="preview-img" id="ktpPreview" alt="Preview KTP">
                             </div>

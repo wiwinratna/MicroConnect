@@ -18,12 +18,12 @@
 <div class="mt-4">
     <div class="card border-0 shadow-sm">
         <div class="card-header fw-semibold" style="background: linear-gradient(120deg, var(--mn-success-bg), var(--mn-bg-body));">
-            📦 Cara Mencatat Persediaan Barang
+            Cara mencatat persediaan
         </div>
         <div class="card-body">
             <p class="text-muted mb-3">
                 Tidak yakin? Pakai <b>Periodik</b> dan <b>Rata-rata</b>; bisa diubah lagi.
-                @include('partials.info', ['teks' => 'Pilihan ini menentukan cara sistem menghitung jumlah stok dan harga modal (HPP).'])
+                @include('partials.info', ['teks' => 'Menentukan cara menghitung stok dan harga modal (HPP).'])
             </p>
 
             <h6 class="fw-bold mb-2">1. Kapan stok dihitung?</h6>

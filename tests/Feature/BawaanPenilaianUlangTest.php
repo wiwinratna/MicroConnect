@@ -74,7 +74,7 @@ class BawaanPenilaianUlangTest extends TestCase
         $this->assertTerpilih($respon, $this->pilihanId(3, 'b'));
         $this->assertTerpilih($respon, $this->pilihanId(4, 'c'));
         $respon->assertSee('Jawaban sebelumnya: 2–3 orang (termasuk pemilik)')
-            ->assertSee('Terisi dari jawaban Anda sebelumnya');
+            ->assertSee('Dari jawaban sebelumnya');
     }
 
     public function test_bookkeeping_overrides_last_answer_for_turnover(): void

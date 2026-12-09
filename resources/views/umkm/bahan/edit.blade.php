@@ -121,8 +121,8 @@
             <i data-feather="arrow-left" style="width:15px;height:15px;"></i>
         </a>
         <div>
-            <h1 class="h3 mb-0"><strong>Edit</strong> Bahan Baku</h1>
-            <p class="text-muted mb-0" style="font-size:0.78rem; margin-top:2px;">Perbarui informasi bahan baku ini.</p>
+            <h1 class="h3 mb-0"><strong>Ubah</strong> Bahan Baku</h1>
+            <p class="text-muted mb-0" style="font-size:0.78rem; margin-top:2px;">Data bahan baku.</p>
         </div>
     </div>
 
@@ -189,7 +189,7 @@
                     </div>
                     <div>
                         <p class="saldo-title">Saldo Awal Persediaan</p>
-                        <p class="saldo-desc">Terkunci karena bahan ini sudah memiliki transaksi berjalan.</p>
+                        <p class="saldo-desc">Terkunci karena sudah ada transaksi.</p>
                     </div>
                 </div>
 
@@ -210,7 +210,7 @@
 
                 <div class="saldo-lock-notice">
                     <i data-feather="info" style="width:13px;height:13px;flex-shrink:0;"></i>
-                    Untuk koreksi stok, gunakan fitur penyesuaian stok terpisah.
+                    Stok awal tidak bisa diubah lagi.
                 </div>
             </div>
 
@@ -224,8 +224,7 @@
                     <div>
                         <p class="saldo-section-title">Saldo Awal Persediaan</p>
                         <p class="saldo-section-desc">
-                            Isi <em>Qty</em> dan salah satu dari <strong>Harga/Unit</strong> atau <strong>Total Nilai</strong> —
-                            sistem menghitung yang lain otomatis. Setelah ada transaksi, field ini terkunci.
+                            Isi jumlah, lalu harga per unit atau total nilai. Terkunci setelah ada transaksi.
                         </p>
                     </div>
                 </div>
@@ -247,7 +246,7 @@
                             <input type="hidden" name="harga_unit_awal" id="harga_unit_awal"
                                    value="{{ old('harga_unit_awal', $mutasiSaldoAwal?->harga_unit ?? 0) }}">
                         </div>
-                        <span class="field-hint">Isi salah satu: harga/unit <strong>atau</strong> total nilai</span>
+                        <span class="field-hint">Atau isi total nilai</span>
                     </div>
                     <div class="field-group">
                         <label class="form-label">Total Nilai</label>
@@ -257,7 +256,7 @@
                                    placeholder="0" inputmode="numeric" autocomplete="off">
                             <input type="hidden" id="total_nilai_awal">
                         </div>
-                        <span class="field-hint">Dihitung otomatis dari Qty × Harga</span>
+                        <span class="field-hint">Jumlah × harga</span>
                     </div>
                 </div>
 

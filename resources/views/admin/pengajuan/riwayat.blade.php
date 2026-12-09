@@ -10,7 +10,7 @@
 
   <div class="mb-3">
     <h1 class="h3 mb-1">Pengajuan <strong>Pendaftaran</strong></h1>
-    <p class="text-muted small mb-0">Semua pengajuan yang sudah disetujui atau ditolak, beserta alasan dan admin yang memutuskan.</p>
+    <p class="text-muted small mb-0">Pengajuan yang sudah diputuskan.</p>
   </div>
 
   @include('admin.pengajuan._tab', ['jumlahMenunggu' => $jumlah['menunggu'] ?? 0])

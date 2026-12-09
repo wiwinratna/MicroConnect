@@ -20,7 +20,7 @@
 
 @if($pelanggan->isEmpty())
   <div class="alert alert-warning">
-    Belum ada data pelanggan. <a href="{{ route('umkm.etalase.pelanggan.index') }}">Tambah pelanggan dulu</a> sebelum mencatat piutang.
+    Belum ada pelanggan. <a href="{{ route('umkm.etalase.pelanggan.index') }}">Tambah pelanggan</a> dulu.
   </div>
 @endif
 
@@ -42,7 +42,7 @@
           @endforeach
         </select>
         <div class="form-text">
-          Pelanggan belum ada? <a href="{{ route('umkm.etalase.pelanggan.index') }}" target="_blank">Tambah di sini</a>
+          <a href="{{ route('umkm.etalase.pelanggan.index') }}" target="_blank">Tambah pelanggan</a>
         </div>
       </div>
 
@@ -56,7 +56,7 @@
       <div class="col-md-3">
         <label class="form-label">Jatuh Tempo <span class="text-danger">*</span></label>
         <input type="date" name="jatuh_tempo" class="form-control" required value="{{ old('jatuh_tempo') }}">
-        <div class="form-text">Reminder WA dikirim H-3 & H-0 jatuh tempo.</div>
+        <div class="form-text">Pengingat WA dikirim H-3 dan di hari jatuh tempo.</div>
       </div>
 
       {{-- Nominal --}}
@@ -70,7 +70,7 @@
       <div class="col-md-12">
         <label class="form-label">Catatan</label>
         <input type="text" name="catatan" class="form-control" value="{{ old('catatan') }}"
-               placeholder="Misal: hutang makanan tgl 10 Maret...">
+               placeholder="Utang makanan 10 Maret">
       </div>
       
       {{-- Pengaturan Email Reminder --}}
@@ -85,14 +85,14 @@
               <div class="col-md-6 d-flex align-items-center">
                 <div class="form-check form-switch">
                   <input class="form-check-input" type="checkbox" role="switch" id="emailReminder" name="email_reminder_enabled" value="1" {{ old('email_reminder_enabled') ? 'checked' : '' }}>
-                  <label class="form-check-label fw-semibold" for="emailReminder">Aktifkan Pengingat Otomatis via Email</label>
-                  <div class="form-text small mt-0">Pastikan pelanggan memiliki email yang terdaftar.</div>
+                  <label class="form-check-label fw-semibold" for="emailReminder">Kirim pengingat lewat email</label>
+                  <div class="form-text small mt-0">Pelanggan perlu punya email.</div>
                 </div>
               </div>
               <div class="col-md-6">
                 <label class="form-label small mb-1">Jam Pengiriman (WIB)</label>
                 <input type="time" name="reminder_send_time" class="form-control form-control-sm w-auto" value="{{ old('reminder_send_time', '09:00') }}">
-                <div class="form-text small">Email H-3, H-0, dan Telat akan dikirim pada jam ini.</div>
+                <div class="form-text small">Jam kirim pengingat.</div>
               </div>
             </div>
           </div>

@@ -144,7 +144,7 @@
                         <tr>
                             <td colspan="6" class="text-center text-muted py-5">
                                 <i data-feather="file-text" class="mb-2" style="width: 32px; height: 32px; opacity: 0.2;"></i><br>
-                                Belum ada tagihan yang dibangkitkan pada periode ini.
+                                Belum ada tagihan di periode ini.
                             </td>
                         </tr>
                     @endforelse

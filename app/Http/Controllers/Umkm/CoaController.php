@@ -131,7 +131,7 @@ class CoaController extends Controller
             'posisi_dr_cr' => $posisi,
         ]);
 
-        return redirect()->route('umkm.coa.index')->with('success', 'COA berhasil ditambahkan.');
+        return redirect()->route('umkm.coa.index')->with('success', 'COA ditambahkan.');
     }
 
     // ====== EDIT ======
@@ -163,7 +163,7 @@ class CoaController extends Controller
             // kode_akun sengaja tidak diubah biar stabil
         ]);
 
-        return redirect()->route('umkm.coa.index')->with('success', 'COA berhasil diperbarui.');
+        return redirect()->route('umkm.coa.index')->with('success', 'COA diperbarui.');
     }
 
     // ====== DESTROY ======
@@ -174,6 +174,6 @@ class CoaController extends Controller
 
         $coa->delete();
 
-        return back()->with('success', 'COA berhasil dihapus.');
+        return back()->with('success', 'COA dihapus.');
     }
 }

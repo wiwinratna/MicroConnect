@@ -13,7 +13,7 @@
         <div>
             <h1 class="h3 mb-1"><strong>Pembelian</strong> Baru</h1>
             <p class="text-muted mb-0">
-                Catat pembelian per nota. Stok barang bertambah dan jurnal terbentuk otomatis.
+                Catat belanja per nota. Stok dan jurnal menyesuaikan otomatis.
             </p>
         </div>
         <a href="{{ route('umkm.pembelian.index') }}" class="btn btn-outline-secondary">
@@ -81,7 +81,7 @@
             <div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2" id="pembelian-tanpa-bahan">
                 <div>
                     <strong>Belum ada barang di Master Data.</strong>
-                    Daftarkan barangnya dulu, lalu catat pembeliannya di sini.
+                    Daftarkan barangnya dulu.
                 </div>
                 <div class="d-flex gap-2">
                     @if($bolehBahan)

@@ -6,15 +6,12 @@
 <div class="dash-head">
     <div>
         <h1>Produksi</h1>
-        <p>Catat hasil produksi: bahan baku berkurang sesuai resep dan stok produk jadi bertambah.</p>
+        <p>Bahan berkurang sesuai resep, stok produk bertambah.</p>
     </div>
     <a href="{{ route('umkm.produksi.create') }}" class="btn btn-primary"><i data-lucide="plus" style="width:16px;height:16px"></i> Catat Produksi</a>
 </div>
 
-<div class="alert alert-info small">
-    <b>Cara kerja:</b> produk dibuat dulu di sini, lalu dijual lewat menu Penjualan/Kasir.
-    Penjualan mengurangi stok produk jadi. Harga pokok produk = nilai bahan yang terpakai + biaya lain (upah, gas, listrik) yang Anda isi.
-</div>
+<p class="small text-muted">Catat produksi di sini, lalu jual lewat Kasir atau Penjualan. @include('partials.info', ['teks' => 'Harga pokok produk = nilai bahan terpakai + biaya lain (upah, gas, listrik).'])</p>
 
 <div class="card">
     <div class="table-responsive">
@@ -53,7 +50,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada produksi. Klik <b>Catat Produksi</b> untuk mulai.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada produksi.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -70,7 +67,7 @@ document.querySelectorAll('.js-batal-produksi').forEach(function (form) {
         Swal.fire({
             icon: 'warning',
             title: 'Batalkan produksi ini?',
-            text: 'Stok bahan dikembalikan dan stok produk dikurangi. Tidak bisa jika hasilnya sudah terjual.',
+            text: 'Stok bahan kembali, stok produk berkurang. Tidak bisa bila hasilnya sudah terjual.',
             showCancelButton: true,
             confirmButtonText: 'Ya, batalkan',
             cancelButtonText: 'Tidak',

@@ -108,6 +108,6 @@ class UmkmProfileController extends Controller
 
         return redirect()
             ->route('umkm.profile')
-            ->with('success', 'Profil berhasil diperbarui.');
+            ->with('success', 'Profil diperbarui.');
     }
 }

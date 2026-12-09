@@ -6,7 +6,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h1 class="h3 mb-1"><strong>Periode</strong> Iuran</h1>
-            <p class="text-muted small mb-0">Kelola distribusi dan pemantauan iuran bulanan UMKM.</p>
+            <p class="text-muted small mb-0">Tagihan iuran bulanan UMKM.</p>
         </div>
         <a href="{{ route('admin.iuran-periode.create') }}" class="btn btn-primary px-3 rounded-pill shadow-sm">
             <i data-feather="plus-circle" class="me-1" style="width: 16px;"></i> Buat Periode Baru

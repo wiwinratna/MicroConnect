@@ -8,8 +8,7 @@
     <div>
       <h1 class="h3 mb-1">Indikator Penilaian</h1>
       <p class="text-muted small mb-0">
-        Pertanyaan kuesioner untuk menentukan rekomendasi level. Perubahan hanya berlaku untuk kuesioner
-        yang dikirim setelahnya; penilaian lama tidak berubah.
+        Pertanyaan untuk rekomendasi level. Penilaian lama tidak ikut berubah.
       </p>
     </div>
     <a href="{{ route('admin.indikator.create') }}" class="btn btn-primary">Tambah pertanyaan</a>
@@ -28,8 +27,7 @@
     </div>
     <div class="card-body">
       <p class="small mb-3">
-        Dengan pertanyaan yang aktif sekarang, total skor berkisar <strong>{{ $rentang[0] }} sampai {{ $rentang[1] }}</strong>.
-        Batas level harus bersambung dan mencakup seluruh rentang itu.
+        Total skor sekarang <strong>{{ $rentang[0] }}–{{ $rentang[1] }}</strong>. Batas level harus bersambung dan mencakup rentang ini.
       </p>
       <form method="POST" action="{{ route('admin.indikator.batas') }}">
         @csrf @method('PUT')

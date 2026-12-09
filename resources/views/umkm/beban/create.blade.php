@@ -87,7 +87,7 @@
         <h1 class="h3 mb-1 mt-1"><strong>Catat Beban</strong> Usaha</h1>
     </div>
     <div class="col-6 text-end">
-        <div class="text-muted small">Beban akan otomatis memotong Kas UMKM.</div>
+        <div class="text-muted small">Dibayar dari kas.</div>
     </div>
 </div>
 
@@ -123,7 +123,7 @@
                         <div class="col-md-6">
                             <label class="form-label-premium">Keterangan / Memo <span class="text-danger">*</span></label>
                             <input type="text" name="keterangan" class="form-control form-control-premium"
-                                   placeholder="Misal: Pembayaran tagihan listrik bulan Maret..."
+                                   placeholder="Bayar listrik Maret"
                                    value="{{ old('keterangan') }}" required maxlength="200">
                         </div>
                     </div>
@@ -170,14 +170,14 @@
             <div class="small">
                 <span class="text-muted fw-semibold">Integrasi Akuntansi:</span>
                 <span class="ms-1 fw-bold text-dark">Dr. <span id="info-beban-label">Beban</span> / Cr. Kas (111)</span>
-                <div class="text-muted x-small">Jurnal umum akan dibuat secara otomatis saat Anda menyimpan.</div>
+                <div class="text-muted x-small">Jurnal dibuat otomatis.</div>
             </div>
         </div>
     </div>
 
     <div class="d-flex justify-content-between align-items-center">
         <div class="text-muted small">
-            Pastikan bukti bayar sudah sesuai dengan nominal yang diinput.
+            Cocokkan nominal dengan bukti bayar.
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('umkm.beban.index') }}" class="btn btn-white border px-4" style="border-radius:10px;">Batal</a>

@@ -36,8 +36,8 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1">Chart of Accounts <strong>(COA)</strong></h1>
-        <p class="text-muted mb-0" style="font-size: .85rem;">Manajemen daftar akun untuk pencatatan jurnal umum keuangan Anda.</p>
+        <h1 class="h3 mb-1">Daftar <strong>Akun (COA)</strong></h1>
+        <p class="text-muted mb-0" style="font-size: .85rem;">Akun untuk pencatatan jurnal.</p>
     </div>
 </div>
 
@@ -156,8 +156,8 @@
                                     <i data-feather="search" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">COA Tidak Ditemukan</h6>
-                            <p class="text-muted small mb-4">Tidak ada data akun yang sesuai dengan pencarian atau filter Anda.</p>
+                            <h6 class="fw-bold text-dark mb-1">Akun tidak ditemukan</h6>
+                            <p class="text-muted small mb-4">Coba kata kunci atau filter lain.</p>
                             @if(request('search') || request('filter_header'))
                                 <a href="{{ route('umkm.coa.index') }}" class="btn btn-outline-primary shadow-sm" style="border-radius: 8px;">
                                     Reset Cari & Filter
@@ -191,9 +191,9 @@ document.addEventListener('DOMContentLoaded', function () {
 function confirmDeleteCoa(id, nama) {
     Swal.fire({
         title: 'Konfirmasi Hapus',
-        html: `Apakah Anda yakin ingin menghapus Chart of Account (COA): <strong>${nama}</strong>?<br><br>
+        html: `Hapus akun <strong>${nama}</strong>?<br><br>
                <span style="font-size:0.85rem; color:var(--mn-danger-text);">
-               Peringatan: Jika akun ini sudah digunakan di jurnal manapun, laporan bisa menjadi tidak balance.
+               Kalau akun ini sudah dipakai di jurnal, laporan bisa tidak seimbang.
                </span>`,
         icon: 'warning',
         showCancelButton: true,

@@ -15,7 +15,7 @@
         Kembali ke Daftar Produk
     </a>
     <h1 class="h3 mb-0">Tambah Produk <strong>Baru</strong></h1>
-    <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Isi informasi produk dan komposisi resep bila tersedia.</p>
+    <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Data produk dan resepnya, bila ada.</p>
 </div>
 
 @if($errors->any())

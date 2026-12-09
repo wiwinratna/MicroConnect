@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
     <h1 class="h3 mb-1"><strong>Tambah</strong> Jurnal Manual</h1>
-    <p class="text-muted mb-0">Catat transaksi beban operasional atau penyesuaian manual.</p>
+    <p class="text-muted mb-0">Untuk koreksi atau transaksi di luar menu lain.</p>
   </div>
   <a href="{{ route('umkm.jurnal.index') }}" class="btn btn-outline-secondary">&larr; Kembali</a>
 </div>

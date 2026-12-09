@@ -89,11 +89,11 @@
               </button>
             </div>
             <div class="text-muted small mt-2 text-center" style="font-size: 0.8rem;">
-              Pesan WA otomatis akan terbuka dengan format pengingat tagihan.
+              Membuka WhatsApp dengan pesan pengingat.
             </div>
           @else
             <div class="alert alert-warning py-2 px-3 small mb-0 d-flex align-items-center gap-2">
-              <i data-feather="alert-triangle" style="width: 16px;"></i> Nomor WhatsApp pelanggan tidak tersedia atau tidak valid.
+              <i data-feather="alert-triangle" style="width: 16px;"></i> Nomor WhatsApp pelanggan belum ada atau tidak valid.
             </div>
           @endif
         </div>
@@ -138,7 +138,7 @@
             
           @else
             <div class="alert alert-warning py-2 px-3 small mb-0 d-flex align-items-center gap-2">
-              <i data-feather="alert-triangle" style="width: 16px;"></i> Pelanggan belum memiliki alamat Email, cek <a href="{{ route('umkm.etalase.pelanggan.index') }}" class="alert-link">Data Pelanggan</a>.
+              <i data-feather="alert-triangle" style="width: 16px;"></i> Email pelanggan belum ada. Lengkapi di <a href="{{ route('umkm.etalase.pelanggan.index') }}" class="alert-link">Data Pelanggan</a>.
             </div>
           @endif
         </div>
@@ -199,7 +199,7 @@
       <div class="card-header bg-transparent fw-semibold">Riwayat Pembayaran</div>
       <div class="card-body p-0">
         @if($piutang->pembayaran->isEmpty())
-          <p class="text-muted text-center py-3 mb-0">Belum ada pembayaran yang dicatat.</p>
+          <p class="text-muted text-center py-3 mb-0">Belum ada pembayaran.</p>
         @else
           <table class="table table-sm mb-0 table-hover table-borderless align-middle">
             <thead class="table-light">

@@ -88,7 +88,7 @@ class AuthController extends Controller
         // Jika user harus ganti password sementara
         if (auth()->user()->must_change_password) {
             return redirect()->route('password.change')
-                ->with('warning', 'Anda harus mengganti password sementara terlebih dahulu.');
+                ->with('warning', 'Ganti dulu kata sandi sementara Anda.');
         }
 
         $tujuan = redirect()->route('umkm.dashboard');
@@ -178,6 +178,6 @@ class AuthController extends Controller
         $tujuan = $user->user_group === 'admin' ? 'admin.dashboard' : 'umkm.dashboard';
 
         return redirect()->route($tujuan)
-            ->with('success', 'Password berhasil diubah. Selamat menggunakan sistem!');
+            ->with('success', 'Kata sandi diubah.');
     }
 }

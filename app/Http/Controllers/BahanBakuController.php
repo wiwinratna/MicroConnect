@@ -50,7 +50,7 @@ class BahanBakuController extends Controller
 
         if (!$umkm) {
             return redirect()->route('umkm.profile')
-                ->with('error', 'Lengkapi profil UMKM dulu sebelum mengakses bahan baku.');
+                ->with('error', 'Lengkapi profil UMKM untuk membuka Bahan Baku.');
         }
 
         $q = trim($request->get('q', ''));
@@ -76,7 +76,7 @@ class BahanBakuController extends Controller
 
         if (!$umkm) {
             return redirect()->route('umkm.profile')
-                ->with('error', 'Lengkapi profil UMKM dulu sebelum mengakses bahan baku.');
+                ->with('error', 'Lengkapi profil UMKM untuk membuka Bahan Baku.');
         }
 
         // kode baru untuk ditampilkan di form (readonly)
@@ -91,7 +91,7 @@ class BahanBakuController extends Controller
 
         if (!$umkm) {
             return redirect()->route('umkm.profile')
-                ->with('error', 'Lengkapi profil UMKM dulu sebelum mengakses bahan baku.');
+                ->with('error', 'Lengkapi profil UMKM untuk membuka Bahan Baku.');
         }
 
         $request->validate([
@@ -134,12 +134,8 @@ class BahanBakuController extends Controller
         $accService = new \App\Services\AccountingService();
         $accService->jurnalSaldoAwal($umkm, $bahan->id, now()->toDateString(), $nilaiAwal);
 
-        $msgNilai  = ($stokAwal > 0 && $hargaUnitAwal > 0)
-            ? ' (Nilai: ' . rupiah($nilaiAwal) . ')'
-            : '';
-
         return redirect()->route('umkm.bahan.index')
-            ->with('success', 'Bahan baku berhasil ditambahkan. Saldo awal' . $msgNilai . ' tercatat di kartu stok & jurnal.');
+            ->with('success', 'Bahan baku ditambahkan.');
 
     }
 
@@ -236,7 +232,7 @@ class BahanBakuController extends Controller
         $bahan->update($dataUpdate);
 
         return redirect()->route('umkm.bahan.index')
-            ->with('success', 'Bahan baku berhasil diperbarui.');
+            ->with('success', 'Bahan baku diperbarui.');
     }
 
     public function destroy(BahanBaku $bahan)
@@ -262,6 +258,6 @@ class BahanBakuController extends Controller
         $bahan->delete();
 
         return redirect()->route('umkm.bahan.index')
-            ->with('success', "Bahan baku '{$bahan->nama_bahan}' berhasil dihapus.");
+            ->with('success', "Bahan baku '{$bahan->nama_bahan}' dihapus.");
     }
 }

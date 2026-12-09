@@ -36,7 +36,7 @@ class PiutangEmailController extends Controller
         abort_if($piutang->umkm_id !== $this->getUmkm()->id, 403);
 
         if (!$piutang->pelanggan->email) {
-            return back()->with('error', 'Gagal mengirim. Pelanggan ini belum memiliki alamat email yang valid.');
+            return back()->with('error', 'Email belum terkirim. Lengkapi dulu alamat email pelanggan.');
         }
 
         try {
@@ -63,7 +63,7 @@ class PiutangEmailController extends Controller
                 'dikirim_pada' => now(),
             ]);
 
-            return back()->with('success', 'Email pengingat berhasil dikirim ke ' . $piutang->pelanggan->email);
+            return back()->with('success', 'Pengingat terkirim ke ' . $piutang->pelanggan->email);
 
         } catch (\Exception $e) {
             Log::error('Gagal kirim email reminder manual: ' . $e->getMessage());

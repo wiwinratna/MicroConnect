@@ -162,7 +162,7 @@ class PembelianController extends Controller
 
         return redirect()
             ->route('umkm.pembelian.index')
-            ->with('success', 'Pembelian berhasil disimpan, mutasi stok tercatat, dan jurnal otomatis terbentuk.');
+            ->with('success', 'Pembelian tersimpan.');
     }
 
     public function edit($id)
@@ -181,7 +181,7 @@ class PembelianController extends Controller
         if ($pembelian->isUsed()) {
             return redirect()
                 ->route('umkm.pembelian.index')
-                ->with('error', 'Pembelian gagal dihapus. Barang dari transaksi ini sudah terpakai atau terjual.');
+                ->with('error', 'Pembelian tidak bisa dihapus karena barangnya sudah terpakai atau terjual.');
         }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($pembelian) {
@@ -225,7 +225,7 @@ class PembelianController extends Controller
 
         return redirect()
             ->route('umkm.pembelian.index')
-            ->with('success', 'Riwayat Pembelian berhasil dihapus, mutasi stok ditarik kembali.');
+            ->with('success', 'Pembelian dihapus. Stok dikembalikan.');
     }
 
     public function update(Request $request, $id)
@@ -236,7 +236,7 @@ class PembelianController extends Controller
         if ($pembelian->isUsed()) {
             return redirect()
                 ->route('umkm.pembelian.index')
-                ->with('error', 'Pembelian gagal diedit. Barang dari transaksi ini sudah terpakai atau terjual.');
+                ->with('error', 'Pembelian tidak bisa diubah karena barangnya sudah terpakai atau terjual.');
         }
 
         $request->validate([
@@ -258,7 +258,7 @@ class PembelianController extends Controller
 
         return redirect()
             ->route('umkm.pembelian.index')
-            ->with('success', 'Informasi Pembelian dan Bukti berhasil diperbarui (Isi barang tidak diubah demi menjaga integritas Kartu Stok).');
+            ->with('success', 'Nota dan bukti pembelian diperbarui.');
     }
 
     /**

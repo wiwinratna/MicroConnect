@@ -110,7 +110,7 @@ class BebanController extends Controller
 
         return redirect()
             ->route('umkm.beban.index')
-            ->with('success', 'Beban operasional berhasil dicatat dan jurnal otomatis terbentuk.');
+            ->with('success', 'Beban tercatat.');
     }
 
     /**

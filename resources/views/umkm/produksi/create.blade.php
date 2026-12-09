@@ -6,14 +6,14 @@
 <div class="dash-head">
     <div>
         <h1>Catat Produksi</h1>
-        <p>Pilih produk yang dibuat dan jumlah hasilnya. Bahan dihitung otomatis dari resep produk.</p>
+        <p>Pilih produk dan jumlah hasilnya. Bahan dihitung dari resep.</p>
     </div>
     <a href="{{ route('umkm.produksi.index') }}" class="btn btn-light">&larr; Kembali</a>
 </div>
 
 @if($produk->isEmpty())
     <div class="alert alert-warning">
-        Belum ada produk yang punya resep bahan. Atur resep di menu <a href="{{ route('umkm.produk.index') }}">Produk</a> lebih dulu.
+        Belum ada produk dengan resep. Atur resepnya di menu <a href="{{ route('umkm.produk.index') }}">Produk</a>.
     </div>
 @else
 <form method="POST" action="{{ route('umkm.produksi.store') }}" id="formProduksi">
@@ -79,7 +79,7 @@
                 <div class="card-body">
                     <h6 class="fw-bold mb-2">Bahan yang akan terpakai</h6>
                     <ul class="list-unstyled small mb-3" id="ringkasanBahan"><li class="text-muted">Pilih produk dan isi jumlahnya.</li></ul>
-                    <p class="small text-muted mb-3">Stok bahan dicek lagi saat disimpan. Nilai bahan dihitung dengan metode persediaan Anda.</p>
+                    <p class="small text-muted mb-3">Stok bahan dicek lagi saat disimpan.</p>
                     <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan Produksi</button></div>
                 </div>
             </div>

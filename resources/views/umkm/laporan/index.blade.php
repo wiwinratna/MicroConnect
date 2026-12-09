@@ -11,7 +11,7 @@
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
     <div>
         <h1 class="h3 mb-1"><strong>Laporan</strong> Keuangan</h1>
-        <p class="text-muted mb-0">Ringkasan pencatatan & laporan keuangan UMKM periode {{ $namaBulan }}.</p>
+        <p class="text-muted mb-0">Periode {{ $namaBulan }}.</p>
     </div>
     
     <form method="GET" action="{{ request()->url() }}" class="d-flex gap-2">
@@ -66,7 +66,7 @@
         @if($tabLainnya)
             <div class="collapse" id="laporanLainnya">
                 <div class="bg-light rounded-3 p-2 mb-3">
-                    <div class="small text-muted px-2 mb-1">Laporan tambahan, boleh dibuka bila diperlukan.</div>
+                    <div class="small text-muted px-2 mb-1">Laporan tambahan</div>
                     <ul class="nav nav-pills laporan-tab gap-2 flex-wrap px-1" role="tablist">
                         @foreach($tabLainnya as [$kode, $label, $pane])
                             <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>

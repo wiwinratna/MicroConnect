@@ -91,9 +91,9 @@ class PenjualanController extends Controller
             $penjualan = $result['penjualan'];
             $piutangCreated = $result['piutang'];
 
-            $msg = 'Penjualan berhasil disimpan. Stok bahan baku otomatis berkurang sesuai resep produk dan jurnal tercatat.';
+            $msg = 'Penjualan tersimpan.';
             if ($request->metode_pembayaran === 'piutang') {
-                $msg .= ' Piutang baru telah dibuat.';
+                $msg .= ' Piutang tercatat.';
             }
 
             return redirect()
@@ -119,7 +119,7 @@ class PenjualanController extends Controller
         $penjualan = Penjualan::where('umkm_id', $umkm->id)->with('details', 'piutang')->findOrFail($id);
 
         if ($penjualan->isLocked()) {
-            return redirect()->route('umkm.penjualan.index')->with('error', 'Penjualan ini tidak bisa diedit karena piutang sudah ada pembayaran.');
+            return redirect()->route('umkm.penjualan.index')->with('error', 'Penjualan tidak bisa diubah karena piutangnya sudah mulai dibayar.');
         }
 
         $produk = Produk::where('umkm_id', $umkm->id)
@@ -140,7 +140,7 @@ class PenjualanController extends Controller
         $penjualan = Penjualan::where('umkm_id', $umkm->id)->findOrFail($id);
 
         if ($penjualan->isLocked()) {
-            return redirect()->route('umkm.penjualan.index')->with('error', 'Gagal update: Penjualan ini dikunci karena piutang sudah mulai dibayar.');
+            return redirect()->route('umkm.penjualan.index')->with('error', 'Penjualan tidak bisa diubah karena piutangnya sudah mulai dibayar.');
         }
 
         $request->validate([
@@ -191,7 +191,7 @@ class PenjualanController extends Controller
                 );
             });
 
-            return redirect()->route('umkm.penjualan.index')->with('success', 'Penjualan berhasil diperbarui. Stok dan jurnal telah disesuaikan.');
+            return redirect()->route('umkm.penjualan.index')->with('success', 'Penjualan diperbarui.');
 
         } catch (\Exception $e) {
             Log::error('Penjualan Update Error: ' . $e->getMessage());
@@ -205,7 +205,7 @@ class PenjualanController extends Controller
         $penjualan = Penjualan::where('umkm_id', $umkm->id)->findOrFail($id);
 
         if ($penjualan->isLocked()) {
-            return redirect()->back()->with('error', 'Gagal menghapus: Penjualan ini dikunci karena piutang sudah mulai dibayar.');
+            return redirect()->back()->with('error', 'Penjualan tidak bisa dihapus karena piutangnya sudah mulai dibayar.');
         }
 
         try {
@@ -249,11 +249,11 @@ class PenjualanController extends Controller
                 $penjualan->delete();
             });
 
-            return redirect()->route('umkm.penjualan.index')->with('success', 'Riwayat penjualan berhasil dihapus. Stok bahan otomatis dikembalikan dan jurnal dihapus.');
+            return redirect()->route('umkm.penjualan.index')->with('success', 'Penjualan dihapus. Stok dan jurnal dikembalikan.');
 
         } catch (\Exception $e) {
             Log::error('Penjualan Delete Error: ' . $e->getMessage());
-            return redirect()->back()->with('error', 'Gagal menghapus penjualan: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Penjualan belum terhapus: ' . $e->getMessage());
         }
     }
 }

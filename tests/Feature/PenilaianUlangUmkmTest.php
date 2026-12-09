@@ -36,13 +36,13 @@ class PenilaianUlangUmkmTest extends TestCase
     public function test_form_is_closed_without_period_or_outside_it(): void
     {
         $u = $this->umkmAktif();
-        $this->ke($u, '/umkm/penilaian-ulang')->assertOk()->assertSee('tidak ada periode penilaian ulang yang dibuka');
+        $this->ke($u, '/umkm/penilaian-ulang')->assertOk()->assertSee('Belum ada periode penilaian ulang');
 
         $this->buatPeriode(['status' => 'ditutup']);
-        $this->ke($u, '/umkm/penilaian-ulang')->assertSee('tidak ada periode penilaian ulang yang dibuka');
+        $this->ke($u, '/umkm/penilaian-ulang')->assertSee('Belum ada periode penilaian ulang');
 
         $this->buatPeriode(['tanggal_mulai' => now()->addDays(2)->toDateString(), 'tanggal_selesai' => now()->addDays(9)->toDateString()]);
-        $this->ke($u, '/umkm/penilaian-ulang')->assertSee('tidak ada periode penilaian ulang yang dibuka');
+        $this->ke($u, '/umkm/penilaian-ulang')->assertSee('Belum ada periode penilaian ulang');
     }
 
     public function test_submission_is_refused_when_period_is_not_open(): void
@@ -188,9 +188,9 @@ class PenilaianUlangUmkmTest extends TestCase
 
         $this->ke($u, '/umkm/penilaian')->assertOk()
             ->assertSee('Penilaian ulang')
-            ->assertSee('Arah rekomendasi dibanding level Anda saat itu')
+            ->assertSee('Dibanding level sebelumnya')
             ->assertSee('Turun')
-            ->assertSee('Level akhir belum ditetapkan Admin');
+            ->assertSee('Menunggu tinjauan Admin');
     }
 
     public function test_only_umkm_can_use_the_form(): void

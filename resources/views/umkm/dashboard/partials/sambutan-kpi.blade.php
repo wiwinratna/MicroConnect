@@ -3,7 +3,7 @@
 @php
     $tren = function (?float $persen, bool $naikBaik = true) {
         if ($persen === null) {
-            return '<span class="kpi-tren is-netral">Belum ada pembanding</span>';
+            return ''; // no earlier period to compare with: show nothing
         }
         $naik = $persen >= 0;
         $baik = $naik === $naikBaik;
@@ -28,11 +28,11 @@
 <section class="dash-hero mn-grain">
 <div class="dash-head">
     <div>
-        <h1>Selamat datang, {{ $namaSapa }}! <span aria-hidden="true">👋</span></h1>
+        <h1>Halo, {{ $namaSapa }}</h1>
         <p>
-            Ringkasan usaha Anda untuk {{ $labelRentang }}.
+            Ringkasan {{ $labelRentang }}.
             @if($level)
-                <a href="{{ route('umkm.penilaian.index') }}" class="kpi-level-pill">⭐ Level {{ preg_replace('/\D/', '', $level->kode) }} · {{ preg_replace('/^Level\s*\d+\s*-\s*/', '', $level->nama_level) }}</a>
+                <a href="{{ route('umkm.penilaian.index') }}" class="kpi-level-pill">Level {{ preg_replace('/\D/', '', $level->kode) }} · {{ preg_replace('/^Level\s*\d+\s*-\s*/', '', $level->nama_level) }}</a>
             @endif
         </p>
     </div>
@@ -44,14 +44,14 @@
 </div>
 
 <div class="kpi-kesimpulan kaca {{ $kosong ? 'is-netral' : ($untung ? 'is-untung' : 'is-rugi') }}" role="status">
-    <span class="kpi-kesimpulan-ikon" aria-hidden="true">{{ $kosong ? '📝' : ($untung ? '😊' : '🤔') }}</span>
+    <span class="kpi-kesimpulan-ikon" aria-hidden="true"><i data-lucide="{{ $kosong ? 'file-text' : ($untung ? 'trending-up' : 'trending-down') }}"></i></span>
     <div>
         @if($kosong)
-            Belum ada transaksi pada periode ini.
+            Belum ada transaksi.
         @elseif($untung)
-            Pada periode ini usaha Anda <b>untung {{ rupiah($ringkasan['laba']) }}</b>.
+            Usaha Anda <b>untung {{ rupiah($ringkasan['laba']) }}</b>.
         @else
-            Pada periode ini usaha Anda <b>rugi {{ rupiah(abs($ringkasan['laba'])) }}</b>.
+            Usaha Anda <b>rugi {{ rupiah(abs($ringkasan['laba'])) }}</b>.
         @endif
         <a href="{{ route('umkm.laporan.index') }}" class="ms-1 fw-semibold">Lihat rincian &rarr;</a>
     </div>

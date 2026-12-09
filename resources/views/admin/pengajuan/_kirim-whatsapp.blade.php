@@ -5,8 +5,7 @@
       <div class="flex-grow-1" style="min-width: 260px; max-width: 760px;">
         <h2 class="h5 mb-1">Kabari pendaftar lewat WhatsApp</h2>
         <p class="text-muted small mb-2">
-          Tombol membuka WhatsApp Anda ke nomor {{ $pengajuan->no_wa }} dengan pesan di bawah sudah terisi.
-          Pesan bisa diubah dulu sebelum dikirim.
+          Membuka WhatsApp ke {{ $pengajuan->no_wa }} dengan pesan terisi. Pesan bisa diubah dulu.
         </p>
         <div class="border rounded p-2 small bg-light" style="white-space: pre-line;">{{ $whatsapp['pratinjau'] }}</div>
       </div>

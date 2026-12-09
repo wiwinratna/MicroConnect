@@ -52,6 +52,6 @@ class WajibPenilaianUlang
 
         return redirect()->route('umkm.penilaian-ulang.index')
             ->with('wajib_penilaian', true)
-            ->with('warning', 'Periode penilaian ulang sedang dibuka. Isi kuesioner ini dulu sebelum memakai menu lain.');
+            ->with('warning', 'Isi penilaian ulang untuk membuka menu lainnya.');
     }
 }

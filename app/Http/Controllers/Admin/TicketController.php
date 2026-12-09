@@ -57,7 +57,7 @@ class TicketController extends Controller
             $ticket->touch();
         }
 
-        return back()->with('success', 'Balasan berhasil dikirim.');
+        return back()->with('success', 'Balasan dikirim.');
     }
 
     public function updateStatus(Request $request, Ticket $ticket)
@@ -68,6 +68,6 @@ class TicketController extends Controller
 
         $ticket->update(['status' => $request->status]);
 
-        return back()->with('success', 'Status tiket berhasil diperbarui menjadi ' . $request->status . '.');
+        return back()->with('success', 'Status tiket menjadi ' . $request->status . '.');
     }
 }

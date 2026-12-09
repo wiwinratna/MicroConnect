@@ -21,7 +21,7 @@ class EtalaseController extends Controller
 
         if (!$umkm) {
             return redirect()->route('umkm.profile')
-                ->with('error', 'Lengkapi profil UMKM dulu sebelum mengakses Mode Etalase.');
+                ->with('error', 'Lengkapi profil UMKM untuk membuka Kasir.');
         }
 
         // Ambil produk yang aktif dan punya resep (karena jual produk tanpa resep akan error stok)
@@ -92,7 +92,7 @@ class EtalaseController extends Controller
             }
 
             return redirect()->route('umkm.etalase.nota', $penjualan->id)
-                ->with('success', 'Transaksi berhasil.');
+                ->with('success', 'Transaksi tersimpan.');
 
         } catch (\Exception $e) {
             Log::error('Etalase Checkout Error: ' . $e->getMessage(), [

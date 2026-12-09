@@ -13,9 +13,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Laporan per <strong>Level</strong></h1>
     <p class="text-muted small mb-0">
-      Centang <b>Tersedia</b> untuk laporan yang boleh dibuka tiap level. Centang juga <b>Simpan di "Laporan lainnya"</b>
-      bila laporan itu tidak perlu langsung ditampilkan: UMKM baru melihatnya setelah membuka bagian Laporan lainnya.
-      Perubahan langsung memengaruhi halaman laporan dan ekspor UMKM.
+      Laporan yang bisa dibuka tiap level. Berlaku langsung.
+      @include('partials.info', ['teks' => 'Simpan di "Laporan lainnya" = laporan tetap tersedia, tapi disembunyikan di bagian Laporan lainnya.'])
     </p>
   </div>
 

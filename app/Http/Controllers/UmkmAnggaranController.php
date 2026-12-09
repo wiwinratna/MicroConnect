@@ -89,6 +89,6 @@ class UmkmAnggaranController extends Controller
 
         return redirect()
             ->route('umkm.anggaran.index', ['periode' => $periode])
-            ->with('success', 'Anggaran bulanan berhasil disimpan.');
+            ->with('success', 'Anggaran bulanan disimpan.');
     }
 }

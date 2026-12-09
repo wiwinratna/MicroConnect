@@ -140,7 +140,7 @@
                         <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">LEVEL ACTIVE</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
-                    <p class="text-muted small mb-0">Kode Akses: <code>{{ $umkm->level->kode ?? '-' }}</code> &bull; Penyesuaian ini berdampak pada fitur & iuran bulanan.</p>
+                    <p class="text-muted small mb-0">Kode Akses: <code>{{ $umkm->level->kode ?? '-' }}</code> &bull; Level menentukan fitur dan iuran.</p>
                 </div>
                 <div class="col-md-5">
                     <div class="d-flex flex-column gap-2">
@@ -166,12 +166,12 @@
       {{-- Profil usaha: jenis, kategori, persediaan, produksi (FR-27) --}}
       <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-header bg-white py-3 border-bottom">
-            <h5 class="card-title mb-0 fw-bold text-dark">Profil Usaha (menentukan fitur yang tampil)</h5>
+            <h5 class="card-title mb-0 fw-bold text-dark">Profil Usaha</h5>
         </div>
         <div class="card-body p-4">
           @if(!$umkm->rumpun)
             <div class="alert alert-info small">
-              Jenis produk belum dilengkapi, jadi semua fitur masih tampil. Setelah disimpan, aturan modul berlaku untuk UMKM ini.
+              Jenis produk belum diisi, jadi semua fitur masih tampil.
             </div>
           @endif
 
@@ -271,7 +271,7 @@
                   </td>
                 </tr>
               @empty
-                <tr><td colspan="4" class="text-muted text-center py-5">Record penagihan belum tersedia.</td></tr>
+                <tr><td colspan="4" class="text-muted text-center py-5">Belum ada tagihan.</td></tr>
               @endforelse
             </tbody>
           </table>

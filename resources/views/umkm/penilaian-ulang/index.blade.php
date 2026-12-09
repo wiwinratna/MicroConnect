@@ -8,8 +8,7 @@
 	@if($status === 'tutup')
 		<div class="card">
 			<div class="card-body text-muted">
-				Saat ini tidak ada periode penilaian ulang yang dibuka. Anda akan mendapat pemberitahuan
-				di menu Notifikasi saat periode dibuka.
+				Belum ada periode penilaian ulang. Anda akan diberi tahu lewat Notifikasi saat dibuka.
 			</div>
 		</div>
 
@@ -17,21 +16,19 @@
 		<div class="card">
 			<div class="card-body">
 				Anda sudah mengisi penilaian pada periode <strong>{{ $periode->nama }}</strong>.
-				Hasilnya dapat dilihat di menu <a href="{{ route('umkm.penilaian.index') }}">Hasil Penilaian</a>
-				setelah ditinjau Admin.
+				Hasilnya muncul di <a href="{{ route('umkm.penilaian.index') }}">Hasil Penilaian</a> setelah ditinjau Admin.
 			</div>
 		</div>
 
 	@else
 		<div class="alert alert-warning">
-			<strong class="d-block mb-1">Isi penilaian ulang dulu, ya.</strong>
-			Selama periode penilaian dibuka, menu lain baru bisa dipakai setelah kuesioner ini dikirim.
-			Level Anda tidak berubah otomatis: Admin KADIN akan meninjau jawaban Anda lebih dulu.
+			<strong class="d-block mb-1">Isi penilaian ulang untuk membuka menu lainnya.</strong>
+			Level baru ditetapkan Admin KADIN setelah meninjau jawaban Anda.
 		</div>
 		<p class="text-muted">
 			Periode <strong>{{ $periode->nama }}</strong>
 			({{ $periode->tanggal_mulai->format('d/m/Y') }} - {{ $periode->tanggal_selesai->format('d/m/Y') }}).
-			Pilihan sudah terisi otomatis dari data Anda. Periksa dan ubah jika ada yang tidak sesuai.
+			Jawaban sudah terisi dari data Anda. Ubah bila ada yang tidak sesuai.
 		</p>
 
 		@if($errors->any())
@@ -62,7 +59,7 @@
 									Ubah pilihan jika tidak sesuai.
 								</div>
 							@elseif($info['sumber'] === 'sebelumnya')
-								<div class="text-muted small mb-2">Terisi dari jawaban Anda sebelumnya. Ubah jika sudah berbeda.</div>
+								<div class="text-muted small mb-2">Dari jawaban sebelumnya.</div>
 							@endif
 
 							@foreach($ind->pilihan as $p)

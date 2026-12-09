@@ -24,8 +24,8 @@
 
   @if($simulasi)
     <div class="alert alert-info small">
-      <strong>Mode simulasi.</strong> Pesan WhatsApp hanya dicatat di sini dan <strong>tidak dikirim</strong> ke nomor tujuan.
-      Untuk mengabari pendaftar, buka detail pengajuan lalu pakai tombol <em>Kirim lewat WhatsApp</em>.
+      <strong>Mode simulasi.</strong> Pesan WhatsApp hanya dicatat, tidak dikirim.
+      @include('partials.info', ['teks' => 'Untuk mengabari pendaftar, pakai tombol Kirim lewat WhatsApp di detail pengajuan.'])
     </div>
   @endif
 

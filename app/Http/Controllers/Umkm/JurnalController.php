@@ -75,6 +75,6 @@ class JurnalController extends Controller
             ]);
         }
 
-        return redirect()->route('umkm.jurnal.index')->with('success', 'Jurnal manual berhasil ditambahkan.');
+        return redirect()->route('umkm.jurnal.index')->with('success', 'Jurnal ditambahkan.');
     }
 }

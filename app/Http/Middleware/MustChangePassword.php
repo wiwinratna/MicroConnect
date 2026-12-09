@@ -25,7 +25,7 @@ class MustChangePassword
 
             if (!in_array($request->route()->getName(), $allowed)) {
                 return redirect()->route('password.change')
-                    ->with('warning', 'Anda harus mengganti password sementara terlebih dahulu.');
+                    ->with('warning', 'Ganti dulu kata sandi sementara Anda.');
             }
         }
 

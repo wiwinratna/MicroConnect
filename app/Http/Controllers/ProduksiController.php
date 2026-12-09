@@ -83,7 +83,7 @@ class ProduksiController extends Controller
         }
 
         return redirect()->route('umkm.produksi.index')
-            ->with('success', "Produksi {$produksi->kode_produksi} disimpan. Stok bahan berkurang dan stok produk bertambah.");
+            ->with('success', "Produksi {$produksi->kode_produksi} tersimpan.");
     }
 
     public function destroy($id)
@@ -108,6 +108,6 @@ class ProduksiController extends Controller
         }
 
         return redirect()->route('umkm.dashboard')
-            ->with('error', 'Menu Produksi hanya untuk usaha yang mengolah bahan menjadi produk. Hubungi Admin bila data usaha Anda belum sesuai.');
+            ->with('error', 'Produksi khusus usaha yang mengolah bahan. Hubungi Admin bila data usaha belum sesuai.');
     }
 }

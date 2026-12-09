@@ -87,7 +87,7 @@
                             @csrf
                             <div class="mb-2">
                                 <label class="fw-bold text-muted mb-1"><i class="align-middle" data-feather="edit-2"></i> Balas Tiket UMKM</label>
-                                <textarea name="message" class="form-control bg-light" rows="4" placeholder="Ketik panduan atau jawaban untuk UMKM di sini..." required></textarea>
+                                <textarea name="message" class="form-control bg-light" rows="4" placeholder="Tulis jawaban" required></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & tandai Diproses</button>
@@ -98,7 +98,7 @@
                     <div class="card-footer bg-light text-center py-4 border-top">
                         <span class="text-muted fw-bold"><i class="align-middle text-success" data-feather="check-circle"></i> Tiket ini sudah selesai.</span>
                         <br>
-                        <small class="text-muted">Balasan dinonaktifkan. Anda dapat mengubah status di bagian atas jika tiket perlu dibuka kembali.</small>
+                        <small class="text-muted">Ubah status di atas untuk membuka lagi.</small>
                     </div>
                     @endif
                 </div>

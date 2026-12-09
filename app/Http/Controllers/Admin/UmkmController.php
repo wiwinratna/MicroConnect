@@ -224,7 +224,7 @@ class UmkmController extends Controller
             ]);
         });
 
-        return back()->with('success', 'Profil usaha UMKM diperbarui. Aturan modul kini berlaku untuk UMKM ini.');
+        return back()->with('success', 'Profil usaha diperbarui.');
     }
 
     public function konfirmasiIuran(Request $request, $id)
@@ -239,7 +239,7 @@ class UmkmController extends Controller
 
         $iuran->markLunas();
 
-        return back()->with('success', 'Iuran berhasil dikonfirmasi sebagai lunas.');
+        return back()->with('success', 'Iuran dikonfirmasi lunas.');
     }
 
     public function toggleStatus($id)
@@ -249,6 +249,6 @@ class UmkmController extends Controller
             'status' => $umkm->status === 'aktif' ? 'nonaktif' : 'aktif',
         ]);
 
-        return back()->with('success', 'Status UMKM diperbarui menjadi ' . $umkm->fresh()->status . '.');
+        return back()->with('success', 'Status UMKM menjadi ' . $umkm->fresh()->status . '.');
     }
 }

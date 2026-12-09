@@ -51,7 +51,7 @@
         <div class="d-flex justify-content-between align-items-start page-header">
             <div>
                 <h1 class="page-title">Tambah <strong>Penjualan Baru</strong></h1>
-                <p class="page-subtitle">Sistem akan otomatis menghitung stok bahan baku sesuai resep & mencatat jurnal transaksi.</p>
+                <p class="page-subtitle">Stok dan jurnal menyesuaikan otomatis.</p>
             </div>
             <a href="{{ route('umkm.penjualan.index') }}" class="btn btn-light shadow-sm" style="border-radius: 10px; padding: 0.625rem 1.25rem; font-weight: 600; color: var(--mn-text-muted); font-size: 0.8125rem; display: flex; align-items: center; gap: 0.5rem;">
                 <i data-feather="arrow-left" style="width: 14px; height: 14px;"></i> Kembali
@@ -120,8 +120,8 @@
                         <div class="piutang-banner">
                             <i data-feather="alert-circle"></i>
                             <div style="font-size: 0.8125rem; line-height: 1.4;">
-                                <strong>Transaksi Kredit Mendeteksikan Piutang.</strong><br>
-                                Pastikan Anda memilih pelanggan yang terdaftar untuk pelacakan tagihan di masa depan.
+                                <strong>Penjualan kredit dicatat sebagai piutang.</strong><br>
+                                Pilih pelanggan yang terdaftar supaya tagihannya bisa dilacak.
                             </div>
                         </div>
                         <div class="row">
@@ -178,7 +178,7 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3">
-                                        <label class="label-custom d-md-none">Qty</label>
+                                        <label class="label-custom d-md-none">Jumlah</label>
                                         <input type="number" step="0.001" name="qty[]" class="input-custom text-center" placeholder="0" required>
                                     </div>
                                     <div class="col-md-1 d-flex justify-content-end">
@@ -200,7 +200,7 @@
 
                 <div class="form-actions">
                     <div class="text-muted small">
-                        * Stok akan berkurang otomatis sesuai resep.
+                        Stok berkurang otomatis.
                     </div>
                     <button type="submit" class="btn btn-primary btn-submit-premium">
                         Simpan Transaksi Penjualan

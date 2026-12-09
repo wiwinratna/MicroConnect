@@ -6,7 +6,7 @@
 
   <div class="mb-3">
     <h1 class="h3 mb-1">Pengajuan <strong>Pendaftaran</strong></h1>
-    <p class="text-muted small mb-0">Calon UMKM yang menunggu verifikasi. Akun dibuat setelah Anda menyetujui.</p>
+    <p class="text-muted small mb-0">Menunggu verifikasi. Akun dibuat setelah disetujui.</p>
   </div>
 
   @include('admin.pengajuan._tab', ['jumlahMenunggu' => $pengajuan->count()])

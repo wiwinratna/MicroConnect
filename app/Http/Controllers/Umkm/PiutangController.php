@@ -88,7 +88,7 @@ class PiutangController extends Controller
             'foto_ktp'               => $fotoKtpPath,
         ]);
 
-        return redirect()->route('umkm.etalase.pelanggan.index')->with('success', 'Pelanggan berhasil ditambahkan.');
+        return redirect()->route('umkm.etalase.pelanggan.index')->with('success', 'Pelanggan ditambahkan.');
     }
 
     public function editPelanggan(Pelanggan $pelanggan)
@@ -227,7 +227,7 @@ class PiutangController extends Controller
         ]);
 
         return redirect()->route('umkm.piutang.index')
-                         ->with('success', 'Piutang berhasil dicatat.');
+                         ->with('success', 'Piutang dicatat.');
     }
 
     public function show(Piutang $piutang)

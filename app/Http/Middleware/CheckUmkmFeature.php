@@ -34,7 +34,7 @@ class CheckUmkmFeature
 
                 return redirect()
                     ->route('umkm.dashboard')
-                    ->with('error', 'Fitur ' . $feature . ' belum tersedia untuk level UMKM Anda. Hubungi admin untuk upgrade level.');
+                    ->with('error', 'Fitur ini belum tersedia untuk level usaha Anda.');
             }
         }
 

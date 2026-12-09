@@ -8,7 +8,7 @@
         <div class="text-center mb-4">
             <h1 class="h3 mb-1"><strong>Profil</strong> UMKM</h1>
             <p class="text-muted mb-0">
-                Lengkapi data akun & informasi usaha kamu.
+                Data akun dan usaha Anda.
             </p>
         </div>
 
@@ -162,12 +162,9 @@
                                 <input type="text" name="no_whatsapp" class="form-control"
                                        value="{{ old('no_whatsapp', $umkm->no_whatsapp) }}"
                                        placeholder="08xxxxxxxxxx">
-                                <div class="form-text">Digunakan untuk menerima notifikasi sistem.</div>
+                                <div class="form-text">Untuk menerima notifikasi.</div>
                             </div>
 
-                            <p class="small text-muted mt-2 mb-0">
-                                Data akan digunakan untuk pendataan UMKM oleh KADIN.
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -201,7 +198,7 @@
                                     @endif
                                     <div>
                                         <input type="file" name="logo" id="logoInput" class="form-control form-control-sm" accept="image/jpeg,image/png">
-                                        <div class="form-text">Format: JPG/PNG, maks 1MB. Logo akan tampil di sidebar, etalase, dan nota.</div>
+                                        <div class="form-text">JPG/PNG, maks. 1 MB. Tampil di menu, kasir, dan nota.</div>
                                     </div>
                                 </div>
                             </div>

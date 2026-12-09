@@ -7,8 +7,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Kategori <strong>Usaha</strong></h1>
     <p class="text-muted small mb-0">
-      Pilihan kategori pada formulir pendaftaran. Kategori muncul sesuai jenis produk yang dipilih (jenis produk diatur di menu Manajemen Modul).
-      Kategori yang dinonaktifkan tidak muncul lagi, sedangkan data UMKM yang sudah memakainya tetap utuh.
+      Pilihan kategori di formulir pendaftaran, sesuai jenis produk.
+      @include('partials.info', ['teks' => 'Kategori nonaktif tidak muncul lagi; data UMKM yang memakainya tetap utuh.'])
     </p>
   </div>
 

@@ -32,6 +32,6 @@
       <label class="form-label">Rupiah, sampai dengan</label>
       <input type="number" name="pilihan[{{ $i }}][nilai_max]" class="form-control" min="0" step="1" value="{{ $p['nilai_max'] ?? '' }}">
     </div>
-    <div class="col-12"><div class="form-text">Angka ini dipakai untuk memilih jawaban otomatis dari pembukuan saat penilaian ulang.</div></div>
+    <div class="col-12"><div class="form-text">Dipakai untuk saran jawaban dari pembukuan.</div></div>
   @endif
 </div>

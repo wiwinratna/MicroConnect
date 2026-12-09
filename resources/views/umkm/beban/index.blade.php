@@ -22,7 +22,7 @@
 {{-- Header Area - CLEAN --}}
 <div class="mb-4">
     <h1 class="h3 mb-1"><strong>Beban</strong> Operasional</h1>
-    <p class="text-muted mb-0" style="font-size: 0.85rem;">Monitor dan kelola pengeluaran rutin operasional usaha Anda.</p>
+    <p class="text-muted mb-0" style="font-size: 0.85rem;">Pengeluaran rutin usaha Anda.</p>
 </div>
 
 {{-- Summary Section --}}
@@ -43,7 +43,7 @@
                     <div class="progress" style="height: 4px; background-color: var(--mn-bg-soft);">
                         <div class="progress-bar bg-warning" role="progressbar" style="width: 100%; border-radius: 2px;"></div>
                     </div>
-                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Biaya operasional mencakup 6xx di Jurnal</p>
+                    <p class="text-muted mt-2 mb-0" style="font-size: 0.8rem;">Akun beban 6xx</p>
                 </div>
             </div>
         </div>
@@ -79,8 +79,8 @@
                         <i data-feather="file-text" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <h5 class="text-dark fw-bold mb-1">Belum Ada Catatan</h5>
-                <p class="text-muted mb-4 small">Tentukan bulan atau buat catatan beban baru untuk hari ini.</p>
+                <h5 class="text-dark fw-bold mb-1">Belum ada beban</h5>
+                <p class="text-muted mb-4 small">Pilih bulan lain atau catat beban baru.</p>
                 <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary px-4 py-2" style="border-radius:8px; font-weight:600; font-size:0.85rem;">
                     Catat Beban Pertama
                 </a>
@@ -139,10 +139,6 @@
     </div>
 </div>
 
-<div class="mt-4 p-3 bg-light rounded-3 d-flex align-items-center gap-2 border border-dashed">
-    <i data-feather="info" class="text-muted" style="width:16px; height:16px;"></i>
-    <p class="text-muted small mb-0">Semua riwayat beban otomatis d Posting ke Jurnal Umum sebagai pengurang kas.</p>
-</div>
 
 @endsection
 

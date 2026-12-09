@@ -41,7 +41,7 @@
         Kembali ke Daftar Pelanggan
     </a>
     <h1 class="h3 mb-0">Tambah <strong>Pelanggan Baru</strong></h1>
-    <p class="text-muted" style="font-size:.78rem;margin-top:2px;">Isi profil pelanggan dan kontak untuk manajemen pencatatan.</p>
+    <p class="text-muted" style="font-size:.78rem;margin-top:2px;">Data dan kontak pelanggan.</p>
 </div>
 
 @if($errors->any())

@@ -74,7 +74,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h1 class="h3 mb-0"><strong>Bahan</strong> Baku</h1>
-            <p class="text-muted mb-0" style="font-size:0.8rem; margin-top:2px;">Master data bahan baku & stok persediaan awal.</p>
+            <p class="text-muted mb-0" style="font-size:0.8rem; margin-top:2px;">Daftar bahan dan stoknya.</p>
         </div>
         <a href="{{ route('umkm.bahan.create') }}" class="btn btn-primary">
             <i data-feather="plus" style="width:13px;height:13px;margin-right:4px;"></i> Tambah Bahan
@@ -168,7 +168,7 @@
                             <tr>
                                 <td colspan="7" class="text-center py-5">
                                     @if($q ?? false)
-                                        <p class="text-muted mb-1">Tidak ada bahan baku yang cocok dengan "<strong>{{ $q }}</strong>".</p>
+                                        <p class="text-muted mb-1">Tidak ada yang cocok dengan "<strong>{{ $q }}</strong>".</p>
                                         <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan semua</a>
                                     @else
                                         <p class="text-muted mb-1">Belum ada bahan baku.</p>
@@ -206,7 +206,7 @@ function confirmDelete(id, nama) {
         title: 'Hapus Bahan Baku?',
         html: `Anda yakin ingin menghapus <strong>${nama}</strong>?<br>
                <span style="font-size:0.78rem;color:var(--mn-text-muted);margin-top:4px;display:block;">
-               Jika bahan sudah digunakan dalam transaksi, statusnya akan menjadi Nonaktif (tersimpan di histori).
+               Bahan yang sudah dipakai hanya dinonaktifkan.
                </span>`,
         icon: 'warning',
         showCancelButton: true,

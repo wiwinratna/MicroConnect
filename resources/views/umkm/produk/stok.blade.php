@@ -31,9 +31,8 @@
                 <h2 class="panel-title mb-3">Tambah stok awal</h2>
                 @if($produk->asal === 'dibeli')
                     <div class="alert alert-info py-2 small" id="arah-pembelian">
-                        Membeli barang ini? Catat di
-                        <a href="{{ route('umkm.pembelian.create') }}" class="fw-semibold">Transaksi &rarr; Pembelian</a>
-                        supaya supplier, nomor nota, dan buktinya ikut tersimpan.
+                        Beli barang ini lewat
+                        <a href="{{ route('umkm.pembelian.create') }}" class="fw-semibold">Pembelian</a>.
                     </div>
                 @endif
                 <form method="POST" action="{{ route('umkm.produk.stok.store', $produk->id) }}">

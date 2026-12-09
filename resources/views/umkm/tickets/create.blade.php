@@ -50,7 +50,7 @@
 
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Pesan / Detail Kendala</label>
-                                <textarea name="message" class="form-control" rows="6" placeholder="Jelaskan kendala Anda selengkap mungkin agar KADIN dapat membantu..." required>{{ old('message') }}</textarea>
+                                <textarea name="message" class="form-control" rows="6" placeholder="Ceritakan kendalanya" required>{{ old('message') }}</textarea>
                             </div>
 
                             <div class="text-end"><button type="submit" class="btn btn-primary px-4"><i class="align-middle" data-feather="send"></i> Kirim Tiket</button></div>
@@ -62,10 +62,7 @@
                 <div class="card bg-light">
                     <div class="card-body">
                         <h6 class="fw-bold"><i class="align-middle text-primary" data-feather="info"></i> Informasi</h6>
-                        <p class="text-muted small">
-                            Fitur ini digunakan untuk komunikasi dua arah antara UMKM dan tim pembina KADIN. <br><br>
-                            Silakan deskripsikan masalah Anda dengan jelas dan rinci agar tim kami bisa segera memberikan solusi yang tepat.
-                        </p>
+                        <p class="text-muted small">Tulis kendala Anda sejelas mungkin. Tim KADIN membalas di jam kerja.</p>
                     </div>
                 </div>
             </div>

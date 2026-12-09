@@ -69,7 +69,7 @@ class RiwayatPembelianProdukTest extends TestCase
         $u = $this->bengkel();
 
         $this->sebagai($u)->get(route('umkm.pembelian.index'))->assertOk()
-            ->assertSee('Belum ada transaksi pembelian')
+            ->assertSee('Belum ada pembelian')
             ->assertDontSee('id="riwayat-pembelian-produk"', false);
     }
 

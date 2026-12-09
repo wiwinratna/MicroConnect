@@ -31,7 +31,7 @@
             <label class="form-label" for="nama">Nama indikator</label>
             <input type="text" id="nama" name="nama" class="form-control" maxlength="150" required
                    value="{{ old('nama', $indikator->nama) }}" placeholder="Contoh: Pemasaran" @readonly($sistem)>
-            @if($sistem)<div class="form-text">Nama ini dipakai sistem untuk mengisi jawaban dari pembukuan, jadi tidak bisa diubah.</div>@endif
+            @if($sistem)<div class="form-text">Dipakai sistem, tidak bisa diubah.</div>@endif
           </div>
           <div class="col-md-3">
             <label class="form-label" for="urutan">Urutan tampil</label>

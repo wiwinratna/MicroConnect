@@ -33,7 +33,7 @@ class PengingatProfilTest extends TestCase
 
         $this->masuk($u)->assertRedirect(route('umkm.dashboard'))->assertSessionHas('ingatkan_profil', true);
         $this->get(route('umkm.dashboard'))->assertOk()
-            ->assertSee('Lengkapi Profil UMKM')->assertSee('Langkah pertama: lengkapi Profil UMKM')
+            ->assertSee('Lengkapi Profil UMKM')->assertSee('Lengkapi Profil UMKM dulu')
             ->assertDontSee('@if(', false)->assertDontSee('@endif', false);
 
         $this->sebagai($u)->put(route('umkm.profile.update'), [
@@ -48,7 +48,7 @@ class PengingatProfilTest extends TestCase
 
         auth()->logout();
         $this->masuk($u)->assertSessionMissing('ingatkan_profil');
-        $this->get(route('umkm.dashboard'))->assertDontSee('Langkah pertama: lengkapi Profil UMKM');
+        $this->get(route('umkm.dashboard'))->assertDontSee('Lengkapi Profil UMKM dulu');
     }
 
     public function test_profile_explains_inventory_methods_when_module_applies(): void
@@ -56,7 +56,7 @@ class PengingatProfilTest extends TestCase
         $u = $this->buatUmkm(['rumpun' => 'barang', 'memiliki_persediaan' => true], 'L3');
 
         $this->ke($u, route('umkm.profile'))->assertOk()
-            ->assertSee('Cara Mencatat Persediaan Barang')
+            ->assertSee('Cara mencatat persediaan')
             ->assertSee('Periodik')->assertSee('Perpetual')
             ->assertSee('Rata-rata (Average)')->assertSee('FIFO')->assertSee('LIFO')
             ->assertSee('Disarankan');
@@ -66,6 +66,6 @@ class PengingatProfilTest extends TestCase
     {
         $u = $this->buatUmkm(['rumpun' => 'jasa', 'memiliki_persediaan' => false, 'melakukan_produksi' => false], 'L3');
 
-        $this->ke($u, route('umkm.profile'))->assertOk()->assertDontSee('Cara Mencatat Persediaan Barang');
+        $this->ke($u, route('umkm.profile'))->assertOk()->assertDontSee('Cara mencatat persediaan');
     }
 }

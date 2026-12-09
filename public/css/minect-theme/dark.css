@@ -65,6 +65,7 @@ html[data-tema="gelap"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):not(.
 html[data-tema="gelap"] code { color: var(--mn-secondary); }
 html[data-tema="gelap"] .text-body,
 html[data-tema="gelap"] .text-black { color: var(--mn-text-main) !important; }
+
 html[data-tema="gelap"] .text-secondary { color: var(--mn-text-muted) !important; }
 html[data-tema="gelap"] .border, html[data-tema="gelap"] .border-top,
 html[data-tema="gelap"] .border-bottom, html[data-tema="gelap"] .border-start,
@@ -136,7 +137,6 @@ html[data-tema="gelap"] .table > :not(caption) > * > * {
   border-color: var(--mn-border-color) !important;
 }
 html[data-tema="gelap"] .table th,
-html[data-tema="gelap"] .table thead th,
 html[data-tema="gelap"] .table-light,
 html[data-tema="gelap"] .table-light > * > * {
   background-color: var(--mn-surface-2) !important;
@@ -242,3 +242,7 @@ html[data-tema="gelap"] .js-tema .ikon-terang { display: inline-flex; }
 /* Option cards (Profil stock method, product origin) */
 html[data-tema="gelap"] .pilih-kartu { background: var(--mn-surface-2) !important; border-color: var(--mn-border-strong) !important; }
 html[data-tema="gelap"] .pilih-kartu.terpilih { background: var(--mn-primary-soft) !important; border-color: var(--mn-secondary) !important; }
+
+/* Column headers stay navy in dark mode (owner 2026-12-09). */
+html[data-tema="gelap"] .table thead th,
+html[data-tema="gelap"] .table-light > tr > th { background-color: #1B3360 !important; color: #E3E9F4 !important; }

@@ -73,7 +73,7 @@ class IuranPeriodeController extends Controller
         $generated = $this->iuranService->generateFromPeriode($periode);
 
         return redirect()->route('admin.iuran-periode.index')
-            ->with('success', "Periode {$periode->periodeFormatted()} berhasil dibuat. {$generated} tagihan digenerate.");
+            ->with('success', "Periode {$periode->periodeFormatted()} dibuat dengan {$generated} tagihan.");
     }
 
     // ===================== SHOW: DETAIL PERIODE =====================
@@ -114,6 +114,6 @@ class IuranPeriodeController extends Controller
 
         $iuran->markLunas();
 
-        return back()->with('success', 'Iuran berhasil dikonfirmasi sebagai lunas.');
+        return back()->with('success', 'Iuran dikonfirmasi lunas.');
     }
 }

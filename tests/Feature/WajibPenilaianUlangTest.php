@@ -32,7 +32,7 @@ class WajibPenilaianUlangTest extends TestCase
             $this->ke($u, $url)->assertRedirect(route('umkm.penilaian-ulang.index'))->assertSessionHas('warning');
         }
 
-        $this->ke($u, route('umkm.penilaian-ulang.index'))->assertOk()->assertSee('Isi penilaian ulang dulu');
+        $this->ke($u, route('umkm.penilaian-ulang.index'))->assertOk()->assertSee('Isi penilaian ulang untuk membuka menu lainnya');
         $this->ke($u, route('umkm.notifikasi.index'))->assertOk();
     }
 

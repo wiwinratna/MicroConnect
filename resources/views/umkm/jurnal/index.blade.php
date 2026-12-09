@@ -5,7 +5,7 @@
   <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
       <h1 class="h3 mb-1"><strong>Jurnal</strong> Umum</h1>
-      <p class="text-muted mb-0">Semua catatan akuntansi, otomatis dan manual.</p>
+      <p class="text-muted mb-0">Catatan otomatis dan manual.</p>
     </div>
     <a href="{{ route('umkm.jurnal.create') }}" class="btn btn-primary">+ Jurnal Manual</a>
   </div>

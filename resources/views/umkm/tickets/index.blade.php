@@ -33,7 +33,7 @@
 {{-- Header Area - CLEAN --}}
 <div class="mb-4">
     <h1 class="h3 mb-1"><strong>Pengaduan & Konsultasi</strong></h1>
-    <p class="text-muted mb-0" style="font-size: 0.85rem;">Hubungi tim KADIN untuk melaporkan kendala atau konsultasi bisnis.</p>
+    <p class="text-muted mb-0" style="font-size: 0.85rem;">Laporkan kendala atau konsultasi dengan tim KADIN.</p>
 </div>
 
 <div class="card border-0 shadow-sm" style="border-radius:16px; overflow:hidden;">
@@ -102,7 +102,7 @@
                                 </div>
                             </div>
                             <h6 class="text-dark fw-bold mb-1">Daftar Tiket Kosong</h6>
-                            <p class="text-muted mb-0 small">Anda belum melakukan pengaduan atau konsultasi.</p>
+                            <p class="text-muted mb-0 small">Belum ada tiket.</p>
                         </td>
                     </tr>
                     @endforelse
@@ -114,7 +114,7 @@
 
 <div class="mt-4 p-3 border border-dashed rounded-3 bg-light d-flex align-items-center gap-2">
     <i data-feather="info" class="text-muted" style="width:16px; height:16px;"></i>
-    <p class="text-muted x-small mb-0">Tiket pengaduan akan segera direspon oleh tim KADIN pada jam kerja operasional.</p>
+    <p class="text-muted x-small mb-0">Tim KADIN membalas di jam kerja.</p>
 </div>
 
 @endsection

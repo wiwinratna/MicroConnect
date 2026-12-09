@@ -9,9 +9,13 @@
   --mn-soft-accent: #A8C6F0;
   --mn-primary-soft: #E3EDFB;
   --mn-bg-soft: #EEF4FC;
-  --mn-bg-body: #F3F6FB;
-  --mn-border-color: #E3EAF5;
-  --mn-border-strong: #CBD7EA;
+  --mn-bg-body: #EEF2F8;
+  /* Firmer but soft (owner 2026-12-09): readable text and borders that separate cards. */
+  --mn-text-main: #14284B;
+  --mn-text-muted: #44526B;
+  --mn-text-faint: #5C6A80;
+  --mn-border-color: #D5DEEB;
+  --mn-border-strong: #B9C7DC;
   --mn-link: #2F63B8;
   --mn-radius-md: 0.75rem;
   --mn-radius-lg: 1.15rem;
@@ -91,7 +95,9 @@
 .form-control:focus, .form-select:focus { border-color: var(--mn-secondary) !important; box-shadow: var(--mn-focus-ring) !important; }
 
 /* TABLES */
-.table th, .table thead th { background-color: #F2F6FD !important; color: #51607A !important; }
+.table th { background-color: #F2F6FD !important; color: var(--mn-text-muted) !important; }
+/* Column headers: navy with white text (owner 2026-12-09). */
+.table thead th { background-color: var(--mn-primary) !important; color: #FFFFFF !important; }
 .table-hover tbody tr:hover > td { background-color: #F5F9FF !important; }
 .card > .table-responsive:last-child, .card > .table-responsive:last-child .table { border-radius: 0 0 var(--mn-radius-lg) var(--mn-radius-lg); }
 

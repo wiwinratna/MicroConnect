@@ -7,8 +7,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Periode <strong>Penilaian Ulang</strong></h1>
     <p class="text-muted small mb-0">
-      Membuka periode memberi tahu semua UMKM aktif. Hanya satu periode yang boleh dibuka pada satu waktu.
-      Penilaian dapat diisi UMKM selama periode berstatus dibuka dan hari ini berada di antara tanggal mulai dan selesai.
+      Membuka periode memberi tahu semua UMKM aktif. Hanya satu periode yang bisa dibuka.
+      @include('partials.info', ['teks' => 'UMKM bisa mengisi selama periode dibuka dan tanggal hari ini masih dalam rentangnya.'])
     </p>
   </div>
 

@@ -5,7 +5,7 @@
 @section('content')
 <div>
     <div class="container-fluid p-0">
-        <h1 class="h3 mb-3"><strong>Ticketing UMKM</strong> (Pengaduan & Konsultasi)</h1>
+        <h1 class="h3 mb-3"><strong>Tiket</strong> Pengaduan</h1>
 
         
 

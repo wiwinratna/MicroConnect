@@ -8,10 +8,9 @@
     </div>
     <div class="card-body">
         <p class="small text-muted mb-2">
-            Pilih {{ $bolehBahan ? 'bahan baku atau produk yang dibeli jadi' : 'produk yang dibeli jadi' }} dari master data.
-            Barang baru? Tambahkan dulu di
-            @if($bolehBahan)<a href="{{ route('umkm.bahan.create') }}">Master Data Bahan</a> atau @endif
-            <a href="{{ route('umkm.produk.create') }}">Master Data Produk</a> (asal "dibeli jadi").
+            Pilih barang dari master data. Barang baru? Tambah di
+            @if($bolehBahan)<a href="{{ route('umkm.bahan.create') }}">Bahan</a> atau @endif
+            <a href="{{ route('umkm.produk.create') }}">Produk</a>.
         </p>
         <div class="alert alert-danger py-2 d-none" id="pembelian-galat"></div>
         <div class="table-responsive pembelian-detail">
@@ -19,7 +18,7 @@
                 <thead class="table-light">
                 <tr>
                     <th style="width: 35%">Barang</th>
-                    <th style="width: 15%">Qty</th>
+                    <th style="width: 15%">Jumlah</th>
                     <th style="width: 22%">Harga Beli (Rp)</th>
                     <th style="width: 20%" class="text-end">Subtotal (Rp)</th>
                     <th style="width: 8%"></th>

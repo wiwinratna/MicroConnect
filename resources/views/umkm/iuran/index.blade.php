@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
     <h1 class="h3 mb-1"><strong>Iuran</strong> Bulanan</h1>
-    <p class="text-muted mb-0">Status pembayaran iuran aplikasi MicroConnect per bulan.</p>
+    <p class="text-muted mb-0">Status iuran MINECT per bulan.</p>
   </div>
 </div>
 
@@ -65,7 +65,7 @@
 
 <div class="mt-3">
   <small class="text-muted">
-    💡 Pembayaran iuran dilakukan melalui Midtrans. Klik tombol "Bayar" untuk memulai proses pembayaran.
+    Pembayaran lewat Midtrans.
   </small>
 </div>
 @endsection

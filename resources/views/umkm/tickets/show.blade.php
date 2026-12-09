@@ -105,11 +105,11 @@
                         <form action="{{ route('umkm.tickets.reply', $ticket->id) }}" method="POST">
                             @csrf
                             <div class="mb-3">
-                                <textarea name="message" class="form-control form-control-chat" rows="3" placeholder="Ketik pesan atau balasan Anda di sini..." required></textarea>
+                                <textarea name="message" class="form-control form-control-chat" rows="3" placeholder="Tulis balasan" required></textarea>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="text-muted small">
-                                    <i data-feather="lock" style="width:12px; height:12px; margin-right:3px; margin-bottom:2px;"></i> Pesan ini terenkripsi dan pribadi.
+                                    <i data-feather="lock" style="width:12px; height:12px; margin-right:3px; margin-bottom:2px;"></i> Hanya Anda dan tim KADIN yang bisa membaca.
                                 </div>
                                 <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm d-flex align-items-center gap-2" style="border-radius:10px;">
                                     Kirim Balasan <i data-feather="send" style="width:14px; height:14px;"></i>
@@ -122,7 +122,7 @@
                         <div class="d-inline-flex align-items-center gap-2 text-success fw-bold p-2 bg-success bg-opacity-10 rounded-pill px-4">
                             <i data-feather="check-circle" style="width:16px; height:16px;"></i> Tiket ini sudah selesai
                         </div>
-                        <p class="text-muted mt-2 mb-0 x-small">Riwayat percakapan tetap tersimpan untuk referensi di masa depan.</p>
+                        <p class="text-muted mt-2 mb-0 x-small">Percakapan tetap tersimpan.</p>
                     </div>
                 @endif
             </div>

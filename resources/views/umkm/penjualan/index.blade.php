@@ -86,7 +86,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1">Riwayat <strong>Penjualan</strong></h1>
-        <p class="text-muted mb-0" style="font-size:.85rem;">Catatan transaksi penjualan produk kepada pembeli/pelanggan Anda.</p>
+        <p class="text-muted mb-0" style="font-size:.85rem;">Semua penjualan Anda.</p>
     </div>
 </div>
 
@@ -115,7 +115,7 @@
                         <i data-feather="inbox" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <p class="text-muted mb-0">Belum ada transaksi penjualan. Klik <strong>+ Penjualan Baru</strong> untuk menambahkan perdana.</p>
+                <p class="text-muted mb-0">Belum ada penjualan.</p>
             </div>
         @else
             <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
@@ -170,10 +170,10 @@
                                         <i data-feather="eye" style="width: 14px; height: 14px;"></i>
                                     </button>
                                 @if($d->isLocked())
-                                    <button type="button" class="btn-action-view text-muted border-0 bg-transparent" style="opacity:0.4; cursor:not-allowed;" title="Tidak bisa diedit karena piutang sudah ada pembayaran">
+                                    <button type="button" class="btn-action-view text-muted border-0 bg-transparent" style="opacity:0.4; cursor:not-allowed;" title="Terkunci: piutang sudah mulai dibayar">
                                         <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                     </button>
-                                    <button type="button" class="btn-action-view text-muted border-0 bg-transparent" style="opacity:0.4; cursor:not-allowed;" title="Tidak bisa dihapus karena piutang sudah ada pembayaran">
+                                    <button type="button" class="btn-action-view text-muted border-0 bg-transparent" style="opacity:0.4; cursor:not-allowed;" title="Terkunci: piutang sudah mulai dibayar">
                                         <i data-feather="trash-2" style="width: 14px; height: 14px;"></i>
                                     </button>
                                 @else

@@ -54,8 +54,8 @@
                 <div class="col-12 text-center py-5">
                     <div class="bg-white p-5 rounded-4 shadow-sm border text-muted">
                         <i data-feather="box" style="width:64px;height:64px; opacity:0.3;" class="mb-3"></i>
-                        <h5 class="fw-bold text-dark">Katalog Kosong</h5>
-                        <p class="mb-0">Tidak ditemukan produk aktif dengan resep bahan baku.</p>
+                        <h5 class="fw-bold text-dark">Belum ada produk</h5>
+                        <p class="mb-0">Tambahkan produk aktif di menu Produk.</p>
                     </div>
                 </div>
             @endforelse
@@ -82,7 +82,7 @@
                     <i data-feather="shopping-cart" style="width:32px;height:32px;opacity:0.4;"></i>
                 </div>
                 <h6 class="fw-semibold text-dark">Keranjang Kosong</h6>
-                <p class="small mb-0">Klik produk untuk mulai transaksi.</p>
+                <p class="small mb-0">Klik produk untuk menambah.</p>
             </div>
 
             <div class="cart-body cart-items p-2 d-none" id="cartItems">

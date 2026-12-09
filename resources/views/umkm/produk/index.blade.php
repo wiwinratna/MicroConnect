@@ -15,7 +15,7 @@
         <div>
             <h1 class="h3 mb-1"><strong>{{ $labelProduk }}</strong></h1>
             <p class="text-muted mb-0">
-                Daftar produk yang dijual oleh usaha kamu.
+                Produk yang Anda jual.
             </p>
         </div>
         <a href="{{ route('umkm.produk.create') }}" class="btn btn-primary">
@@ -29,7 +29,7 @@
         <div class="card-body">
             @if($data->isEmpty())
                 <p class="text-muted text-center mb-0">
-                    Belum ada produk. Klik <strong>+ Tambah Produk</strong> untuk menambahkan.
+                    Belum ada produk.
                 </p>
             @else
                 <div class="table-responsive">
@@ -38,9 +38,9 @@
                         <tr>
                             <th>Produk</th>
                             <th>Satuan</th>
-                            @if($pakaiProduksi)<th class="text-end" title="Bertambah lewat Produksi, berkurang saat penjualan">Stok</th>@endif
+                            @if($pakaiProduksi)<th class="text-end" title="Bertambah dari produksi atau pembelian">Stok</th>@endif
                             @if($perluHpp)
-                                <th class="text-end" title="Dibuat sendiri: resep x harga beli terakhir bahan (estimasi). Dibeli jadi: rata-rata nilai stok.">HPP / unit (Rp)</th>
+                                <th class="text-end" title="Buatan sendiri: perkiraan dari resep. Dibeli jadi: rata-rata nilai stok.">HPP / unit (Rp)</th>
                             @endif
                             <th class="text-end">Harga Jual (Rp)</th>
                             <th width="130" class="text-center">Aksi</th>
@@ -95,7 +95,7 @@
                                 </td>
                                 <td class="text-center">
                                   <div class="d-flex justify-content-center gap-2 flex-nowrap">
-                                    <a href="{{ route('umkm.produk.edit', $p->id) }}" class="btn btn-sm btn-action btn-action-edit" title="Edit"><i data-feather="edit-2"></i> Edit</a>
+                                    <a href="{{ route('umkm.produk.edit', $p->id) }}" class="btn btn-sm btn-action btn-action-edit" title="Ubah"><i data-feather="edit-2"></i> Ubah</a>
                                     <button type="button" 
                                             class="btn btn-sm btn-action btn-action-delete" 
                                             title="Hapus"
@@ -127,9 +127,9 @@
 function confirmDeleteProduk(id, nama) {
     Swal.fire({
         title: 'Konfirmasi Hapus',
-        html: `Apakah Anda yakin ingin menghapus produk <strong>${nama}</strong>?<br><br>
+        html: `Hapus produk <strong>${nama}</strong>?<br><br>
                <span style="font-size:0.85rem; color:var(--mn-text-muted);">
-               Menghapus produk juga akan menghapus data resep (komposisi bahan) yang terkait.
+               Resepnya ikut terhapus.
                </span>`,
         icon: 'warning',
         showCancelButton: true,

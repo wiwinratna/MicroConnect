@@ -20,14 +20,14 @@ class CheckUmkmModul
             if (!ModulAccess::boleh($modul)) {
                 if ($request->expectsJson()) {
                     return response()->json([
-                        'message' => 'Fitur ini tidak tersedia untuk jenis produk atau level Anda.',
+                        'message' => 'Fitur ini tidak tersedia untuk usaha Anda.',
                         'modul'   => $modul,
                     ], 403);
                 }
 
                 return redirect()
                     ->route('umkm.dashboard')
-                    ->with('error', 'Fitur ini tidak tersedia untuk jenis produk atau level Anda.');
+                    ->with('error', 'Fitur ini tidak tersedia untuk usaha Anda.');
             }
         }
 

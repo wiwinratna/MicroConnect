@@ -15,13 +15,15 @@ class PembelianController extends Controller
     {
         $umkm = auth()->user()->umkm;
 
-        $query = Pembelian::where('umkm_id', $umkm->id)->with('details.bahan');
+        $query = Pembelian::where('umkm_id', $umkm->id)->with('details.bahan', 'details.produk');
 
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('nomor_nota', 'like', "%{$search}%")
-                  ->orWhere('supplier', 'like', "%{$search}%");
+                  ->orWhere('supplier', 'like', "%{$search}%")
+                  ->orWhereHas('details.produk', fn ($p) => $p->where('nama_produk', 'like', "%{$search}%"))
+                  ->orWhereHas('details.bahan', fn ($b) => $b->where('nama_bahan', 'like', "%{$search}%"));
             });
         }
 
@@ -50,15 +52,12 @@ class PembelianController extends Controller
         $kode = Pembelian::generateKode();
         $adaBahan = $bahan->where('is_archived', false)->isNotEmpty();
 
-        // Ready-made products are bought through Produk > Stok, not this form; the
-        // form uses this list to point the user there when they type such a name.
-        $produkDibeli = Produk::where('umkm_id', $umkm->id)->where('asal', 'dibeli')
-            ->orderBy('nama_produk')->get(['id', 'nama_produk'])
-            ->map(fn ($p) => ['nama' => $p->nama_produk, 'url' => route('umkm.produk.stok', $p->id)])
+        // Ready-made products are bought on this same form (owner decision 2026-12-09).
+        $produkDibeli = $this->produkDibeli($umkm)
+            ->map(fn ($p) => ['id' => $p->id, 'nama' => $p->nama_produk, 'satuan' => $p->satuan])
             ->values();
 
-        // Trading businesses that do not process materials have no material module;
-        // the page then guides them to Produk > Stok instead of a form they cannot use.
+        // Material lines only where the business has the material module.
         $bolehBahan = \App\Helpers\ModulAccess::boleh('bahan_baku', $umkm);
 
         return view('umkm.pembelian.create', compact('bahan', 'kode', 'adaBahan', 'produkDibeli', 'bolehBahan'));
@@ -77,13 +76,16 @@ class PembelianController extends Controller
             'bukti_pembelian' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
 
             'bahan_id.*'    => ['nullable', \Illuminate\Validation\Rule::exists('bahan_baku', 'id')->where('umkm_id', $umkm->id)],
+            'produk_id.*'   => ['nullable', \Illuminate\Validation\Rule::exists('produk', 'id')->where('umkm_id', $umkm->id)->where('asal', 'dibeli')],
             'qty.*'         => 'nullable|numeric|min:0.001',
             'harga_beli.*'  => 'nullable|numeric|min:0',
+        ], [
+            'produk_id.*.exists' => 'Produk yang dibeli harus produk dengan asal "dibeli jadi".',
         ]);
 
-        // A purchase needs at least one material picked from master data with a
+        // A purchase needs at least one item picked from master data with a
         // quantity and a price above zero; otherwise nothing is saved or journaled.
-        $salahBaris = $this->periksaBaris($request);
+        $salahBaris = $this->periksaBaris($request, \App\Helpers\ModulAccess::boleh('bahan_baku', $umkm));
         if ($salahBaris) {
             return back()->withInput()->withErrors($salahBaris);
         }
@@ -93,71 +95,70 @@ class PembelianController extends Controller
             $buktiPath = $request->file('bukti_pembelian')->store('bukti_pembelian', 'public');
         }
 
-        // SIMPAN HEADER
-        $pembelian = Pembelian::create([
-            'umkm_id'        => $umkm->id,
-            'kode_pembelian' => Pembelian::generateKode(),
-            'nomor_nota'     => $request->nomor_nota,
-            'tanggal'        => $request->tanggal,
-            'supplier'       => $request->supplier,
-            'catatan'        => $request->catatan,
-            'bukti_pembelian'=> $buktiPath,
-            'total'          => 0,
-        ]);
-
-        $total = 0;
-
-        // SIMPAN DETAIL
-        foreach ($request->bahan_id ?? [] as $i => $bahanId) {
-
-            if (!$bahanId) continue;
-
-            $qty = $request->qty[$i] ?? 0;
-            $harga = $request->harga_beli[$i] ?? 0;
-
-            if ($qty <= 0) continue;
-
-            $subtotal = $qty * $harga;
-            $total += $subtotal;
-
-            PembelianDetail::create([
-                'pembelian_id' => $pembelian->id,
-                'bahan_id'     => $bahanId,
-                'qty'          => $qty,
-                'harga_beli'   => $harga,
-                'subtotal'     => $subtotal,
+        $pembelian = \Illuminate\Support\Facades\DB::transaction(function () use ($request, $umkm, $buktiPath) {
+            // SIMPAN HEADER
+            $pembelian = Pembelian::create([
+                'umkm_id'        => $umkm->id,
+                'kode_pembelian' => Pembelian::generateKode(),
+                'nomor_nota'     => $request->nomor_nota,
+                'tanggal'        => $request->tanggal,
+                'supplier'       => $request->supplier,
+                'catatan'        => $request->catatan,
+                'bukti_pembelian'=> $buktiPath,
+                'total'          => 0,
             ]);
 
-            // MENCATAT MUTASI STOK BAHAN BAKU 
-            \App\Models\StokMutasi::create([
-                'umkm_id'      => $umkm->id,
-                'bahan_id'     => $bahanId,
-                'tanggal'      => $pembelian->tanggal,
-                'jenis'        => 'MASUK',
-                'qty'          => $qty,
-                'harga_unit'   => $harga,
-                'ref_tipe'     => 'pembelian',
-                'ref_id'       => $pembelian->id,
-                'ref_detail_id'=> $pembelian->id // Sementara pakai ID header, kalau butuh detail ID nanti disesuaikan
-            ]);
+            $total = 0;
+            $totalProduk = 0;
 
-            // STOK AWAL BahanBaku BISA DIKOSONGKAN atau DIUPDATE untuk caching.
-            // Sesuai sistem, kita akan gunakan $bahan->stok_awal sebagai cache visual saja.
-            $bahan = BahanBaku::find($bahanId);
-            $stokBaru = ($bahan->stok_awal ?? 0) + $qty;
-            
-            $bahan->update([
-                'stok_awal' => $stokBaru,
-            ]);
-        }
+            // SIMPAN DETAIL: each line is a material (bahan_id) or a bought-ready product (produk_id).
+            foreach ($this->barisTerisi($request) as [$bahanId, $produkId, $qty, $harga]) {
+                $subtotal = $qty * $harga;
+                $total += $subtotal;
+                if ($produkId) {
+                    $totalProduk += $subtotal;
+                }
 
-        $pembelian->update(['total' => $total]);
+                PembelianDetail::create([
+                    'pembelian_id' => $pembelian->id,
+                    'bahan_id'     => $bahanId,
+                    'produk_id'    => $produkId,
+                    'qty'          => $qty,
+                    'harga_beli'   => $harga,
+                    'subtotal'     => $subtotal,
+                ]);
 
-        // ======================
-        // (E) DELEGATE POSTING JURNAL KE ACCOUNTING SERVICE
-        // ======================
-        $accService = new \App\Services\AccountingService();
-        $accService->jurnalPembelian($umkm, $pembelian, $total);
+                // Stock movement for the material or product (one ledger per item).
+                \App\Models\StokMutasi::create([
+                    'umkm_id'      => $umkm->id,
+                    'bahan_id'     => $bahanId,
+                    'produk_id'    => $produkId,
+                    'tanggal'      => $pembelian->tanggal,
+                    'jenis'        => 'MASUK',
+                    'qty'          => $qty,
+                    'harga_unit'   => $harga,
+                    'ref_tipe'     => 'pembelian',
+                    'ref_id'       => $pembelian->id,
+                    'ref_detail_id'=> $pembelian->id // Sementara pakai ID header, kalau butuh detail ID nanti disesuaikan
+                ]);
+
+                // Cached stock figures shown in the master data lists.
+                if ($produkId) {
+                    $produk = Produk::find($produkId);
+                    $produk->update(['stok' => (float) $produk->stok + $qty]);
+                } else {
+                    $bahan = BahanBaku::find($bahanId);
+                    $bahan->update(['stok_awal' => ($bahan->stok_awal ?? 0) + $qty]);
+                }
+            }
+
+            $pembelian->update(['total' => $total]);
+
+            // Journal: materials Dr 114/510, products Dr 115, Cr Kas.
+            (new \App\Services\AccountingService())->jurnalPembelian($umkm, $pembelian, $total, $totalProduk);
+
+            return $pembelian;
+        });
 
         return redirect()
             ->route('umkm.pembelian.index')
@@ -180,12 +181,17 @@ class PembelianController extends Controller
         if ($pembelian->isUsed()) {
             return redirect()
                 ->route('umkm.pembelian.index')
-                ->with('error', 'Pembelian gagal dihapus. Stok bahan dari transaksi ini sudah dicatat penggunaannya (telah direstock keluar).');
+                ->with('error', 'Pembelian gagal dihapus. Barang dari transaksi ini sudah terpakai atau terjual.');
         }
 
         \Illuminate\Support\Facades\DB::transaction(function () use ($pembelian) {
-            // Revert stok awal visual cache
+            // Revert the cached stock figures of materials and products
             foreach ($pembelian->details as $detail) {
+                if ($detail->produk_id) {
+                    $produk = Produk::find($detail->produk_id);
+                    $produk?->update(['stok' => max(0, (float) $produk->stok - (float) $detail->qty)]);
+                    continue;
+                }
                 $bahan = \App\Models\BahanBaku::find($detail->bahan_id);
                 if ($bahan) {
                     $bahan->update([
@@ -230,7 +236,7 @@ class PembelianController extends Controller
         if ($pembelian->isUsed()) {
             return redirect()
                 ->route('umkm.pembelian.index')
-                ->with('error', 'Pembelian gagal diedit. Stok bahan dari transaksi ini sudah dicatat penggunaannya (telah direstock keluar).');
+                ->with('error', 'Pembelian gagal diedit. Barang dari transaksi ini sudah terpakai atau terjual.');
         }
 
         $request->validate([
@@ -259,20 +265,26 @@ class PembelianController extends Controller
      * Row checks for a new purchase. Returns error messages keyed by field, or an
      * empty array when at least one row is complete and no row is half filled.
      */
-    private function periksaBaris(Request $request): array
+    private function periksaBaris(Request $request, bool $bolehBahan): array
     {
         $salah = [];
         $adaItem = false;
 
-        foreach ($request->input('bahan_id', []) as $i => $bahanId) {
+        foreach ($this->indeksBaris($request) as $i) {
+            $bahanId  = $request->input("bahan_id.$i");
+            $produkId = $request->input("produk_id.$i");
             $qty   = (float) ($request->input("qty.$i") ?? 0);
             $harga = (float) ($request->input("harga_beli.$i") ?? 0);
             $no    = $i + 1;
 
-            if (!$bahanId) {
+            if (!$bahanId && !$produkId) {
                 if ($qty > 0 || $harga > 0) {
-                    $salah["bahan_id.$i"] = "Baris {$no}: pilih bahan dari daftar Master Data Bahan.";
+                    $salah["bahan_id.$i"] = "Baris {$no}: pilih barang dari daftar master data.";
                 }
+                continue;
+            }
+            if ($bahanId && !$bolehBahan) {
+                $salah["bahan_id.$i"] = "Baris {$no}: usaha Anda tidak memakai bahan baku.";
                 continue;
             }
             if ($qty <= 0) {
@@ -287,9 +299,46 @@ class PembelianController extends Controller
         }
 
         if (!$salah && !$adaItem) {
-            $salah['detail'] = 'Isi minimal satu bahan dari Master Data Bahan, lengkap dengan jumlah dan harga beli.';
+            $salah['detail'] = 'Isi minimal satu barang dari master data, lengkap dengan jumlah dan harga beli.';
         }
 
         return $salah;
+    }
+
+    /** Row indexes sent by the form (material or product picker, quantity, price). */
+    private function indeksBaris(Request $request): array
+    {
+        $kunci = array_merge(
+            array_keys($request->input('bahan_id', [])),
+            array_keys($request->input('produk_id', [])),
+            array_keys($request->input('qty', []))
+        );
+
+        return array_values(array_unique($kunci));
+    }
+
+    /** Complete rows as [bahanId|null, produkId|null, qty, harga]; a product wins if both are set. */
+    private function barisTerisi(Request $request): array
+    {
+        $baris = [];
+        foreach ($this->indeksBaris($request) as $i) {
+            $produkId = $request->input("produk_id.$i") ?: null;
+            $bahanId  = $produkId ? null : ($request->input("bahan_id.$i") ?: null);
+            $qty   = (float) ($request->input("qty.$i") ?? 0);
+            $harga = (float) ($request->input("harga_beli.$i") ?? 0);
+            if (($bahanId || $produkId) && $qty > 0) {
+                $baris[] = [$bahanId ? (int) $bahanId : null, $produkId ? (int) $produkId : null, $qty, $harga];
+            }
+        }
+
+        return $baris;
+    }
+
+    /** Active bought-ready products of this business, the items this form can buy besides materials. */
+    private function produkDibeli($umkm)
+    {
+        return Produk::where('umkm_id', $umkm->id)->where('asal', 'dibeli')
+            ->where(fn ($q) => $q->where('aktif', true)->orWhereNull('aktif'))
+            ->orderBy('nama_produk')->get(['id', 'nama_produk', 'satuan']);
     }
 }

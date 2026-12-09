@@ -33,7 +33,7 @@ class AngkaRupiahTest extends TestCase
 
         // The hidden field sends plain digits, as before.
         $this->sebagai($u)->post(route('umkm.produk.stok.store', $p->id), [
-            'jenis' => 'beli', 'tanggal' => '2026-12-01', 'qty' => 50, 'harga_unit' => '400000',
+            'jenis' => 'stok_awal', 'tanggal' => '2026-12-01', 'qty' => 50, 'harga_unit' => '400000',
         ])->assertSessionHasNoErrors();
         $this->assertEquals(50, $p->fresh()->stok);
     }

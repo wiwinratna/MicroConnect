@@ -28,13 +28,13 @@ class IndikatorSeeder extends Seeder
                 ['Sampai dengan Rp500 juta', 1, false, null, 500000000, null],
                 ['Lebih dari Rp500 juta sampai dengan Rp1,2 miliar', 2, false, 500000000, 1200000000, null],
                 ['Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar', 3, false, 1200000000, 2000000000, null],
-                ['Lebih dari Rp2 miliar', 3, true, 2000000000, null, null],
+                // Micro only for now (owner decision 2026-12-09): no "above Rp2 miliar" option.
             ]],
             2 => ['Modal usaha', 'Berapa modal usaha Anda, tidak termasuk tanah dan bangunan tempat usaha?', [
                 ['Sampai dengan Rp100 juta', 1, false, null, 100000000, null],
                 ['Lebih dari Rp100 juta sampai dengan Rp500 juta', 2, false, 100000000, 500000000, null],
                 ['Lebih dari Rp500 juta sampai dengan Rp1 miliar', 3, false, 500000000, 1000000000, null],
-                ['Lebih dari Rp1 miliar', 3, true, 1000000000, null, null],
+                // Micro only for now (owner decision 2026-12-09): no "above Rp1 miliar" option.
             ]],
             3 => ['Jumlah tenaga kerja', 'Berapa orang yang menjalankan kegiatan usaha sehari-hari (termasuk pemilik)?', [
                 ['1 orang (dijalankan pemilik sendiri)', 1, false, 1, 1, null],

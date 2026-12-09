@@ -8,7 +8,7 @@
     }
     $penjelasan = [
         'dibuat'  => ['Diolah dari bahan.', 'Stok bertambah lewat Produksi (usaha yang mengolah bahan) atau bahan langsung berkurang saat dijual.'],
-        'dibeli'  => ['Barang jadi dari pemasok.', 'Stok ditambah lewat tombol "Tambah stok" di daftar produk.'],
+        'dibeli'  => ['Barang jadi dari pemasok.', 'Stok bertambah lewat Transaksi → Pembelian.'],
         'layanan' => ['Tanpa stok.', 'Tidak memakai stok produk, mis. jasa potong rambut atau ongkos antar.'],
     ];
 @endphp

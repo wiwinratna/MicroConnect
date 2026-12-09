@@ -142,7 +142,7 @@ class PenjualanService
                 $stokProduk = $invService->getStok($umkm->id, 'produk', $produk->id);
                 if ($stokProduk < $qtyJual) {
                     $saran = $produk->asal === 'dibeli'
-                        ? 'Tambah stok dulu lewat tombol Stok di menu Produk sebelum menjual.'
+                        ? 'Catat pembeliannya dulu di Transaksi → Pembelian sebelum menjual.'
                         : 'Catat produksi dulu di menu Produksi sebelum menjual.';
                     throw new \Exception("Stok produk '{$produk->nama_produk}' tinggal " . format_angka($stokProduk) . '. ' . $saran);
                 }

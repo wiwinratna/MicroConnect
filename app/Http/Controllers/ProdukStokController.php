@@ -32,7 +32,8 @@ class ProdukStokController extends Controller
             'stok'    => $this->persediaan->getStok($umkm->id, 'produk', $produk->id),
             'riwayat' => StokMutasi::where('umkm_id', $umkm->id)->where('produk_id', $produk->id)
                 ->orderByDesc('tanggal')->orderByDesc('id')->paginate(15),
-            'boleh'   => $produk->asal === 'dibeli' ? ['beli', 'stok_awal'] : ['stok_awal'],
+            // Purchases go through Transaksi > Pembelian (owner decision 2026-12-09); only opening stock here.
+            'boleh'   => ['stok_awal'],
         ]);
     }
 
@@ -42,7 +43,7 @@ class ProdukStokController extends Controller
         abort_unless($produk->umkm_id === $umkm->id, 404);
 
         $data = $request->validate([
-            'jenis'      => ['required', Rule::in(array_keys(ProdukStokService::JENIS))],
+            'jenis'      => ['required', Rule::in(['stok_awal'])],
             'tanggal'    => ['required', 'date', 'before_or_equal:today'],
             'qty'        => ['required', 'numeric', 'min:0.001'],
             'harga_unit' => ['required', 'numeric', 'min:0'],

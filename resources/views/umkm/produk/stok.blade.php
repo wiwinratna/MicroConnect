@@ -4,10 +4,10 @@
 
 @php
     $namaJenis = [
-        'beli'      => 'Beli produk jadi (bayar tunai)',
         'stok_awal' => 'Stok awal (sudah ada sebelum memakai MINECT)',
     ];
     $sumber = [
+        'pembelian'        => 'Pembelian',
         'pembelian_produk' => 'Beli produk jadi',
         'stok_awal_produk' => 'Stok awal',
         'produksi'         => 'Produksi',
@@ -28,7 +28,14 @@
     <div class="col-lg-4">
         <div class="card">
             <div class="card-body">
-                <h2 class="panel-title mb-3">Tambah stok</h2>
+                <h2 class="panel-title mb-3">Tambah stok awal</h2>
+                @if($produk->asal === 'dibeli')
+                    <div class="alert alert-info py-2 small" id="arah-pembelian">
+                        Membeli barang ini? Catat di
+                        <a href="{{ route('umkm.pembelian.create') }}" class="fw-semibold">Transaksi &rarr; Pembelian</a>
+                        supaya supplier, nomor nota, dan buktinya ikut tersimpan.
+                    </div>
+                @endif
                 <form method="POST" action="{{ route('umkm.produk.stok.store', $produk->id) }}">
                     @csrf
                     <div class="mb-3">
@@ -54,13 +61,13 @@
                             <input type="number" name="qty" id="qty" class="form-control" min="0.001" step="any" required value="{{ old('qty') }}">
                         </div>
                         <div class="col-6">
-                            <label class="form-label" for="harga_unit">Harga beli / unit <span class="text-danger">*</span></label>
+                            <label class="form-label" for="harga_unit">Nilai / unit <span class="text-danger">*</span></label>
                             <input type="number" name="harga_unit" id="harga_unit" class="form-control" data-rupiah min="0" step="any" required value="{{ old('harga_unit') }}">
                         </div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="catatan">Catatan</label>
-                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: dari Toko Sumber Rezeki">
+                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: sisa stok sebelum memakai MINECT">
                     </div>
                     <div class="small text-muted mb-3" id="totalTambah"></div>
                     <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan</button></div>

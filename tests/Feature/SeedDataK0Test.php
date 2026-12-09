@@ -43,7 +43,7 @@ class SeedDataK0Test extends TestCase
         $this->seedAll();
 
         $this->assertSame(4, DB::table('indikator')->count());
-        $this->assertSame(15, DB::table('pilihan_jawaban')->count());
+        $this->assertSame(13, DB::table('pilihan_jawaban')->count()); // 4+3+3+3 (micro only, 2026-12-09)
 
         // Skor 1-3 dan total maksimum 12 (4 x 3).
         $max = DB::table('pilihan_jawaban')->selectRaw('indikator_id, max(skor) as m')
@@ -52,7 +52,7 @@ class SeedDataK0Test extends TestCase
         $this->assertSame(1, (int) DB::table('pilihan_jawaban')->min('skor'));
     }
 
-    public function test_option_d_on_questions_1_to_3_is_flagged_outside_micro_limit(): void
+    public function test_only_workforce_keeps_an_option_flagged_outside_micro_limit(): void
     {
         $this->seedAll();
 
@@ -62,8 +62,9 @@ class SeedDataK0Test extends TestCase
             ->orderBy('indikator.urutan')
             ->get(['indikator.urutan', 'pilihan_jawaban.skor']);
 
-        $this->assertSame([1, 2, 3], $flagged->pluck('urutan')->map(fn ($v) => (int) $v)->all());
-        $this->assertSame([3, 3, 3], $flagged->pluck('skor')->map(fn ($v) => (int) $v)->all());
+        // Omzet and modal options above the micro limit were removed (owner decision 2026-12-09).
+        $this->assertSame([3], $flagged->pluck('urutan')->map(fn ($v) => (int) $v)->all());
+        $this->assertSame([3], $flagged->pluck('skor')->map(fn ($v) => (int) $v)->all());
     }
 
     public function test_question_four_options_carry_examples(): void
@@ -106,6 +107,6 @@ class SeedDataK0Test extends TestCase
         $this->assertSame(7, DB::table('jenis_usaha')->count());
         $this->assertSame(18, DB::table('aturan_modul')->count());
         $this->assertSame(4, DB::table('indikator')->count());
-        $this->assertSame(15, DB::table('pilihan_jawaban')->count());
+        $this->assertSame(13, DB::table('pilihan_jawaban')->count()); // 4+3+3+3 (micro only, 2026-12-09)
     }
 }

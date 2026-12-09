@@ -67,10 +67,11 @@ class LabaModalService
             $biayaProduksiLain = (float) \App\Models\Produksi::where('umkm_id', $umkm->id)
                 ->whereBetween('tanggal', [$awal, $akhir])->sum('biaya_lain');
 
-            // Finished goods bought ready or recorded as opening stock in this period (2026-11-29).
+            // Finished goods bought ready or recorded as opening stock in this period (2026-11-29);
+            // 'pembelian' = product lines of the purchase form (2026-12-09), journaled to 115.
             $pembelianProdukJadi = (float) StokMutasi::where('umkm_id', $umkm->id)
                 ->whereNotNull('produk_id')
-                ->whereIn('ref_tipe', ['pembelian_produk', 'stok_awal_produk'])
+                ->whereIn('ref_tipe', ['pembelian_produk', 'stok_awal_produk', 'pembelian'])
                 ->whereBetween('tanggal', [$awal, $akhir])
                 ->get()
                 ->sum(fn ($m) => (float) $m->qty * (float) $m->harga_unit);

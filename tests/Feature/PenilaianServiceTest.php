@@ -53,7 +53,7 @@ class PenilaianServiceTest extends TestCase
 
     public function test_option_d_scores_three_and_flags_admin_decision(): void
     {
-        foreach (['daaa', 'adaa', 'aada'] as $huruf) {
+        foreach (['aada'] as $huruf) { // only workforce keeps an option d (owner decision 2026-12-09)
             $hasil = $this->hitung($huruf);
             $this->assertTrue($hasil['perlu_keputusan_admin'], "pilihan d pada {$huruf}");
             $this->assertSame(6, $hasil['total']); // 3 + 1 + 1 + 1

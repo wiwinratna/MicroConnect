@@ -208,12 +208,10 @@
                 <p class="text-muted mb-0">Belum ada transaksi pembelian. Klik <strong>+ Pembelian Baru</strong> untuk menambahkan.</p>
             </div>
         @elseif($data->isEmpty())
-            @if($bolehBahan)
-                <p class="text-muted px-3 py-3 mb-0" style="font-size:.85rem;">Belum ada pembelian bahan baku.</p>
-            @endif
+            <p class="text-muted px-3 py-3 mb-0" style="font-size:.85rem;">Belum ada pembelian per nota.</p>
         @else
             @if($produkBeli->isNotEmpty())
-                <h2 class="h6 fw-bold px-3 pt-3 mb-2">Pembelian Bahan Baku</h2>
+                <h2 class="h6 fw-bold px-3 pt-3 mb-2">Pembelian per Nota</h2>
             @endif
             <table class="table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
@@ -232,9 +230,9 @@
                             /* Encode via base64 to avoid ANY HTML-escaping issues */
                             $detailsArr = $row->details->map(function($d) {
                                 return [
-                                    'nama'     => $d->bahan->nama_bahan ?? '?',
+                                    'nama'     => $d->namaBarang(),
                                     'qty'      => (string) format_angka($d->qty),
-                                    'satuan'   => $d->bahan->satuan ?? '',
+                                    'satuan'   => $d->satuanBarang() ?? '',
                                     'harga'    => (string) rupiah($d->harga_beli),
                                     'subtotal' => (string) rupiah($d->subtotal),
                                 ];

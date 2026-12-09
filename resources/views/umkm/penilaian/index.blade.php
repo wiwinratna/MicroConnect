@@ -59,6 +59,13 @@
 						<strong>Alasan penetapan:</strong> {{ $n->alasan_penetapan }}
 					</div>
 				@endif
+
+				{{-- Coaching follow-up from the admin (owner decision 2026-12-09); the review note stays admin-only. --}}
+				@if($n->tindak_lanjut_pembinaan)
+					<div class="alert alert-warning mt-2 mb-0" id="tindak-lanjut-{{ $n->id }}">
+						<strong>Tindak lanjut pembinaan:</strong> {{ $n->tindak_lanjut_pembinaan }}
+					</div>
+				@endif
 			</div>
 		</div>
 	@empty

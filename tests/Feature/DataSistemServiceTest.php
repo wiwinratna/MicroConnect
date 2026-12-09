@@ -111,18 +111,18 @@ class DataSistemServiceTest extends TestCase
             'tepat 1,2 miliar'     => [1_200_000_000, 'b'],
             'lewat 1,2 miliar'     => [1_200_000_001, 'c'],
             'tepat 2 miliar'       => [2_000_000_000, 'c'],
-            'lewat 2 miliar'       => [2_000_000_001, 'd'],
+            'lewat 2 miliar'       => [2_000_000_001, null], // above micro: no suggestion (2026-12-09)
         ];
     }
 
     #[DataProvider('batasOmzet')]
-    public function test_turnover_maps_to_the_right_option(float $nilai, string $huruf): void
+    public function test_turnover_maps_to_the_right_option(float $nilai, ?string $huruf): void
     {
         $ind = Indikator::where('urutan', 1)->with('pilihan')->first();
 
         $this->assertSame(
-            $this->pilihanId(1, $huruf),
-            app(DataSistemService::class)->pilihanUntuk($ind, $nilai)->id
+            $huruf ? $this->pilihanId(1, $huruf) : null,
+            app(DataSistemService::class)->pilihanUntuk($ind, $nilai)?->id
         );
     }
 
@@ -134,18 +134,18 @@ class DataSistemServiceTest extends TestCase
             'tepat 500 juta' => [500_000_000, 'b'],
             'lewat 500 juta' => [500_000_001, 'c'],
             'tepat 1 miliar' => [1_000_000_000, 'c'],
-            'lewat 1 miliar' => [1_000_000_001, 'd'],
+            'lewat 1 miliar' => [1_000_000_001, null], // above micro: no suggestion (2026-12-09)
         ];
     }
 
     #[DataProvider('batasModal')]
-    public function test_capital_maps_to_the_right_option(float $nilai, string $huruf): void
+    public function test_capital_maps_to_the_right_option(float $nilai, ?string $huruf): void
     {
         $ind = Indikator::where('urutan', 2)->with('pilihan')->first();
 
         $this->assertSame(
-            $this->pilihanId(2, $huruf),
-            app(DataSistemService::class)->pilihanUntuk($ind, $nilai)->id
+            $huruf ? $this->pilihanId(2, $huruf) : null,
+            app(DataSistemService::class)->pilihanUntuk($ind, $nilai)?->id
         );
     }
 

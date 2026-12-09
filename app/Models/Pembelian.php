@@ -46,13 +46,15 @@ class Pembelian extends Model
 
     public function isUsed(): bool
     {
-        // Check if the purchased materials have been used in any outgoing stock transaction later on
-        $bahanIds = $this->details()->pluck('bahan_id');
-        if($bahanIds->isEmpty()) return false;
+        // Locked once a purchased material was used, or a purchased product was sold, afterwards.
+        $bahanIds  = $this->details()->whereNotNull('bahan_id')->pluck('bahan_id');
+        $produkIds = $this->details()->whereNotNull('produk_id')->pluck('produk_id');
+        if ($bahanIds->isEmpty() && $produkIds->isEmpty()) return false;
 
-        return \App\Models\StokMutasi::whereIn('bahan_id', $bahanIds)
+        return \App\Models\StokMutasi::where('umkm_id', $this->umkm_id)
             ->where('jenis', 'Keluar')
             ->where('created_at', '>', $this->created_at)
+            ->where(fn ($q) => $q->whereIn('bahan_id', $bahanIds)->orWhereIn('produk_id', $produkIds))
             ->exists();
     }
 }

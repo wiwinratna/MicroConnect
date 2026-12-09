@@ -195,7 +195,7 @@ class PenilaianUlangService
                 'updated_at'  => now(),
             ]);
 
-            $baris = $this->notif->catatHasilPenilaian($umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null);
+            $baris = $this->notif->catatHasilPenilaian($umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null, $tindakLanjut);
 
             return $penilaian;
         });

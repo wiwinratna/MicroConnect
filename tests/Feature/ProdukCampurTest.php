@@ -18,8 +18,8 @@ use Tests\TestCase;
 
 /**
  * Product origin (owner decision 2026-11-29): one UMKM can mix goods it makes with goods
- * it buys ready to resell, plus services. Bought-ready goods get stock directly (cash
- * purchase or opening stock) and are sold from product stock.
+ * it buys ready to resell, plus services. Bought-ready goods get stock through the purchase
+ * form (owner decision 2026-12-09) or as opening stock, and are sold from product stock.
  */
 class ProdukCampurTest extends TestCase
 {
@@ -47,6 +47,14 @@ class ProdukCampurTest extends TestCase
     {
         return $this->sebagai($this->u)->post(route('umkm.produk.stok.store', $p->id), [
             'jenis' => $jenis, 'tanggal' => '2026-11-05', 'qty' => $qty, 'harga_unit' => $harga, 'catatan' => 'Toko Uji',
+        ]);
+    }
+
+    /** Cash purchase of a bought-ready product on the purchase form. */
+    private function beliNota(Produk $p, float $qty, float $harga)
+    {
+        return $this->sebagai($this->u)->post(route('umkm.pembelian.store'), [
+            'tanggal' => '2026-11-05', 'supplier' => 'Toko Uji', 'produk_id' => [$p->id], 'qty' => [$qty], 'harga_beli' => [$harga],
         ]);
     }
 
@@ -88,11 +96,11 @@ class ProdukCampurTest extends TestCase
     {
         $p = $this->produk('Air Mineral', 'dibeli');
 
-        $this->tambahStok($p, 'beli', 24, 2500)->assertRedirect(route('umkm.produk.stok', $p->id))->assertSessionHas('success');
+        $this->beliNota($p, 24, 2500)->assertRedirect(route('umkm.pembelian.index'))->assertSessionHas('success');
 
         $this->assertEquals(24, $this->stok($p));
         $this->assertEquals(24, (float) $p->fresh()->stok);
-        $j = JurnalUmum::where('ref_tipe', 'pembelian_produk')->get();
+        $j = JurnalUmum::where('ref_tipe', 'pembelian')->get();
         $this->assertEquals(60000, (float) $j->firstWhere('kode_akun', '115')->debit);
         $this->assertEquals(60000, (float) $j->firstWhere('kode_akun', '111')->kredit);
     }
@@ -113,7 +121,7 @@ class ProdukCampurTest extends TestCase
         $roti = $this->produk('Roti', 'dibuat');
         ProdukBahan::create(['produk_id' => $roti->id, 'bahan_id' => $bahan->id, 'qty' => 0.5, 'satuan' => 'kg']);
 
-        $this->tambahStok($roti, 'beli', 5, 3000)->assertSessionHas('error');
+        $this->beliNota($roti, 5, 3000)->assertSessionHasErrors('produk_id.0');
         $this->tambahStok($roti, 'stok_awal', 5, 3000)->assertSessionHas('success');
         $this->assertEquals(5, $this->stok($roti));
     }
@@ -131,7 +139,7 @@ class ProdukCampurTest extends TestCase
 
         $this->sebagai($this->u);
         app(ProduksiService::class)->catat($this->u->umkm->fresh(), '2026-11-10', [['produk_id' => $roti->id, 'qty' => 4]]);
-        $this->tambahStok($air, 'beli', 10, 2500);
+        $this->beliNota($air, 10, 2500);
 
         $this->jual([['produk_id' => $roti->id, 'qty' => 2], ['produk_id' => $air->id, 'qty' => 3], ['produk_id' => $antar->id, 'qty' => 1]]);
 
@@ -146,7 +154,7 @@ class ProdukCampurTest extends TestCase
     {
         $air = $this->produk('Air Mineral', 'dibeli');
 
-        $this->expectExceptionMessage('Tambah stok dulu');
+        $this->expectExceptionMessage('Catat pembeliannya dulu');
         $this->jual([['produk_id' => $air->id, 'qty' => 1]]);
     }
 
@@ -163,23 +171,23 @@ class ProdukCampurTest extends TestCase
     public function test_cancel_addition_and_refuse_once_sold(): void
     {
         $air = $this->produk('Air Mineral', 'dibeli');
-        $this->tambahStok($air, 'beli', 5, 2500);
-        $m = StokMutasi::where('ref_tipe', 'pembelian_produk')->firstOrFail();
+        $this->tambahStok($air, 'stok_awal', 5, 2500);
+        $m = StokMutasi::where('ref_tipe', 'stok_awal_produk')->firstOrFail();
 
         $this->jual([['produk_id' => $air->id, 'qty' => 1]]);
         $this->sebagai($this->u)->delete(route('umkm.produk.stok.destroy', [$air->id, $m->id]))->assertSessionHas('error');
 
-        $this->tambahStok($air, 'beli', 3, 2500);
-        $kedua = StokMutasi::where('ref_tipe', 'pembelian_produk')->latest('id')->first();
+        $this->tambahStok($air, 'stok_awal', 3, 2500);
+        $kedua = StokMutasi::where('ref_tipe', 'stok_awal_produk')->latest('id')->first();
         $this->sebagai($this->u)->delete(route('umkm.produk.stok.destroy', [$air->id, $kedua->id]))->assertSessionHas('success');
         $this->assertEquals(4, $this->stok($air));
-        $this->assertSame(0, JurnalUmum::where('ref_tipe', 'pembelian_produk')->where('ref_id', $kedua->id)->count());
+        $this->assertSame(0, JurnalUmum::where('ref_tipe', 'stok_awal_produk')->where('ref_id', $kedua->id)->count());
     }
 
     public function test_origin_cannot_change_while_stock_remains(): void
     {
         $air = $this->produk('Air Mineral', 'dibeli');
-        $this->tambahStok($air, 'beli', 5, 2500);
+        $this->beliNota($air, 5, 2500);
 
         $this->sebagai($this->u)->put(route('umkm.produk.update', $air->id), [
             'nama_produk' => 'Air Mineral', 'asal' => 'layanan', 'harga_jual' => 4000,
@@ -191,7 +199,7 @@ class ProdukCampurTest extends TestCase
     {
         $this->u->umkm->update(['recording_method' => 'periodik']);
         $air = $this->produk('Air Mineral', 'dibeli', 4000);
-        $this->tambahStok($air, 'beli', 10, 2500);
+        $this->beliNota($air, 10, 2500);
         $this->jual([['produk_id' => $air->id, 'qty' => 4]]);
 
         $lr = app(LabaModalService::class)->labaRugi($this->u->umkm->fresh(), '2026-11-01', '2026-11-30');
@@ -206,7 +214,7 @@ class ProdukCampurTest extends TestCase
         $air = $this->produk('Air Mineral', 'dibeli');
 
         $this->ke($this->u, route('umkm.produk.index'))->assertOk()->assertSee('Dibeli jadi')->assertSee(route('umkm.produk.stok', $air->id), false);
-        $this->ke($this->u, route('umkm.produk.stok', $air->id))->assertOk()->assertSee('Beli produk jadi (bayar tunai)')->assertSee('Riwayat stok');
+        $this->ke($this->u, route('umkm.produk.stok', $air->id))->assertOk()->assertSee('Stok awal (sudah ada sebelum memakai MINECT)')->assertSee('Riwayat stok');
         $this->ke($this->u, route('umkm.produk.create'))->assertOk()->assertSee('Asal produk')->assertSee('Dibeli jadi, lalu dijual lagi');
     }
 }

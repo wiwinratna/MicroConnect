@@ -21,15 +21,15 @@ class LaporanPembelian
     {
         $bahan = Pembelian::where('umkm_id', $umkmId)
             ->whereBetween('tanggal', [$awal, $akhir])
-            ->with('details.bahan')
+            ->with('details.bahan', 'details.produk')
             ->get()
             ->map(fn ($p) => (object) [
                 'tanggal'  => (string) $p->tanggal,
                 'kode'     => $p->kode_pembelian,
                 'supplier' => $p->supplier,
                 'catatan'  => $p->catatan,
-                'items'    => collect($p->details)->map(fn ($d) => ($d->bahan->nama_bahan ?? 'Item dihapus')
-                    . ' (' . jumlah_satuan($d->qty, $d->bahan->satuan ?? null) . ')')->all(),
+                'items'    => collect($p->details)->map(fn ($d) => $d->namaBarang()
+                    . ' (' . jumlah_satuan($d->qty, $d->satuanBarang()) . ')')->all(),
                 'total'    => (float) $p->total,
             ]);
 

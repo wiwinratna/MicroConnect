@@ -95,12 +95,20 @@ class NotificationService
     }
 
     /** FR-25: hasil penilaian; alasan hanya disebut bila level akhir berbeda dari rekomendasi. */
-    public function catatHasilPenilaian(Umkm $umkm, string $levelAkhir, ?string $alasanJikaBerbeda): array
+    public function catatHasilPenilaian(Umkm $umkm, string $levelAkhir, ?string $alasanJikaBerbeda, ?string $tindakLanjut = null): array
     {
+        $alasan = filled($alasanJikaBerbeda) ? 'Alasan: ' . trim($alasanJikaBerbeda) : '';
+        // Coaching follow-up set by the admin (owner decision 2026-12-09); empty when not filled.
+        $tindak = filled($tindakLanjut) ? 'Tindak lanjut pembinaan: ' . rtrim(trim($tindakLanjut), '.') . '.' : '';
+        if ($alasan !== '' && $tindak !== '' && !preg_match('/[.!?]$/u', $alasan)) {
+            $alasan .= '.';
+        }
+
         return $this->catat('hasil_penilaian', [
             'nama_usaha'          => $umkm->nama_usaha,
             'level_akhir'         => $levelAkhir,
-            'alasan_jika_berbeda' => filled($alasanJikaBerbeda) ? 'Alasan: ' . $alasanJikaBerbeda : '',
+            'alasan_jika_berbeda' => $alasan,
+            'tindak_lanjut'       => $tindak,
         ], $this->nomorTujuan($umkm), $umkm->id, null);
     }
 

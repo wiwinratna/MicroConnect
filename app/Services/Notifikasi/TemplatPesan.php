@@ -15,7 +15,8 @@ class TemplatPesan
         'akun_aktif'          => 'Selamat, akun MINECT {nama_usaha} sudah aktif dan bisa digunakan. Masuk di {alamat_login} dengan Email: {username}. Kata sandi awal: {kata_sandi_awal}. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
         'pengajuan_ditolak'   => 'Pengajuan {nama_usaha} belum dapat disetujui. Alasan: {alasan}. Anda dapat mendaftar ulang.',
         'periode_dibuka'      => 'Periode penilaian ulang MINECT dibuka {tanggal_mulai}–{tanggal_selesai}. Silakan isi penilaian melalui menu Penilaian.',
-        'hasil_penilaian'     => 'Hasil penilaian {nama_usaha}: level {level_akhir}. {alasan_jika_berbeda}',
+        // {tindak_lanjut}: coaching follow-up from the admin, only when filled (owner decision 2026-12-09).
+        'hasil_penilaian'     => 'Hasil penilaian {nama_usaha}: level {level_akhir}. {alasan_jika_berbeda} {tindak_lanjut}',
     ];
 
     /** Salinan aplikasi akun_aktif: tanpa kata sandi (sudah dikirim ke WhatsApp). */

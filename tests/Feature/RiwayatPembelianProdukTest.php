@@ -29,11 +29,10 @@ class RiwayatPembelianProdukTest extends TestCase
             'satuan' => 'pcs', 'asal' => 'dibeli', 'harga_jual' => 500000]);
     }
 
+    /** A product purchase made through Produk > Stok before purchases moved to the form. */
     private function beli(User $u, Produk $p, float $qty, float $harga): void
     {
-        $this->sebagai($u)->post(route('umkm.produk.stok.store', $p->id), [
-            'jenis' => 'beli', 'tanggal' => now()->toDateString(), 'qty' => $qty, 'harga_unit' => $harga,
-        ])->assertSessionHasNoErrors();
+        app(\App\Services\ProdukStokService::class)->tambah($u->umkm, $p, 'beli', now()->toDateString(), $qty, $harga);
     }
 
     public function test_history_lists_product_purchases_with_link_to_stock_page(): void
@@ -85,7 +84,7 @@ class RiwayatPembelianProdukTest extends TestCase
         $velg = $this->produk($u, 'Velg');
 
         $this->sebagai($u)->get(route('umkm.pembelian.create'))->assertOk()
-            ->assertSee('id="panduan-pembelian-dagang"', false)
-            ->assertSee(route('umkm.produk.stok', $velg->id), false);
+            ->assertSee('id="form-pembelian"', false)
+            ->assertSee('"nama":"Velg"', false);
     }
 }

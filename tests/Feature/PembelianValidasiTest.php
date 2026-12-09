@@ -86,18 +86,21 @@ class PembelianValidasiTest extends TestCase
         $this->assertEquals(10, $b->fresh()->stok_awal);
     }
 
-    public function test_form_warns_when_master_data_is_empty_and_knows_bought_products(): void
+    public function test_form_warns_when_master_data_is_empty_and_offers_bought_products(): void
     {
+        $this->sebagai($this->u)->get(route('umkm.pembelian.create'))->assertOk()
+            ->assertSee('Belum ada barang di Master Data.')
+            ->assertSee('id="pembelian-tanpa-bahan"', false);
+
+        // A bought-ready product is purchasable on the same form (owner decision 2026-12-09).
         Produk::create(['umkm_id' => $this->u->umkm->id, 'kode_produk' => 'P1', 'nama_produk' => 'Tomat',
             'satuan' => 'kg', 'asal' => 'dibeli', 'harga_jual' => 12000]);
-
-        $this->sebagai($this->u)->get(route('umkm.pembelian.create'))->assertOk()
-            ->assertSee('Belum ada bahan di Master Data.')
-            ->assertSee('id="pembelian-tanpa-bahan"', false)
+        $this->get(route('umkm.pembelian.create'))->assertOk()
+            ->assertDontSee('Belum ada barang di Master Data.')
             ->assertSee('"nama":"Tomat"', false);
 
         $this->bahan();
         $this->get(route('umkm.pembelian.create'))->assertOk()
-            ->assertDontSee('Belum ada bahan di Master Data.');
+            ->assertDontSee('Belum ada barang di Master Data.');
     }
 }

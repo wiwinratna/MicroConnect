@@ -85,7 +85,7 @@
                                         @if($hpp === false)
                                             <span class="text-muted fw-normal" title="Layanan tanpa bahan tidak punya HPP">Tanpa HPP</span>
                                         @elseif($hpp === null)
-                                            <span class="text-muted fw-normal" title="{{ $p->asal === 'dibeli' ? 'Tambah stok dulu lewat tombol Stok' : 'Isi resep dan catat pembelian semua bahannya' }}">Belum ada</span>
+                                            <span class="text-muted fw-normal" title="{{ $p->asal === 'dibeli' ? 'Catat pembeliannya dulu di Transaksi → Pembelian' : 'Isi resep dan catat pembelian semua bahannya' }}">Belum ada</span>
                                         @else
                                             {{ rupiah($hpp) }}
                                         @endif

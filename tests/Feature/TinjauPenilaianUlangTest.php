@@ -63,13 +63,13 @@ class TinjauPenilaianUlangTest extends TestCase
         $u = $this->umkmAktif(['nama_usaha' => 'Toko Uji'], 'L2');
         $this->buatPenilaianLama($u, 'abab');
         $this->catatJurnal($u->umkm->id, now()->subDays(4)->toDateString(), '400', 0, 700_000_000); // saran: b
-        $this->kirimUlang($u, 'dbab'); // UMKM memilih d (di luar batas mikro), menyimpang dari saran b
+        $this->kirimUlang($u, 'cbdb'); // omzet c menyimpang dari saran b; tenaga kerja d (di luar batas mikro)
         $n = $this->ulangDari($u);
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.penilaian-ulang.show', $n->id))
             ->assertOk()
             ->assertSee('Toko Uji')
-            ->assertSee('Lebih dari Rp2 miliar')              // jawaban sekarang
+            ->assertSee('Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar') // jawaban sekarang
             ->assertSee('Di luar batas mikro')
             ->assertSee('Lebih dari Rp500 juta sampai dengan Rp1,2 miliar') // saran sistem / sebelumnya
             ->assertSee('Level rekomendasi')

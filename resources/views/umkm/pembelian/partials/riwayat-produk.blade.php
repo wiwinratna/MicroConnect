@@ -1,11 +1,12 @@
-{{-- Ready-made product purchases recorded through Produk > Stok (owner 2026-12-09).
-     Same rows as the purchase report; view or cancel them on the product's stock page. --}}
+{{-- Older ready-made product purchases recorded through Produk > Stok, before purchases of
+     products moved to the purchase form (owner 2026-12-09). Same rows as the purchase report;
+     view or cancel them on the product's stock page. --}}
 <div id="riwayat-pembelian-produk" class="border-top">
     <div class="px-3 pt-3 pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
-            <h2 class="h6 fw-bold mb-0">Pembelian Produk Jadi</h2>
+            <h2 class="h6 fw-bold mb-0">Pembelian Produk Jadi (catatan lama)</h2>
             <p class="text-muted mb-0" style="font-size:.85rem;">
-                Barang yang dibeli jadi lalu dijual lagi, dicatat lewat <em>Tambah stok</em> di daftar produk.
+                Dicatat lewat <em>Tambah stok</em> sebelum pembelian produk disatukan ke form Pembelian.
             </p>
         </div>
     </div>

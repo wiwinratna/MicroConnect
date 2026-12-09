@@ -127,10 +127,14 @@ class AccountingService
     }
 
     /**
-     * Penjurnalan transaksi Pembelian Bahan Baku.
+     * Penjurnalan transaksi Pembelian (bahan baku dan/atau produk jadi dalam satu nota).
+     * Bahan: Dr Persediaan Bahan 114 (perpetual) atau Pembelian 510 (periodik).
+     * Produk jadi (keputusan pemilik 2026-12-09): Dr Persediaan Produk Jadi 115 pada kedua
+     * metode, sama seperti pembelian lewat Produk > Stok. Kredit Kas 111 sebesar total nota.
      */
-    public function jurnalPembelian(Umkm $umkm, \App\Models\Pembelian $pembelian, float $total)
+    public function jurnalPembelian(Umkm $umkm, \App\Models\Pembelian $pembelian, float $total, float $totalProduk = 0.0)
     {
+        $totalBahan = round($total - $totalProduk, 2);
         $akunKas = $this->getAkun($umkm->id, '111', 'Kas');
         
         $base = [
@@ -144,20 +148,19 @@ class AccountingService
 
         $ketBeli = 'Pembelian ' . $pembelian->kode_pembelian . ($pembelian->supplier ? ' dari ' . $pembelian->supplier : '');
 
-        if (strtoupper($umkm->recording_method ?? 'PERIODIK') === 'PERPETUAL') {
-            $akunPersediaanBahan = $this->getAkun($umkm->id, '114', 'Persediaan Bahan');
-            // Dr. Persediaan Bahan
-            $this->catat($base, $akunPersediaanBahan, $total, 0, $ketBeli);
-            // Cr. Kas
-            $this->catat($base, $akunKas, 0, $total, $ketBeli);
-        } else {
-            // Periodik
-            $akunPembelian = $this->getAkun($umkm->id, '510', 'Pembelian Bahan/Barang');
-            // Dr. Pembelian
-            $this->catat($base, $akunPembelian, $total, 0, $ketBeli);
-            // Cr. Kas
-            $this->catat($base, $akunKas, 0, $total, $ketBeli);
+        if ($totalBahan > 0) {
+            $akunBahan = strtoupper($umkm->recording_method ?? 'PERIODIK') === 'PERPETUAL'
+                ? $this->getAkun($umkm->id, '114', 'Persediaan Bahan')
+                : $this->getAkun($umkm->id, '510', 'Pembelian Bahan/Barang');
+            // Dr. Persediaan Bahan (perpetual) / Pembelian (periodik)
+            $this->catat($base, $akunBahan, $totalBahan, 0, $ketBeli);
         }
+        if ($totalProduk > 0) {
+            // Dr. Persediaan Produk Jadi
+            $this->catat($base, $this->getAkun($umkm->id, '115', 'Persediaan Produk Jadi'), $totalProduk, 0, $ketBeli);
+        }
+        // Cr. Kas
+        $this->catat($base, $akunKas, 0, $total, $ketBeli);
     }
 
     /**

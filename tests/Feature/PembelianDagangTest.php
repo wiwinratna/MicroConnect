@@ -30,16 +30,22 @@ class PembelianDagangTest extends TestCase
             'satuan' => 'kg', 'asal' => 'dibeli', 'harga_jual' => 12000]);
     }
 
-    public function test_trading_business_gets_guide_instead_of_material_form(): void
+    public function test_trading_business_buys_its_products_on_the_purchase_form(): void
     {
         $this->siapkanK3();
         $u = $this->pedagang();
-        $p = $this->timun($u);
 
+        // No bought-ready product yet: a guide to add one first.
         $this->sebagai($u)->get(route('umkm.pembelian.create'))->assertOk()
             ->assertSee('id="panduan-pembelian-dagang"', false)
-            ->assertSee(route('umkm.produk.stok', $p->id), false)
-            ->assertDontSee('id="form-pembelian"', false)
+            ->assertDontSee('id="form-pembelian"', false);
+
+        // With one (owner decision 2026-12-09): the purchase form, offering that product, no material link.
+        $this->timun($u);
+        $this->get(route('umkm.pembelian.create'))->assertOk()
+            ->assertSee('id="form-pembelian"', false)
+            ->assertSee('"nama":"Timun"', false)
+            ->assertDontSee('id="panduan-pembelian-dagang"', false)
             ->assertDontSee(route('umkm.bahan.create'), false);
     }
 
@@ -62,10 +68,9 @@ class PembelianDagangTest extends TestCase
             'satuan' => 'kg', 'stok_awal' => 0]);
         $hari = now()->toDateString();
 
-        $this->sebagai($u)->post(route('umkm.produk.stok.store', $p->id), [
-            'jenis' => 'beli', 'tanggal' => $hari, 'qty' => 10, 'harga_unit' => 8000,
-        ])->assertSessionHasNoErrors();
-        $this->post(route('umkm.pembelian.store'), [
+        // A product purchase recorded through Produk > Stok before 2026-12-09 (still listed).
+        app(\App\Services\ProdukStokService::class)->tambah($u->umkm, $p, 'beli', $hari, 10, 8000);
+        $this->sebagai($u)->post(route('umkm.pembelian.store'), [
             'tanggal' => $hari, 'bahan_id' => [$b->id], 'qty' => [2], 'harga_beli' => [5000],
         ])->assertSessionHasNoErrors();
 

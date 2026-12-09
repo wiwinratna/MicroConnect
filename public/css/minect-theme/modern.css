@@ -49,7 +49,7 @@
 .mn-group > ul { border-left-color: rgba(168, 198, 240, 0.25) !important; }
 @media (min-width: 992px) {
   .mn-app .sidebar { margin: 12px 0 12px 12px; height: calc(100% - 24px); border-radius: 1.4rem; overflow: hidden; box-shadow: 0 18px 40px rgba(15, 31, 69, 0.28); }
-  .mn-app .sidebar.collapsed { margin-left: -270px !important; }
+  .mn-app .sidebar.collapsed { margin-left: calc(-1 * var(--mn-sidebar-w) - 14px) !important; }
 }
 
 /* TOPBAR: frosted glass with search */

@@ -93,7 +93,7 @@
         </form>
     </div>
     <div class="table-responsive">
-      <table class="table table-hover mb-0 table-borderless align-middle">
+      <table class="tabel-aksi table table-hover mb-0 table-borderless align-middle">
         <thead class="table-light">
           <tr>
             <th class="ps-4">Kode</th>
@@ -116,7 +116,7 @@
               </td>
               <td>
                 @if($u->level)
-                  <span class="badge bg-primary-subtle text-primary fw-medium">{{ $u->level->kode }}</span>
+                  <span class="badge bg-primary-subtle text-primary fw-medium">{{ label_level($u->level->kode) }}</span>
                 @else
                   <span class="text-muted">—</span>
                 @endif

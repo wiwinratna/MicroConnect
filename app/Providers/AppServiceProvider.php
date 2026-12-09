@@ -9,6 +9,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Carbon\Carbon;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        // Month and day names in Indonesian ("Desember 2026", "01 Des") wherever dates are translated.
+        Carbon::setLocale('id');
 
         // Batas percobaan login: 5 per menit untuk satu email dari satu alamat, dan 20 per menit
         // per alamat agar satu kata sandi tidak bisa dicobakan ke banyak email.

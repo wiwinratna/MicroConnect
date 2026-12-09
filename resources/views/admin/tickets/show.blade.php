@@ -68,7 +68,7 @@
                                                 @endif
                                             </span>
                                             <small class="text-muted ms-3" style="font-size: 0.8rem;">
-                                                {{ \Carbon\Carbon::parse($msg->created_at)->format('d M Y, H:i') }}
+                                                {{ \Carbon\Carbon::parse($msg->created_at)->translatedFormat('d M Y, H:i') }}
                                             </small>
                                         </div>
                                     </div>

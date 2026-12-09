@@ -104,7 +104,7 @@
                         @endphp
                         <tr>
                             <td class="ps-4">
-                                <div class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($b->tanggal)->format('d M') }}</div>
+                                <div class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($b->tanggal)->translatedFormat('d M') }}</div>
                                 <div class="text-muted x-small" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($b->tanggal)->format('Y') }}</div>
                             </td>
                             <td>

@@ -160,3 +160,15 @@ if (!function_exists('daftar_item')) {
         return implode(', ', $baris);
     }
 }
+
+if (!function_exists('label_level')) {
+    /**
+     * Readable level for badges: "L3" becomes "Level 3"; no level gives "-".
+     */
+    function label_level(?string $kode): string
+    {
+        $angka = preg_replace('/\D/', '', (string) $kode);
+
+        return $angka === '' ? '-' : 'Level ' . $angka;
+    }
+}

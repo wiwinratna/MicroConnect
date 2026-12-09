@@ -13,7 +13,7 @@
                 <h1 class="h3 mb-1">Monitoring Iuran <strong>{{ $periode->periodeFormatted() }}</strong></h1>
                 <p class="text-muted small mb-0">
                     <i data-feather="dollar-sign" class="me-1" style="width: 12px;"></i>Nominal mengikuti level &bull;
-                    <i data-feather="calendar" class="me-1" style="width: 12px;"></i>Tempo: {{ $periode->jatuh_tempo->format('d M Y') }}
+                    <i data-feather="calendar" class="me-1" style="width: 12px;"></i>Tempo: {{ $periode->jatuh_tempo->translatedFormat('d M Y') }}
                 </p>
             </div>
         </div>
@@ -108,7 +108,7 @@
                             </td>
                             <td class="fw-bold text-dark">{{ rupiah($iuran->nominal) }}</td>
                             <td>
-                                <span class="text-dark small">{{ $iuran->jatuh_tempo ? $iuran->jatuh_tempo->format('d M Y') : '-' }}</span>
+                                <span class="text-dark small">{{ $iuran->jatuh_tempo ? $iuran->jatuh_tempo->translatedFormat('d M Y') : '-' }}</span>
                             </td>
                             <td class="text-center">
                                 <span class="badge bg-{{ $iuran->status === 'lunas' ? 'success' : 'danger' }}-subtle text-{{ $iuran->status === 'lunas' ? 'success' : 'danger' }} rounded-pill px-3">
@@ -117,7 +117,7 @@
                             </td>
                             <td>
                                 @if($iuran->dibayar_pada)
-                                    <div class="text-dark fw-medium small"><i data-feather="check" class="text-success me-1" style="width: 14px;"></i> {{ $iuran->dibayar_pada->format('d M Y') }}</div>
+                                    <div class="text-dark fw-medium small"><i data-feather="check" class="text-success me-1" style="width: 14px;"></i> {{ $iuran->dibayar_pada->translatedFormat('d M Y') }}</div>
                                     <div class="text-muted x-small ms-3 ps-1">{{ $iuran->dibayar_pada->format('H:i') }} WIB</div>
                                 @else
                                     <span class="text-muted x-small italic">— Belum diverifikasi</span>

@@ -240,7 +240,7 @@
                             <div class="small text-muted mb-0">Level UMKM Saat Ini</div>
                             <div class="fw-semibold">
                                 @if($umkm->level)
-                                    {{ $umkm->level->kode }} — {{ $umkm->level->nama_level }}
+                                    {{ $umkm->level->nama_level }}
                                 @else
                                     Belum memilih level
                                 @endif

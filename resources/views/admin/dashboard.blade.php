@@ -25,7 +25,7 @@
             @foreach($warningUmkm as $u)
               <li class="baris-klik">
                 <div>
-                  <div class="name"><a href="{{ route('admin.umkm.show', $u->id) }}" class="stretched-link">{{ $u->nama_usaha }}</a> <span class="badge bg-secondary-subtle ms-1">{{ $u->kode_level }}</span></div>
+                  <div class="name"><a href="{{ route('admin.umkm.show', $u->id) }}" class="stretched-link">{{ $u->nama_usaha }}</a> <span class="badge bg-secondary-subtle ms-1">{{ label_level($u->kode_level) }}</span></div>
                   <span class="badge bg-danger-subtle dash-reason"><i data-lucide="info"></i>{{ $u->alasan_prioritas }}</span>
                 </div>
                 <div class="text-end">
@@ -63,7 +63,7 @@
                 <div class="d-flex align-items-center gap-3">
                   <span class="rank-number">#{{ $loop->iteration }}</span>
                   <div>
-                    <div class="name"><a href="{{ route('admin.umkm.show', $u->id) }}" class="stretched-link">{{ $u->nama_usaha }}</a> <span class="badge bg-primary-subtle ms-1">{{ $u->kode_level }}</span></div>
+                    <div class="name"><a href="{{ route('admin.umkm.show', $u->id) }}" class="stretched-link">{{ $u->nama_usaha }}</a> <span class="badge bg-primary-subtle ms-1">{{ label_level($u->kode_level) }}</span></div>
                     <div class="stat-note">
                       <span class="me-2">Estimasi Laba: <span class="text-success fw-bold">{{ rupiah($u->laba_bersih) }}</span></span>
                       <span>Margin Profit: {{ is_null($u->margin) ? '—' : $u->margin.'%' }}</span>
@@ -95,7 +95,7 @@
     </div>
 
     <div class="table-responsive">
-      <table class="table table-hover my-0 align-middle tabel-pertumbuhan">
+      <table class="tabel-aksi table table-hover my-0 align-middle tabel-pertumbuhan">
         <thead>
           <tr>
             <th>Usaha</th>
@@ -115,7 +115,7 @@
                 <a href="{{ route('admin.umkm.show', $u->id) }}" class="fw-semibold tautan-nama">{{ $u->nama_usaha }}</a>
                 <div class="stat-note">Bergabung {{ \Carbon\Carbon::parse($u->created_at)->isoFormat('D MMM Y') }}</div>
               </td>
-              <td class="text-center"><span class="badge bg-secondary-subtle">{{ $u->kode_level }}</span></td>
+              <td class="text-center"><span class="badge bg-secondary-subtle">{{ label_level($u->kode_level) }}</span></td>
               <td class="text-end money">{{ format_angka($u->trx) }}</td>
               <td class="text-end money">{{ rupiah($u->omzet) }}</td>
               <td class="text-end money {{ $u->laba_bersih < 0 ? 'text-danger' : 'text-success' }}">{{ rupiah($u->laba_bersih) }}</td>

@@ -137,10 +137,10 @@
             <div class="row align-items-center">
                 <div class="col-md-7 mb-3 mb-md-0">
                     <div class="d-flex align-items-center mb-1">
-                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">LEVEL ACTIVE</span>
+                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level aktif</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
-                    <p class="text-muted small mb-0">Kode Akses: <code>{{ $umkm->level->kode ?? '-' }}</code> &bull; Level menentukan fitur dan iuran.</p>
+                    <p class="text-muted small mb-0">Level menentukan fitur dan iuran.</p>
                 </div>
                 <div class="col-md-5">
                     <div class="d-flex flex-column gap-2">

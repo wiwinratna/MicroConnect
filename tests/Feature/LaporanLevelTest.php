@@ -252,6 +252,30 @@ class LaporanLevelTest extends TestCase
         $this->assertStringContainsString('data-bs-target="#tab-bukubesar"', substr($html, strpos($html, 'id="laporanLainnya"')));
     }
 
+    public function test_settings_page_uses_one_choice_per_report_and_level(): void
+    {
+        $admin = $this->buatAdminK3();
+        $l2 = $this->levelKode('L2');
+
+        $this->sebagai($admin)->get(route('admin.laporan-level.index'))->assertOk()
+            ->assertSee('name="status[' . $l2->id . '][buku_besar]"', false)
+            ->assertSee('Di Laporan lainnya')
+            ->assertDontSee('type="checkbox"', false);
+
+        $this->sebagai($admin)->put(route('admin.laporan-level.update'), [
+            'status' => [$l2->id => ['ringkasan_kas' => 'tampil', 'buku_besar' => 'lainnya', 'laba_rugi' => 'tidak']],
+        ])->assertRedirect(route('admin.laporan-level.index'));
+
+        $fitur = (array) $l2->fresh()->fitur;
+        $this->assertContains('buku_besar', $fitur);
+        $this->assertContains('lainnya:buku_besar', $fitur);
+        $this->assertNotContains('laba_rugi', $fitur);
+
+        $this->sebagai($admin)->put(route('admin.laporan-level.update'), [
+            'status' => [$l2->id => ['buku_besar' => 'sembunyi']],
+        ])->assertSessionHasErrors();
+    }
+
     public function test_tucking_away_an_unavailable_report_has_no_effect(): void
     {
         $l1 = $this->levelKode('L1');

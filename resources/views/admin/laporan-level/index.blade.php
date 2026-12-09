@@ -13,8 +13,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Laporan per <strong>Level</strong></h1>
     <p class="text-muted small mb-0">
-      Laporan yang bisa dibuka tiap level. Berlaku langsung.
-      @include('partials.info', ['teks' => 'Simpan di "Laporan lainnya" = laporan tetap tersedia, tapi disembunyikan di bagian Laporan lainnya.'])
+      Pilih cara tiap laporan muncul untuk tiap level. Berlaku langsung.
+      @include('partials.info', ['teks' => 'Tampil = muncul di daftar laporan. Di Laporan lainnya = tetap bisa dibuka, tapi disimpan di bagian Laporan lainnya. Tidak tersedia = tidak bisa dibuka.'])
     </p>
   </div>
 
@@ -30,7 +30,7 @@
 
     <div class="card border-0 shadow-sm">
       <div class="table-responsive">
-        <table class="table align-middle mb-0">
+        <table class="table align-middle mb-0 tabel-laporan-level">
           <thead class="table-light">
             <tr>
               <th>Laporan</th>
@@ -42,22 +42,20 @@
           <tbody>
             @foreach($laporan as $kode => [$nama, $kunci])
               <tr>
-                <td>{{ $nama }}</td>
+                <td class="fw-semibold">{{ $nama }}</td>
                 @foreach($levels as $level)
                   @php $fiturLevel = (array) ($level->fitur ?? []); @endphp
+                  @php
+                    $nilai = !KatalogLaporan::aktifDi($kode, $fiturLevel) ? 'tidak'
+                        : (KatalogLaporan::diLainnya($kode, $fiturLevel) ? 'lainnya' : 'tampil');
+                  @endphp
                   <td class="text-center">
-                    <div class="form-check d-inline-block text-start mb-0">
-                      <input type="checkbox" class="form-check-input" id="m{{ $level->id }}{{ $kode }}"
-                             name="matriks[{{ $level->id }}][]" value="{{ $kode }}"
-                             @checked(KatalogLaporan::aktifDi($kode, $fiturLevel))>
-                      <label class="form-check-label small" for="m{{ $level->id }}{{ $kode }}">Tersedia</label>
-                    </div>
-                    <div class="form-check d-inline-block text-start mb-0 ms-2">
-                      <input type="checkbox" class="form-check-input" id="l{{ $level->id }}{{ $kode }}"
-                             name="lainnya[{{ $level->id }}][]" value="{{ $kode }}"
-                             @checked(KatalogLaporan::diLainnya($kode, $fiturLevel))>
-                      <label class="form-check-label small text-muted" for="l{{ $level->id }}{{ $kode }}">Simpan di "Laporan lainnya"</label>
-                    </div>
+                    <select name="status[{{ $level->id }}][{{ $kode }}]" class="form-select form-select-sm pilihan-laporan"
+                            aria-label="{{ $nama }} untuk {{ $level->nama_level }}">
+                      <option value="tampil" @selected($nilai === 'tampil')>Tampil</option>
+                      <option value="lainnya" @selected($nilai === 'lainnya')>Di Laporan lainnya</option>
+                      <option value="tidak" @selected($nilai === 'tidak')>Tidak tersedia</option>
+                    </select>
                   </td>
                 @endforeach
               </tr>

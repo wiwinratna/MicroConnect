@@ -30,6 +30,9 @@ class LaporanLevelController extends Controller
         $levels = UmkmLevel::orderBy('urutan')->get();
 
         $request->validate([
+            'status'      => ['nullable', 'array'],
+            'status.*'    => ['nullable', 'array'],
+            'status.*.*'  => ['string', Rule::in(['tampil', 'lainnya', 'tidak'])],
             'matriks'     => ['nullable', 'array'],
             'matriks.*'   => ['nullable', 'array'],
             'matriks.*.*' => ['string', Rule::in(array_keys(KatalogLaporan::DAFTAR))],
@@ -40,6 +43,24 @@ class LaporanLevelController extends Controller
             'lainnya.*.*.in' => 'Laporan yang dipilih tidak dikenal.',
             'matriks.*.*.in' => 'Laporan yang dipilih tidak dikenal.',
         ]);
+
+        // The settings page sends one choice per report and level ("status"); it is turned
+        // into the available list (matriks) and the "Laporan lainnya" list (lainnya).
+        if ($request->has('status')) {
+            $matriks = $lainnya = [];
+            foreach ((array) $request->input('status', []) as $levelId => $pilihan) {
+                foreach ((array) $pilihan as $kode => $nilai) {
+                    if (!isset(KatalogLaporan::DAFTAR[$kode]) || $nilai === 'tidak') {
+                        continue;
+                    }
+                    $matriks[$levelId][] = $kode;
+                    if ($nilai === 'lainnya') {
+                        $lainnya[$levelId][] = $kode;
+                    }
+                }
+            }
+            $request->merge(['matriks' => $matriks, 'lainnya' => $lainnya]);
+        }
 
         DB::transaction(function () use ($levels, $request) {
             foreach ($levels as $level) {

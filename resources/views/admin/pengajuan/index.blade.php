@@ -20,7 +20,7 @@
             <th>Pemilik</th>
             <th>Usaha</th>
             <th>Kategori usaha</th>
-            <th>Jenis produk</th>
+            <th>Jenis usaha</th>
             <th>Rekomendasi</th>
             <th class="text-end">Aksi</th>
           </tr>

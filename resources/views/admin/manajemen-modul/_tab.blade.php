@@ -1,7 +1,7 @@
 {{-- Module Management tabs: business types, module rules, reports per level. --}}
 @php
     $tabs = [
-        'jenis'   => ['Jenis Produk', 'admin.jenis-usaha.index', 'briefcase'],
+        'jenis'   => ['Jenis Usaha', 'admin.jenis-usaha.index', 'briefcase'],
         'aturan'  => ['Aturan Modul', 'admin.aturan-modul.index', 'sliders-horizontal'],
         'laporan' => ['Laporan per Level', 'admin.laporan-level.index', 'file-text'],
     ];

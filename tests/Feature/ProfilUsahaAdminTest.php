@@ -8,7 +8,7 @@ use Tests\Concerns\SiapkanModul;
 use Tests\TestCase;
 
 /**
- * FR-27: Admin melengkapi jenis produk, kategori, persediaan, dan produksi UMKM lama.
+ * FR-27: Admin melengkapi jenis usaha, kategori, persediaan, dan produksi UMKM lama.
  */
 class ProfilUsahaAdminTest extends TestCase
 {
@@ -32,7 +32,7 @@ class ProfilUsahaAdminTest extends TestCase
         $this->sebagai($this->buatAdminK3())->get(route('admin.umkm.show', $u->umkm->id))
             ->assertOk()
             ->assertSee('Profil Usaha')
-            ->assertSee('Jenis produk belum diisi')
+            ->assertSee('Jenis usaha belum diisi')
             ->assertSee('Jasa boga');
     }
 

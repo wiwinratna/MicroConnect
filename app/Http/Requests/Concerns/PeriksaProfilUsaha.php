@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * Aturan jenis produk, kategori, pertanyaan lanjutan, dan kuesioner (FR-02, FR-03).
+ * Aturan jenis usaha, kategori, pertanyaan lanjutan, dan kuesioner (FR-02, FR-03).
  * Dipakai pendaftaran calon UMKM dan penambahan UMKM oleh Admin.
  */
 trait PeriksaProfilUsaha
@@ -31,7 +31,7 @@ trait PeriksaProfilUsaha
     protected function pesanProfilUsaha(): array
     {
         return [
-            'rumpun.in'             => 'Jenis produk yang dipilih tidak tersedia.',
+            'rumpun.in'             => 'Jenis usaha yang dipilih tidak tersedia.',
             'jenis_usaha_id.exists' => 'Kategori usaha yang dipilih tidak tersedia.',
             'jawaban.required'      => 'Kuesioner belum diisi.',
         ];
@@ -39,7 +39,7 @@ trait PeriksaProfilUsaha
 
     protected function atributProfilUsaha(): array
     {
-        return ['rumpun' => 'Jenis produk', 'jenis_usaha_id' => 'Kategori usaha'];
+        return ['rumpun' => 'Jenis usaha', 'jenis_usaha_id' => 'Kategori usaha'];
     }
 
     /** Pemeriksaan lintas kolom: kategori, pertanyaan lanjutan, dan kuesioner. */
@@ -60,7 +60,7 @@ trait PeriksaProfilUsaha
         $jenis = $this->input('rumpun');
 
         if (!JenisUsaha::find($this->input('jenis_usaha_id'))?->cocokDengan($jenis)) {
-            $validator->errors()->add('jenis_usaha_id', 'Kategori usaha tidak sesuai dengan jenis produk yang dipilih.');
+            $validator->errors()->add('jenis_usaha_id', 'Kategori usaha tidak sesuai dengan jenis usaha yang dipilih.');
             return;
         }
 

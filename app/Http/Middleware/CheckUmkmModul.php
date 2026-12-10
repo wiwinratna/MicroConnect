@@ -7,7 +7,7 @@ use Closure;
 use Illuminate\Http\Request;
 
 /**
- * Blokir akses ke modul yang tidak berlaku untuk jenis produk UMKM (FR-19).
+ * Blokir akses ke modul yang tidak berlaku untuk jenis usaha UMKM (FR-19).
  * Dipakai di rute, bukan hanya menyembunyikan menu.
  *
  * Contoh: ->middleware('umkm.modul:bahan_baku')

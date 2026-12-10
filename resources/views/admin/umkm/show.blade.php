@@ -171,7 +171,7 @@
         <div class="card-body p-4">
           @if(!$umkm->rumpun)
             <div class="alert alert-info small">
-              Jenis produk belum diisi, jadi semua fitur masih tampil.
+              Jenis usaha belum diisi, jadi semua fitur masih tampil.
             </div>
           @endif
 
@@ -185,9 +185,9 @@
             @csrf @method('PUT')
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label" for="rumpun">Jenis produk</label>
+                <label class="form-label" for="rumpun">Jenis usaha</label>
                 <select name="rumpun" id="rumpun" class="form-select" required>
-                  <option value="">-- Pilih jenis produk --</option>
+                  <option value="">-- Pilih jenis usaha --</option>
                   @foreach(\App\Models\RumpunUsaha::urut()->get() as $r)
                     @continue(!$r->aktif && $r->kode !== $umkm->rumpun)
                     <option value="{{ $r->kode }}" @selected(old('rumpun', $umkm->rumpun) === $r->kode)>{{ $r->nama }}</option>

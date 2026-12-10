@@ -9,8 +9,8 @@
   <div class="mb-4">
     <h1 class="h3 mb-1">Aturan <strong>Modul</strong></h1>
     <p class="text-muted small mb-0">
-      Modul yang tampil untuk tiap jenis produk. Berlaku langsung.
-      @include('partials.info', ['teks' => 'UMKM yang jenis produknya belum dilengkapi tetap melihat semua fitur.'])
+      Modul yang tampil untuk tiap jenis usaha. Berlaku langsung.
+      @include('partials.info', ['teks' => 'UMKM yang jenis usahanya belum dilengkapi tetap melihat semua fitur.'])
     </p>
   </div>
 

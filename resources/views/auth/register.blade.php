@@ -93,7 +93,7 @@
 			</div>
 
 			<div class="mn-field">
-				<span class="form-label" style="display: block;">Jenis produk</span>
+				<span class="form-label" style="display: block;">Jenis usaha</span>
 				<div class="mn-choices">
 					@foreach(\App\Models\RumpunUsaha::pilihan() as $r)
 					<label class="mn-choice" for="rumpun_{{ $r->kode }}">
@@ -116,7 +116,7 @@
 							@selected(old('jenis_usaha_id') == $j->id)>{{ $j->nama }}</option>
 					@endforeach
 				</select>
-				<div class="form-text">Pilih jenis produk lebih dulu.</div>
+				<div class="form-text">Pilih jenis usaha lebih dulu.</div>
 			</div>
 
 			{{-- Asked when the chosen type has produksi = tanya --}}

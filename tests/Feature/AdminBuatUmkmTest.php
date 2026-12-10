@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Mail;
 use Tests\Concerns\DataPendaftaran;
 use Tests\TestCase;
 
-/** Admin menambah UMKM: jenis produk, kategori, kuesioner, level, dan sandi awal. */
+/** Admin menambah UMKM: jenis usaha, kategori, kuesioner, level, dan sandi awal. */
 class AdminBuatUmkmTest extends TestCase
 {
     use RefreshDatabase, DataPendaftaran;
@@ -53,7 +53,7 @@ class AdminBuatUmkmTest extends TestCase
     public function test_form_shows_business_type_and_questions(): void
     {
         $this->actingAs($this->admin)->get(route('admin.umkm.create'))->assertOk()
-            ->assertSee('Jenis produk')->assertSee('Kategori usaha')->assertSee('Kuesioner')
+            ->assertSee('Jenis usaha')->assertSee('Kategori usaha')->assertSee('Kuesioner')
             ->assertSee('Email usaha (dipakai untuk masuk)')->assertSee('Nomor WhatsApp usaha');
     }
 

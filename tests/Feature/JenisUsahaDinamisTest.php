@@ -144,7 +144,7 @@ class JenisUsahaDinamisTest extends TestCase
 
         // The success message is shown as a small notification (toast), as plain text.
         $this->get(route('admin.jenis-usaha.index'))->assertOk()
-            ->assertSee('titleText: "Jenis produk disimpan."', false);
+            ->assertSee('titleText: "Jenis usaha disimpan."', false);
     }
 
     public function test_validation_error_is_shown_as_toast(): void
@@ -155,7 +155,7 @@ class JenisUsahaDinamisTest extends TestCase
 
         $this->get(route('admin.jenis-usaha.index'))->assertOk()
             ->assertSee('Ada isian yang perlu diperbaiki.')
-            ->assertSee('Nama jenis produk wajib diisi.');
+            ->assertSee('Nama jenis usaha wajib diisi.');
     }
 
     public function test_only_admin_can_manage_types(): void
@@ -165,5 +165,15 @@ class JenisUsahaDinamisTest extends TestCase
         $this->get(route('admin.jenis-usaha.index'))->assertRedirect(route('login'));
         $this->sebagai($u)->post(route('admin.jenis-usaha.store'), ['nama' => 'X'])->assertRedirect(route('admin.login'));
         $this->assertSame(2, RumpunUsaha::count());
+    }
+
+    /** Field supervisor guidance 2026-12-10: the barang/jasa choice is labelled "Jenis usaha" again. */
+    public function test_business_type_is_labelled_jenis_usaha_not_jenis_produk(): void
+    {
+        $this->sebagaiTamu();
+        $this->get(route('register'))->assertOk()->assertSee('Jenis usaha')->assertDontSee('Jenis produk');
+
+        $this->sebagai($this->buatAdminK3())->get(route('admin.jenis-usaha.index'))
+            ->assertOk()->assertSee('Jenis Usaha')->assertDontSee('Jenis produk')->assertDontSee('Jenis Produk');
     }
 }

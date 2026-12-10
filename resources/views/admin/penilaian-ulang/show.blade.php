@@ -129,6 +129,7 @@
               <textarea name="tindak_lanjut_pembinaan" id="tindak_lanjut_pembinaan" rows="2" class="form-control" maxlength="1000">{{ old('tindak_lanjut_pembinaan') }}</textarea>
             </div>
           </div>
+          @include('admin.penilaian-ulang.partials.pendampingan-form')
           <div class="mt-3">
             <button type="submit" class="btn btn-success">Simpan dan tetapkan level</button>
           </div>
@@ -143,6 +144,7 @@
         @if($penilaian->alasan_penetapan)<p class="mb-1">Alasan: {{ $penilaian->alasan_penetapan }}</p>@endif
         @if($penilaian->catatan_peninjauan)<p class="mb-1">Catatan: {{ $penilaian->catatan_peninjauan }}</p>@endif
         @if($penilaian->tindak_lanjut_pembinaan)<p class="mb-1">Tindak lanjut pembinaan: {{ $penilaian->tindak_lanjut_pembinaan }}</p>@endif
+        @include('admin.penilaian-ulang.partials.pendampingan-hasil')
         <p class="text-muted small mb-0">Ditinjau {{ $penilaian->tanggal_peninjauan?->format('d/m/Y H:i') }}</p>
       </div>
     </div>

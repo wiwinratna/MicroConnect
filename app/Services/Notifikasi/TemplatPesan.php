@@ -35,13 +35,14 @@ class TemplatPesan
             . "Mulai: {tanggal_mulai}\n"
             . "Selesai: {tanggal_selesai}\n\n"
             . "Silakan masuk dan isi di menu Penilaian > Penilaian Ulang:\n{alamat_login}",
-        // {alasan_jika_berbeda} / {tindak_lanjut}: whole lines, empty when not applicable
-        // (follow-up: owner decision 2026-12-09).
+        // {alasan_jika_berbeda} / {tindak_lanjut} / {pendampingan}: whole lines, empty when not
+        // applicable (follow-up: owner decision 2026-12-09; mentoring offer: 2026-12-10).
         'hasil_penilaian' => "Hasil penilaian level usaha Anda di MINECT.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Level: {level_akhir}\n"
             . "{alasan_jika_berbeda}\n"
-            . "{tindak_lanjut}\n\n"
+            . "{tindak_lanjut}\n"
+            . "{pendampingan}\n\n"
             . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
     ];
 

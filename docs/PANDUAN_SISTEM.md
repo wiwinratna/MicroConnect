@@ -192,6 +192,7 @@ Menu **Akuntansi & Laporan → Laporan Keuangan**. Pilih bulan, lalu **Terapkan*
   - tenaga kerja dan kebiasaan pencatatan dari jawaban terakhir.
 - Setelah dikirim, level **tidak langsung berubah**. Admin meninjau dulu, lalu hasilnya dikirim lewat notifikasi dan bisa dilihat di **Hasil Penilaian** (skor tiap indikator, total, rekomendasi, level akhir, dan alasan bila berbeda).
 - UMKM yang baru disetujui di tengah periode tidak diminta mengisi lagi.
+- Bila levelnya turun atau stagnan, KADIN bisa menawarkan **pendampingan** (misalnya promosi media sosial, caption, poster, live jualan, kemasan, literasi keuangan, literasi teknologi). Tawaran muncul di **Hasil Penilaian**: centang yang ingin diikuti lalu tekan **Ikuti yang dipilih**, atau tekan **Tidak perlu**. Jawaban hanya bisa dikirim sekali. Pertanyaan soal pendampingan diajukan lewat **tiket**.
 
 ### 3.7 Lain-lain
 
@@ -216,7 +217,8 @@ Ringkasan UMKM binaan. Sejak Januari, bila periode penilaian ulang tahun berjala
 |---|---|
 | **Pengajuan** | Daftar pendaftaran berstatus menunggu (angka merah = jumlah yang menunggu). Buka detail untuk melihat data usaha, jawaban, skor tiap indikator, total, dan rekomendasi level. Pilih: **Setujui** (level = rekomendasi), **setujui dengan level berbeda** (alasan wajib, terlihat oleh UMKM), atau **Tolak** (alasan wajib). Persetujuan membuat akun dan mengirim WA akun aktif |
 | **Periode Penilaian** | Buka periode penilaian ulang (nama, tanggal mulai, tanggal selesai). Hanya satu periode boleh dibuka. Semua UMKM aktif mendapat notifikasi. Tutup periode bila sudah selesai |
-| **Tinjau Penilaian** | Daftar penilaian ulang yang menunggu. Lihat jawaban, angka pembukuan sistem, arah **naik/tetap/turun**. Tetapkan level akhir (alasan wajib bila berbeda dari rekomendasi) dan isi **catatan / tindak lanjut pembinaan**, misalnya untuk UMKM yang levelnya tetap tetapi perlu dibina |
+| **Tinjau Penilaian** | Daftar penilaian ulang yang menunggu. Lihat jawaban, angka pembukuan sistem, arah **naik/tetap/turun**. Tetapkan level akhir (alasan wajib bila berbeda dari rekomendasi) dan isi **catatan / tindak lanjut pembinaan**, misalnya untuk UMKM yang levelnya tetap tetapi perlu dibina. Kartu **Rekomendasi pendampingan** menunjukkan tingkat kebutuhan (Tidak perlu, Ringan, Sedang, Berat) beserta rincian poinnya; opsi saran sistem sudah dicentang dan boleh diubah sebelum disimpan |
+| **Pendampingan** | Daftar pendampingan yang dipilih UMKM (angka merah = jumlah yang diminta). Saring per opsi untuk mengelompokkan UMKM dengan kebutuhan sama, lalu **Tandai selesai** setelah pendampingan dilakukan. Tab **Opsi Pendampingan** untuk menambah, mengubah, atau menonaktifkan opsi |
 | **Indikator Penilaian** | Tambah atau ubah pertanyaan kuesioner, pilihan jawaban, dan **skor** tiap pilihan; atur **batas skor tiap level** (harus bersambung dan mencakup seluruh rentang skor). Pertanyaan baru tersimpan nonaktif sampai diaktifkan. Pertanyaan yang pernah dijawab tidak bisa dihapus, hanya dinonaktifkan |
 
 ### 4.3 Data UMKM
@@ -266,7 +268,9 @@ Ringkasan UMKM binaan. Sejak Januari, bila periode penilaian ulang tahun berjala
 | Akun disetujui | Akun sudah aktif; alamat login; email; kata sandi awal; saran ganti kata sandi lewat Profil UMKM |
 | Pengajuan ditolak | Alasan penolakan; boleh mendaftar ulang |
 | Periode penilaian dibuka | Tanggal periode; silakan isi lewat menu Penilaian |
-| Hasil penilaian | Level akhir, dan alasan bila berbeda dari rekomendasi |
+| Hasil penilaian | Level akhir, alasan bila berbeda dari rekomendasi, tindak lanjut pembinaan, dan pemberitahuan bila ada tawaran pendampingan |
+
+WhatsApp hanya untuk pemberitahuan, bukan untuk obrolan. Konsultasi dan pertanyaan lanjutan lewat menu tiket.
 
 Setiap pesan juga disimpan sebagai salinan di menu Notifikasi aplikasi (salinan aplikasi tidak memuat kata sandi). Gagal kirim WhatsApp tidak pernah menghambat proses.
 
@@ -294,6 +298,7 @@ Bila `NOTIF_DRIVER=simulasi` (bawaan), pesan hanya dicatat di menu Notifikasi da
 - Skor dan batas level disimpan di basis data dan dapat diubah Admin.
 - Indikator, kategori, dan jenis usaha yang sudah dipakai hanya bisa dinonaktifkan.
 - Perubahan level tidak menghapus data transaksi lama.
+- Pendampingan hanya ditawarkan: sistem menghitung tingkat kebutuhan dengan aturan berpoin, Admin boleh mengubah tawaran, UMKM memilih sendiri satu kali, dan level tidak terpengaruh.
 - Iuran bulanan Rp50.000 untuk semua level (ketentuan KADIN); tagihan yang sudah terbit tidak berubah.
 
 ---

@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\DB;
  * Penilaian ulang (FR-22 s.d. FR-25).
  *  - bawaan()   : pilihan terisi otomatis (omzet/modal dari pembukuan, sisanya dari jawaban terakhir).
  *  - kirim()    : UMKM mengirim penilaian; sistem hanya merekomendasikan, level TIDAK berubah (BR-01).
- *  - tetapkan() : Admin menetapkan level akhir; baru di sini umkm.level_id berubah (FR-24, FR-25).
+ *  - tetapkan() : Admin menetapkan level akhir; baru di sini umkm.level_id berubah (FR-24, FR-25),
+ *                 sekaligus menawarkan pendampingan (FR-36, BR-16).
  */
 class PenilaianUlangService
 {
@@ -24,6 +25,8 @@ class PenilaianUlangService
         private PenilaianService $penilaian,
         private DataSistemService $sistem,
         private NotificationService $notif,
+        private RekomendasiPendampinganService $rekomendasi,
+        private PendampinganService $pendampingan,
     ) {}
 
     /** Periode yang sedang berlaku (status dibuka dan hari ini dalam rentang tanggal), atau null. */
@@ -123,6 +126,13 @@ class PenilaianUlangService
 
                 $penilaian->detail()->createMany($hasil['detail']);
 
+                // Mentoring need measured now, against the level before Admin decides (FR-36).
+                $rek = $this->rekomendasi->hitung($penilaian, $umkm->level);
+                $penilaian->update([
+                    'tingkat_pendampingan' => $rek['tingkat'],
+                    'rincian_pendampingan' => ['poin' => $rek['poin'], 'faktor' => $rek['faktor']],
+                ]);
+
                 return $penilaian;
             });
         } catch (QueryException $e) {
@@ -143,11 +153,11 @@ class PenilaianUlangService
      */
     public function tetapkan(
         int $penilaianId, int $levelAkhirId, ?string $alasan,
-        ?string $catatan, ?string $tindakLanjut, User $admin
+        ?string $catatan, ?string $tindakLanjut, User $admin, array $opsiPendampingan = []
     ): PenilaianLevel {
         $baris = [];
 
-        $penilaian = DB::transaction(function () use ($penilaianId, $levelAkhirId, $alasan, $catatan, $tindakLanjut, $admin, &$baris) {
+        $penilaian = DB::transaction(function () use ($penilaianId, $levelAkhirId, $alasan, $catatan, $tindakLanjut, $admin, $opsiPendampingan, &$baris) {
             $penilaian = PenilaianLevel::whereKey($penilaianId)->where('jenis', 'ulang')->lockForUpdate()->firstOrFail();
 
             if ($penilaian->status_peninjauan !== 'menunggu') {
@@ -155,6 +165,7 @@ class PenilaianUlangService
             }
 
             $levelAkhir = UmkmLevel::findOrFail($levelAkhirId);
+            $rek        = $this->rekomendasi->untuk($penilaian);
             $berbeda    = $levelAkhir->id !== (int) $penilaian->level_rekomendasi_id;
             $alasan     = trim((string) $alasan);
 
@@ -173,7 +184,14 @@ class PenilaianUlangService
                 'tindak_lanjut_pembinaan' => filled($tindakLanjut) ? trim($tindakLanjut) : null,
                 'ditinjau_oleh'           => $admin->id,
                 'tanggal_peninjauan'      => now(),
+                'tingkat_pendampingan'    => $rek['tingkat'],
+                'rincian_pendampingan'    => ['poin' => $rek['poin'], 'faktor' => $rek['faktor']],
             ]);
+
+            // Offered mentoring options (Admin may change the system's pre-checked ones).
+            $jumlahTawaran = $this->pendampingan->tawarkan(
+                $penilaian, $opsiPendampingan, $this->rekomendasi->idTercentang($rek['tingkat'])
+            );
 
             // Level baru berlaku hanya di sini, setelah Admin menyimpan (BR-01).
             $umkm->update(['level_id' => $levelAkhir->id]);
@@ -195,7 +213,9 @@ class PenilaianUlangService
                 'updated_at'  => now(),
             ]);
 
-            $baris = $this->notif->catatHasilPenilaian($umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null, $tindakLanjut);
+            $baris = $this->notif->catatHasilPenilaian(
+                $umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null, $tindakLanjut, $jumlahTawaran > 0
+            );
 
             return $penilaian;
         });

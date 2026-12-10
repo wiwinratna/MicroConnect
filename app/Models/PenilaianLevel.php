@@ -17,12 +17,23 @@ class PenilaianLevel extends Model
         'level_akhir_id', 'alasan_penetapan', 'status_peninjauan',
         'catatan_peninjauan', 'ditinjau_oleh', 'tanggal_peninjauan',
         'tindak_lanjut_pembinaan', 'data_sistem',
+        'tingkat_pendampingan', 'rincian_pendampingan', 'respon_pendampingan_pada',
     ];
 
     protected $casts = [
         'tanggal_penilaian'  => 'date',
         'tanggal_peninjauan' => 'datetime',
         'data_sistem'        => 'array',
+        'rincian_pendampingan'     => 'array',
+        'respon_pendampingan_pada' => 'datetime',
+    ];
+
+    /** Level of mentoring need (computed by RekomendasiPendampinganService). */
+    public const TINGKAT_PENDAMPINGAN = [
+        'tidak'  => 'Tidak perlu',
+        'ringan' => 'Ringan',
+        'sedang' => 'Sedang',
+        'berat'  => 'Berat',
     ];
 
     public function periode(): BelongsTo
@@ -48,5 +59,11 @@ class PenilaianLevel extends Model
     public function levelAkhir(): BelongsTo
     {
         return $this->belongsTo(UmkmLevel::class, 'level_akhir_id');
+    }
+
+    /** Mentoring options offered on this re-assessment. */
+    public function pendampingan(): HasMany
+    {
+        return $this->hasMany(PenilaianPendampingan::class, 'penilaian_id');
     }
 }

@@ -97,8 +97,9 @@ class NotificationService
     }
 
     /** FR-25: hasil penilaian; alasan hanya disebut bila level akhir berbeda dari rekomendasi. */
-    public function catatHasilPenilaian(Umkm $umkm, string $levelAkhir, ?string $alasanJikaBerbeda, ?string $tindakLanjut = null): array
-    {
+    public function catatHasilPenilaian(
+        Umkm $umkm, string $levelAkhir, ?string $alasanJikaBerbeda, ?string $tindakLanjut = null, bool $adaPendampingan = false
+    ): array {
         // Each on its own line of the message; empty (line dropped) when not applicable.
         $alasan = filled($alasanJikaBerbeda) ? 'Alasan: ' . trim($alasanJikaBerbeda) : '';
         // Coaching follow-up set by the admin (owner decision 2026-12-09); empty when not filled.
@@ -109,6 +110,9 @@ class NotificationService
             'level_akhir'         => $levelAkhir,
             'alasan_jika_berbeda' => $alasan,
             'tindak_lanjut'       => $tindak,
+            // Mentoring offer (FR-37): only a notice; the UMKM chooses inside the app.
+            'pendampingan'        => $adaPendampingan
+                ? 'Ada tawaran pendampingan dari KADIN. Silakan pilih di menu Penilaian > Hasil Penilaian.' : '',
         ], $this->nomorTujuan($umkm), $umkm->id, null);
     }
 

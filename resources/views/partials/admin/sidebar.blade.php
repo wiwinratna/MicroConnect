@@ -1,6 +1,7 @@
 @php
     $jumlahMenunggu = \App\Models\PengajuanPendaftaran::where('status', 'menunggu')->count();
     $jumlahTinjau = \App\Models\PenilaianLevel::where('jenis', 'ulang')->where('status_peninjauan', 'menunggu')->count();
+    $jumlahPendampingan = \App\Models\PenilaianPendampingan::where('status', 'dipilih')->count();
 
     $link = fn (string $label, string $icon, string $route, string $active, int $badge = 0) => [
         'label' => $label, 'icon' => $icon, 'url' => route($route),
@@ -13,6 +14,7 @@
             $link('Pengajuan', 'user-plus', 'admin.pengajuan.index', 'admin.pengajuan.*', $jumlahMenunggu),
             $link('Periode Penilaian', 'calendar', 'admin.periode.index', 'admin.periode.*'),
             $link('Tinjau Penilaian', 'clipboard-list', 'admin.penilaian-ulang.index', 'admin.penilaian-ulang.*', $jumlahTinjau),
+            $link('Pendampingan', 'hand-helping', 'admin.pendampingan.index', 'admin.pendampingan.*', $jumlahPendampingan),
             $link('Indikator Penilaian', 'list-checks', 'admin.indikator.index', 'admin.indikator.*'),
         ]],
         ['label' => 'Data UMKM', 'icon' => 'database', 'items' => [

@@ -66,6 +66,8 @@
 						<strong>Tindak lanjut pembinaan:</strong> {{ $n->tindak_lanjut_pembinaan }}
 					</div>
 				@endif
+
+				@include('umkm.penilaian.partials.pendampingan')
 			</div>
 		</div>
 	@empty

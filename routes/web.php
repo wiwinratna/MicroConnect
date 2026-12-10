@@ -95,6 +95,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
     Route::get('/penilaian-ulang/{id}', [\App\Http\Controllers\Admin\PenilaianUlangController::class, 'show'])->name('penilaian-ulang.show');
     Route::post('/penilaian-ulang/{id}/tetapkan', [\App\Http\Controllers\Admin\PenilaianUlangController::class, 'tetapkan'])->name('penilaian-ulang.tetapkan');
 
+    // Pendampingan setelah penilaian ulang (FR-38, FR-39)
+    Route::get('/pendampingan', [\App\Http\Controllers\Admin\PendampinganController::class, 'index'])->name('pendampingan.index');
+    Route::patch('/pendampingan/{id}/selesai', [\App\Http\Controllers\Admin\PendampinganController::class, 'selesai'])->name('pendampingan.selesai');
+    Route::get('/pendampingan/opsi', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'index'])->name('pendampingan.opsi.index');
+    Route::post('/pendampingan/opsi', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'store'])->name('pendampingan.opsi.store');
+    Route::put('/pendampingan/opsi/{id}', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'update'])->name('pendampingan.opsi.update');
+    Route::patch('/pendampingan/opsi/{id}/status', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'ubahStatus'])->name('pendampingan.opsi.status');
+
     // ==================== KOTAK NOTIFIKASI (v1.1) ====================
     Route::get('/notifikasi', [\App\Http\Controllers\Admin\NotifikasiController::class, 'index'])->name('notifikasi.index');
 
@@ -156,6 +164,7 @@ Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.a
 
     // Hasil Penilaian (FR-14)
     Route::get('/penilaian', [\App\Http\Controllers\Umkm\PenilaianController::class, 'index'])->name('penilaian.index');
+    Route::post('/penilaian/{id}/pendampingan', [\App\Http\Controllers\Umkm\PenilaianController::class, 'pendampingan'])->name('penilaian.pendampingan');
 
     // Dashboard
     Route::get('/dashboard', [UmkmDashboardController::class, 'index'])->name('dashboard');

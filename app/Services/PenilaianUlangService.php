@@ -189,7 +189,7 @@ class PenilaianUlangService
             ]);
 
             // Offered mentoring options (Admin may change the system's pre-checked ones).
-            $jumlahTawaran = $this->pendampingan->tawarkan(
+            $this->pendampingan->tawarkan(
                 $penilaian, $opsiPendampingan, $this->rekomendasi->idTercentang($rek['tingkat'])
             );
 
@@ -214,7 +214,7 @@ class PenilaianUlangService
             ]);
 
             $baris = $this->notif->catatHasilPenilaian(
-                $umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null, $tindakLanjut, $jumlahTawaran > 0
+                $umkm->load('user'), $levelAkhir->nama_level, $berbeda ? $alasan : null, $tindakLanjut, $penilaian
             );
 
             return $penilaian;

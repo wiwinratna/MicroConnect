@@ -98,6 +98,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
     // Pendampingan setelah penilaian ulang (FR-38, FR-39)
     Route::get('/pendampingan', [\App\Http\Controllers\Admin\PendampinganController::class, 'index'])->name('pendampingan.index');
     Route::patch('/pendampingan/{id}/selesai', [\App\Http\Controllers\Admin\PendampinganController::class, 'selesai'])->name('pendampingan.selesai');
+    Route::get('/pendampingan/{id}', [\App\Http\Controllers\Admin\PendampinganController::class, 'show'])->whereNumber('id')->name('pendampingan.show');
     Route::get('/pendampingan/opsi', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'index'])->name('pendampingan.opsi.index');
     Route::post('/pendampingan/opsi', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'store'])->name('pendampingan.opsi.store');
     Route::put('/pendampingan/opsi/{id}', [\App\Http\Controllers\Admin\OpsiPendampinganController::class, 'update'])->name('pendampingan.opsi.update');

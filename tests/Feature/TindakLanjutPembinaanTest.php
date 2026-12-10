@@ -54,6 +54,7 @@ class TindakLanjutPembinaanTest extends TestCase
 "Hasil penilaian level usaha Anda di MINECT.
 
 Nama usaha: Bolu Uji
+" . $this->barisPeriode() . "
 Level: Level 1 - Dasar
 Tindak lanjut pembinaan: Ikut pembinaan pencatatan tanggal 15 Januari 2027" . "
 
@@ -80,6 +81,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
 "Hasil penilaian level usaha Anda di MINECT.
 
 Nama usaha: Bolu Uji
+" . $this->barisPeriode() . "
 Level: Level 2 - Berkembang
 Alasan: Pencatatan belum rutin
 Tindak lanjut pembinaan: Pendampingan bulan depan." . "
@@ -96,6 +98,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
         $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
 
 Nama usaha: Bolu Uji
+" . $this->barisPeriode() . "
 Level: Level 1 - Dasar" . "
 
 Rinciannya ada di menu Penilaian > Hasil Penilaian.", $this->pesan($u, 'whatsapp'));
@@ -110,5 +113,13 @@ Level: Dasar
 Rinciannya ada di menu Penilaian > Hasil Penilaian.",
             TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Dasar', 'alasan_jika_berbeda' => ''])
         );
+    }
+
+    /** Period line of the result message (2026-12-10). */
+    private function barisPeriode(): string
+    {
+        $p = \App\Models\PeriodePenilaian::firstOrFail();
+
+        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ')';
     }
 }

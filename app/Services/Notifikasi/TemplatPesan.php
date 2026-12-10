@@ -35,13 +35,15 @@ class TemplatPesan
             . "Mulai: {tanggal_mulai}\n"
             . "Selesai: {tanggal_selesai}\n\n"
             . "Silakan masuk dan isi di menu Penilaian > Penilaian Ulang:\n{alamat_login}",
-        // {alasan_jika_berbeda} / {tindak_lanjut} / {pendampingan}: whole lines, empty when not
-        // applicable (follow-up: owner decision 2026-12-09; mentoring offer: 2026-12-10).
+        // {periode} / {alasan_jika_berbeda} / {tindak_lanjut} / {pendampingan}: whole lines (the
+        // mentoring block spans several), empty when not applicable (follow-up: owner decision
+        // 2026-12-09; period and mentoring offer: 2026-12-10).
         'hasil_penilaian' => "Hasil penilaian level usaha Anda di MINECT.\n\n"
             . "Nama usaha: {nama_usaha}\n"
+            . "{periode}\n"
             . "Level: {level_akhir}\n"
             . "{alasan_jika_berbeda}\n"
-            . "{tindak_lanjut}\n"
+            . "{tindak_lanjut}\n\n"
             . "{pendampingan}\n\n"
             . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
         // Dues notices (2026-12-10): sent when a bill is generated, and when Admin reminds.

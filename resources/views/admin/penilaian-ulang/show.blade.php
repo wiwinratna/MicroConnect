@@ -150,6 +150,10 @@
     </div>
   @endif
 
+  @unless($menunggu)
+    @include('admin.penilaian-ulang.partials.kirim-whatsapp')
+  @endunless
+
 </div>
 @endsection
 

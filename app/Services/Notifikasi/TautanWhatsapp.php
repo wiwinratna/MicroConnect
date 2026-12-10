@@ -6,6 +6,7 @@ use App\Helpers\NomorWa;
 use App\Models\IuranBulanan;
 use App\Models\Notifikasi;
 use App\Models\PengajuanPendaftaran;
+use App\Models\PenilaianLevel;
 use App\Services\NotificationService;
 
 /**
@@ -68,6 +69,26 @@ class TautanWhatsapp
         $isi = TemplatPesan::render('iuran_pengingat', NotificationService::dataIuran($iuran));
 
         return ['url' => 'https://wa.me/' . $nomor . '?text=' . rawurlencode($isi), 'isi' => $isi];
+    }
+
+    /**
+     * Result of a reviewed re-assessment, with its period and mentoring offer, sent from the
+     * Admin's own WhatsApp (2026-12-10). Null before the review or without a WhatsApp number.
+     *
+     * @return array{url: string, isi: string, nomor: string}|null
+     */
+    public static function untukHasilPenilaian(PenilaianLevel $penilaian): ?array
+    {
+        $umkm = $penilaian->umkm;
+        $nomor = NomorWa::normalisasi($umkm?->user?->no_wa ?: $umkm?->no_whatsapp);
+
+        if ($nomor === '' || $penilaian->status_peninjauan !== 'selesai' || !$penilaian->levelAkhir) {
+            return null;
+        }
+
+        $isi = TemplatPesan::render('hasil_penilaian', NotificationService::dataHasilDari($penilaian));
+
+        return ['url' => 'https://wa.me/' . $nomor . '?text=' . rawurlencode($isi), 'isi' => $isi, 'nomor' => $nomor];
     }
 
     private static function render(string $jenis, PengajuanPendaftaran $pengajuan): string

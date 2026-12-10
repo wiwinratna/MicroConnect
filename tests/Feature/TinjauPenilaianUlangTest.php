@@ -168,6 +168,7 @@ class TinjauPenilaianUlangTest extends TestCase
         $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
 
 Nama usaha: Toko Uji
+" . $this->barisPeriode() . "
 Level: Level 1 - Dasar" . "
 
 Rinciannya ada di menu Penilaian > Hasil Penilaian.", $wa->isi);
@@ -182,6 +183,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.", $wa->isi);
             "Hasil penilaian level usaha Anda di MINECT.
 
 Nama usaha: Toko Dua
+" . $this->barisPeriode() . "
 Level: Level 2 - Berkembang
 "
                 . "Alasan: Usaha berjalan baik.
@@ -298,5 +300,13 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
         $this->sebagai($this->buatAdminK3())->get(route('admin.penilaian-ulang.show', $awal->id))->assertNotFound();
         $this->tetapkan($awal, 'L3')->assertNotFound();
         $this->assertSame($this->levelKode('L2')->id, $u->umkm->fresh()->level_id);
+    }
+
+    /** Period line of the result message (2026-12-10). */
+    private function barisPeriode(): string
+    {
+        $p = \App\Models\PeriodePenilaian::firstOrFail();
+
+        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ')';
     }
 }

@@ -40,7 +40,7 @@ class PenilaianUlangController extends Controller
     public function show($id)
     {
         $penilaian = PenilaianLevel::with([
-            'umkm.level', 'periode', 'levelRekomendasi', 'levelAkhir', 'detail.indikator', 'pendampingan.opsi',
+            'umkm.level', 'umkm.user', 'periode', 'levelRekomendasi', 'levelAkhir', 'detail.indikator', 'pendampingan.opsi',
         ])->where('jenis', 'ulang')->findOrFail($id);
 
         // Pembanding: penilaian terakhir UMKM yang sama sebelum penilaian ini.

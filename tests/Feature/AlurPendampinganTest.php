@@ -61,9 +61,19 @@ class AlurPendampinganTest extends TestCase
         $this->assertSame('admin', $n->pendampingan()->where('opsi_id', $this->id('kemasan'))->value('sumber'));
         $this->assertSame(2, $n->pendampingan()->where('status', 'ditawarkan')->count());
 
+        $p = \App\Models\PeriodePenilaian::firstOrFail();
+        $harapan = "Hasil penilaian level usaha Anda di MINECT.\n\n"
+            . "Nama usaha: Toko Uji\n"
+            . 'Periode: Penilaian Ulang Uji (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ")\n"
+            . "Level: Level 1 - Dasar\n\n"
+            . "KADIN menawarkan pendampingan untuk usaha Anda:\n"
+            . "- Promosi media sosial\n"
+            . "- Kemasan (packaging)\n"
+            . "Silakan masuk untuk memilih ikut atau tidak:\n" . route('login') . "\n\n"
+            . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.';
+
         foreach (['whatsapp', 'aplikasi'] as $saluran) {
-            $this->assertStringContainsString('Ada tawaran pendampingan dari KADIN',
-                Notifikasi::where('jenis', 'hasil_penilaian')->where('saluran', $saluran)->value('isi'));
+            $this->assertSame($harapan, Notifikasi::where('jenis', 'hasil_penilaian')->where('saluran', $saluran)->value('isi'));
         }
     }
 

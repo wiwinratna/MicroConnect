@@ -1,7 +1,8 @@
 @php
     $jumlahMenunggu = \App\Models\PengajuanPendaftaran::where('status', 'menunggu')->count();
     $jumlahTinjau = \App\Models\PenilaianLevel::where('jenis', 'ulang')->where('status_peninjauan', 'menunggu')->count();
-    $jumlahPendampingan = \App\Models\PenilaianPendampingan::where('status', 'dipilih')->count();
+    // UMKM (per assessment) with at least one requested mentoring option not yet done.
+    $jumlahPendampingan = \App\Models\PenilaianPendampingan::where('status', 'dipilih')->distinct()->count('penilaian_id');
 
     $link = fn (string $label, string $icon, string $route, string $active, int $badge = 0) => [
         'label' => $label, 'icon' => $icon, 'url' => route($route),

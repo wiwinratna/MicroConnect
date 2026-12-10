@@ -119,7 +119,7 @@
 
 @push('scripts')
 {{-- Chart.js CDN --}}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('vendor/chart.js/4.6.3/chart.umd.min.js') }}"></script>
 
 <script>
     const labelsGrafik = @json($labelsGrafik);

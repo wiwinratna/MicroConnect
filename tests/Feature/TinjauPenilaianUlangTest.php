@@ -165,7 +165,12 @@ class TinjauPenilaianUlangTest extends TestCase
         $this->tetapkan($n, 'L1');
 
         $wa = Notifikasi::where('jenis', 'hasil_penilaian')->where('saluran', 'whatsapp')->first();
-        $this->assertSame('Hasil penilaian Toko Uji: level Level 1 - Dasar.', $wa->isi);
+        $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: Toko Uji
+Level: Level 1 - Dasar" . "
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.", $wa->isi);
         $this->assertSame('terkirim', $wa->status);
         $this->assertSame($u->umkm->id, $wa->umkm_id);
         $this->assertNotNull(Notifikasi::where('jenis', 'hasil_penilaian')->where('saluran', 'aplikasi')->first());
@@ -174,7 +179,14 @@ class TinjauPenilaianUlangTest extends TestCase
         $this->tetapkan($n2, 'L2', ['alasan' => 'Usaha berjalan baik.']);
 
         $this->assertSame(
-            'Hasil penilaian Toko Dua: level Level 2 - Berkembang. Alasan: Usaha berjalan baik.',
+            "Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: Toko Dua
+Level: Level 2 - Berkembang
+"
+                . "Alasan: Usaha berjalan baik.
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.",
             Notifikasi::where('jenis', 'hasil_penilaian')->where('umkm_id', $u2->umkm->id)->where('saluran', 'whatsapp')->value('isi')
         );
     }

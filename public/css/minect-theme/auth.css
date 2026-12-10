@@ -108,6 +108,9 @@ body.mn-auth {
 }
 .mn-password button:hover { background: var(--mn-bg-soft); }
 .mn-password button:focus-visible { outline: none; box-shadow: var(--mn-focus-ring); }
+/* One reveal control only: hide Edge's built-in eye icon where our "Lihat" button already sits. */
+.mn-password input::-ms-reveal,
+.mn-password input::-ms-clear { display: none; }
 .mn-check { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1.25rem; min-height: 28px; font-weight: 500; cursor: pointer; }
 .mn-check input { width: 18px; height: 18px; accent-color: var(--mn-primary); }
 

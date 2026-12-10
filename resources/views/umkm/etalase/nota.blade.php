@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <title>Struk Pembayaran #{{ $penjualan->kode_penjualan }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('vendor/fonts/courier-prime.css') }}" rel="stylesheet">
     <style>
         :root {
             --kasir-primary: {{ $umkm->warna_tema ?? '#0d6efd' }};

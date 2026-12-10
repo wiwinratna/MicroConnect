@@ -80,8 +80,9 @@ class NotificationService
     public function catatPengajuanDitolak(PengajuanPendaftaran $pengajuan, string $alasan): array
     {
         return $this->catat('pengajuan_ditolak', [
-            'nama_usaha' => $pengajuan->nama_usaha,
-            'alasan'     => $alasan,
+            'nama_pemilik' => $pengajuan->nama_pemilik,
+            'nama_usaha'   => $pengajuan->nama_usaha,
+            'alasan'       => $alasan,
         ], $pengajuan->no_wa, null, $pengajuan->id);
     }
 
@@ -89,6 +90,7 @@ class NotificationService
     public function catatPeriodeDibuka(Umkm $umkm, \App\Models\PeriodePenilaian $periode): array
     {
         return $this->catat('periode_dibuka', [
+            'nama_usaha'      => $umkm->nama_usaha,
             'tanggal_mulai'   => $periode->tanggal_mulai->format('d/m/Y'),
             'tanggal_selesai' => $periode->tanggal_selesai->format('d/m/Y'),
         ], $this->nomorTujuan($umkm), $umkm->id, null);
@@ -97,12 +99,10 @@ class NotificationService
     /** FR-25: hasil penilaian; alasan hanya disebut bila level akhir berbeda dari rekomendasi. */
     public function catatHasilPenilaian(Umkm $umkm, string $levelAkhir, ?string $alasanJikaBerbeda, ?string $tindakLanjut = null): array
     {
+        // Each on its own line of the message; empty (line dropped) when not applicable.
         $alasan = filled($alasanJikaBerbeda) ? 'Alasan: ' . trim($alasanJikaBerbeda) : '';
         // Coaching follow-up set by the admin (owner decision 2026-12-09); empty when not filled.
-        $tindak = filled($tindakLanjut) ? 'Tindak lanjut pembinaan: ' . rtrim(trim($tindakLanjut), '.') . '.' : '';
-        if ($alasan !== '' && $tindak !== '' && !preg_match('/[.!?]$/u', $alasan)) {
-            $alasan .= '.';
-        }
+        $tindak = filled($tindakLanjut) ? 'Tindak lanjut pembinaan: ' . trim($tindakLanjut) : '';
 
         return $this->catat('hasil_penilaian', [
             'nama_usaha'          => $umkm->nama_usaha,

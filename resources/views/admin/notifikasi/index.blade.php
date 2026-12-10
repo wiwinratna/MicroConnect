@@ -78,7 +78,7 @@
               <td>{{ $labelJenis[$n->jenis] ?? $n->jenis }}</td>
               <td>{{ ['whatsapp' => 'WhatsApp', 'aplikasi' => 'Aplikasi'][$n->saluran] ?? ucfirst($n->saluran) }}</td>
               <td class="text-nowrap">{{ $n->no_tujuan }}</td>
-              <td style="min-width: 280px;">{{ $n->isiTersamar() }}</td>
+              <td style="min-width: 280px; white-space: pre-line;">{{ $n->isiTersamar() }}</td>
               <td>
                 @if($simulasi && $n->saluran === 'whatsapp' && $n->status === 'terkirim')
                   <span class="badge bg-secondary">Dicatat (simulasi)</span>

@@ -170,11 +170,16 @@ Menu **Akuntansi & Laporan → Laporan Keuangan**. Pilih bulan, lalu **Terapkan*
   | Laporan | Dasar | Berkembang | Lanjut |
   |---|:-:|:-:|:-:|
   | Ringkasan Uang Masuk & Keluar | ✓ (utama) | ✓ | ✓ |
-  | Jurnal Umum, Laporan Pembelian, Laporan Penjualan | di "Laporan lainnya" | ✓ | ✓ |
-  | Buku Besar, Laba Rugi, Kartu Stok, Piutang | | ✓ | ✓ |
+  | Jurnal Umum | di menu "Lainnya" | ✓ | ✓ |
+  | Laporan Pembelian, Laporan Penjualan | di menu "Lainnya" | di menu "Lainnya" | di menu "Lainnya" |
+  | Buku Besar, Laba Rugi | | ✓ | ✓ |
+  | Rekap Mutasi Stok, Kartu Stok | | di menu "Persediaan Barang" | di menu "Persediaan Barang" |
+  | Laporan Piutang | | di menu "Lainnya" | di menu "Lainnya" |
   | Perubahan Modal, Arus Kas | | | ✓ |
 
-- **Level Dasar** hanya perlu ringkasan. Laporan lain tetap ada di tombol **Laporan lainnya** di kanan atas daftar tab; baru terlihat bila diklik.
+- Tab laporan berupa tulisan biasa; laporan yang sedang dibuka diberi latar biru muda.
+- **Persediaan Barang ▾** (hanya untuk usaha yang memakai persediaan) berisi Rekap Mutasi Stok dan tautan Kartu Stok.
+- **Lainnya ▾** berisi laporan yang tidak perlu langsung tampil. Untuk **Level Dasar**: Jurnal Umum, Laporan Pembelian, Laporan Penjualan. Untuk **Berkembang** dan **Lanjut** (keputusan pemilik 2026-12-10): Laporan Pembelian, Laporan Penjualan, Laporan Piutang, supaya semua tab muat dalam satu baris. Isinya mengikuti pengaturan Admin di Laporan per Level.
 - Tombol PDF/Excel tersedia pada laporan yang mendukung ekspor.
 
 ### 3.6 Penilaian ulang tahunan

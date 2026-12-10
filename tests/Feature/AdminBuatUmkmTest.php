@@ -35,7 +35,7 @@ class AdminBuatUmkmTest extends TestCase
     {
         return $ubah + [
             'name' => 'Pemilik Baru', 'email' => 'baru@example.test', 'nama_usaha' => 'Bengkel Baru',
-            'rumpun' => 'jasa', 'jenis_usaha_id' => $this->jenisId('Jasa perorangan'), 'punya_persediaan' => '1',
+            'no_whatsapp' => '081299998888', 'alamat' => 'Jl. Uji No. 1, Bengkalis', 'rumpun' => 'jasa', 'jenis_usaha_id' => $this->jenisId('Jasa perorangan'), 'punya_persediaan' => '1',
             'jawaban' => $this->jawab($huruf), 'level_id' => '', 'persetujuan_data_pribadi' => '1',
         ];
     }
@@ -154,5 +154,47 @@ class AdminBuatUmkmTest extends TestCase
         );
         $this->kirim($this->data(['no_whatsapp' => '12']))->assertSessionHasErrors('no_whatsapp');
         $this->assertSame(0, Umkm::count());
+    }
+
+    public function test_whatsapp_is_required_like_self_registration(): void
+    {
+        $this->kirim($this->data(['no_whatsapp' => '']))
+            ->assertSessionHasErrors(['no_whatsapp' => 'Nomor WhatsApp wajib diisi.']);
+
+        $this->assertSame(0, Umkm::count());
+    }
+
+    public function test_nib_and_address_follow_self_registration(): void
+    {
+        $this->kirim($this->data(['nib' => '12345']))
+            ->assertSessionHasErrors(['nib' => 'NIB harus berisi 13 angka. Kosongkan bila belum punya.']);
+        $this->kirim($this->data(['nib' => 'NIB-ABC-123']))->assertSessionHasErrors('nib');
+        $this->kirim($this->data(['alamat' => '']))
+            ->assertSessionHasErrors(['alamat' => 'Alamat wajib diisi.']);
+        $this->assertSame(0, Umkm::count());
+
+        $this->kirim($this->data(['nib' => '1234567890123']))->assertSessionHasNoErrors();
+        $this->assertSame('1234567890123', Umkm::firstOrFail()->nib);
+    }
+
+    public function test_email_of_waiting_submission_is_rejected(): void
+    {
+        DB::table('pengajuan_pendaftaran')->insert([
+            'nama_pemilik' => 'Calon', 'email' => 'baru@example.test', 'no_wa' => '6281255556666',
+            'nama_usaha' => 'Calon Usaha', 'alamat' => 'Jl. Uji', 'status' => 'menunggu', 'rumpun' => 'jasa',
+            'jenis_usaha_id' => $this->jenisId('Jasa perorangan'),
+            'memiliki_persediaan' => false, 'melakukan_produksi' => false, 'persetujuan_data_pribadi' => true,
+            'tanggal_pengajuan' => now(), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $this->kirim($this->data())->assertSessionHasErrors(
+            ['email' => 'Email ini sudah dipakai akun yang ada atau pendaftaran yang sedang menunggu.']
+        );
+        $this->assertSame(0, Umkm::count());
+
+        // A rejected submission frees the email again, as in self-registration.
+        DB::table('pengajuan_pendaftaran')->update(['status' => 'ditolak']);
+        $this->kirim($this->data())->assertSessionHasNoErrors();
+        $this->assertSame(1, Umkm::count());
     }
 }

@@ -28,8 +28,11 @@ class KirimWhatsappAdminTest extends TestCase
 
         $html = $halaman->getContent();
         $this->assertStringContainsString('https://wa.me/6281234567890?text=', $html);
-        $this->assertStringContainsString(rawurlencode('Alasan: Alamat fiktif.'), $html);
-        $this->assertStringContainsString(rawurlencode(route('register.status')), $html);
+        $this->assertStringContainsString(rawurlencode("Alasan: Alamat fiktif
+"), $html);
+        // The rejection message carries the re-registration link itself (2026-12-10).
+        $this->assertStringContainsString(rawurlencode("daftar ulang di:
+" . route('register')), $html);
     }
 
     public function test_waiting_submission_offers_registration_confirmation(): void
@@ -38,7 +41,7 @@ class KirimWhatsappAdminTest extends TestCase
 
         $this->actingAs($this->buatAdmin())->get(route('admin.pengajuan.show', $p->id))
             ->assertSee('Kirim konfirmasi pendaftaran')
-            ->assertSee('sedang diverifikasi oleh Admin KADIN');
+            ->assertSee('Status: menunggu verifikasi Admin KADIN');
     }
 
     public function test_approved_submission_link_has_password_but_preview_hides_it(): void

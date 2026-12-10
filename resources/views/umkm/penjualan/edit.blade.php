@@ -42,7 +42,7 @@
     .ts-control.focus { border-color: var(--mn-primary); box-shadow: 0 0 0 4px rgba(35, 59, 99, 0.1); }
     .ts-dropdown { border-radius: 10px; border: 1px solid var(--mn-border-color); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); font-size: 0.85rem; }
 </style>
-<link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<link href="{{ asset('vendor/tom-select/2.2.2/tom-select.bootstrap5.min.css') }}" rel="stylesheet">
 @endpush
 
 @section('content')
@@ -278,7 +278,7 @@ function removeRow(btn) {
     }
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+<script src="{{ asset('vendor/tom-select/2.2.2/tom-select.complete.min.js') }}"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     new TomSelect("#pembeli_tomselect",{

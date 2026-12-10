@@ -109,7 +109,7 @@ class TampilanHppSandiTest extends TestCase
         ]);
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.notifikasi.index'))->assertOk()
-            ->assertDontSee('Rahasia.9x')->assertSee('Kata sandi awal: ••••••••.')->assertSee('toko_a');
+            ->assertDontSee('Rahasia.9x')->assertSee('Kata sandi awal: ••••••••')->assertSee('toko_a');
 
         $this->assertStringContainsString('Rahasia.9x', $n->fresh()->isi);
     }

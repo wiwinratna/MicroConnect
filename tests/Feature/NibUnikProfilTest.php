@@ -18,7 +18,7 @@ class NibUnikProfilTest extends TestCase
         $this->buatUmkm(['rumpun' => 'barang', 'nib' => '2222222222222'], 'L2');
 
         $kirim = fn (string $nib) => $this->sebagai($saya)->put(route('umkm.profile.update'), [
-            'name' => 'Pemilik', 'email' => $saya->email, 'nib' => $nib,
+            'name' => 'Pemilik', 'email' => $saya->email, 'no_whatsapp' => '081277770002', 'nib' => $nib,
         ]);
 
         $kirim('1111111111111')->assertSessionHasNoErrors();

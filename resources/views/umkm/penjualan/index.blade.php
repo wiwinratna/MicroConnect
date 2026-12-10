@@ -2,7 +2,7 @@
 @section('title','Penjualan')
 
 @push('styles')
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="{{ asset('vendor/fonts/courier-prime.css') }}" rel="stylesheet">
 <style>
 /* ── Premium Table & Actions ── */
 .btn-action-edit { width: 32px; height: 32px; border-radius: 8px; background: var(--mn-bg-body); border: 1px solid var(--mn-border-color); color: var(--mn-text-muted); display: inline-flex; align-items: center; justify-content: center;  transition: all .2s; }

@@ -29,7 +29,8 @@
 <body>
     <div class="header">
         <h2>{{ $umkm->nama_usaha ?? 'Sistem UMKM' }}</h2>
-        <p>{{ $umkm->alamat ?? '-' }} | Telp: {{ $umkm->no_telepon ?? '-' }}</p>
+        {{-- One business number: WhatsApp (stored as 62...), shown as 08...; old phone only as a fallback. --}}
+        <p>{{ $umkm->alamat ?? '-' }} | WA: {{ $umkm->no_whatsapp ? preg_replace('/^62/', '0', $umkm->no_whatsapp) : ($umkm->no_telepon ?: '-') }}</p>
     </div>
 
     <div class="title">

@@ -1,0 +1,9 @@
+/* Local copy of https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap (offline use, 2026-12-10) */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(files/c92d19bb6ec4-nunito-logo.woff2) format('woff2');
+  unicode-range: U+63, U+65, U+69, U+6e, U+74;
+}

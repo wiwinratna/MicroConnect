@@ -176,7 +176,7 @@ class KeamananTest extends TestCase
         $jahat = new UploadedFile($gambar->getRealPath(), 'halaman.html', 'image/png', null, true);
 
         $this->sebagai($this->saya)->put(route('umkm.profile.update'), [
-            'name' => 'Pemilik', 'email' => $this->saya->email, 'logo' => $jahat,
+            'name' => 'Pemilik', 'email' => $this->saya->email, 'no_whatsapp' => '081277770001', 'logo' => $jahat,
         ])->assertSessionHasNoErrors();
 
         $path = $this->saya->umkm->fresh()->logo_path;
@@ -189,7 +189,8 @@ class KeamananTest extends TestCase
     private function profil(array $ubah)
     {
         return $this->sebagai($this->saya)->put(
-            route('umkm.profile.update'), ['name' => 'Pemilik', 'email' => $this->saya->email] + $ubah
+            route('umkm.profile.update'),
+            ['name' => 'Pemilik', 'email' => $this->saya->email, 'no_whatsapp' => '081277770001'] + $ubah
         );
     }
 

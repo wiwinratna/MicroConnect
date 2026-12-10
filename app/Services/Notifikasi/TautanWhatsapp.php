@@ -35,8 +35,9 @@ class TautanWhatsapp
             ->where('saluran', 'whatsapp')->where('jenis', $jenis)
             ->latest('id')->value('isi') ?? self::render($jenis, $pengajuan);
 
-        if ($pengajuan->status !== 'disetujui') {
-            $isi .= "\n\nCek status pendaftaran: " . route('register.status');
+        // Templates now carry their own link (2026-12-10); older stored messages get the status link.
+        if ($pengajuan->status !== 'disetujui' && !str_contains($isi, route('register'))) {
+            $isi .= "\n\nCek status pendaftaran:\n" . route('register.status');
         }
 
         return [

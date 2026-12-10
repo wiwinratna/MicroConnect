@@ -22,7 +22,7 @@
 					<strong>{{ $labelJenis[$n->jenis] ?? $n->jenis }}</strong>
 					<span class="text-muted small">{{ $n->created_at?->format('d/m/Y H:i') }}</span>
 				</div>
-				<div class="mt-1">{{ $n->isi }}</div>
+				<div class="mt-1" style="white-space: pre-line;">{{ $n->isi }}</div>
 			</div>
 		</div>
 	@empty

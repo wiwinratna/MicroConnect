@@ -134,14 +134,6 @@
                                        value="{{ old('nib', $umkm->nib) }}">
                             </div>
 
-                            {{-- TELEPON --}}
-                            <div class="mb-3">
-                                <label class="form-label">No. Telepon</label>
-                                <input type="text" name="no_telepon"
-                                       class="form-control"
-                                       value="{{ old('no_telepon', $umkm->no_telepon) }}">
-                            </div>
-
                             {{-- ALAMAT --}}
                             <div class="mb-3">
                                 <label class="form-label">Alamat Usaha</label>
@@ -158,11 +150,12 @@
 
                             {{-- NO WHATSAPP --}}
                             <div class="mb-3">
-                                <label class="form-label">Nomor WhatsApp usaha</label>
-                                <input type="text" name="no_whatsapp" class="form-control"
-                                       value="{{ old('no_whatsapp', $umkm->no_whatsapp) }}"
+                                <label class="form-label">Nomor WhatsApp usaha <span class="text-danger">*</span></label>
+                                <input type="text" name="no_whatsapp" class="form-control" required
+                                       {{-- Stored as 62...; shown as 08... like the registration form (saving normalises it back). --}}
+                                       value="{{ old('no_whatsapp', preg_replace('/^62/', '0', (string) $umkm->no_whatsapp)) }}"
                                        placeholder="08xxxxxxxxxx">
-                                <div class="form-text">Untuk menerima notifikasi.</div>
+                                <div class="form-text">Dipakai untuk semua pesan dan notifikasi.</div>
                             </div>
 
                         </div>

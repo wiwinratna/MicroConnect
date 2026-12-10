@@ -6,8 +6,8 @@
     <title>MINECT | Micro Connect - KADIN Bengkalis</title>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
+    <link href="{{ asset('vendor/fonts/plus-jakarta-sans.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/fonts/nunito-logo.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/theme.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/glass.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/dark.css') }}" rel="stylesheet">
@@ -205,7 +205,7 @@
         &copy; {{ date('Y') }} Sistem Operasional MINECT - Terintegrasi Jaringan KADIN Bengkalis.
     </div>
 
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="{{ asset('vendor/lucide/0.469.0/lucide.min.js') }}"></script>
     <script src="{{ asset('js/landing.js') }}"></script>
     <script src="{{ asset('js/tema.js') }}"></script>
 </body>

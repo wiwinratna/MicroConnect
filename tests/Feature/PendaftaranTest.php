@@ -307,4 +307,12 @@ class PendaftaranTest extends TestCase
 
         $this->post('/register', [])->assertStatus(429);
     }
+
+    public function test_form_asks_for_one_required_whatsapp_number_only(): void
+    {
+        $this->get(route('register'))->assertOk()
+            ->assertSee('name="no_wa"', false)->assertSee('placeholder="08xxxxxxxxxx"', false)
+            ->assertSee('placeholder="Nama sesuai KTP"', false)
+            ->assertDontSee('name="no_telepon"', false);
+    }
 }

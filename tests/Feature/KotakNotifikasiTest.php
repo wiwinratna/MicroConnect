@@ -63,7 +63,7 @@ class KotakNotifikasiTest extends TestCase
             ->assertSee('Akun aktif')->assertDontSee('Halo Budi Santoso');
 
         $this->actingAs($admin)->get(route('admin.notifikasi.index', ['saluran' => 'aplikasi']))
-            ->assertSee('Anda dapat mengganti kata sandi awal')->assertDontSee('Kata sandi awal:');
+            ->assertSee('bisa diganti kapan saja di menu Profil UMKM')->assertDontSee('Kata sandi awal:');
 
         $this->actingAs($admin)->get(route('admin.notifikasi.index', ['status' => 'gagal']))
             ->assertSee('Belum ada notifikasi');
@@ -89,13 +89,13 @@ class KotakNotifikasiTest extends TestCase
         $b = $this->umkmDisetujui('Toko Beta', 'beta');
 
         $halamanA = $this->actingAs(User::findOrFail($a->id))->get(route('umkm.notifikasi.index'))->assertOk();
-        $halamanA->assertSee('Akun MINECT Toko Alfa telah aktif')
+        $halamanA->assertSee('Akun MINECT Anda sudah aktif')->assertSee('Nama usaha: Toko Alfa')
             ->assertDontSee('Toko Beta')
             ->assertDontSee(self::SANDI_AWAL)
             ->assertDontSee('Halo '); // notifikasi calon (registrasi) tidak masuk kotaknya
 
         $this->actingAs(User::findOrFail($b->id))->get(route('umkm.notifikasi.index'))
-            ->assertSee('Akun MINECT Toko Beta telah aktif')->assertDontSee('Toko Alfa');
+            ->assertSee('Nama usaha: Toko Beta')->assertDontSee('Toko Alfa');
     }
 
     public function test_umkm_inbox_has_only_app_channel_rows(): void

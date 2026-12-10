@@ -98,9 +98,13 @@ class FeatureAccess
      * Reports that are available but tucked under "Laporan lainnya" for one exact
      * level (not cumulative). Stored in umkm_level.fitur as 'lainnya:<report>'.
      * Owner decision 2026-11-28: Dasar sees the cash summary first.
+     * Owner decision 2026-12-10: Berkembang and Lanjut keep the purchase, sales and
+     * receivable reports in the "Lainnya" menu so the report tabs fit on one row.
      */
     public const LAINNYA_BAWAAN = [
         1 => ['jurnal_umum', 'laporan_pembelian', 'laporan_penjualan'],
+        2 => ['laporan_pembelian', 'laporan_penjualan', 'piutang'],
+        3 => ['laporan_pembelian', 'laporan_penjualan', 'piutang'],
     ];
 
     public const AWALAN_LAINNYA = 'lainnya:';
@@ -170,21 +174,14 @@ class FeatureAccess
      */
     public static function forLevel(int $level): array
     {
-        if ($level >= 3) {
-            // Level 3 = semua fitur dari semua level
-            return array_unique(array_merge(
-                static::FEATURES_MAP[1] ?? [],
-                static::FEATURES_MAP[2] ?? [],
-                static::FEATURES_MAP[3] ?? [],
-            ));
-        }
-
         $features = [];
-        for ($i = 1; $i <= $level; $i++) {
+        // Level 3 (and above) = every feature of every level; lower levels add up level by level.
+        $sampai = $level >= 3 ? 3 : $level;
+        for ($i = 1; $i <= $sampai; $i++) {
             $features = array_merge($features, static::FEATURES_MAP[$i] ?? []);
         }
 
-        foreach (static::LAINNYA_BAWAAN[$level] ?? [] as $laporan) {
+        foreach (static::LAINNYA_BAWAAN[min($level, 3)] ?? [] as $laporan) {
             $features[] = self::AWALAN_LAINNYA . $laporan;
         }
 

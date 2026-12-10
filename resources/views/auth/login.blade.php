@@ -10,7 +10,7 @@
 @section('description', 'Login Sistem MINECT KADIN untuk pelaku usaha dan admin')
 
 @push('scripts')
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+    <script src="{{ asset('vendor/lottie-player/2.0.8/lottie-player.js') }}"></script>
     <script src="{{ asset('js/login-peran.js') }}"></script>
 @endpush
 

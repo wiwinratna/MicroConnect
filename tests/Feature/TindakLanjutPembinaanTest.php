@@ -51,7 +51,13 @@ class TindakLanjutPembinaanTest extends TestCase
         ]);
 
         $this->assertSame(
-            'Hasil penilaian Bolu Uji: level Level 1 - Dasar. Tindak lanjut pembinaan: Ikut pembinaan pencatatan tanggal 15 Januari 2027.',
+"Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: Bolu Uji
+Level: Level 1 - Dasar
+Tindak lanjut pembinaan: Ikut pembinaan pencatatan tanggal 15 Januari 2027" . "
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.",
             $this->pesan($u, 'whatsapp')
         );
         $this->assertStringContainsString('Tindak lanjut pembinaan:', (string) $this->pesan($u, 'aplikasi'));
@@ -71,7 +77,14 @@ class TindakLanjutPembinaanTest extends TestCase
         ]);
 
         $this->assertSame(
-            'Hasil penilaian Bolu Uji: level Level 2 - Berkembang. Alasan: Pencatatan belum rutin. Tindak lanjut pembinaan: Pendampingan bulan depan.',
+"Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: Bolu Uji
+Level: Level 2 - Berkembang
+Alasan: Pencatatan belum rutin
+Tindak lanjut pembinaan: Pendampingan bulan depan." . "
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.",
             $this->pesan($u, 'whatsapp')
         );
     }
@@ -80,10 +93,22 @@ class TindakLanjutPembinaanTest extends TestCase
     {
         [$u, $n] = $this->tinjau(['level_akhir_id' => $this->levelKode('L1')->id]);
 
-        $this->assertSame('Hasil penilaian Bolu Uji: level Level 1 - Dasar.', $this->pesan($u, 'whatsapp'));
+        $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: Bolu Uji
+Level: Level 1 - Dasar" . "
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.", $this->pesan($u, 'whatsapp'));
         $this->sebagai($u)->get(route('umkm.penilaian.index'))->assertOk()
             ->assertDontSee('id="tindak-lanjut-' . $n->id . '"', false);
-        $this->assertSame('Hasil penilaian B: level Dasar.',
-            TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Dasar', 'alasan_jika_berbeda' => '']));
+        $this->assertSame(
+            "Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: B
+Level: Dasar
+
+Rinciannya ada di menu Penilaian > Hasil Penilaian.",
+            TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Dasar', 'alasan_jika_berbeda' => ''])
+        );
     }
 }

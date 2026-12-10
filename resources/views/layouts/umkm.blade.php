@@ -8,12 +8,11 @@
 
 	<title>@yield('title', 'Dashboard UMKM')</title>
 
-	<link rel="preconnect" href="https://fonts.gstatic.com">
 	<link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
 
 	<link href="{{ asset('css/app.css') }}" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&text=inect&display=swap" rel="stylesheet">
+	<link href="{{ asset('vendor/fonts/plus-jakarta-sans.css') }}" rel="stylesheet">
+	<link href="{{ asset('vendor/fonts/nunito-logo.css') }}" rel="stylesheet">
     <link href="{{ asset('css/custom-polish.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/main.css') }}" rel="stylesheet">
 
@@ -51,14 +50,14 @@
 	<script src="{{ asset('js/app.js') }}"></script>
 	<script src="{{ asset('js/tanggal-id.js') }}"></script>
 	<script src="{{ asset('js/tabel-rapi.js') }}"></script>
-	<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+	<script src="{{ asset('vendor/lucide/0.469.0/lucide.min.js') }}"></script>
 	<script src="{{ asset('js/layout.js') }}"></script>
 	<script src="{{ asset('js/ukuran-huruf.js') }}"></script>
 	<script src="{{ asset('js/tema.js') }}"></script>
 	<script src="{{ asset('js/cari-menu.js') }}"></script>
 	<script src="{{ asset('js/wajib.js') }}"></script>
 	<script src="{{ asset('js/angka.js') }}"></script>
-	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="{{ asset('vendor/sweetalert2/11.26.26/sweetalert2.all.min.js') }}"></script>
 	@include('partials.toast')
 	@include('partials.umkm.sambutan')
 	<script>

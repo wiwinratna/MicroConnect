@@ -26,7 +26,8 @@ class Notifikasi extends Model
     /** Isi untuk layar Admin: kata sandi awal disamarkan. Pesan tersimpan tidak diubah. */
     public function isiTersamar(): string
     {
-        return preg_replace('/(Kata sandi awal: ).*?(\. Silakan|$)/u', '$1••••••••$2', (string) $this->isi);
+        // New messages (2026-12-10) put the password on its own line; older ones end it with ". Silakan".
+        return preg_replace('/(Kata sandi awal: )[^\n]*?(\. Silakan|$)/mu', '$1••••••••$2', (string) $this->isi);
     }
 
     public function umkm(): BelongsTo

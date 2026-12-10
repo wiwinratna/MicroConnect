@@ -35,7 +35,7 @@
                         </div>
                         <div class="card-body p-4">
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-dark">Nama Pemilik <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-bold text-dark">Nama pemilik <span class="text-danger">*</span></label>
                                 <input type="text" name="name" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" required value="{{ old('name') }}" placeholder="Nama sesuai KTP">
                             </div>
                             <div class="mb-3">
@@ -46,7 +46,7 @@
                             <div class="p-3 bg-primary-subtle rounded-3 mt-4 border border-primary border-opacity-10">
                                 <div class="d-flex small text-primary">
                                     <i data-feather="key" class="me-2" style="width: 14px; flex-shrink: 0;"></i>
-                                    <div>Kata sandi awal dikirim ke email di atas.</div>
+                                    <div>Kata sandi awal dikirim lewat WhatsApp ke nomor usaha.</div>
                                 </div>
                             </div>
                         </div>
@@ -64,20 +64,21 @@
                         <div class="card-body p-4">
                             <div class="row g-3">
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Nama Brand / Usaha <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-bold text-dark">Nama usaha <span class="text-danger">*</span></label>
                                     <input type="text" name="nama_usaha" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('nama_usaha') }}" placeholder="Contoh: Kedai Kopi Makmur">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Nomor WhatsApp usaha</label>
-                                    <input type="text" name="no_whatsapp" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('no_whatsapp') }}" placeholder="08XXXXXXXXXX">
+                                    <label class="form-label small fw-bold text-dark">Nomor WhatsApp usaha <span class="text-danger">*</span></label>
+                                    <input type="text" name="no_whatsapp" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('no_whatsapp') }}" placeholder="08xxxxxxxxxx">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Nomor Induk Berusaha (NIB)</label>
-                                    <input type="text" name="nib" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('nib') }}" placeholder="Masukkan 13 digit NIB">
+                                    <label class="form-label small fw-bold text-dark">NIB</label>
+                                    <input type="text" name="nib" inputmode="numeric" maxlength="13" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('nib') }}">
+                                    <div class="form-text">Nomor Induk Berusaha, 13 angka. Boleh dikosongkan.</div>
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Alamat Operasional</label>
-                                    <input type="text" name="alamat" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('alamat') }}" placeholder="Jl. Raya Utama No. 123">
+                                    <label class="form-label small fw-bold text-dark">Alamat usaha <span class="text-danger">*</span></label>
+                                    <input type="text" name="alamat" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('alamat') }}" placeholder="Jl. Raya Utama No. 123">
                                 </div>
                             </div>
                         </div>

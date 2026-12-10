@@ -34,14 +34,20 @@ class LaporanLevelTest extends TestCase
             ->values()->all();
     }
 
-    private function simpanMatriks(array $perKodeLevel)
+    private function simpanMatriks(array $perKodeLevel, array $lainnyaPerKodeLevel = [])
     {
         $matriks = [];
+        $lainnya = [];
         foreach ($perKodeLevel as $kodeLevel => $kodeLaporan) {
             $matriks[$this->levelKode($kodeLevel)->id] = $kodeLaporan;
         }
+        foreach ($lainnyaPerKodeLevel as $kodeLevel => $kodeLaporan) {
+            $lainnya[$this->levelKode($kodeLevel)->id] = $kodeLaporan;
+        }
 
-        return $this->sebagai($this->buatAdminK3())->put(route('admin.laporan-level.update'), ['matriks' => $matriks]);
+        return $this->sebagai($this->buatAdminK3())->put(
+            route('admin.laporan-level.update'), ['matriks' => $matriks, 'lainnya' => $lainnya]
+        );
     }
 
     // ---------- Isi awal = Tabel 3.9 ----------
@@ -168,6 +174,10 @@ class LaporanLevelTest extends TestCase
             'L1' => ['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar'],
             'L2' => ['ringkasan_kas', 'jurnal_umum', 'laporan_pembelian', 'laporan_penjualan', 'buku_besar', 'laba_rugi', 'kartu_stok', 'piutang'],
             'L3' => array_keys(KatalogLaporan::DAFTAR),
+        ], [
+            // L2 and L3 keep their default "Lainnya" placement (2026-12-10), so only L1 changes.
+            'L2' => ['laporan_pembelian', 'laporan_penjualan', 'piutang'],
+            'L3' => ['laporan_pembelian', 'laporan_penjualan', 'piutang'],
         ]);
 
         $log = DB::table('log_audit')->where('aksi', 'laporan_level.ubah')->get();
@@ -215,21 +225,34 @@ class LaporanLevelTest extends TestCase
         $html = $this->ke($u, '/umkm/laporan')->assertOk()
             ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
             ->assertSee('Uang masuk')->assertSee('Uang keluar')
-            ->assertSee('Laporan lainnya (3)')
+            ->assertSee('>Lainnya</button>', false)
             ->getContent();
 
-        // Jurnal Umum is still reachable, but inside the collapsed "Laporan lainnya" block.
+        // Jurnal Umum is still reachable, but inside the "Lainnya" dropdown menu.
         $blokLainnya = substr($html, strpos($html, 'id="laporanLainnya"'));
         $this->assertStringContainsString('data-bs-target="#tab-jurnal"', $blokLainnya);
         $this->ke($u, '/umkm/export/jurnal-umum?bulan=' . now()->format('Y-m'))->assertOk();
     }
 
-    public function test_higher_level_has_no_tucked_away_reports_by_default(): void
+    public function test_higher_level_keeps_transaction_reports_in_lainnya_by_default(): void
     {
-        $u = $this->buatUmkm(['rumpun' => null], 'L2');
-        $this->ke($u, '/umkm/laporan')->assertOk()
+        // Owner decision 2026-12-10: purchase, sales and receivable reports sit in "Lainnya";
+        // stock reports sit in "Persediaan Barang"; the rest stay as plain tabs.
+        $u = $this->buatUmkm(['rumpun' => null], 'L3');
+        $html = $this->ke($u, '/umkm/laporan')->assertOk()
             ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
-            ->assertDontSee('id="laporanLainnya"', false);
+            ->assertSee('>Persediaan Barang</button>', false)
+            ->getContent();
+
+        $lainnya = substr($html, strpos($html, 'id="laporanLainnya"'));
+        foreach (['#tab-beli', '#tab-jual', '#tab-piutang'] as $pane) {
+            $this->assertStringContainsString('data-bs-target="' . $pane . '"', $lainnya);
+        }
+        $persediaan = substr($html, strpos($html, 'id="laporanPersediaan"'), 600);
+        $this->assertStringContainsString('data-bs-target="#tab-stok"', $persediaan);
+        $utama = substr($html, 0, strpos($html, 'id="laporanPersediaan"'));
+        $this->assertStringContainsString('data-bs-target="#tab-labarugi"', $utama);
+        $this->assertStringNotContainsString('data-bs-target="#tab-beli"', $utama);
     }
 
     public function test_admin_can_move_a_report_under_laporan_lainnya(): void
@@ -248,7 +271,7 @@ class LaporanLevelTest extends TestCase
         $this->assertNotContains('lainnya:laba_rugi', $fitur);
 
         $u = $this->buatUmkm(['rumpun' => null], 'L2');
-        $html = $this->ke($u, '/umkm/laporan')->assertOk()->assertSee('Laporan lainnya (1)')->getContent();
+        $html = $this->ke($u, '/umkm/laporan')->assertOk()->assertSee('>Lainnya</button>', false)->getContent();
         $this->assertStringContainsString('data-bs-target="#tab-bukubesar"', substr($html, strpos($html, 'id="laporanLainnya"')));
     }
 

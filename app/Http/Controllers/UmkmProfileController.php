@@ -47,9 +47,9 @@ class UmkmProfileController extends Controller
             'nama_usaha'        => 'nullable|string|max:255',
             'nib'               => ['nullable', 'string', 'max:100', new NibBelumDipakai($user->umkm?->id)],
             'alamat'            => 'nullable|string|max:500',
-            'no_telepon'        => 'nullable|string|max:50',
             'jenis_usaha'       => 'nullable|string|max:50',
-            'no_whatsapp'       => ['nullable', 'regex:/^62[0-9]{8,13}$/', new NomorWaBelumDipakai($user->id)],
+            // The WhatsApp number is the business's only phone number, used for every message.
+            'no_whatsapp'       => ['required', 'regex:/^62[0-9]{8,13}$/', new NomorWaBelumDipakai($user->id)],
             'recording_method'  => 'nullable|in:periodik,perpetual',
             'inventory_method'  => 'nullable|in:FIFO,LIFO,Average',
             'logo'              => 'nullable|image|mimes:jpg,jpeg,png|max:1024',
@@ -57,6 +57,7 @@ class UmkmProfileController extends Controller
         ], [
             'current_password.required_with'    => 'Isi password lama untuk mengganti password.',
             'current_password.current_password' => 'Password lama salah.',
+            'no_whatsapp.required'              => 'Nomor WhatsApp usaha wajib diisi.',
             'no_whatsapp.regex'                 => 'Nomor WhatsApp tidak benar. Contoh: 081234567890.',
         ]);
 
@@ -92,7 +93,6 @@ class UmkmProfileController extends Controller
             'nama_usaha'       => $request->nama_usaha,
             'nib'              => $request->nib,
             'alamat'           => $request->alamat,
-            'no_telepon'       => $request->no_telepon,
             'jenis_usaha'      => $request->jenis_usaha,
             'no_whatsapp'      => $request->no_whatsapp,
             'recording_method' => $request->recording_method ?? $umkm->recording_method,

@@ -61,7 +61,19 @@ class NotifikasiTest extends TestCase
         $this->assertSame($p->id, $wa->pengajuan_id);
         $this->assertNull($wa->umkm_id); // calon belum punya akun
         $this->assertSame(
-            'Halo Budi Santoso, terima kasih sudah mendaftarkan Warung Budi di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
+            "Halo Budi Santoso,
+terima kasih sudah mendaftar di MINECT.
+
+"
+                . "Nama usaha: Warung Budi
+Status: menunggu verifikasi Admin KADIN
+
+"
+                . "Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.
+
+"
+                . "Cek status pendaftaran:
+" . route('register.status'),
             $wa->isi
         );
 
@@ -112,7 +124,8 @@ class NotifikasiTest extends TestCase
         \Illuminate\Support\Facades\Http::assertSent(fn ($req) => $req->url() === 'https://api.fonnte.test/send'
             && $req->hasHeader('Authorization', 'token-uji')
             && $req['target'] === '6281234567890'
-            && str_contains($req['message'], 'terima kasih sudah mendaftarkan Warung Budi'));
+            && str_contains($req['message'], "Nama usaha: Warung Budi
+"));
     }
 
     public function test_whatsapp_driver_records_fonnte_refusal_without_blocking(): void
@@ -138,10 +151,19 @@ class NotifikasiTest extends TestCase
         $umkm = Umkm::firstOrFail();
 
         $wa = $this->baris('akun_aktif', 'whatsapp');
+        // One item per line (owner decision 2026-12-10).
         $this->assertSame(
-            'Selamat, akun MINECT Warung Budi sudah aktif dan bisa digunakan. Masuk di ' . route('login')
-                . ' dengan Email: budi.baru@example.test. Kata sandi awal: ' . self::SANDI_AWAL
-                . '. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
+            "Selamat, akun MINECT Anda sudah aktif.
+
+"
+                . "Nama usaha: Warung Budi
+Alamat masuk: " . route('login') . "
+"
+                . "Email: budi.baru@example.test
+Kata sandi awal: " . self::SANDI_AWAL . "
+
+"
+                . 'Setelah masuk, kata sandi bisa diganti di menu Profil UMKM, bagian Ubah password.',
             $wa->isi
         );
         $this->assertSame('terkirim', $wa->status);
@@ -163,7 +185,19 @@ class NotifikasiTest extends TestCase
             ->post(route('admin.pengajuan.tolak', $p->id), ['alasan_penolakan' => 'Data tidak jelas.']);
 
         $wa = $this->baris('pengajuan_ditolak', 'whatsapp');
-        $this->assertSame('Pengajuan Warung Budi belum dapat disetujui. Alasan: Data tidak jelas. Anda dapat mendaftar ulang.', $wa->isi);
+        $this->assertSame(
+            "Halo Budi Santoso,
+mohon maaf, pendaftaran di MINECT belum dapat disetujui.
+
+"
+                . "Nama usaha: Warung Budi
+Alasan: Data tidak jelas.
+
+"
+                . "Silakan perbaiki data, lalu daftar ulang di:
+" . route('register'),
+            $wa->isi
+        );
         $this->assertNull($wa->umkm_id);
         $this->assertSame($p->id, $wa->pengajuan_id);
         $this->assertNotNull($this->baris('pengajuan_ditolak', 'aplikasi'));
@@ -240,34 +274,65 @@ class NotifikasiTest extends TestCase
 
     public function test_templates_match_master_prompt_section_8(): void
     {
+        // Owner decision 2026-12-10: one item per line; lines of empty placeholders disappear.
         $this->assertSame(
-            'Halo A, terima kasih sudah mendaftarkan B di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
+            "Halo A,
+terima kasih sudah mendaftar di MINECT.
+
+Nama usaha: B
+Status: menunggu verifikasi Admin KADIN
+
+"
+                . "Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.
+
+Cek status pendaftaran:
+" . route('register.status'),
             TemplatPesan::render('registrasi_diterima', ['nama_pemilik' => 'A', 'nama_usaha' => 'B'])
         );
         $this->assertSame(
-            'Periode penilaian ulang MINECT dibuka 01/12/2026–15/12/2026. Silakan isi penilaian melalui menu Penilaian.',
-            TemplatPesan::render('periode_dibuka', ['tanggal_mulai' => '01/12/2026', 'tanggal_selesai' => '15/12/2026'])
+            "Periode penilaian ulang MINECT sudah dibuka.
+
+Nama usaha: B
+Mulai: 01/12/2026
+Selesai: 15/12/2026
+
+"
+                . "Silakan masuk dan isi di menu Penilaian > Penilaian Ulang:
+" . route('login'),
+            TemplatPesan::render('periode_dibuka', ['nama_usaha' => 'B', 'tanggal_mulai' => '01/12/2026', 'tanggal_selesai' => '15/12/2026'])
         );
         $this->assertSame(
-            'Hasil penilaian B: level Berkembang. Alasan: usaha rapi.',
+            "Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: B
+Level: Berkembang
+Alasan: usaha rapi.
+
+"
+                . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
             TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Berkembang', 'alasan_jika_berbeda' => 'Alasan: usaha rapi.'])
         );
         $this->assertSame(
-            'Hasil penilaian B: level Dasar.',
+            "Hasil penilaian level usaha Anda di MINECT.
+
+Nama usaha: B
+Level: Dasar
+
+"
+                . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
             TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Dasar', 'alasan_jika_berbeda' => ''])
         );
     }
 
-    public function test_reason_ending_with_period_does_not_produce_double_period(): void
+    public function test_reason_is_shown_on_its_own_line_as_written(): void
     {
-        $this->assertSame(
-            'Pengajuan B belum dapat disetujui. Alasan: Data tidak jelas. Anda dapat mendaftar ulang.',
-            TemplatPesan::render('pengajuan_ditolak', ['nama_usaha' => 'B', 'alasan' => 'Data tidak jelas.'])
-        );
-        $this->assertSame(
-            'Pengajuan B belum dapat disetujui. Alasan: Data tidak jelas. Anda dapat mendaftar ulang.',
-            TemplatPesan::render('pengajuan_ditolak', ['nama_usaha' => 'B', 'alasan' => 'Data tidak jelas'])
-        );
+        foreach (['Data tidak jelas.', 'Data tidak jelas'] as $alasan) {
+            $pesan = TemplatPesan::render('pengajuan_ditolak', ['nama_pemilik' => 'A', 'nama_usaha' => 'B', 'alasan' => $alasan]);
+            $this->assertStringContainsString("
+Alasan: {$alasan}
+", $pesan);
+            $this->assertStringNotContainsString('..', $pesan);
+        }
     }
 
     public function test_unknown_notification_type_is_rejected(): void

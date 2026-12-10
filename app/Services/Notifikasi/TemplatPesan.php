@@ -6,21 +6,50 @@ use InvalidArgumentException;
 
 /**
  * Templat pesan notifikasi (master prompt Bagian 8), bahasa Indonesia.
- * Penampung {nama} diisi dari data; penampung yang tidak ada dibiarkan kosong.
+ * Owner decision 2026-12-10: one item per line ("Email: ...", "Kata sandi awal: ...") so the
+ * WhatsApp message is easy to read. Penampung {nama} diisi dari data; a line whose only
+ * content is an empty placeholder disappears.
  */
 class TemplatPesan
 {
     public const TEMPLAT = [
-        'registrasi_diterima' => 'Halo {nama_pemilik}, terima kasih sudah mendaftarkan {nama_usaha} di MINECT. Pendaftaran Anda sudah kami terima dan sedang diverifikasi oleh Admin KADIN. Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.',
-        'akun_aktif'          => 'Selamat, akun MINECT {nama_usaha} sudah aktif dan bisa digunakan. Masuk di {alamat_login} dengan Email: {username}. Kata sandi awal: {kata_sandi_awal}. Silakan ganti kata sandi lewat menu Profil UMKM setelah masuk.',
-        'pengajuan_ditolak'   => 'Pengajuan {nama_usaha} belum dapat disetujui. Alasan: {alasan}. Anda dapat mendaftar ulang.',
-        'periode_dibuka'      => 'Periode penilaian ulang MINECT dibuka {tanggal_mulai}–{tanggal_selesai}. Silakan isi penilaian melalui menu Penilaian.',
-        // {tindak_lanjut}: coaching follow-up from the admin, only when filled (owner decision 2026-12-09).
-        'hasil_penilaian'     => 'Hasil penilaian {nama_usaha}: level {level_akhir}. {alasan_jika_berbeda} {tindak_lanjut}',
+        'registrasi_diterima' => "Halo {nama_pemilik},\n"
+            . "terima kasih sudah mendaftar di MINECT.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Status: menunggu verifikasi Admin KADIN\n\n"
+            . "Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.\n\n"
+            . "Cek status pendaftaran:\n{alamat_status}",
+        'akun_aktif' => "Selamat, akun MINECT Anda sudah aktif.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Alamat masuk: {alamat_login}\n"
+            . "Email: {username}\n"
+            . "Kata sandi awal: {kata_sandi_awal}\n\n"
+            . 'Setelah masuk, kata sandi bisa diganti di menu Profil UMKM, bagian Ubah password.',
+        'pengajuan_ditolak' => "Halo {nama_pemilik},\n"
+            . "mohon maaf, pendaftaran di MINECT belum dapat disetujui.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Alasan: {alasan}\n\n"
+            . "Silakan perbaiki data, lalu daftar ulang di:\n{alamat_daftar}",
+        'periode_dibuka' => "Periode penilaian ulang MINECT sudah dibuka.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Mulai: {tanggal_mulai}\n"
+            . "Selesai: {tanggal_selesai}\n\n"
+            . "Silakan masuk dan isi di menu Penilaian > Penilaian Ulang:\n{alamat_login}",
+        // {alasan_jika_berbeda} / {tindak_lanjut}: whole lines, empty when not applicable
+        // (follow-up: owner decision 2026-12-09).
+        'hasil_penilaian' => "Hasil penilaian level usaha Anda di MINECT.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Level: {level_akhir}\n"
+            . "{alasan_jika_berbeda}\n"
+            . "{tindak_lanjut}\n\n"
+            . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
     ];
 
     /** Salinan aplikasi akun_aktif: tanpa kata sandi (sudah dikirim ke WhatsApp). */
-    public const AKUN_AKTIF_APLIKASI = 'Akun MINECT {nama_usaha} telah aktif. Email: {username}. Anda dapat mengganti kata sandi awal kapan saja lewat menu Profil UMKM.';
+    public const AKUN_AKTIF_APLIKASI = "Akun MINECT Anda sudah aktif.\n\n"
+        . "Nama usaha: {nama_usaha}\n"
+        . "Email: {username}\n\n"
+        . 'Kata sandi awal dikirim lewat WhatsApp dan bisa diganti kapan saja di menu Profil UMKM, bagian Ubah password.';
 
     public static function render(string $jenis, array $data, bool $untukAplikasi = false): string
     {
@@ -28,17 +57,33 @@ class TemplatPesan
             ? self::AKUN_AKTIF_APLIKASI
             : (self::TEMPLAT[$jenis] ?? throw new InvalidArgumentException("Jenis notifikasi tidak dikenal: {$jenis}"));
 
-        // Login address for the account message; filled automatically when not given.
-        $data += ['alamat_login' => route('login')];
+        // Links filled automatically when not given.
+        $data += [
+            'alamat_login'  => route('login'),
+            'alamat_status' => route('register.status'),
+            'alamat_daftar' => route('register'),
+        ];
 
-        // Jika penampung langsung diikuti titik di templat, titik penutup pada nilainya dibuang
-        // supaya tidak jadi dua titik ("alasan.." -> "alasan.").
-        $pesan = preg_replace_callback('/\{(\w+)\}(\.)?/', function ($m) use ($data) {
-            $nilai = (string) ($data[$m[1]] ?? '');
+        $hasil = [];
+        foreach (explode("\n", $templat) as $baris) {
+            // A line made of one placeholder only disappears when that placeholder is empty.
+            if (preg_match('/^\{(\w+)\}$/', $baris, $m) && trim((string) ($data[$m[1]] ?? '')) === '') {
+                continue;
+            }
 
-            return (isset($m[2]) && $m[2] === '.' ? rtrim($nilai, '.') : $nilai) . ($m[2] ?? '');
-        }, $templat);
+            // Jika penampung langsung diikuti titik di templat, titik penutup pada nilainya dibuang
+            // supaya tidak jadi dua titik ("alasan.." -> "alasan.").
+            $baris = preg_replace_callback('/\{(\w+)\}(\.)?/', function ($m) use ($data) {
+                $nilai = (string) ($data[$m[1]] ?? '');
 
-        return trim(preg_replace('/\s{2,}/', ' ', $pesan));
+                return (isset($m[2]) && $m[2] === '.' ? rtrim($nilai, '.') : $nilai) . ($m[2] ?? '');
+            }, $baris);
+
+            // Keep line breaks; tidy spaces inside the line only.
+            $hasil[] = trim(preg_replace('/[ \t]{2,}/', ' ', $baris));
+        }
+
+        // At most one blank line between paragraphs.
+        return trim(preg_replace("/\n{3,}/", "\n\n", implode("\n", $hasil)));
     }
 }

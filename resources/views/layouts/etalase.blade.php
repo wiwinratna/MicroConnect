@@ -7,10 +7,10 @@
     <title>@yield('title') - Mode Kasir</title>
 
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('vendor/fonts/plus-jakarta-sans.css') }}" rel="stylesheet">
     <link href="{{ asset('css/custom-polish.css') }}" rel="stylesheet">
     <link href="{{ asset('css/minect-theme/main.css') }}" rel="stylesheet">
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="{{ asset('vendor/feather-icons/4.29.2/feather.min.js') }}"></script>
 
     <style>
         :root {

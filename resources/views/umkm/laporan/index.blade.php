@@ -47,37 +47,42 @@
                 if (laporan_lainnya($t[0])) { $tabLainnya[] = $t; } else { $tabUtama[] = $t; }
             }
         @endphp
-        <ul class="nav nav-tabs laporan-tab border-bottom-0 gap-2 mb-2 flex-wrap" id="laporanTab" role="tablist">
+        @php
+            // Stock reports sit in one "Persediaan Barang" menu; reports placed under "Laporan lainnya"
+            // (Laporan per Level setting) go into the "Lainnya" menu. Owner decision 2026-12-10.
+            $stokUtama = $bolehStok && !laporan_lainnya('kartu_stok');
+            $tabStok = array_values(array_filter($tabUtama, fn ($t) => $t[0] === 'kartu_stok'));
+            $tabUtama = array_values(array_filter($tabUtama, fn ($t) => $t[0] !== 'kartu_stok'));
+        @endphp
+        <ul class="nav laporan-tab flex-wrap gap-1 mb-2" id="laporanTab" role="tablist">
             @foreach($tabUtama as [$kode, $label, $pane])
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}" data-tab-utama>{{ $label }}</button></li>
             @endforeach
-            @if($bolehStok && !laporan_lainnya('kartu_stok'))
-                <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
+            @if($stokUtama)
+                <li class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Persediaan Barang</button>
+                    <ul class="dropdown-menu" id="laporanPersediaan">
+                        @foreach($tabStok as [$kode, $label, $pane])
+                            <li><button class="dropdown-item" type="button" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
+                        @endforeach
+                        <li><a class="dropdown-item" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
+                    </ul>
+                </li>
             @endif
-            @if($tabLainnya)
-                <li class="nav-item ms-auto">
-                    <button class="btn btn-sm btn-outline-secondary mt-1" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#laporanLainnya" aria-expanded="false" aria-controls="laporanLainnya">
-                        Laporan lainnya ({{ count($tabLainnya) }}) &#9662;
-                    </button>
+            @if($tabLainnya || ($bolehStok && !$stokUtama))
+                <li class="nav-item dropdown">
+                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Lainnya</button>
+                    <ul class="dropdown-menu" id="laporanLainnya">
+                        @foreach($tabLainnya as [$kode, $label, $pane])
+                            <li><button class="dropdown-item" type="button" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
+                        @endforeach
+                        @if($bolehStok && !$stokUtama)
+                            <li><a class="dropdown-item" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
+                        @endif
+                    </ul>
                 </li>
             @endif
         </ul>
-        @if($tabLainnya)
-            <div class="collapse" id="laporanLainnya">
-                <div class="bg-light rounded-3 p-2 mb-3">
-                    <div class="small text-muted px-2 mb-1">Laporan tambahan</div>
-                    <ul class="nav nav-pills laporan-tab gap-2 flex-wrap px-1" role="tablist">
-                        @foreach($tabLainnya as [$kode, $label, $pane])
-                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
-                        @endforeach
-                        @if($bolehStok && laporan_lainnya('kartu_stok'))
-                            <li class="nav-item"><a class="nav-link text-primary" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
-                        @endif
-                    </ul>
-                </div>
-            </div>
-        @endif
         <hr class="mt-0 mb-3">
 
         {{-- ===================== TAB CONTENT ===================== --}}
@@ -120,10 +125,11 @@
 
 @push('scripts')
 <style>
-/* Report tabs look like buttons so it is clear they can be clicked */
-.nav.laporan-tab .nav-link { border: 1px solid var(--mn-border-color, #d6dde8) !important; border-radius: 10px !important; background: var(--mn-surface); color: var(--mn-primary) !important; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s; }
-.nav.laporan-tab .nav-link:hover:not(.active) { background: rgba(58, 107, 196, .08); border-color: var(--mn-primary) !important; box-shadow: 0 2px 6px rgba(58, 107, 196, .15); }
-.nav.laporan-tab .nav-link.active { background: var(--mn-grad-active, var(--mn-primary)) !important; color: #fff !important; border-color: transparent !important; font-weight: 700; box-shadow: 0 6px 14px rgba(58, 107, 196, .3); }
+/* Report tabs: plain text, the open report gets a soft blue background (no capsule borders). */
+.nav.laporan-tab .nav-link { border: 0 !important; border-radius: 10px !important; background: transparent; color: var(--mn-text-muted, #475569) !important; font-weight: 500; padding: .5rem .9rem; cursor: pointer; transition: background .15s, color .15s; }
+.nav.laporan-tab .nav-link:hover:not(.active) { background: var(--mn-bg-soft, rgba(58, 107, 196, .06)); color: var(--mn-primary) !important; }
+.nav.laporan-tab .nav-link.active, .nav.laporan-tab .nav-link.dropdown-toggle.active { background: rgba(58, 107, 196, .12) !important; color: var(--mn-primary) !important; font-weight: 700; }
+.nav.laporan-tab .dropdown-item.active, .nav.laporan-tab .dropdown-item:active { background: rgba(58, 107, 196, .12); color: var(--mn-primary); font-weight: 600; }
 .table-sm td, .table-sm th { padding: 0.5rem; }
 .ringkasan-kartu { border: 1px solid var(--mn-border, #e5e7eb); border-left-width: 5px; border-radius: 12px; padding: 1rem; height: 100%; background: var(--mn-surface); }
 .ringkasan-label { font-size: .95rem; color: var(--mn-text-muted); margin-bottom: .25rem; }
@@ -140,31 +146,15 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // Restore the last tab from the hash, otherwise open the first main report.
+    // Restore the last tab from the hash, otherwise open the first main report. Reports inside the
+    // dropdown menus are tabs of the same list, so Bootstrap keeps exactly one report open.
     const hash = window.location.hash;
-    let triggerEl = hash ? document.querySelector(`button[data-bs-toggle="tab"][data-bs-target="${hash}"]`) : null;
-    if (triggerEl && triggerEl.closest('#laporanLainnya')) {
-        new bootstrap.Collapse('#laporanLainnya', { toggle: false }).show();
-    }
-    triggerEl = triggerEl || document.querySelector('button[data-tab-utama]') || document.querySelector('button[data-bs-toggle="tab"]');
+    let triggerEl = hash ? document.querySelector(`[data-bs-toggle="tab"][data-bs-target="${hash}"]`) : null;
+    triggerEl = triggerEl || document.querySelector('[data-tab-utama]') || document.querySelector('[data-bs-toggle="tab"]');
     if (triggerEl) new bootstrap.Tab(triggerEl).show();
 
-    // The tabs live in two rows; Bootstrap only switches within one row, so clear the other row
-    // (button and pane) by hand to keep a single report visible.
-    document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(btn => {
-        btn.addEventListener('show.bs.tab', e => {
-            document.querySelectorAll('button[data-bs-toggle="tab"].active').forEach(b => {
-                if (b === e.target || b.parentElement.parentElement === e.target.parentElement.parentElement) return;
-                b.classList.remove('active');
-                b.setAttribute('aria-selected', 'false');
-                const pane = document.querySelector(b.getAttribute('data-bs-target'));
-                if (pane) pane.classList.remove('active', 'show');
-            });
-        });
-    });
-    
     // update hash on tab change
-    document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(btn => {
+    document.querySelectorAll('[data-bs-toggle="tab"]').forEach(btn => {
         btn.addEventListener('shown.bs.tab', e => {
             history.replaceState(null, null, e.target.getAttribute('data-bs-target'));
         });

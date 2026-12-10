@@ -41,16 +41,16 @@
 
 		{{-- ============ LANGKAH 1: DATA ============ --}}
 		<div id="langkah1" @if($bukaLangkah2) hidden @endif>
-			<h2 class="mn-section-title">Data pemilik</h2>
+			<h2 class="mn-section-title"><i data-lucide="user" aria-hidden="true"></i> Data pemilik</h2>
 			<div class="mn-grid">
 				<div class="mn-field mn-span">
 					<label class="form-label" for="nama_pemilik">Nama pemilik</label>
 					<input type="text" id="nama_pemilik" name="nama_pemilik" class="form-control"
-						value="{{ old('nama_pemilik') }}" maxlength="150" required>
+						value="{{ old('nama_pemilik') }}" placeholder="Nama sesuai KTP" maxlength="150" required>
 				</div>
 			</div>
 
-			<h2 class="mn-section-title">Akun usaha</h2>
+			<h2 class="mn-section-title"><i data-lucide="lock" aria-hidden="true"></i> Akun usaha</h2>
 			<p class="form-text" style="margin: -.25rem 0 .75rem;">
 				Satu akun untuk satu usaha. Punya lebih dari satu usaha?
 				Daftarkan masing-masing dengan email dan nomor WhatsApp yang berbeda.
@@ -59,42 +59,36 @@
 				<div class="mn-field">
 					<label class="form-label" for="email">Email usaha (dipakai untuk masuk)</label>
 					<input type="email" id="email" name="email" class="form-control"
-						value="{{ old('email') }}" maxlength="150" required>
+						value="{{ old('email') }}" placeholder="email@contoh.com" maxlength="150" required>
 				</div>
 
 				<div class="mn-field">
 					<label class="form-label" for="no_wa">Nomor WhatsApp usaha</label>
 					<input type="tel" id="no_wa" name="no_wa" class="form-control"
-						value="{{ old('no_wa') }}" placeholder="081234567890" maxlength="20" required>
-					<div class="form-text">Untuk kabar hasil verifikasi.</div>
+						value="{{ old('no_wa') }}" placeholder="08xxxxxxxxxx" maxlength="20" required>
+					<div class="form-text">Dipakai untuk semua pesan, termasuk kabar hasil verifikasi.</div>
 				</div>
 			</div>
 
-			<h2 class="mn-section-title">Data usaha</h2>
+			<h2 class="mn-section-title"><i data-lucide="briefcase" aria-hidden="true"></i> Data usaha</h2>
 			<div class="mn-grid">
-				<div class="mn-field">
+				<div class="mn-field mn-span">
 					<label class="form-label" for="nama_usaha">Nama usaha</label>
 					<input type="text" id="nama_usaha" name="nama_usaha" class="form-control"
-						value="{{ old('nama_usaha') }}" maxlength="150" required>
-				</div>
-
-				<div class="mn-field">
-					<label class="form-label" for="no_telepon">Telepon usaha</label>
-					<input type="tel" id="no_telepon" name="no_telepon" class="form-control"
-						value="{{ old('no_telepon') }}" maxlength="20">
+						value="{{ old('nama_usaha') }}" placeholder="Contoh: Kedai Kopi Makmur" maxlength="150" required>
 				</div>
 
 				<div class="mn-field mn-span">
 					<label class="form-label" for="nib">NIB</label>
 					<input type="text" id="nib" name="nib" class="form-control" inputmode="numeric"
 						value="{{ old('nib') }}" pattern="[0-9]{13}" maxlength="13">
-					<div class="form-text">Nomor Induk Berusaha, 13 angka.</div>
+					<div class="form-text">Nomor Induk Berusaha, 13 angka. Boleh dikosongkan.</div>
 				</div>
 
 				<div class="mn-field mn-span">
 					<label class="form-label" for="alamat">Alamat usaha</label>
 					<textarea id="alamat" name="alamat" rows="2" class="form-control"
-						maxlength="500" required>{{ old('alamat') }}</textarea>
+						placeholder="Jl. Raya Utama No. 123" maxlength="500" required>{{ old('alamat') }}</textarea>
 				</div>
 			</div>
 
@@ -162,7 +156,7 @@
 
 		{{-- ============ LANGKAH 2: KUESIONER ============ --}}
 		<div id="langkah2" @unless($bukaLangkah2) hidden @endunless>
-			<h2 class="mn-section-title">Langkah 2 dari 2: Kuesioner</h2>
+			<h2 class="mn-section-title"><i data-lucide="clipboard-list" aria-hidden="true"></i> Langkah 2 dari 2: Kuesioner</h2>
 
 			@foreach($indikator as $ind)
 				<fieldset class="mn-question">
@@ -205,4 +199,7 @@
 @push('scripts')
 	<script src="{{ asset('js/filter-kategori.js') }}"></script>
 	<script src="{{ asset('js/register.js') }}"></script>
+	{{-- Section icons, same library and version as the admin and UMKM layouts. --}}
+	<script src="{{ asset('vendor/lucide/0.469.0/lucide.min.js') }}"></script>
+	<script>window.lucide && window.lucide.createIcons();</script>
 @endpush

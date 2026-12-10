@@ -8,6 +8,8 @@
     'pengajuan_ditolak'   => 'Pengajuan ditolak',
     'periode_dibuka'      => 'Periode dibuka',
     'hasil_penilaian'     => 'Hasil penilaian',
+    'iuran_terbit'        => 'Tagihan iuran terbit',
+    'iuran_pengingat'     => 'Pengingat iuran',
   ];
   $warnaStatus = ['terkirim' => 'success', 'gagal' => 'danger', 'antri' => 'secondary'];
   // In simulation mode nothing leaves the system, so a WhatsApp row is only "recorded".

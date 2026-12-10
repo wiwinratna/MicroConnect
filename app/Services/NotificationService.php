@@ -2,11 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\IuranBulanan;
 use App\Models\Notifikasi;
 use App\Models\PengajuanPendaftaran;
 use App\Models\Umkm;
 use App\Services\Notifikasi\NotifikasiDriver;
 use App\Services\Notifikasi\TemplatPesan;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
@@ -114,6 +116,37 @@ class NotificationService
             'pendampingan'        => $adaPendampingan
                 ? 'Ada tawaran pendampingan dari KADIN. Silakan pilih di menu Penilaian > Hasil Penilaian.' : '',
         ], $this->nomorTujuan($umkm), $umkm->id, null);
+    }
+
+    /** Dues notice: a new monthly bill was generated (2026-12-10). */
+    public function catatIuranTerbit(IuranBulanan $iuran): array
+    {
+        return $this->catatIuran('iuran_terbit', $iuran);
+    }
+
+    /** Dues reminder sent by Admin for an unpaid bill (2026-12-10). */
+    public function catatPengingatIuran(IuranBulanan $iuran): array
+    {
+        return $this->catatIuran('iuran_pengingat', $iuran);
+    }
+
+    /** Placeholder values for the dues templates. */
+    public static function dataIuran(IuranBulanan $iuran): array
+    {
+        return [
+            'nama_usaha'       => $iuran->umkm?->nama_usaha,
+            'bulan'            => Carbon::createFromFormat('Y-m', $iuran->periode)->startOfMonth()->translatedFormat('F Y'),
+            'nominal'          => rupiah($iuran->nominal),
+            'jatuh_tempo'      => $iuran->jatuh_tempo?->format('d/m/Y') ?? '-',
+            'keterangan_tempo' => $iuran->isTerlambat() ? 'Status: sudah lewat jatuh tempo' : '',
+        ];
+    }
+
+    private function catatIuran(string $jenis, IuranBulanan $iuran): array
+    {
+        $umkm = $iuran->umkm()->with('user')->first();
+
+        return $umkm ? $this->catat($jenis, self::dataIuran($iuran), $this->nomorTujuan($umkm), $umkm->id, null) : [];
     }
 
     /** Nomor WhatsApp akun (users.no_wa) atau, untuk UMKM lama, umkm.no_whatsapp; kosong bila tidak ada. */

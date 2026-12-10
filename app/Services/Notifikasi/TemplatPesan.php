@@ -44,6 +44,19 @@ class TemplatPesan
             . "{tindak_lanjut}\n"
             . "{pendampingan}\n\n"
             . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
+        // Dues notices (2026-12-10): sent when a bill is generated, and when Admin reminds.
+        'iuran_terbit' => "Tagihan iuran MINECT bulan {bulan} sudah terbit.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Nominal: {nominal}\n"
+            . "Jatuh tempo: {jatuh_tempo}\n\n"
+            . "Silakan bayar di menu Keuangan & Iuran > Iuran Bulanan:\n{alamat_login}",
+        'iuran_pengingat' => "Pengingat iuran MINECT bulan {bulan}.\n\n"
+            . "Nama usaha: {nama_usaha}\n"
+            . "Nominal: {nominal}\n"
+            . "Jatuh tempo: {jatuh_tempo}\n"
+            . "{keterangan_tempo}\n\n"
+            . "Iuran ini belum kami terima. Silakan bayar di menu Keuangan & Iuran > Iuran Bulanan:\n{alamat_login}\n\n"
+            . 'Abaikan pesan ini bila Anda sudah membayar.',
     ];
 
     /** Salinan aplikasi akun_aktif: tanpa kata sandi (sudah dikirim ke WhatsApp). */

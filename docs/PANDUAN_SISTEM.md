@@ -254,7 +254,7 @@ Ringkasan UMKM binaan. Sejak Januari, bila periode penilaian ulang tahun berjala
 
 | Menu | Kegunaan |
 |---|---|
-| Iuran Periode | Membuat tagihan iuran bulanan dan mengonfirmasi pembayaran |
+| Iuran Periode | Membuat tagihan iuran bulanan dan mengonfirmasi pembayaran. Setiap tagihan baru otomatis dikabarkan ke UMKM. Di halaman monitoring, tombol **Kirim pengingat ke yang belum bayar** mengingatkan semua UMKM yang belum lunas; tombol **WA** di tiap baris membuka WhatsApp Anda dengan teks pengingat terisi |
 | Kotak Notifikasi | Semua pesan sistem beserta status kirim WhatsApp (terkirim/gagal dan alasannya). Kata sandi awal disamarkan |
 | Ticketing UMKM | Menjawab pengaduan dan konsultasi UMKM |
 
@@ -269,6 +269,8 @@ Ringkasan UMKM binaan. Sejak Januari, bila periode penilaian ulang tahun berjala
 | Pengajuan ditolak | Alasan penolakan; boleh mendaftar ulang |
 | Periode penilaian dibuka | Tanggal periode; silakan isi lewat menu Penilaian |
 | Hasil penilaian | Level akhir, alasan bila berbeda dari rekomendasi, tindak lanjut pembinaan, dan pemberitahuan bila ada tawaran pendampingan |
+| Tagihan iuran terbit | Bulan, nominal, jatuh tempo, dan cara bayar di menu Iuran Bulanan. Dikirim otomatis saat tagihan dibuat (oleh Admin atau jadwal tanggal 1), tidak saat UMKM sekadar membuka halaman iuran |
+| Pengingat iuran | Bulan, nominal, jatuh tempo (ditambah "sudah lewat jatuh tempo" bila lewat), cara bayar. Dikirim hanya saat Admin menekan tombol pengingat, dan hanya ke tagihan yang belum lunas |
 
 WhatsApp hanya untuk pemberitahuan, bukan untuk obrolan. Konsultasi dan pertanyaan lanjutan lewat menu tiket.
 

@@ -85,7 +85,7 @@ class IuranPeriodeController extends Controller
     {
         $periode = IuranPeriode::findOrFail($id);
 
-        $iuranList = IuranBulanan::with('umkm')
+        $iuranList = IuranBulanan::with('umkm.user')
             ->where('iuran_periode_id', $id)
             ->orderByRaw("FIELD(status, 'belum_bayar', 'pending', 'lunas', 'expire', 'cancel', 'deny')")
             ->paginate(20);
@@ -99,6 +99,22 @@ class IuranPeriodeController extends Controller
         return view('admin.iuran.show', compact(
             'periode', 'iuranList', 'totalUmkm', 'totalLunas', 'totalBelumBayar', 'totalPendapatan'
         ));
+    }
+
+    // ===================== PENGINGAT IURAN =====================
+
+    /**
+     * Admin reminds every UMKM whose bill in this period is still unpaid (2026-12-10):
+     * WhatsApp notice plus the app copy. Sent only when Admin presses the button.
+     */
+    public function pengingat($id)
+    {
+        $periode = IuranPeriode::findOrFail($id);
+        $jumlah = $this->iuranService->ingatkanBelumBayar($periode);
+
+        return back()->with($jumlah > 0 ? 'success' : 'warning', $jumlah > 0
+            ? "Pengingat iuran dikirim ke {$jumlah} UMKM yang belum bayar."
+            : 'Semua tagihan di periode ini sudah lunas.');
     }
 
     // ===================== KONFIRMASI MANUAL =====================

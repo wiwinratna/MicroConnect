@@ -17,6 +17,15 @@
                 </p>
             </div>
         </div>
+        {{-- Dues reminder to every unpaid bill: WhatsApp + app copy (2026-12-10). --}}
+        @if($totalBelumBayar > 0)
+            <form action="{{ route('admin.iuran-periode.pengingat', $periode->id) }}" method="POST" class="d-inline">
+                @csrf
+                <button class="btn btn-warning text-nowrap" onclick="return confirm('Kirim pengingat iuran ke {{ $totalBelumBayar }} UMKM yang belum bayar?')">
+                    <i data-lucide="bell-ring" class="align-middle me-1"></i>Kirim pengingat ke yang belum bayar
+                </button>
+            </form>
+        @endif
     </div>
 
     {{-- Summary Cards --}}
@@ -123,8 +132,15 @@
                                     <span class="text-muted x-small italic">— Belum diverifikasi</span>
                                 @endif
                             </td>
-                            <td class="pe-4 text-end">
+                            <td class="pe-4 text-end text-nowrap">
                                 @if($iuran->isBayarable() && $iuran->umkm)
+                                    @php $wa = \App\Services\Notifikasi\TautanWhatsapp::untukIuran($iuran); @endphp
+                                    @if($wa)
+                                        <a href="{{ $wa['url'] }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success rounded-pill px-3 me-1"
+                                           title="Kirim pengingat dari WhatsApp Anda">
+                                            <i data-lucide="message-circle" class="align-middle me-1" style="width: 14px;"></i>WA
+                                        </a>
+                                    @endif
                                     <form action="{{ route('admin.iuran-periode.konfirmasi', [$periode->id, $iuran->id]) }}" method="POST" class="d-inline">
                                         @csrf
                                         <button class="btn btn-sm btn-success rounded-pill px-3 shadow-none border-0" onclick="return confirm('Konfirmasi pelunasan iuran UMKM ini?')">

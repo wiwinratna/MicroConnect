@@ -140,6 +140,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'adminonly'])->group
         Route::post('/', [IuranPeriodeController::class, 'store'])->name('store');
         Route::get('/{id}', [IuranPeriodeController::class, 'show'])->name('show');
         Route::post('/{periodeId}/konfirmasi/{iuranId}', [IuranPeriodeController::class, 'konfirmasiLunas'])->name('konfirmasi');
+        Route::post('/{id}/pengingat', [IuranPeriodeController::class, 'pengingat'])->name('pengingat');
     });
 
     // Ticketing / Pengaduan UMKM

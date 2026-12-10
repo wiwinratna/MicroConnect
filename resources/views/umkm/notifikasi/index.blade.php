@@ -9,6 +9,8 @@
 		'pengajuan_ditolak'   => 'Pengajuan ditolak',
 		'periode_dibuka'      => 'Periode penilaian dibuka',
 		'hasil_penilaian'     => 'Hasil penilaian',
+		'iuran_terbit'        => 'Tagihan iuran terbit',
+		'iuran_pengingat'     => 'Pengingat iuran',
 	];
 @endphp
 

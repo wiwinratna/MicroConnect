@@ -3,8 +3,10 @@
 namespace App\Services\Notifikasi;
 
 use App\Helpers\NomorWa;
+use App\Models\IuranBulanan;
 use App\Models\Notifikasi;
 use App\Models\PengajuanPendaftaran;
+use App\Services\NotificationService;
 
 /**
  * Click-to-chat link (wa.me) so the Admin can send the submission message from
@@ -46,6 +48,26 @@ class TautanWhatsapp
             'isi'       => $isi,
             'pratinjau' => (new Notifikasi(['isi' => $isi]))->isiTersamar(),
         ];
+    }
+
+    /**
+     * Dues reminder from the Admin's own WhatsApp (2026-12-10): only for an unpaid bill whose
+     * UMKM has a WhatsApp number.
+     *
+     * @return array{url: string, isi: string}|null
+     */
+    public static function untukIuran(IuranBulanan $iuran): ?array
+    {
+        $umkm = $iuran->umkm;
+        $nomor = NomorWa::normalisasi($umkm?->user?->no_wa ?: $umkm?->no_whatsapp);
+
+        if ($nomor === '' || !$iuran->isBayarable()) {
+            return null;
+        }
+
+        $isi = TemplatPesan::render('iuran_pengingat', NotificationService::dataIuran($iuran));
+
+        return ['url' => 'https://wa.me/' . $nomor . '?text=' . rawurlencode($isi), 'isi' => $isi];
     }
 
     private static function render(string $jenis, PengajuanPendaftaran $pengajuan): string

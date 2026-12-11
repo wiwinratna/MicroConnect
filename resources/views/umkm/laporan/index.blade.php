@@ -32,6 +32,7 @@
                 ['buku_besar', 'Buku Besar', 'tab-bukubesar'],
                 ['laba_rugi', 'Laba Rugi', 'tab-labarugi'],
                 ['perubahan_modal', 'Perubahan Modal', 'tab-modal'],
+                ['neraca', 'Neraca', 'tab-neraca'],
                 ['arus_kas', 'Arus Kas', 'tab-kas'],
                 ['kartu_stok', 'Rekap Mutasi Stok', 'tab-stok'],
                 ['laporan_pembelian', 'Laporan Pembelian', 'tab-beli'],
@@ -102,6 +103,9 @@
 
             {{-- 4. PERUBAHAN MODAL --}}
             @include('umkm.laporan.partials.perubahan-modal')
+
+            {{-- 4b. NERACA (Level 3) --}}
+            @include('umkm.laporan.partials.neraca')
 
             {{-- 5. ARUS KAS --}}
             @include('umkm.laporan.partials.arus-kas')

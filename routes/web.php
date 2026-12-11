@@ -250,8 +250,9 @@ Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.a
         Route::get('/kartu-stok', [\App\Http\Controllers\Umkm\ExportController::class, 'kartuStokDetail'])->name('kartu_stok')->middleware(['umkm.feature:export_kartu_stok', 'umkm.modul:kartu_stok']);
         Route::get('/laporan-piutang', [\App\Http\Controllers\Umkm\ExportController::class, 'laporanPiutang'])->name('laporan_piutang')->middleware('umkm.feature:export_laporan_piutang');
 
-        // Level 3: perubahan modal, arus kas
+        // Level 3: perubahan modal, neraca, arus kas
         Route::get('/perubahan-modal', [\App\Http\Controllers\Umkm\ExportLabaModalController::class, 'perubahanModal'])->name('perubahan_modal')->middleware('umkm.feature:export_perubahan_modal');
+        Route::get('/neraca', [\App\Http\Controllers\Umkm\ExportLabaModalController::class, 'neraca'])->name('neraca')->middleware('umkm.feature:export_neraca');
         Route::get('/arus-kas', [\App\Http\Controllers\Umkm\ExportController::class, 'arusKas'])->name('arus_kas')->middleware('umkm.feature:export_arus_kas');
     });
 

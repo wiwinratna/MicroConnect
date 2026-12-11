@@ -90,6 +90,11 @@ class LaporanKeuanganController extends Controller
             'prive' => $prive, 'modalAkhir' => $modalAkhir,
         ] = $hitung->perubahanModal($umkm, $awal, $akhir);
 
+        // Balance sheet at the end of the chosen month (Level 3 only).
+        $neraca = \App\Helpers\FeatureAccess::can('neraca')
+            ? app(\App\Services\NeracaService::class)->hitung($umkm, $akhir)
+            : null;
+
         // ================================================================
         // LAPORAN ARUS KAS (dari jurnal akun 111)
         // ================================================================
@@ -223,6 +228,8 @@ class LaporanKeuanganController extends Controller
             'labaBersih',
             // modal
             'modalAwal', 'setoranModal', 'prive', 'modalAkhir',
+            // neraca
+            'neraca',
             // kas
             'kasIn', 'kasOut', 'netKas', 'kasAwalPeriode', 'kasAkhirPeriode', 'mutasiKas',
             'arusKasGrup',

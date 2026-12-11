@@ -20,6 +20,7 @@ class KatalogLaporan
         'kartu_stok'        => ['Kartu Stok dan Rekap Stok', ['kartu_stok', 'export_kartu_stok', 'export_rekap_stok']],
         'piutang'           => ['Piutang dan Laporan Piutang', ['piutang', 'export_laporan_piutang']],
         'perubahan_modal'   => ['Perubahan Modal', ['perubahan_modal', 'export_perubahan_modal']],
+        'neraca'            => ['Neraca (Laporan Posisi Keuangan)', ['neraca', 'export_neraca']],
         'arus_kas'          => ['Arus Kas', ['arus_kas', 'export_arus_kas']],
     ];
 

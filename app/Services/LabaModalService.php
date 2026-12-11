@@ -23,7 +23,7 @@ class LabaModalService
     private const BEBAN_5XX = ['503', '504', '505', '506', '507', '508'];
 
     /** Tanggal yang pasti mendahului semua transaksi, untuk hitungan kumulatif. */
-    private const SEJAK_AWAL = '1900-01-01';
+    public const SEJAK_AWAL = '1900-01-01';
 
     public function __construct(private InventoryService $persediaan)
     {
@@ -145,8 +145,13 @@ class LabaModalService
         return (float) ($baris->sum('debit') - $baris->sum('kredit'));
     }
 
-    /** Value of materials plus finished goods (from production) in stock on a date. */
-    private function nilaiPersediaan(Umkm $umkm, string $sampai): float
+    /**
+     * Stock value on a date from the stock ledger, split into materials and finished goods.
+     * Also used by the balance sheet for the periodic method.
+     *
+     * @return array{bahan: float, produk: float}
+     */
+    public function persediaanPer(Umkm $umkm, string $sampai): array
     {
         $bahan = (float) BahanBaku::where('umkm_id', $umkm->id)->get()
             ->sum(fn ($b) => $this->persediaan->buildLedger($umkm, 'bahan', $b->id, $sampai)['totalSaldoNilai']);
@@ -154,6 +159,12 @@ class LabaModalService
         $produkIds = StokMutasi::where('umkm_id', $umkm->id)->whereNotNull('produk_id')->distinct()->pluck('produk_id');
         $produk = (float) $produkIds->sum(fn ($id) => $this->persediaan->buildLedger($umkm, 'produk', (int) $id, $sampai)['totalSaldoNilai']);
 
-        return $bahan + $produk;
+        return ['bahan' => $bahan, 'produk' => $produk];
+    }
+
+    /** Value of materials plus finished goods (from production) in stock on a date. */
+    private function nilaiPersediaan(Umkm $umkm, string $sampai): float
+    {
+        return array_sum($this->persediaanPer($umkm, $sampai));
     }
 }

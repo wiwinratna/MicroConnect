@@ -52,7 +52,7 @@ class UmkmLevelSeeder extends Seeder
             'nama_level'    => 'Level 3 - Lanjut',
             'urutan'        => 3,
             'deskripsi'     => 'Akses penuh semua fitur termasuk COA, produksi, '
-                             . 'perubahan modal, dan arus kas.',
+                             . 'perubahan modal, neraca, dan arus kas.',
             'iuran_bulanan' => 50000,
         ]);
 

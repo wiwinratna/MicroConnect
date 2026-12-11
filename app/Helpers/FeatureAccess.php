@@ -88,8 +88,10 @@ class FeatureAccess
         3 => [
             'coa',
             'perubahan_modal',
+            'neraca', // balance sheet, owner decision 2026-12-11 (book Table 3.6, SAK EMKM)
             'arus_kas',
             'export_perubahan_modal',
+            'export_neraca',
             'export_arus_kas',
         ],
     ];

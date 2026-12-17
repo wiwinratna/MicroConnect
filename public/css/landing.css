@@ -45,6 +45,8 @@ img, video { max-width: 100%; }
 .hero-title { margin-bottom: 1.1rem; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.2; }
 .hero-desc { margin-bottom: 1.75rem; color: var(--mn-text-muted); font-size: 1.02rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-status { margin-top: 1.1rem; color: var(--mn-text-muted); font-size: 0.9rem; }
+.hero-status a { color: var(--mn-link, var(--mn-primary)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .preview-frame { overflow: hidden; border: 1px solid var(--mn-border-color); border-radius: 16px; background: var(--mn-surface); box-shadow: var(--mn-shadow-lg); }
 .preview-bar { display: flex; gap: 6px; padding: 0.65rem 0.9rem; background: var(--mn-bg-soft); border-bottom: 1px solid var(--mn-border-color); }
@@ -59,12 +61,22 @@ img, video { max-width: 100%; }
 .icon-box { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; margin-bottom: 1rem; border-radius: var(--mn-radius-md); background: var(--mn-primary-soft); color: var(--mn-primary); }
 .icon-box.warn { background: var(--mn-warning-bg); color: var(--mn-warning-text); }
 
+.card-grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+/* Business levels */
+.level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.level-card h3 { font-size: 1.2rem; }
+.level-card p { margin-bottom: 1rem; }
+.level-card .benefit-list li { margin-bottom: 0.55rem; }
+
 /* About */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .about-text h2 { margin-bottom: 1rem; }
 .about-text p { margin-bottom: 1rem; color: var(--mn-text-muted); }
 .video-container { position: relative; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 1.25rem; border: 1px solid var(--mn-border-color); border-radius: var(--mn-radius-lg); background: #fff; }
 .video-container video { width: 100%; height: 100%; object-fit: cover; }
+.hero-video .video-container { margin-bottom: 0; border-radius: 16px; box-shadow: var(--mn-shadow-lg); }
+.about-preview { margin-bottom: 1.25rem; }
 .mute-toggle { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid var(--mn-border-color); border-radius: 50%; background: rgba(255,255,255,0.92); color: var(--mn-primary); cursor: pointer; }
 .audience h3 { margin-bottom: 1rem; font-size: 1rem; }
 .audience-row { display: flex; gap: 0.9rem; align-items: center; }
@@ -92,8 +104,6 @@ img, video { max-width: 100%; }
 .benefit-list svg { flex-shrink: 0; width: 19px; height: 19px; margin-top: 0.15rem; color: var(--mn-primary); }
 
 .preview-wide { max-width: 940px; margin: 0 auto; }
-.togaf { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 3rem; text-align: left; }
-.togaf .icon-box { margin: 0; }
 
 .closing { background: var(--mn-deep); text-align: center; }
 .closing h2 { margin-bottom: 0.9rem; color: #fff; font-size: clamp(1.35rem, 3vw, 1.8rem); }
@@ -101,7 +111,7 @@ img, video { max-width: 100%; }
 .footer-bottom { padding: 1.25rem; background: #0F1E38; color: var(--mn-soft-accent); text-align: center; font-size: 0.82rem; }
 
 @media (max-width: 991.98px) {
-  .hero-inner, .about-grid, .benefits-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-inner, .about-grid, .benefits-grid, .level-grid { grid-template-columns: 1fr; gap: 2rem; }
   .workflow { grid-template-columns: 1fr; }
   .nav-toggle { display: flex; }
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 0.75rem 1.25rem 1.25rem; background: var(--mn-surface); border-bottom: 1px solid var(--mn-border-color); box-shadow: var(--mn-shadow-lg); }
@@ -112,5 +122,4 @@ img, video { max-width: 100%; }
   section { padding: 3rem 0; }
   .hero { padding: 6.5rem 0 3rem; }
   .hero-actions .btn { width: 100%; }
-  .togaf { flex-direction: column; }
 }

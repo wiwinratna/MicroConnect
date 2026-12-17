@@ -64,6 +64,8 @@
 
 /* Brand navy blocks stay navy in both modes */
 .solution-box, .closing { background: var(--mn-navy); }
+/* Fixed light text: --mn-primary-soft turns dark in dark mode and would vanish on navy */
+.solution-box p, .closing p { color: #D6E3F7; }
 .btn-invert, .btn-invert:hover { color: var(--mn-navy); }
 
 /* Dark mode for the landing page */
@@ -79,7 +81,7 @@ html[data-tema="gelap"] .badge { background: var(--mn-primary-soft); color: var(
 html[data-tema="gelap"] .fitur-bento .badge { background: rgba(255, 255, 255, 0.12); color: #fff; }
 html[data-tema="gelap"] .benefit-list svg { color: var(--mn-link); }
 html[data-tema="gelap"] .solution-box, html[data-tema="gelap"] .closing { background: #0F1E3D; }
-html[data-tema="gelap"] .footer-bottom { background: #070E1C; }
+html[data-tema="gelap"] .footer-bottom { background: #070E1C; color: #A9C0E4; }
 
 @media (max-width: 991.98px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }

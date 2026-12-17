@@ -7,11 +7,12 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use App\Models\Umkm;
 use App\Models\Ticket;
+use App\Services\LabaModalService;
 use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
-    public function index(\Illuminate\Http\Request $request)
+    public function index(\Illuminate\Http\Request $request, LabaModalService $labaModal)
     {
         $request->validate([
             'start_month' => 'nullable|date_format:Y-m',
@@ -80,23 +81,21 @@ class DashboardController extends Controller
             ->addSelect(DB::raw("
                 (SELECT COUNT(id) FROM penjualan 
                  WHERE umkm_id = u.id AND tanggal BETWEEN '{$start}' AND '{$end}') as trx
-            "))
-            ->addSelect(DB::raw("
-                (SELECT COALESCE(SUM(debit - kredit), 0) FROM jurnal_umum 
-                 WHERE umkm_id = u.id AND kode_akun LIKE '5%' AND tanggal BETWEEN '{$start}' AND '{$end}') as total_hpp
-            "))
-            ->addSelect(DB::raw("
-                (SELECT COALESCE(SUM(debit - kredit), 0) 
-                 FROM jurnal_umum 
-                 WHERE umkm_id = u.id AND kode_akun LIKE '6%' 
-                 AND tanggal BETWEEN '{$start}' AND '{$end}') as beban_ops
             "));
 
         $umkmStats = clone $base;
-        $umkmStats = $umkmStats->get()->map(function($item) use ($thresholdMargin) {
-            
-            // Hitung Profitabilitas
-            $item->laba_bersih = $item->omzet - $item->total_hpp - $item->beban_ops;
+        $umkmStats = $umkmStats->get();
+
+        // Profit comes from LabaModalService, the same source as the UMKM's income statement: with
+        // the periodic method the cost of goods is in the stock ledger, not in the 5xx journals.
+        $adaJurnal = Umkm::whereIn('id', DB::table('jurnal_umum')->select('umkm_id')->whereBetween('tanggal', [$start, $end]))
+            ->get()->keyBy('id');
+
+        $umkmStats = $umkmStats->map(function($item) use ($thresholdMargin, $adaJurnal, $labaModal, $start, $end) {
+
+            // Hitung Profitabilitas (tanpa jurnal pada periode ini = laba 0)
+            $umkm = $adaJurnal->get($item->id);
+            $item->laba_bersih = $umkm ? $labaModal->labaRugi($umkm, $start, $end)['labaBersih'] : 0.0;
             
             if ($item->omzet > 0) {
                 $item->margin = round(($item->laba_bersih / $item->omzet) * 100, 2);

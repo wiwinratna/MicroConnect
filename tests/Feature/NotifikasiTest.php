@@ -62,7 +62,7 @@ class NotifikasiTest extends TestCase
         $this->assertNull($wa->umkm_id); // calon belum punya akun
         $this->assertSame(
             "Halo Budi Santoso,
-terima kasih sudah mendaftar di MINECT.
+terima kasih sudah mendaftar di MINNECT.
 
 "
                 . "Nama usaha: Warung Budi
@@ -153,7 +153,7 @@ Status: menunggu verifikasi Admin KADIN
         $wa = $this->baris('akun_aktif', 'whatsapp');
         // One item per line (owner decision 2026-12-10).
         $this->assertSame(
-            "Selamat, akun MINECT Anda sudah aktif.
+            "Selamat, akun MINNECT Anda sudah aktif.
 
 "
                 . "Nama usaha: Warung Budi
@@ -187,7 +187,7 @@ Kata sandi awal: " . self::SANDI_AWAL . "
         $wa = $this->baris('pengajuan_ditolak', 'whatsapp');
         $this->assertSame(
             "Halo Budi Santoso,
-mohon maaf, pendaftaran di MINECT belum dapat disetujui.
+mohon maaf, pendaftaran di MINNECT belum dapat disetujui.
 
 "
                 . "Nama usaha: Warung Budi
@@ -277,7 +277,7 @@ Alasan: Data tidak jelas.
         // Owner decision 2026-12-10: one item per line; lines of empty placeholders disappear.
         $this->assertSame(
             "Halo A,
-terima kasih sudah mendaftar di MINECT.
+terima kasih sudah mendaftar di MINNECT.
 
 Nama usaha: B
 Status: menunggu verifikasi Admin KADIN
@@ -290,7 +290,7 @@ Cek status pendaftaran:
             TemplatPesan::render('registrasi_diterima', ['nama_pemilik' => 'A', 'nama_usaha' => 'B'])
         );
         $this->assertSame(
-            "Periode penilaian ulang MINECT sudah dibuka.
+            "Periode penilaian ulang MINNECT sudah dibuka.
 
 Nama usaha: B
 Mulai: 01/12/2026
@@ -302,7 +302,7 @@ Selesai: 15/12/2026
             TemplatPesan::render('periode_dibuka', ['nama_usaha' => 'B', 'tanggal_mulai' => '01/12/2026', 'tanggal_selesai' => '15/12/2026'])
         );
         $this->assertSame(
-            "Hasil penilaian level usaha Anda di MINECT.
+            "Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: B
 Level: Berkembang
@@ -313,7 +313,7 @@ Alasan: usaha rapi.
             TemplatPesan::render('hasil_penilaian', ['nama_usaha' => 'B', 'level_akhir' => 'Berkembang', 'alasan_jika_berbeda' => 'Alasan: usaha rapi.'])
         );
         $this->assertSame(
-            "Hasil penilaian level usaha Anda di MINECT.
+            "Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: B
 Level: Dasar

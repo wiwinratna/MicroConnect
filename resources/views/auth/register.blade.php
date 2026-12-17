@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Daftar UMKM | MINECT')
+@section('title', 'Daftar UMKM | MINNECT')
 
 @push('styles')
 	<link href="{{ asset('css/minect-theme/register.css') }}" rel="stylesheet">

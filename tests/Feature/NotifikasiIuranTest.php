@@ -50,7 +50,7 @@ class NotifikasiIuranTest extends TestCase
         $this->buatPeriodeLewatAdmin($this->buatAdminK3())->assertSessionHas('success');
 
         $wa = $this->isi('iuran_terbit', 'whatsapp', $u->umkm->id);
-        $this->assertStringContainsString('Tagihan iuran MINECT bulan November 2026 sudah terbit.', $wa);
+        $this->assertStringContainsString('Tagihan iuran MINNECT bulan November 2026 sudah terbit.', $wa);
         $this->assertStringContainsString('Nama usaha: Toko Iuran', $wa);
         $this->assertStringContainsString('Nominal: ' . rupiah(50000), $wa);
         $this->assertStringContainsString('Jatuh tempo: 30/11/2026', $wa);
@@ -96,7 +96,7 @@ class NotifikasiIuranTest extends TestCase
             ->assertSessionHas('success', 'Pengingat iuran dikirim ke 1 UMKM yang belum bayar.');
 
         $wa = $this->isi('iuran_pengingat', 'whatsapp', $belum->umkm->id);
-        $this->assertStringContainsString('Pengingat iuran MINECT bulan November 2026.', $wa);
+        $this->assertStringContainsString('Pengingat iuran MINNECT bulan November 2026.', $wa);
         $this->assertStringContainsString('Status: sudah lewat jatuh tempo', $wa);
         $this->assertNull($this->isi('iuran_pengingat', 'aplikasi', $lunas->umkm->id));
     }
@@ -136,7 +136,7 @@ class NotifikasiIuranTest extends TestCase
         $this->sebagai($admin)->get(route('admin.iuran-periode.show', IuranPeriode::firstOrFail()->id))
             ->assertOk()
             ->assertSee('Kirim pengingat ke yang belum bayar')
-            ->assertSee('https://wa.me/6281211110000?text=' . rawurlencode('Pengingat iuran MINECT bulan November 2026.'), false)
+            ->assertSee('https://wa.me/6281211110000?text=' . rawurlencode('Pengingat iuran MINNECT bulan November 2026.'), false)
             ->assertDontSee('https://wa.me/6281299990000', false);
     }
 

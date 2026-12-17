@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
     <h1 class="h3 mb-1"><strong>Iuran</strong> Bulanan</h1>
-    <p class="text-muted mb-0">Status iuran MINECT per bulan.</p>
+    <p class="text-muted mb-0">Status iuran MINNECT per bulan.</p>
   </div>
 </div>
 

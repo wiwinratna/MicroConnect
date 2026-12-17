@@ -89,7 +89,7 @@ class KotakNotifikasiTest extends TestCase
         $b = $this->umkmDisetujui('Toko Beta', 'beta');
 
         $halamanA = $this->actingAs(User::findOrFail($a->id))->get(route('umkm.notifikasi.index'))->assertOk();
-        $halamanA->assertSee('Akun MINECT Anda sudah aktif')->assertSee('Nama usaha: Toko Alfa')
+        $halamanA->assertSee('Akun MINNECT Anda sudah aktif')->assertSee('Nama usaha: Toko Alfa')
             ->assertDontSee('Toko Beta')
             ->assertDontSee(self::SANDI_AWAL)
             ->assertDontSee('Halo '); // notifikasi calon (registrasi) tidak masuk kotaknya

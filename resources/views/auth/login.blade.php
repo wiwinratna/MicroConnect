@@ -3,11 +3,11 @@
 @extends('layouts.auth')
 
 @php
-    $judulTab = ['umkm' => 'Login UMKM | MINECT', 'admin' => 'Login Admin | MINECT'];
+    $judulTab = ['umkm' => 'Login UMKM | MINNECT', 'admin' => 'Login Admin | MINNECT'];
 @endphp
 
 @section('title', $judulTab[$peran])
-@section('description', 'Login Sistem MINECT KADIN untuk pelaku usaha dan admin')
+@section('description', 'Login Sistem MINNECT KADIN untuk pelaku usaha dan admin')
 
 @push('scripts')
     <script src="{{ asset('vendor/lottie-player/2.0.8/lottie-player.js') }}"></script>
@@ -88,7 +88,7 @@
                     🔐 Akses terbatas hanya untuk pengurus sah KADIN.<br>Setiap aktivitas akan dicatat dalam log sistem.
                 </div>
             </div>
-            <p class="mn-copy">© {{ date('Y') }} MINECT · Hak Cipta Dilindungi</p>
+            <p class="mn-copy">© {{ date('Y') }} MINNECT · Hak Cipta Dilindungi</p>
         </div>
     </main>
 </div>

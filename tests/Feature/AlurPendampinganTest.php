@@ -62,7 +62,7 @@ class AlurPendampinganTest extends TestCase
         $this->assertSame(2, $n->pendampingan()->where('status', 'ditawarkan')->count());
 
         $p = \App\Models\PeriodePenilaian::firstOrFail();
-        $harapan = "Hasil penilaian level usaha Anda di MINECT.\n\n"
+        $harapan = "Hasil penilaian level usaha Anda di MINNECT.\n\n"
             . "Nama usaha: Toko Uji\n"
             . 'Periode: Penilaian Ulang Uji (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ")\n"
             . "Level: Level 1 - Dasar\n\n"

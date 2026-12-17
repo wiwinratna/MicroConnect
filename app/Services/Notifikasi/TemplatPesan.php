@@ -14,23 +14,23 @@ class TemplatPesan
 {
     public const TEMPLAT = [
         'registrasi_diterima' => "Halo {nama_pemilik},\n"
-            . "terima kasih sudah mendaftar di MINECT.\n\n"
+            . "terima kasih sudah mendaftar di MINNECT.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Status: menunggu verifikasi Admin KADIN\n\n"
             . "Kami akan mengabari lewat WhatsApp ini setelah akun Anda aktif.\n\n"
             . "Cek status pendaftaran:\n{alamat_status}",
-        'akun_aktif' => "Selamat, akun MINECT Anda sudah aktif.\n\n"
+        'akun_aktif' => "Selamat, akun MINNECT Anda sudah aktif.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Alamat masuk: {alamat_login}\n"
             . "Email: {username}\n"
             . "Kata sandi awal: {kata_sandi_awal}\n\n"
             . 'Setelah masuk, kata sandi bisa diganti di menu Profil UMKM, bagian Ubah password.',
         'pengajuan_ditolak' => "Halo {nama_pemilik},\n"
-            . "mohon maaf, pendaftaran di MINECT belum dapat disetujui.\n\n"
+            . "mohon maaf, pendaftaran di MINNECT belum dapat disetujui.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Alasan: {alasan}\n\n"
             . "Silakan perbaiki data, lalu daftar ulang di:\n{alamat_daftar}",
-        'periode_dibuka' => "Periode penilaian ulang MINECT sudah dibuka.\n\n"
+        'periode_dibuka' => "Periode penilaian ulang MINNECT sudah dibuka.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Mulai: {tanggal_mulai}\n"
             . "Selesai: {tanggal_selesai}\n\n"
@@ -38,7 +38,7 @@ class TemplatPesan
         // {periode} / {alasan_jika_berbeda} / {tindak_lanjut} / {pendampingan}: whole lines (the
         // mentoring block spans several), empty when not applicable (follow-up: owner decision
         // 2026-12-09; period and mentoring offer: 2026-12-10).
-        'hasil_penilaian' => "Hasil penilaian level usaha Anda di MINECT.\n\n"
+        'hasil_penilaian' => "Hasil penilaian level usaha Anda di MINNECT.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "{periode}\n"
             . "Level: {level_akhir}\n"
@@ -47,12 +47,12 @@ class TemplatPesan
             . "{pendampingan}\n\n"
             . 'Rinciannya ada di menu Penilaian > Hasil Penilaian.',
         // Dues notices (2026-12-10): sent when a bill is generated, and when Admin reminds.
-        'iuran_terbit' => "Tagihan iuran MINECT bulan {bulan} sudah terbit.\n\n"
+        'iuran_terbit' => "Tagihan iuran MINNECT bulan {bulan} sudah terbit.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Nominal: {nominal}\n"
             . "Jatuh tempo: {jatuh_tempo}\n\n"
             . "Silakan bayar di menu Keuangan & Iuran > Iuran Bulanan:\n{alamat_login}",
-        'iuran_pengingat' => "Pengingat iuran MINECT bulan {bulan}.\n\n"
+        'iuran_pengingat' => "Pengingat iuran MINNECT bulan {bulan}.\n\n"
             . "Nama usaha: {nama_usaha}\n"
             . "Nominal: {nominal}\n"
             . "Jatuh tempo: {jatuh_tempo}\n"
@@ -62,7 +62,7 @@ class TemplatPesan
     ];
 
     /** Salinan aplikasi akun_aktif: tanpa kata sandi (sudah dikirim ke WhatsApp). */
-    public const AKUN_AKTIF_APLIKASI = "Akun MINECT Anda sudah aktif.\n\n"
+    public const AKUN_AKTIF_APLIKASI = "Akun MINNECT Anda sudah aktif.\n\n"
         . "Nama usaha: {nama_usaha}\n"
         . "Email: {username}\n\n"
         . 'Kata sandi awal dikirim lewat WhatsApp dan bisa diganti kapan saja di menu Profil UMKM, bagian Ubah password.';

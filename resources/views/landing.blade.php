@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MINECT | Micro Connect - KADIN Bengkalis</title>
+    <title>MINNECT | Micro Connect - KADIN Bengkalis</title>
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-icon.svg') }}" />
     <link href="{{ asset('vendor/fonts/plus-jakarta-sans.css') }}" rel="stylesheet">
@@ -51,7 +51,7 @@
             </div>
             <div class="hero-video reveal delay-1">
                 <div class="video-container">
-                    <video id="heroVideo" autoplay loop muted playsinline src="{{ asset('assets/video/promo-hero.mp4') }}"></video>
+                    <video id="heroVideo" autoplay loop muted playsinline src="{{ asset('assets/video/promo-hero.mp4') }}?v=2"></video>
                     <button type="button" id="muteToggle" class="mute-toggle" aria-label="Suara video">
                         <span id="iconMuted"><i data-lucide="volume-x"></i></span>
                         <span id="iconUnmuted" hidden><i data-lucide="volume-2"></i></span>
@@ -67,7 +67,7 @@
             <div class="reveal">
                 <div class="preview-frame about-preview">
                     <div class="preview-bar"><span></span><span></span><span></span></div>
-                    <img src="{{ asset('assets/img/dashboard-preview.jpg') }}?v=2" alt="Tampilan dashboard UMKM di MINECT dengan data contoh" loading="lazy">
+                    <img src="{{ asset('assets/img/dashboard-preview.jpg') }}?v=3" alt="Tampilan dashboard UMKM di MINNECT dengan data contoh" loading="lazy">
                 </div>
                 <div class="info-card audience">
                     <h3>Dirancang Khusus Untuk:</h3>
@@ -82,10 +82,10 @@
                 </div>
             </div>
             <div class="about-text reveal delay-1">
-                <span class="badge">Tentang MINECT</span>
+                <span class="badge">Tentang MINNECT</span>
                 <h2>Latar Belakang Sistem</h2>
-                <p>MINECT menghubungkan KADIN Bengkalis dengan UMKM binaan. UMKM mencatat usahanya, dan KADIN memantau perkembangannya.</p>
-                <p>Setiap UMKM punya kesiapan dan jenis usaha yang berbeda. Karena itu, menu dan laporan di MINECT menyesuaikan level serta usaha barang atau jasa.</p>
+                <p>MINNECT menghubungkan KADIN Bengkalis dengan UMKM binaan. UMKM mencatat usahanya, dan KADIN memantau perkembangannya.</p>
+                <p>Setiap UMKM punya kesiapan dan jenis usaha yang berbeda. Karena itu, menu dan laporan di MINNECT menyesuaikan level serta usaha barang atau jasa.</p>
             </div>
         </div>
     </section>
@@ -95,7 +95,7 @@
         <div class="container">
             <div class="reveal">
                 <h2 class="section-title">Masalah yang Dijawab</h2>
-                <p class="section-subtitle">Kebutuhan UMKM dan KADIN Bengkalis yang menjadi dasar pengembangan MINECT.</p>
+                <p class="section-subtitle">Kebutuhan UMKM dan KADIN Bengkalis yang menjadi dasar pengembangan MINNECT.</p>
             </div>
             <div class="card-grid card-grid-3">
                 @foreach([
@@ -190,7 +190,7 @@
             <p class="section-subtitle">Daftar UMKM yang meminta pendampingan, dapat disaring menurut bidangnya.</p>
             <div class="preview-frame preview-wide">
                 <div class="preview-bar"><span></span><span></span><span></span></div>
-                <img src="{{ asset('assets/img/admin-preview.jpg') }}?v=2" alt="Menu Pendampingan Admin KADIN di MINECT dengan data contoh" loading="lazy">
+                <img src="{{ asset('assets/img/admin-preview.jpg') }}?v=3" alt="Menu Pendampingan Admin KADIN di MINNECT dengan data contoh" loading="lazy">
             </div>
         </div>
     </section>
@@ -198,14 +198,14 @@
     <!-- Closing Section -->
     <section class="closing">
         <div class="container reveal">
-            <h2>Mulai catat usaha Anda di MINECT</h2>
+            <h2>Mulai catat usaha Anda di MINNECT</h2>
             <p>Pendaftaran dilakukan sendiri. Akun aktif setelah disetujui Admin KADIN Bengkalis.</p>
             <a href="{{ route('register') }}" class="btn btn-invert">Daftar UMKM <i data-lucide="arrow-right"></i></a>
         </div>
     </section>
 
     <div class="footer-bottom">
-        &copy; {{ date('Y') }} MINECT, sistem pencatatan keuangan UMKM binaan KADIN Bengkalis.
+        &copy; {{ date('Y') }} MINNECT, sistem pencatatan keuangan UMKM binaan KADIN Bengkalis.
     </div>
 
     <script src="{{ asset('vendor/lucide/0.469.0/lucide.min.js') }}"></script>

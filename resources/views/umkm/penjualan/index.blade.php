@@ -255,7 +255,7 @@
         <div class="struk-footer">
             <p>TERIMA KASIH</p>
             <p style="margin-top:4px;">Barang dibeli tidak dapat ditukar/dikembalikan.</p>
-            <p style="font-style:italic; font-size: 0.8rem; margin-top:8px;">Powered by MINECT</p>
+            <p style="font-style:italic; font-size: 0.8rem; margin-top:8px;">Powered by MINNECT</p>
         </div>
     </div>
 

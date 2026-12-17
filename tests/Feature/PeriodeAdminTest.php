@@ -57,7 +57,7 @@ class PeriodeAdminTest extends TestCase
 
         $wa = Notifikasi::where('jenis', 'periode_dibuka')->where('saluran', 'whatsapp')->first();
         // One item per line (owner decision 2026-12-10).
-        $this->assertStringStartsWith("Periode penilaian ulang MINECT sudah dibuka.
+        $this->assertStringStartsWith("Periode penilaian ulang MINNECT sudah dibuka.
 
 Nama usaha:", $wa->isi);
         $this->assertStringContainsString("
@@ -87,7 +87,7 @@ Selesai: 15/12/2026
         $this->buka();
 
         $this->ke($u, '/umkm/notifikasi')->assertOk()
-            ->assertSee('Periode penilaian ulang MINECT sudah dibuka.')->assertSee('Mulai: 01/12/2026')
+            ->assertSee('Periode penilaian ulang MINNECT sudah dibuka.')->assertSee('Mulai: 01/12/2026')
             ->assertSee('Periode penilaian dibuka');
     }
 

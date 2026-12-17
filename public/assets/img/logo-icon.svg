@@ -11,12 +11,12 @@
     <line x1="31.2" y1="19.5" x2="48.5" y2="11.7" stroke="#D8B33E"/>
     <line x1="37.4" y1="4.7" x2="48.5" y2="11.7" stroke="#F49A3A"/>
   </g>
-  <polygon points="4.7,13.4 11.6,16.4 11.2,50.6 0,53" fill="url(#k)"/>
-  <polygon points="8,13.8 15.6,16.8 28.6,40.4 22.4,50.4" fill="url(#d)"/>
-  <polygon points="20.4,50.6 30.4,37.6 49.7,17.6 49.7,30 30.6,50.6" fill="#173F8C"/>
-  <polygon points="36.8,27.9 49.7,17.6 49.7,50.8 36.8,50.8" fill="url(#b)"/>
-  <circle cx="10.3" cy="9.2" r="3.6" fill="#4CB848"/>
+  <path fill="url(#d)" d="M14 15.7L25.8 32.3L18.7 39.4L12 30Z"/>
+  <path fill="url(#k)" d="M3.4 12.6A8 8 0 0 0 14.4 16.3L12.4 30.6L10.9 50.8L0 50.8Z"/>
+  <path fill="#173F8C" d="M18.3 39L39.3 18H40V33.2L24.9 48.3Z"/>
+  <path fill="url(#b)" d="M39.3 18H49.7V50.8H39.3Z"/>
+  <circle cx="10.3" cy="9.2" r="4.2" fill="#4CB848"/>
   <circle cx="37.4" cy="4.7" r="4.6" fill="#2F86D3"/>
-  <circle cx="48.5" cy="11.7" r="2.8" fill="#F7941D"/>
-  <circle cx="31.2" cy="19.5" r="2" fill="#14A08F"/>
+  <circle cx="48.5" cy="11.7" r="3" fill="#F7941D"/>
+  <circle cx="31.2" cy="19.5" r="2.3" fill="#14A08F"/>
 </svg>

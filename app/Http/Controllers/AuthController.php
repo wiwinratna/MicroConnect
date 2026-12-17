@@ -76,7 +76,7 @@ class AuthController extends Controller
         }
 
         if ($grup !== 'pelakuusaha') {
-            return $this->tolakLogin($request, 'Akun ini tidak memiliki akses ke MINECT.');
+            return $this->tolakLogin($request, 'Akun ini tidak memiliki akses ke MINNECT.');
         }
 
         // FR-07 / BR-07: hanya akun UMKM berstatus aktif yang boleh login.

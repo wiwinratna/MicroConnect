@@ -155,7 +155,7 @@
                 @if($umkm->logo_path)
                     <img src="{{ asset('storage/' . $umkm->logo_path) }}" class="logo-img" alt="Logo">
                 @endif
-                <div class="usaha-name">{{ $umkm->nama_usaha ?? 'Kasir MINECT' }}</div>
+                <div class="usaha-name">{{ $umkm->nama_usaha ?? 'Kasir MINNECT' }}</div>
                 @if($umkm->alamat)
                     <p style="font-size: 0.8rem;">{{ $umkm->alamat }}</p>
                 @endif

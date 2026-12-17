@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Cek Status Pendaftaran | MINECT')
+@section('title', 'Cek Status Pendaftaran | MINNECT')
 
 @php($hasil = session('hasil'))
 

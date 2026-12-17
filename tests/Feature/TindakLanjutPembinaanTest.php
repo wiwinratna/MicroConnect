@@ -51,7 +51,7 @@ class TindakLanjutPembinaanTest extends TestCase
         ]);
 
         $this->assertSame(
-"Hasil penilaian level usaha Anda di MINECT.
+"Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: Bolu Uji
 " . $this->barisPeriode() . "
@@ -78,7 +78,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
         ]);
 
         $this->assertSame(
-"Hasil penilaian level usaha Anda di MINECT.
+"Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: Bolu Uji
 " . $this->barisPeriode() . "
@@ -95,7 +95,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
     {
         [$u, $n] = $this->tinjau(['level_akhir_id' => $this->levelKode('L1')->id]);
 
-        $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
+        $this->assertSame("Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: Bolu Uji
 " . $this->barisPeriode() . "
@@ -105,7 +105,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.", $this->pesan($u, 'whatsapp
         $this->sebagai($u)->get(route('umkm.penilaian.index'))->assertOk()
             ->assertDontSee('id="tindak-lanjut-' . $n->id . '"', false);
         $this->assertSame(
-            "Hasil penilaian level usaha Anda di MINECT.
+            "Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: B
 Level: Dasar

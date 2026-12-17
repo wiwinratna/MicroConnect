@@ -128,7 +128,7 @@
                     </div>
                 @endif
                 <div class="d-flex flex-column" style="min-width: 0;">
-                    <span class="fw-bold text-truncate" style="font-size: 1.05rem; line-height: 1.2;">{{ $umkm->nama_usaha ?? 'Kasir MINECT' }}</span>
+                    <span class="fw-bold text-truncate" style="font-size: 1.05rem; line-height: 1.2;">{{ $umkm->nama_usaha ?? 'Kasir MINNECT' }}</span>
                     <span class="text-muted fw-semibold" style="font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase;">Mode Kasir</span>
                 </div>
             </a>

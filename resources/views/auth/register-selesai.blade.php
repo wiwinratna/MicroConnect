@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Pendaftaran Diterima | MINECT')
+@section('title', 'Pendaftaran Diterima | MINNECT')
 
 @section('content')
 <main class="mn-center">

@@ -214,7 +214,7 @@ class ProdukCampurTest extends TestCase
         $air = $this->produk('Air Mineral', 'dibeli');
 
         $this->ke($this->u, route('umkm.produk.index'))->assertOk()->assertSee('Dibeli jadi')->assertSee(route('umkm.produk.stok', $air->id), false);
-        $this->ke($this->u, route('umkm.produk.stok', $air->id))->assertOk()->assertSee('Stok awal (sudah ada sebelum memakai MINECT)')->assertSee('Riwayat stok');
+        $this->ke($this->u, route('umkm.produk.stok', $air->id))->assertOk()->assertSee('Stok awal (sudah ada sebelum memakai MINNECT)')->assertSee('Riwayat stok');
         $this->ke($this->u, route('umkm.produk.create'))->assertOk()->assertSee('Asal produk')->assertSee('Dibeli jadi, lalu dijual lagi');
     }
 }

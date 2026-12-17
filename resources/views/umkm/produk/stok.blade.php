@@ -4,7 +4,7 @@
 
 @php
     $namaJenis = [
-        'stok_awal' => 'Stok awal (sudah ada sebelum memakai MINECT)',
+        'stok_awal' => 'Stok awal (sudah ada sebelum memakai MINNECT)',
     ];
     $sumber = [
         'pembelian'        => 'Pembelian',
@@ -66,7 +66,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="catatan">Catatan</label>
-                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: sisa stok sebelum memakai MINECT">
+                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: sisa stok sebelum memakai MINNECT">
                     </div>
                     <div class="small text-muted mb-3" id="totalTambah"></div>
                     <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan</button></div>

@@ -128,14 +128,14 @@ class BawaanPenilaianUlangTest extends TestCase
         $this->buatPenilaianLama($u, 'aabc');
         $this->catatJurnal($u->umkm->id, now()->subDays(5)->toDateString(), '400', 0, 700_000_000); // saran omzet b
 
-        // UMKM mengubah omzet ke c dan tenaga kerja ke d, sisanya dibiarkan.
+        // UMKM mengubah omzet ke c dan tenaga kerja ke c, sisanya dibiarkan.
         $jawaban = $this->jawab('cabc');
-        $jawaban[array_keys($jawaban)[2]] = $this->pilihanId(3, 'd');
+        $jawaban[array_keys($jawaban)[2]] = $this->pilihanId(3, 'c');
 
         $this->sebagai($u)->post(route('umkm.penilaian-ulang.store'), ['jawaban' => $jawaban])->assertSessionHas('success');
 
         $n = $this->ulangDari($u);
-        $this->assertSame(3 + 1 + 3 + 3, $n->total_skor); // skor dari pilihan yang dipilih: c, a, d, c
+        $this->assertSame(3 + 1 + 3 + 3, $n->total_skor); // skor dari pilihan yang dipilih: c, a, c, c
         $this->assertSame(
             'Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar',
             $n->detail->firstWhere('indikator_id', array_keys($jawaban)[0])->teks_pilihan

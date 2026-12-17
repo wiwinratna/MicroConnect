@@ -40,6 +40,7 @@ class PengajuanAdminTest extends TestCase
 
     public function test_list_marks_pengajuan_that_needs_admin_decision(): void
     {
+        $this->tambahPilihanLuarBatas();
         $this->ajukan([], 'aada');
 
         $this->actingAs($this->buatAdmin())

@@ -60,6 +60,7 @@ class TinjauPenilaianUlangTest extends TestCase
 
     public function test_detail_shows_answers_previous_answers_recommendation_and_system_comparison(): void
     {
+        $this->tambahPilihanLuarBatas();
         $u = $this->umkmAktif(['nama_usaha' => 'Toko Uji'], 'L2');
         $this->buatPenilaianLama($u, 'abab');
         $this->catatJurnal($u->umkm->id, now()->subDays(4)->toDateString(), '400', 0, 700_000_000); // saran: b
@@ -165,7 +166,7 @@ class TinjauPenilaianUlangTest extends TestCase
         $this->tetapkan($n, 'L1');
 
         $wa = Notifikasi::where('jenis', 'hasil_penilaian')->where('saluran', 'whatsapp')->first();
-        $this->assertSame("Hasil penilaian level usaha Anda di MINECT.
+        $this->assertSame("Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: Toko Uji
 " . $this->barisPeriode() . "
@@ -180,7 +181,7 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.", $wa->isi);
         $this->tetapkan($n2, 'L2', ['alasan' => 'Usaha berjalan baik.']);
 
         $this->assertSame(
-            "Hasil penilaian level usaha Anda di MINECT.
+            "Hasil penilaian level usaha Anda di MINNECT.
 
 Nama usaha: Toko Dua
 " . $this->barisPeriode() . "

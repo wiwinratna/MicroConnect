@@ -50,7 +50,7 @@ class PendaftaranTest extends TestCase
             ->assertOk()
             ->assertSee('Berapa hasil penjualan (omzet) usaha Anda dalam satu tahun terakhir?')
             ->assertDontSee('Lebih dari Rp2 miliar') // micro only (owner decision 2026-12-09)
-            ->assertSee('Lebih dari 4 orang')
+            ->assertDontSee('Lebih dari 4 orang') // three options per indicator (2026-12-17)
             ->assertSee('Contoh: menghitung keuntungan dari sisa uang')
             ->assertSee('Jasa boga');
     }
@@ -237,6 +237,7 @@ class PendaftaranTest extends TestCase
 
     public function test_option_d_marks_pengajuan_for_admin_decision(): void
     {
+        $this->tambahPilihanLuarBatas();
         $this->kirim([], 'aada')->assertRedirect(route('register.selesai'));
 
         $this->assertTrue(PengajuanPendaftaran::first()->perlu_keputusan_admin);

@@ -20,6 +20,17 @@ trait DataPendaftaran
         $this->seed(IndikatorSeeder::class);
     }
 
+    /**
+     * Adds an option d marked as outside the micro limit to the workforce question, as Admin can
+     * do in Indikator Penilaian. The default data has three options per indicator (2026-12-17).
+     */
+    protected function tambahPilihanLuarBatas(): void
+    {
+        Indikator::where('urutan', 3)->firstOrFail()->pilihan()->create([
+            'teks' => 'Lebih dari 4 orang', 'skor' => 3, 'di_luar_batas_mikro' => true, 'urutan' => 4,
+        ]);
+    }
+
     /** 'abca' => [indikator_id => pilihan_id] (huruf a = pilihan ke-1, dst). */
     protected function jawab(string $huruf): array
     {

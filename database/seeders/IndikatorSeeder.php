@@ -40,7 +40,7 @@ class IndikatorSeeder extends Seeder
                 ['1 orang (dijalankan pemilik sendiri)', 1, false, 1, 1, null],
                 ['2–3 orang (termasuk pemilik)', 2, false, 2, 3, null],
                 ['4 orang (termasuk pemilik)', 3, false, 4, 4, null],
-                ['Lebih dari 4 orang', 3, true, 5, null, null],
+                // Three options per indicator (owner decision 2026-12-17): no "above 4 people" option.
             ]],
             4 => ['Kebiasaan pencatatan', 'Bagaimana kebiasaan pencatatan keuangan usaha Anda saat ini?', [
                 ['Tidak mencatat sama sekali atau hanya melakukan pencatatan setiap minggu/bulan.', 1, false, null, null,

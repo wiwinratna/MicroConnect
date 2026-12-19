@@ -62,7 +62,7 @@ class PenilaianUlangController extends Controller
         } catch (InvalidArgumentException $e) {
             return back()->withInput()->withErrors(['jawaban' => $e->getMessage()]);
         } catch (DomainException $e) {
-            return redirect()->route('umkm.penilaian-ulang.index')->with('error', e($e->getMessage()));
+            return redirect()->route('umkm.penilaian-ulang.index')->with('error', $e->getMessage());
         }
 
         return redirect()->route('umkm.penilaian.index')

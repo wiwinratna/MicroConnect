@@ -43,7 +43,7 @@ class PenilaianController extends Controller
         try {
             $layanan->jawab((int) $id, $umkm->id, $data['pilih'] ?? [], $data['aksi'] === 'tolak');
         } catch (DomainException $e) {
-            return redirect()->route('umkm.penilaian.index')->with('error', e($e->getMessage()));
+            return redirect()->route('umkm.penilaian.index')->with('error', $e->getMessage());
         }
 
         return redirect()->route('umkm.penilaian.index')->with('success', $data['aksi'] === 'tolak'

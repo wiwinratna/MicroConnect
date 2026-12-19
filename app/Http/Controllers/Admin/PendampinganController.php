@@ -72,12 +72,12 @@ class PendampinganController extends Controller
         try {
             $baris = $layanan->selesai((int) $id, $request->user());
         } catch (DomainException $e) {
-            return back()->with('error', e($e->getMessage()));
+            return back()->with('error', $e->getMessage());
         }
 
         $baris->load(['opsi', 'penilaian.umkm']);
 
-        return back()->with('success', e($baris->opsi?->nama . ' untuk ' . $baris->penilaian?->umkm?->nama_usaha . ' ditandai selesai.'));
+        return back()->with('success', $baris->opsi?->nama . ' untuk ' . $baris->penilaian?->umkm?->nama_usaha . ' ditandai selesai.');
     }
 
     /** Assessments with an offer, narrowed to one tab. */

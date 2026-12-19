@@ -43,11 +43,11 @@ class PeriodeController extends Controller
         try {
             $hasil = $this->layanan->buka($data, $request->user());
         } catch (DomainException $e) {
-            return back()->withInput()->with('error', e($e->getMessage()));
+            return back()->withInput()->with('error', $e->getMessage());
         }
 
         return redirect()->route('admin.periode.index')
-            ->with('success', e("Periode dibuka. {$hasil['jumlah_dinotifikasi']} UMKM aktif dinotifikasi."));
+            ->with('success', "Periode dibuka. {$hasil['jumlah_dinotifikasi']} UMKM aktif dinotifikasi.");
     }
 
     public function tutup(Request $request, $id)
@@ -55,7 +55,7 @@ class PeriodeController extends Controller
         try {
             $this->layanan->tutup((int) $id, $request->user());
         } catch (DomainException $e) {
-            return back()->with('error', e($e->getMessage()));
+            return back()->with('error', $e->getMessage());
         }
 
         return redirect()->route('admin.periode.index')->with('success', 'Periode ditutup.');

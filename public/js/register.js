@@ -47,6 +47,17 @@
 	noWa.addEventListener('input', periksaNoWa);
 	periksaNoWa();
 
+	// NIB is optional, but when filled it must be 13 digits (same message as the server).
+	const nib = document.getElementById('nib');
+
+	function periksaNib() {
+		nib.setCustomValidity(nib.value === '' || /^[0-9]{13}$/.test(nib.value)
+			? '' : 'NIB harus berisi 13 angka. Kosongkan bila belum punya.');
+	}
+
+	nib.addEventListener('input', periksaNib);
+	periksaNib();
+
 	function tampilkanLangkah(nomor) {
 		l1.hidden = nomor !== 1;
 		l2.hidden = nomor !== 2;

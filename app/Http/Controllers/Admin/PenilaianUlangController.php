@@ -112,10 +112,10 @@ class PenilaianUlangController extends Controller
                 $data['pendampingan'] ?? []
             );
         } catch (DomainException $e) {
-            return back()->withInput()->with('error', e($e->getMessage()));
+            return back()->withInput()->with('error', $e->getMessage());
         }
 
         return redirect()->route('admin.penilaian-ulang.index')
-            ->with('success', e('Level ' . $penilaian->umkm->nama_usaha . ' ditetapkan: ' . $penilaian->levelAkhir->nama_level . '.'));
+            ->with('success', 'Level ' . $penilaian->umkm->nama_usaha . ' ditetapkan: ' . $penilaian->levelAkhir->nama_level . '.');
     }
 }

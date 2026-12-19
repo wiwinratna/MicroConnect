@@ -92,12 +92,12 @@ class PengajuanController extends Controller
         try {
             $umkm = $this->layanan->setujui((int) $id, (int) $data['level_akhir_id'], $data['alasan'] ?? null, $request->user());
         } catch (DomainException $e) {
-            return back()->withInput()->with('error', e($e->getMessage()));
+            return back()->withInput()->with('error', $e->getMessage());
         }
 
         // Back to the detail page, where the Admin can send the WhatsApp message right away.
         return redirect()->route('admin.pengajuan.show', $id)
-            ->with('success', e('Pengajuan disetujui. Akun ' . $umkm->user->email . ' aktif dengan level ' . $umkm->level->nama_level . '. Kabari pemilik lewat tombol WhatsApp.'));
+            ->with('success', 'Pengajuan disetujui. Akun ' . $umkm->user->email . ' aktif dengan level ' . $umkm->level->nama_level . '. Kabari pemilik lewat tombol WhatsApp.');
     }
 
     /** FR-10: tolak dengan alasan wajib. */
@@ -113,7 +113,7 @@ class PengajuanController extends Controller
         try {
             $this->layanan->tolak((int) $id, $data['alasan_penolakan'], $request->user());
         } catch (DomainException $e) {
-            return back()->withInput()->with('error', e($e->getMessage()));
+            return back()->withInput()->with('error', $e->getMessage());
         }
 
         return redirect()->route('admin.pengajuan.show', $id)

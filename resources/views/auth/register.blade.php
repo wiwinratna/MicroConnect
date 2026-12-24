@@ -52,8 +52,7 @@
 
 			<h2 class="mn-section-title"><i data-lucide="lock" aria-hidden="true"></i> Akun usaha</h2>
 			<p class="form-text" style="margin: -.25rem 0 .75rem;">
-				Satu akun untuk satu usaha. Punya lebih dari satu usaha?
-				Daftarkan masing-masing dengan email dan nomor WhatsApp yang berbeda.
+				Satu akun untuk satu usaha. Usaha lain didaftarkan dengan email dan nomor WhatsApp yang berbeda.
 			</p>
 			<div class="mn-grid">
 				<div class="mn-field">
@@ -66,7 +65,7 @@
 					<label class="form-label" for="no_wa">Nomor WhatsApp usaha</label>
 					<input type="tel" id="no_wa" name="no_wa" class="form-control"
 						value="{{ old('no_wa') }}" placeholder="08xxxxxxxxxx" maxlength="20" required>
-					<div class="form-text">Dipakai untuk semua pesan, termasuk kabar hasil verifikasi.</div>
+					<div class="form-text">Hasil verifikasi dikirim ke nomor ini.</div>
 				</div>
 			</div>
 
@@ -82,7 +81,7 @@
 					<label class="form-label" for="nib">NIB</label>
 					<input type="text" id="nib" name="nib" class="form-control" inputmode="numeric"
 						value="{{ old('nib') }}" pattern="[0-9]{13}" maxlength="13">
-					<div class="form-text">Nomor Induk Berusaha, 13 angka. Boleh dikosongkan.</div>
+					<div class="form-text">13 angka. Kosongkan bila belum punya.</div>
 				</div>
 
 				<div class="mn-field mn-span">
@@ -156,7 +155,7 @@
 
 		{{-- ============ LANGKAH 2: KUESIONER ============ --}}
 		<div id="langkah2" @unless($bukaLangkah2) hidden @endunless>
-			<h2 class="mn-section-title"><i data-lucide="clipboard-list" aria-hidden="true"></i> Langkah 2 dari 2: Kuesioner</h2>
+			<p class="form-text" style="margin: 0 0 1.25rem;">Pilih jawaban yang paling sesuai dengan usaha Anda saat ini.</p>
 
 			@foreach($indikator as $ind)
 				<fieldset class="mn-question">

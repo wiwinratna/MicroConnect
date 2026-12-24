@@ -37,9 +37,9 @@
     </div>
     <form method="GET" action="{{ route('umkm.dashboard') }}" class="dash-filter kaca">
         <i data-lucide="calendar"></i>
-        <input type="date" name="tanggal_mulai" class="form-control form-control-sm" data-tanggal-format="d M Y" aria-label="Tanggal awal" value="{{ $tanggalMulai }}" max="{{ now()->toDateString() }}" required>
+        <input type="date" name="tanggal_mulai" class="form-control form-control-sm" aria-label="Tanggal awal" value="{{ $tanggalMulai }}" max="{{ now()->toDateString() }}" required>
         <i data-lucide="arrow-right"></i>
-        <input type="date" name="tanggal_akhir" class="form-control form-control-sm" data-tanggal-format="d M Y" aria-label="Tanggal akhir" value="{{ $tanggalAkhir }}" max="{{ now()->toDateString() }}" required>
+        <input type="date" name="tanggal_akhir" class="form-control form-control-sm" aria-label="Tanggal akhir" value="{{ $tanggalAkhir }}" max="{{ now()->toDateString() }}" required>
         <button type="submit" class="btn btn-sm btn-primary">Terapkan</button>
         <a href="{{ route('umkm.dashboard') }}" class="btn btn-sm btn-light" title="Kembali ke periode bawaan" aria-label="Kembali ke periode bawaan"><i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i></a>
     </form>

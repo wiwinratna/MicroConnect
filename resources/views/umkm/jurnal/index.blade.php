@@ -36,11 +36,8 @@
             @endphp
             @forelse($grouped as $key => $items)
               @php
-                $totalDebit = $items->sum('debit');
-                $totalKredit = $items->sum('kredit');
-                $isBalanced = abs($totalDebit - $totalKredit) < 0.01;
+                $isBalanced = !in_array($items->first()->kunci_transaksi, $timpang, true);
                 $groupRows = $items->count();
-                $firstItem = $items->first();
 
                 // Sort: debit entries first (non-zero debit), then kredit entries
                 $sorted = $items->sortByDesc(fn($j) => $j->debit > 0 ? 1 : 0)->values();
@@ -51,7 +48,7 @@
                   @if($idx === 0)
                     <td class="ps-3 text-muted fw-medium" rowspan="{{ $groupRows }}"
                       style="vertical-align: top; padding-top: 12px;">
-                      {{ \Carbon\Carbon::parse($j->tanggal)->isoFormat('D MMM YY') }}
+                      {{ \Carbon\Carbon::parse($j->tanggal)->isoFormat('D MMM Y') }}
                     </td>
                     <td rowspan="{{ $groupRows }}" style="vertical-align: top; padding-top: 12px;">
                       <div class="fw-semibold text-dark" style="line-height: 1.3;">

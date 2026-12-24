@@ -20,7 +20,7 @@
                         <tbody>
                             @forelse($penjualanList as $p)
                             <tr>
-                                <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td>{{ $p->pelanggan->nama_pelanggan ?? 'Umum/Kas' }}</td>
                                 <td class="small text-muted">
                                     {{ daftar_item($p->details, 'produk', 'nama_produk') }}

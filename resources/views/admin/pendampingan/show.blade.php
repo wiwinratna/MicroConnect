@@ -15,14 +15,13 @@
       <p class="text-muted small mb-0">
         {{ $penilaian->periode?->nama ?? 'Tanpa periode' }}
         @if($penilaian->periode)
-          ({{ $penilaian->periode->tanggal_mulai->format('d/m/Y') }} - {{ $penilaian->periode->tanggal_selesai->format('d/m/Y') }})
+          ({{ $penilaian->periode->tanggal_mulai->translatedFormat('j M Y') }} - {{ $penilaian->periode->tanggal_selesai->translatedFormat('j M Y') }})
         @endif
         &middot; Level akhir: {{ $penilaian->levelAkhir?->nama_level ?? '-' }}
       </p>
     </div>
     <div class="d-flex flex-wrap gap-2">
       <a href="{{ route('admin.penilaian-ulang.show', $penilaian->id) }}" class="btn btn-outline-secondary">Lihat penilaian</a>
-      <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Ticketing UMKM</a>
       <a href="{{ route('admin.pendampingan.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
     </div>
   </div>
@@ -31,11 +30,8 @@
     <div class="col-lg-4">
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <h2 class="h5 mb-2">Tingkat kebutuhan</h2>
-          <p class="mb-2">
-            <strong>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }}</strong>
-            <span class="text-muted small">({{ $rek['poin'] }} poin)</span>
-          </p>
+          <p class="pn-sub">Tingkat kebutuhan</p>
+          <p class="pn-level mb-2">{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }}</p>
           @if(count($rek['faktor']))
             <ul class="small ps-3 mb-2">
               @foreach($rek['faktor'] as $f)
@@ -44,7 +40,7 @@
             </ul>
           @endif
           @if($penilaian->tindak_lanjut_pembinaan)
-            <p class="small mb-0"><strong>Tindak lanjut pembinaan:</strong> {{ $penilaian->tindak_lanjut_pembinaan }}</p>
+            <p class="small mb-0"><strong>Pesan pembinaan:</strong> {{ $penilaian->tindak_lanjut_pembinaan }}</p>
           @endif
         </div>
       </div>
@@ -54,9 +50,9 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-            <h2 class="h5 mb-0">Opsi yang ditawarkan</h2>
+            <h2 class="h5 mb-0">Pendampingan yang ditawarkan</h2>
             <span class="small text-muted">
-              {{ $penilaian->respon_pendampingan_pada ? 'Dijawab UMKM ' . $penilaian->respon_pendampingan_pada->format('d/m/Y H:i') : 'UMKM belum menjawab' }}
+              {{ $penilaian->respon_pendampingan_pada ? 'Dijawab UMKM ' . $penilaian->respon_pendampingan_pada->translatedFormat('j M Y, H.i') : 'UMKM belum menjawab' }}
             </span>
           </div>
           <div class="table-responsive">
@@ -73,7 +69,7 @@
                     </td>
                     <td><span class="badge bg-{{ $warnaStatus[$t->status] ?? 'secondary' }}">{{ \App\Models\PenilaianPendampingan::STATUS[$t->status] ?? $t->status }}</span></td>
                     <td class="small text-muted text-nowrap">
-                      {{ ($t->selesai_pada ?? $t->dipilih_pada)?->format('d/m/Y') ?? '-' }}
+                      {{ ($t->selesai_pada ?? $t->dipilih_pada)?->translatedFormat('j M Y') ?? '-' }}
                     </td>
                     <td class="text-end text-nowrap">
                       @if($t->status === 'dipilih')

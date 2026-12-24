@@ -6,10 +6,7 @@
 
   <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
     <div>
-      <h1 class="h3 mb-1">Indikator Penilaian</h1>
-      <p class="text-muted small mb-0">
-        Pertanyaan untuk rekomendasi level. Penilaian lama tidak ikut berubah.
-      </p>
+      <h1 class="h3 mb-0">Indikator Penilaian</h1>
     </div>
     <a href="{{ route('admin.indikator.create') }}" class="btn btn-primary">Tambah pertanyaan</a>
   </div>
@@ -21,14 +18,10 @@
   @endif
 
   {{-- BATAS SKOR LEVEL --}}
-  <div class="card">
-    <div class="card-header">
-      <h2 class="card-title">Batas skor level</h2>
-    </div>
-    <div class="card-body">
-      <p class="small mb-3">
-        Total skor sekarang <strong>{{ $rentang[0] }}–{{ $rentang[1] }}</strong>. Batas level harus bersambung dan mencakup rentang ini.
-      </p>
+  <details class="card pn-buka" @if($errors->any()) open @endif>
+    <summary>Batas skor level <small>{{ $levels->map(fn ($l) => $l->nama_pendek . ' ' . $l->skor_min . '–' . $l->skor_max)->implode(' · ') }}</small></summary>
+    <div class="card-body pt-0">
+      <p class="small mb-3">Isi berurutan dari {{ $rentang[0] }} sampai {{ $rentang[1] }}, tanpa ada yang terlewat.</p>
       <form method="POST" action="{{ route('admin.indikator.batas') }}">
         @csrf @method('PUT')
         <div class="row g-3">
@@ -50,7 +43,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </details>
 
   {{-- DAFTAR PERTANYAAN: pilihan jawaban dibuka saat diklik --}}
   @forelse($indikator as $ind)
@@ -58,11 +51,10 @@
       <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
           <div style="flex: 1 1 300px;">
-            <div class="mb-1">
-              <span class="badge {{ $ind->aktif ? 'bg-success-subtle' : 'bg-secondary-subtle' }}">{{ $ind->aktif ? 'Aktif' : 'Nonaktif' }}</span>
-              <span class="text-muted small ms-1">Urutan {{ $ind->urutan }} · {{ $ind->nama }}</span>
+            <div class="fw-bold">
+              {{ $ind->urutan }}. {{ $ind->pertanyaan }}
+              @unless($ind->aktif)<span class="badge bg-secondary-subtle ms-1">Nonaktif</span>@endunless
             </div>
-            <div class="fw-bold">{{ $ind->pertanyaan }}</div>
           </div>
           <div class="d-flex flex-wrap gap-2">
             <a href="{{ route('admin.indikator.edit', $ind->id) }}" class="btn btn-sm btn-outline-primary">Ubah</a>
@@ -80,7 +72,7 @@
         </div>
 
         <details class="mt-2">
-          <summary class="small fw-semibold" style="cursor: pointer;">Lihat {{ $ind->pilihan->count() }} pilihan jawaban dan skor</summary>
+          <summary class="small fw-semibold" style="cursor: pointer;">Pilihan jawaban dan skor</summary>
           <div class="table-responsive mt-2">
             <table class="table table-sm mb-0">
               <thead><tr><th>Pilihan jawaban</th><th style="width: 90px;">Skor</th></tr></thead>

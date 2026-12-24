@@ -92,7 +92,7 @@
                             </div>
                             {{-- Meta data --}}
                             <div class="chat-meta mt-1 {{ $isAdmin ? 'meta-admin ps-5' : 'meta-user pe-5' }}">
-                                <span class="fw-bold">{{ $isAdmin ? 'Tim KADIN' : 'Anda' }}</span> • {{ \Carbon\Carbon::parse($msg->created_at)->format('H:i') }}
+                                <span class="fw-bold">{{ $isAdmin ? 'Tim KADIN' : 'Anda' }}</span> • {{ \Carbon\Carbon::parse($msg->created_at)->format('H.i') }}
                             </div>
                         </div>
                     @endforeach

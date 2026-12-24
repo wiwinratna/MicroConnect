@@ -121,7 +121,7 @@
                 @endphp
                 <tr>
                     @if($i === 0)
-                        <td class="text-center" rowspan="{{ $maxRows }}">{{ $row['tanggal'] ? \Carbon\Carbon::parse($row['tanggal'])->format('d/m/Y') : '-' }}</td>
+                        <td class="text-center" rowspan="{{ $maxRows }}">{{ $row['tanggal'] ? \Carbon\Carbon::parse($row['tanggal'])->translatedFormat('j M Y') : '-' }}</td>
                         <td rowspan="{{ $maxRows }}">{{ $row['jenis'] }} {!! $row['ref_tipe'] ? '<br><small>('.$row['ref_tipe'].' #'.$row['ref_id'].')</small>' : '' !!}</td>
                     @endif
                     

@@ -5,11 +5,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1"><strong>Pendampingan</strong> UMKM</h1>
-    <p class="text-muted small mb-0">
-      Daftar pendampingan yang bisa ditawarkan setelah penilaian ulang.
-      @include('partials.info', ['teks' => 'Opsi utama disarankan sistem mulai dari tingkat minimalnya (Ringan, Sedang, Berat). Opsi tambahan selalu ditawarkan tanpa dihitung poin. Opsi nonaktif tidak ditawarkan lagi; riwayat tetap utuh.'])
-    </p>
+    <h1 class="h3 mb-0"><strong>Pendampingan</strong> UMKM @include('partials.info', ['teks' => 'Opsi utama disarankan sistem mulai dari tingkat minimalnya (Ringan, Sedang, Berat). Opsi tambahan selalu ditawarkan tanpa dihitung poin. Opsi nonaktif tidak ditawarkan lagi; riwayat tetap utuh.'])</h1>
   </div>
 
   @include('admin.pendampingan._tab', ['aktif' => 'opsi'])
@@ -20,9 +16,9 @@
     </div>
   @endif
 
-  <div class="card border-0 shadow-sm mb-3">
-    <div class="card-body">
-      <h5 class="card-title mb-3">Tambah opsi</h5>
+  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
+    <summary>Tambah opsi</summary>
+    <div class="card-body pt-0">
       <form method="POST" action="{{ route('admin.pendampingan.opsi.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-3">
@@ -55,7 +51,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </details>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">

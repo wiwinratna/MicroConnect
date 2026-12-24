@@ -20,7 +20,7 @@
                         <tbody>
                             @forelse($pembelianList as $p)
                             <tr>
-                                <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
+                                <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td class="small text-muted">
                                     {{ \App\Helpers\LaporanPembelian::teksItem($p) }}
                                 </td>

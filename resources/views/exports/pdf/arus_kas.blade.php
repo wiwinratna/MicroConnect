@@ -13,7 +13,7 @@
         @forelse($kasJurnal->where('debit','>',0) as $j)
             @php $masukC++; @endphp
             <tr>
-                <td style="padding-left: 20px;">{{ \Carbon\Carbon::parse($j->tanggal)->format('d/m') }} - {{ $j->keterangan }}</td>
+                <td style="padding-left: 20px;">{{ \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M') }} - {{ $j->keterangan }}</td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($j->debit) }}</td>
             </tr>
         @empty
@@ -29,7 +29,7 @@
         @forelse($kasJurnal->where('kredit','>',0) as $j)
             @php $keluarC++; @endphp
             <tr>
-                <td style="padding-left: 20px;">{{ \Carbon\Carbon::parse($j->tanggal)->format('d/m') }} - {{ $j->keterangan }}</td>
+                <td style="padding-left: 20px;">{{ \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M') }} - {{ $j->keterangan }}</td>
                 <td  class="text-right text-end fw-medium">{{ format_angka($j->kredit) }}</td>
             </tr>
         @empty

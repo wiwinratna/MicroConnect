@@ -94,8 +94,8 @@ class NotificationService
     {
         return $this->catat('periode_dibuka', [
             'nama_usaha'      => $umkm->nama_usaha,
-            'tanggal_mulai'   => $periode->tanggal_mulai->format('d/m/Y'),
-            'tanggal_selesai' => $periode->tanggal_selesai->format('d/m/Y'),
+            'tanggal_mulai'   => $periode->tanggal_mulai->translatedFormat('j F Y'),
+            'tanggal_selesai' => $periode->tanggal_selesai->translatedFormat('j F Y'),
         ], $this->nomorTujuan($umkm), $umkm->id, null);
     }
 
@@ -136,7 +136,7 @@ class NotificationService
         return [
             'nama_usaha'          => $umkm->nama_usaha,
             'periode'             => $periode ? 'Periode: ' . $periode->nama . ' ('
-                . $periode->tanggal_mulai->format('d/m/Y') . ' - ' . $periode->tanggal_selesai->format('d/m/Y') . ')' : '',
+                . $periode->tanggal_mulai->translatedFormat('j F Y') . ' - ' . $periode->tanggal_selesai->translatedFormat('j F Y') . ')' : '',
             'level_akhir'         => $levelAkhir,
             'alasan_jika_berbeda' => filled($alasanJikaBerbeda) ? 'Alasan: ' . trim($alasanJikaBerbeda) : '',
             // Coaching follow-up set by the admin (owner decision 2026-12-09); empty when not filled.
@@ -164,7 +164,7 @@ class NotificationService
             'nama_usaha'       => $iuran->umkm?->nama_usaha,
             'bulan'            => Carbon::createFromFormat('Y-m', $iuran->periode)->startOfMonth()->translatedFormat('F Y'),
             'nominal'          => rupiah($iuran->nominal),
-            'jatuh_tempo'      => $iuran->jatuh_tempo?->format('d/m/Y') ?? '-',
+            'jatuh_tempo'      => $iuran->jatuh_tempo?->translatedFormat('j F Y') ?? '-',
             'keterangan_tempo' => $iuran->isTerlambat() ? 'Status: sudah lewat jatuh tempo' : '',
         ];
     }

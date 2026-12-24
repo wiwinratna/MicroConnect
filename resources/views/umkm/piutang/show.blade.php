@@ -22,10 +22,10 @@
         <table class="table table-sm table-borderless mb-0 table-hover align-middle">
           <tr><td class="text-muted">Pelanggan</td><td><strong>{{ $piutang->pelanggan->nama_pelanggan }}</strong></td></tr>
           <tr><td class="text-muted">No WA</td><td>{{ $piutang->pelanggan->no_whatsapp ?? '-' }}</td></tr>
-          <tr><td class="text-muted">Tanggal</td><td>{{ $piutang->tanggal->isoFormat('D MMMM Y') }}</td></tr>
+          <tr><td class="text-muted">Tanggal</td><td>{{ $piutang->tanggal->isoFormat('D MMM Y') }}</td></tr>
           <tr><td class="text-muted">Jatuh Tempo</td>
             <td>
-              {{ $piutang->jatuh_tempo->isoFormat('D MMMM Y') }}
+              {{ $piutang->jatuh_tempo->isoFormat('D MMM Y') }}
               @if($piutang->status !== 'lunas' && $piutang->jatuh_tempo->isPast())
                 <span class="badge bg-danger ms-1">Lewat</span>
               @endif
@@ -108,7 +108,7 @@
             <div class="mb-2 small">
               <span class="text-muted">Otomasi (H-3, H-0, Telat):</span> 
               @if($piutang->email_reminder_enabled)
-                <span class="badge bg-success-subtle text-success">Aktif @ {{ \Carbon\Carbon::parse($piutang->reminder_send_time)->format('H:i') }} WIB</span>
+                <span class="badge bg-success-subtle text-success">Aktif @ {{ \Carbon\Carbon::parse($piutang->reminder_send_time)->format('H.i') }} WIB</span>
               @else
                 <span class="badge bg-secondary-subtle text-secondary">Nonaktif</span>
               @endif
@@ -117,7 +117,7 @@
             <div class="mb-3 small">
               <span class="text-muted">Riwayat Pengiriman:</span> 
               @if($piutang->last_email_reminder_sent_at)
-                <strong>{{ $piutang->last_email_reminder_sent_at->isoFormat('D MMM Y, HH:mm') }}</strong>
+                <strong>{{ $piutang->last_email_reminder_sent_at->isoFormat('D MMM Y, HH.mm') }}</strong>
                 <span class="text-muted">({{ $piutang->email_reminder_count }}x terkirim)</span>
               @else
                 Belum pernah dikirim

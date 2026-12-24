@@ -5,11 +5,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Periode <strong>Penilaian Ulang</strong></h1>
-    <p class="text-muted small mb-0">
-      Membuka periode memberi tahu semua UMKM aktif. Hanya satu periode yang bisa dibuka.
-      @include('partials.info', ['teks' => 'UMKM bisa mengisi selama periode dibuka dan tanggal hari ini masih dalam rentangnya.'])
-    </p>
+    <h1 class="h3 mb-0">Periode <strong>Penilaian Ulang</strong> @include('partials.info', ['teks' => 'UMKM bisa mengisi selama periode dibuka dan tanggal hari ini masih dalam rentangnya.'])</h1>
   </div>
 
   @if($errors->any())
@@ -18,9 +14,9 @@
     </div>
   @endif
 
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-body">
-      <h2 class="h5 mb-3">Buka periode baru</h2>
+  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any() || !$periode->contains('status', 'dibuka')) open @endif>
+    <summary>Buka periode baru</summary>
+    <div class="card-body pt-0">
       <form method="POST" action="{{ route('admin.periode.store') }}" class="row g-3 align-items-end" id="formBukaPeriode">
         @csrf
         <div class="col-md-5">
@@ -41,7 +37,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </details>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">
@@ -60,7 +56,7 @@
           @forelse($periode as $p)
             <tr>
               <td class="fw-semibold">{{ $p->nama }}</td>
-              <td class="text-nowrap">{{ $p->tanggal_mulai->format('d/m/Y') }} - {{ $p->tanggal_selesai->format('d/m/Y') }}</td>
+              <td class="text-nowrap">{{ $p->tanggal_mulai->translatedFormat('j M Y') }} - {{ $p->tanggal_selesai->translatedFormat('j M Y') }}</td>
               <td>
                 <span class="badge bg-{{ $p->status === 'dibuka' ? 'success' : 'secondary' }}">{{ ucfirst($p->status) }}</span>
                 @if($p->status === 'dibuka' && !$p->berlaku())

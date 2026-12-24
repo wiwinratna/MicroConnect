@@ -101,7 +101,7 @@ class KodeAkunJurnalTest extends TestCase
 
             $this->actingAs($u->user->fresh())->get('/umkm/laporan?bulan=2026-11')
                 ->assertOk()
-                ->assertSee('25/11/2026', false)->assertSee('Jurnal Umum');
+                ->assertSee('25 Nov 2026', false)->assertSee('Jurnal Umum');
         }
     }
 }

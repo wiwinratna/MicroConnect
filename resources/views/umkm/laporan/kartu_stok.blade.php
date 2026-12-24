@@ -102,7 +102,7 @@
                 @forelse($ledger as $row)
                     @php
                         $isMasuk = $row['jenis'] === 'MASUK';
-                        $tgl = Carbon::parse($row['tanggal'])->format('d/m/Y');
+                        $tgl = Carbon::parse($row['tanggal'])->translatedFormat('j M Y');
                         $refTipe = strtoupper($row['ref_tipe']);
                         $refId   = $row['ref_id'];
 

@@ -61,8 +61,8 @@ class PeriodeAdminTest extends TestCase
 
 Nama usaha:", $wa->isi);
         $this->assertStringContainsString("
-Mulai: 01/12/2026
-Selesai: 15/12/2026
+Mulai: 1 Desember 2026
+Selesai: 15 Desember 2026
 
 ", $wa->isi);
         $this->assertStringEndsWith("Penilaian > Penilaian Ulang:
@@ -87,7 +87,7 @@ Selesai: 15/12/2026
         $this->buka();
 
         $this->ke($u, '/umkm/notifikasi')->assertOk()
-            ->assertSee('Periode penilaian ulang MINNECT sudah dibuka.')->assertSee('Mulai: 01/12/2026')
+            ->assertSee('Periode penilaian ulang MINNECT sudah dibuka.')->assertSeeText('Mulai: 1 Desember 2026')
             ->assertSee('Periode penilaian dibuka');
     }
 

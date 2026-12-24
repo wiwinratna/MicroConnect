@@ -140,7 +140,7 @@ class PendampinganAdminTest extends TestCase
         $p = $n->periode;
 
         $isi = "Hasil penilaian level usaha Anda di MINNECT.\n\nNama usaha: Toko WA\n"
-            . 'Periode: Penilaian Ulang 2026 (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ")\n"
+            . 'Periode: Penilaian Ulang 2026 (' . $p->tanggal_mulai->translatedFormat('j F Y') . ' - ' . $p->tanggal_selesai->translatedFormat('j F Y') . ")\n"
             . "Level: Level 1 - Dasar\n\nKADIN menawarkan pendampingan untuk usaha Anda:\n- Membuat caption menarik\n";
 
         $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $n->id))

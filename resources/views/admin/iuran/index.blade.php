@@ -39,7 +39,7 @@
                             </td>
                             <td class="fw-bold">{{ rupiah($periode->nominal_default) }}</td>
                             <td>
-                                <div class="text-dark small"><i data-feather="calendar" class="me-1 text-muted" style="width: 12px;"></i>{{ $periode->jatuh_tempo->translatedFormat('d M Y') }}</div>
+                                <div class="text-dark small"><i data-feather="calendar" class="me-1 text-muted" style="width: 12px;"></i>{{ $periode->jatuh_tempo->translatedFormat('j M Y') }}</div>
                             </td>
                             <td class="text-center">
                                 @if($periode->status === 'terbit')

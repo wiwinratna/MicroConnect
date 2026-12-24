@@ -18,12 +18,25 @@ class JurnalController extends Controller
     {
         $umkm = $this->getUmkm();
         
+        // One transaction = same source record, or same date and description when it has no source.
+        $kunci = "COALESCE(CONCAT(ref_tipe, '#', ref_id), CONCAT(tanggal, '#', keterangan))";
+
         $jurnal = JurnalUmum::where('umkm_id', $umkm->id)
+            ->select('*')->selectRaw("{$kunci} as kunci_transaksi")
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
             ->paginate(50);
 
-        return view('umkm.jurnal.index', compact('jurnal'));
+        // Balance is checked on the whole transaction, not on the rows of this page or one description:
+        // a production is journalled under two descriptions.
+        $timpang = JurnalUmum::where('umkm_id', $umkm->id)
+            ->selectRaw("{$kunci} as kunci_transaksi")
+            ->groupBy('kunci_transaksi')
+            ->havingRaw('ABS(SUM(debit) - SUM(kredit)) >= 0.01')
+            ->pluck('kunci_transaksi')
+            ->all();
+
+        return view('umkm.jurnal.index', compact('jurnal', 'timpang'));
     }
 
     public function create()

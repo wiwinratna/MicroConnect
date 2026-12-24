@@ -56,7 +56,8 @@ class ModulAccess
         return filled($aturan?->label_tampil) ? $aturan->label_tampil : $bawaan;
     }
 
-    private static function lolosAturan(string $modul, ?Umkm $umkm): bool
+    /** Module rule only, without the level or the signed-in user; also used when the Admin looks at an UMKM. */
+    public static function lolosAturan(string $modul, ?Umkm $umkm): bool
     {
         $aturan = static::aturan($modul, $umkm);
 

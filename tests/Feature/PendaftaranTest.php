@@ -61,7 +61,7 @@ class PendaftaranTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder(['Data pemilik', 'Akun usaha', 'Data usaha'])
             ->assertSee('Email usaha (dipakai untuk masuk)')
-            ->assertSee('Daftarkan masing-masing dengan email dan nomor WhatsApp yang berbeda');
+            ->assertSee('Usaha lain didaftarkan dengan email dan nomor WhatsApp yang berbeda');
     }
 
     // ---------- FR-01 ----------

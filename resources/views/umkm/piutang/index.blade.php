@@ -153,7 +153,7 @@
                             </td>
                             <td>
                                 <div class="small fw-semibold {{ $isLewat ? 'text-danger' : 'text-dark' }}">
-                                    {{ $p->jatuh_tempo->translatedFormat('d M Y') }}
+                                    {{ $p->jatuh_tempo->translatedFormat('j M Y') }}
                                 </div>
                                 @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.8rem;">Lewat Tempo</span> @endif
                             </td>

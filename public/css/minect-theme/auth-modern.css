@@ -58,3 +58,6 @@ body.mn-auth {
   transition: filter .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .mn-submit:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 14px 28px rgba(31, 59, 112, 0.35); }
+
+/* Status check: the form folds away once a result is shown */
+.mn-cek > summary { margin-bottom: 1rem; color: var(--mn-link); font-weight: 600; cursor: pointer; }

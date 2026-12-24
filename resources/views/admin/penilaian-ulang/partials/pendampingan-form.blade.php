@@ -25,8 +25,7 @@
   @endif
 
   <p class="small text-muted mb-2">
-    Centang pendampingan yang ditawarkan ke UMKM. Saran sistem sudah dicentang; boleh ditambah atau dikurangi.
-    UMKM memilih sendiri mau ikut atau tidak.
+    Saran sistem sudah dicentang dan boleh diubah. UMKM memilih sendiri mau ikut atau tidak.
   </p>
 
   <div class="row g-2">
@@ -43,7 +42,7 @@
                 @if($kunci === 'inti' && in_array($o->id, $tercentang, true))
                   <span class="badge bg-light text-primary border ms-1">saran sistem</span>
                 @endif
-                @if($o->deskripsi)<span class="d-block text-muted">{{ $o->deskripsi }}</span>@endif
+                @if($o->deskripsi)@include('partials.info', ['teks' => $o->deskripsi])@endif
               </label>
             </div>
           @endforeach

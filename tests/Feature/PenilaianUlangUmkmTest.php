@@ -28,7 +28,7 @@ class PenilaianUlangUmkmTest extends TestCase
         $u = $this->umkmAktif();
 
         $this->ke($u, '/umkm/penilaian-ulang')->assertOk()
-            ->assertSee('Penilaian Ulang Aktif')
+            ->assertSee('paling lambat')
             ->assertSee('Berapa hasil penjualan (omzet) usaha Anda dalam satu tahun terakhir?')
             ->assertSee('Kirim penilaian ulang');
     }
@@ -188,8 +188,8 @@ class PenilaianUlangUmkmTest extends TestCase
 
         $this->ke($u, '/umkm/penilaian')->assertOk()
             ->assertSee('Penilaian ulang')
-            ->assertSee('Dibanding level sebelumnya')
-            ->assertSee('Turun')
+            ->assertSee('Level rekomendasi sistem')
+            ->assertSee('(turun)')
             ->assertSee('Menunggu tinjauan Admin');
     }
 

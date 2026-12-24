@@ -81,7 +81,7 @@
                     <tbody>
                         @forelse($penjualanTerakhir as $pj)
                             <tr class="baris-klik">
-                                <td class="money">{{ \Carbon\Carbon::parse($pj->tanggal)->format('d/m/Y') }}</td>
+                                <td class="money">{{ \Carbon\Carbon::parse($pj->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td class="money fw-semibold">
                                     {{-- Opens the sales list filtered to this sale, with its receipt shown --}}
                                     <a href="{{ route('umkm.penjualan.index', ['search' => $pj->kode_penjualan, 'lihat' => $pj->kode_penjualan]) }}" class="stretched-link text-primary" title="Lihat detail penjualan">{{ $pj->kode_penjualan }}</a>

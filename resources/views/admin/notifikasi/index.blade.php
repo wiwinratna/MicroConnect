@@ -20,8 +20,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Kotak <strong>Notifikasi</strong></h1>
-    <p class="text-muted small mb-0">Semua notifikasi sistem.</p>
+    <h1 class="h3 mb-0">Kotak <strong>Notifikasi</strong></h1>
   </div>
 
   @if($simulasi)
@@ -67,7 +66,6 @@
           <tr>
             <th>Waktu</th>
             <th>Jenis</th>
-            <th>Saluran</th>
             <th>Tujuan</th>
             <th>Pesan</th>
             <th>Status</th>
@@ -76,11 +74,18 @@
         <tbody>
           @forelse($notifikasi as $n)
             <tr>
-              <td class="text-nowrap">{{ $n->created_at?->format('d/m/Y H:i') }}</td>
+              <td class="text-nowrap">{{ $n->created_at?->translatedFormat('j M Y, H.i') }}</td>
               <td>{{ $labelJenis[$n->jenis] ?? $n->jenis }}</td>
-              <td>{{ ['whatsapp' => 'WhatsApp', 'aplikasi' => 'Aplikasi'][$n->saluran] ?? ucfirst($n->saluran) }}</td>
-              <td class="text-nowrap">{{ $n->no_tujuan }}</td>
-              <td style="min-width: 280px; white-space: pre-line;">{{ $n->isiTersamar() }}</td>
+              <td class="text-nowrap">
+                {{ ['whatsapp' => 'WhatsApp', 'aplikasi' => 'Aplikasi'][$n->saluran] ?? ucfirst($n->saluran) }}
+                <div class="text-muted small">{{ $n->no_tujuan }}</div>
+              </td>
+              <td style="min-width: 240px;">
+                <details class="pn-label">
+                  <summary>Lihat pesan</summary>
+                  @include('partials.isi-pesan', ['isi' => $n->isiTersamar()])
+                </details>
+              </td>
               <td>
                 @if($simulasi && $n->saluran === 'whatsapp' && $n->status === 'terkirim')
                   <span class="badge bg-secondary">Dicatat (simulasi)</span>
@@ -93,7 +98,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada notifikasi.</td></tr>
+            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada notifikasi.</td></tr>
           @endforelse
         </tbody>
       </table>

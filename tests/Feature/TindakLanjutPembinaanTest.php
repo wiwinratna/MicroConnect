@@ -120,6 +120,6 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
     {
         $p = \App\Models\PeriodePenilaian::firstOrFail();
 
-        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ')';
+        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->translatedFormat('j F Y') . ' - ' . $p->tanggal_selesai->translatedFormat('j F Y') . ')';
     }
 }

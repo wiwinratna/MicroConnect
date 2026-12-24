@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Umkm;
 
 use App\Http\Controllers\Controller;
 use App\Models\PenilaianLevel;
+use App\Models\UmkmLevel;
 use App\Services\PendampinganService;
 use DomainException;
 use Illuminate\Http\Request;
@@ -25,7 +26,9 @@ class PenilaianController extends Controller
                 ->get()
             : collect();
 
-        return view('umkm.penilaian.index', compact('penilaian', 'umkm'));
+        return view('umkm.penilaian.index', compact('penilaian', 'umkm') + [
+            'levels' => UmkmLevel::orderBy('urutan')->get(),
+        ]);
     }
 
     /** FR-37: the UMKM answers the mentoring offer once: chosen options, or "Tidak perlu". */

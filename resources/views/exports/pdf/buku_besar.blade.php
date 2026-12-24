@@ -31,7 +31,7 @@
                         }
                     @endphp
                     <tr>
-                        <td>{{ \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') }}</td>
+                        <td>{{ \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M Y') }}</td>
                         <td>{{ $j->keterangan }}</td>
                         <td  class="text-right text-end fw-medium">{{ format_angka($j->debit) }}</td>
                         <td  class="text-right text-end fw-medium">{{ format_angka($j->kredit) }}</td>

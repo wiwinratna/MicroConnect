@@ -4,30 +4,27 @@
 @endphp
 
 @if($penilaian->tingkat_pendampingan)
-  <p class="mb-1">
-    Tingkat pendampingan:
-    <strong>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$penilaian->tingkat_pendampingan] ?? '-' }}</strong>
-    <span class="text-muted small">({{ $penilaian->rincian_pendampingan['poin'] ?? 0 }} poin)</span>
-  </p>
+  <div class="pn-baris">
+    <span>Tingkat pendampingan</span>
+    <b>: {{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$penilaian->tingkat_pendampingan] ?? '-' }} ({{ $penilaian->rincian_pendampingan['poin'] ?? 0 }} poin)</b>
+  </div>
 @endif
 
 @if($penilaian->pendampingan->isNotEmpty())
   <div class="mb-2" id="tawaran-pendampingan">
-    <div class="mb-1">
-      Pendampingan ditawarkan:
+    <h3 class="h6 mt-3 mb-1">
+      Pendampingan yang ditawarkan
       @if($penilaian->respon_pendampingan_pada)
-        <span class="text-muted small">dijawab UMKM {{ $penilaian->respon_pendampingan_pada->format('d/m/Y H:i') }}</span>
+        <span class="text-muted small">dijawab UMKM {{ $penilaian->respon_pendampingan_pada->translatedFormat('j M Y, H.i') }}</span>
       @else
         <span class="badge bg-secondary">Menunggu jawaban UMKM</span>
       @endif
-    </div>
-    <ul class="list-unstyled small mb-0">
-      @foreach($penilaian->pendampingan as $t)
-        <li class="mb-1">
-          {{ $t->opsi?->nama }}
-          <span class="badge bg-{{ $warnaStatus[$t->status] ?? 'secondary' }}">{{ \App\Models\PenilaianPendampingan::STATUS[$t->status] ?? $t->status }}</span>
-        </li>
-      @endforeach
-    </ul>
+    </h3>
+    @foreach($penilaian->pendampingan as $t)
+      <div class="pn-baris">
+        <span>{{ $t->opsi?->nama }}</span>
+        <div>: <span class="badge bg-{{ $warnaStatus[$t->status] ?? 'secondary' }}">{{ \App\Models\PenilaianPendampingan::STATUS[$t->status] ?? $t->status }}</span></div>
+      </div>
+    @endforeach
   </div>
 @endif

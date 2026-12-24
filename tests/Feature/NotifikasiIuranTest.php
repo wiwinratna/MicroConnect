@@ -53,7 +53,7 @@ class NotifikasiIuranTest extends TestCase
         $this->assertStringContainsString('Tagihan iuran MINNECT bulan November 2026 sudah terbit.', $wa);
         $this->assertStringContainsString('Nama usaha: Toko Iuran', $wa);
         $this->assertStringContainsString('Nominal: ' . rupiah(50000), $wa);
-        $this->assertStringContainsString('Jatuh tempo: 30/11/2026', $wa);
+        $this->assertStringContainsString('Jatuh tempo: 30 November 2026', $wa);
         $this->assertStringContainsString(route('login'), $wa);
         $this->assertNotNull($this->isi('iuran_terbit', 'aplikasi', $u->umkm->id));
     }

@@ -10,19 +10,10 @@
         <div class="mn-success-icon" aria-hidden="true">✓</div>
         <h1 class="mn-title">Pendaftaran diterima</h1>
         <p class="mn-lead">
-            Terima kasih. Data dan jawaban Anda sudah kami terima dan sedang
-            menunggu verifikasi dari Admin KADIN.
+            Admin KADIN akan memeriksa data Anda. Akun baru bisa dipakai setelah disetujui.
         </p>
-        <p class="mn-lead">
-            Setelah disetujui, akun Anda akan diaktifkan. Silakan masuk memakai
-            email yang Anda daftarkan.
-        </p>
-        <p class="mn-lead">
-            Hasil verifikasi bisa Anda lihat kapan saja di halaman
-            <a href="{{ route('register.status') }}">Cek status pendaftaran</a>.
-        </p>
-        <a href="{{ route('login') }}" class="mn-submit"
-           style="display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;">Ke halaman masuk</a>
+        <a href="{{ route('register.status') }}" class="mn-submit mn-link-button">Cek status pendaftaran</a>
+        <p class="mn-below"><a href="{{ route('login') }}">Ke halaman masuk</a></p>
     </div>
 </main>
 @endsection

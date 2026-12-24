@@ -38,15 +38,20 @@
                 <form method="POST" action="{{ route('umkm.produk.stok.store', $produk->id) }}">
                     @csrf
                     <div class="mb-3">
-                        @foreach($boleh as $jenis)
-                            <label class="d-flex gap-2 align-items-start mb-2">
-                                <input type="radio" name="jenis" value="{{ $jenis }}" class="form-check-input mt-1"
-                                       @checked(old('jenis', $boleh[0]) === $jenis)>
-                                <span>{{ $namaJenis[$jenis] }}</span>
-                            </label>
-                        @endforeach
+                        @if(count($boleh) === 1)
+                            <input type="hidden" name="jenis" value="{{ $boleh[0] }}">
+                            <p class="text-muted mb-0">{{ $namaJenis[$boleh[0]] }}</p>
+                        @else
+                            @foreach($boleh as $jenis)
+                                <label class="d-flex gap-2 align-items-start mb-2">
+                                    <input type="radio" name="jenis" value="{{ $jenis }}" class="form-check-input mt-1"
+                                           @checked(old('jenis', $boleh[0]) === $jenis)>
+                                    <span>{{ $namaJenis[$jenis] }}</span>
+                                </label>
+                            @endforeach
+                        @endif
                         @if($produk->asal === 'dibuat')
-                            <div class="form-text">Produk buatan sendiri bertambah lewat menu Produksi; di sini hanya untuk stok awal.</div>
+                            <div class="form-text">Stok berikutnya bertambah lewat menu Produksi.</div>
                         @endif
                     </div>
                     <div class="mb-3">
@@ -66,7 +71,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="catatan">Catatan</label>
-                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}" placeholder="Contoh: sisa stok sebelum memakai MINNECT">
+                        <input type="text" name="catatan" id="catatan" class="form-control" maxlength="255" value="{{ old('catatan') }}">
                     </div>
                     <div class="small text-muted mb-3" id="totalTambah"></div>
                     <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan</button></div>
@@ -86,7 +91,7 @@
                     <tbody>
                         @forelse($riwayat as $m)
                             <tr>
-                                <td class="money">{{ \Carbon\Carbon::parse($m->tanggal)->format('d/m/Y') }}</td>
+                                <td class="money">{{ \Carbon\Carbon::parse($m->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td>{{ $sumber[$m->ref_tipe] ?? ucfirst(str_replace('_', ' ', (string) $m->ref_tipe)) }}</td>
                                 <td class="text-end text-success fw-semibold">{{ $m->jenis === 'MASUK' ? format_angka($m->qty) : '' }}</td>
                                 <td class="text-end text-danger fw-semibold">{{ $m->jenis === 'KELUAR' ? format_angka($m->qty) : '' }}</td>

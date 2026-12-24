@@ -18,7 +18,7 @@
             @php $grandTotal += $p->total; @endphp
             <tr>
                 <td class="text-center">{{ $no++ }}</td>
-                <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
+                <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                 <td>{{ $p->kode }}</td>
                 <td>{{ $p->supplier ?: ($p->catatan === \App\Helpers\LaporanPembelian::KET_PRODUK ? '-' : 'Umum (Tanpa Nama)') }}</td>
                 <td style="font-size:10px;">

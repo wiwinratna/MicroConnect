@@ -26,7 +26,7 @@
                 @foreach($produkBeli as $m)
                     <tr>
                         <td class="text-nowrap" style="font-weight: 500; font-size: 0.85rem; color: var(--mn-text-main);">
-                            {{ \Carbon\Carbon::parse($m->tanggal)->format('d/m/Y') }}
+                            {{ \Carbon\Carbon::parse($m->tanggal)->translatedFormat('j M Y') }}
                         </td>
                         <td>
                             <span style="font-size: 0.9rem; font-weight: 600; color: var(--mn-text-main);">{{ $m->produk->nama_produk ?? 'Produk dihapus' }}</span>

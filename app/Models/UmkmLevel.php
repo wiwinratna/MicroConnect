@@ -24,4 +24,10 @@ class UmkmLevel extends Model
     protected $casts = [
         'fitur' => 'array',   // biar fitur otomatis jadi array di PHP
     ];
+
+    /** Level name without its number: "Level 2 - Berkembang" becomes "Berkembang". */
+    public function getNamaPendekAttribute(): string
+    {
+        return preg_replace('/^Level\s*\d+\s*-\s*/', '', (string) $this->nama_level);
+    }
 }

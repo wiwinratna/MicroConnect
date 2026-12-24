@@ -5,8 +5,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Tinjau <strong>Penilaian Ulang</strong></h1>
-    <p class="text-muted small mb-0">Sistem hanya merekomendasikan. Level baru berlaku setelah Anda menetapkannya.</p>
+    <h1 class="h3 mb-0">Tinjau <strong>Penilaian Ulang</strong></h1>
   </div>
 
   <ul class="nav nav-pills mb-3">
@@ -35,7 +34,7 @@
         <tbody>
           @forelse($penilaian as $n)
             <tr>
-              <td class="text-nowrap">{{ $n->tanggal_penilaian?->format('d/m/Y') }}</td>
+              <td class="text-nowrap">{{ $n->tanggal_penilaian?->translatedFormat('j M Y') }}</td>
               <td>{{ $n->umkm?->nama_usaha ?? '-' }}</td>
               <td>{{ $n->periode?->nama }}</td>
               <td class="text-center">{{ $n->total_skor }}</td>

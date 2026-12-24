@@ -49,8 +49,8 @@ class StatusPendaftaranController extends Controller
         return back()->withInput()->with('hasil', [
             'status'             => $pengajuan->status,
             'nama_usaha'         => $pengajuan->nama_usaha,
-            'tanggal_pengajuan'  => $pengajuan->tanggal_pengajuan?->format('d/m/Y'),
-            'tanggal_verifikasi' => $pengajuan->tanggal_verifikasi?->format('d/m/Y'),
+            'tanggal_pengajuan'  => $pengajuan->tanggal_pengajuan?->translatedFormat('j M Y'),
+            'tanggal_verifikasi' => $pengajuan->tanggal_verifikasi?->translatedFormat('j M Y'),
             'alasan'             => $pengajuan->status === 'ditolak' ? $pengajuan->alasan_penolakan : null,
         ]);
     }

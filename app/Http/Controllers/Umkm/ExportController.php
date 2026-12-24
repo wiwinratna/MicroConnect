@@ -51,7 +51,7 @@ class ExportController extends Controller
             $data = \App\Helpers\JurnalTampilan::baris($jurnal)->map(function ($b) {
                 $j = $b['j'];
                 return [
-                    $b['awal'] ? $j->tanggal : '',
+                    $b['awal'] ? Carbon::parse($j->tanggal)->translatedFormat('j M Y') : '',
                     $b['awal'] ? $j->ref_tipe : '',
                     $j->kode_akun,
                     \App\Helpers\JurnalTampilan::namaAkun($j),
@@ -306,7 +306,7 @@ class ExportController extends Controller
                     $inOut = $inOutLayers[$i] ?? null;
                     $sdo   = $saldoLayers[$i] ?? null;
 
-                    $colTgl = $i === 0 ? ($row['tanggal'] ? Carbon::parse($row['tanggal'])->format('d/m/Y') : '-') : '';
+                    $colTgl = $i === 0 ? ($row['tanggal'] ? Carbon::parse($row['tanggal'])->translatedFormat('j M Y') : '-') : '';
                     $colTrans = $i === 0 ? ($row['jenis'] . ' ' . $row['ref_tipe'] . ($row['ref_id'] ? ' #'.$row['ref_id'] : '')) : '';
 
                     $mQty = ''; $mHrg = ''; $mNil = '';
@@ -399,7 +399,7 @@ class ExportController extends Controller
         if ($format === 'excel') {
             $headers = ['Tanggal', 'No. Faktur', 'Supplier', 'Item Dibeli', 'Total (Rp)'];
             $data = $pembelian->map(fn ($p) => [
-                Carbon::parse($p->tanggal)->toDateString(),
+                Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
                 $p->kode,
                 $p->supplier ?: 'Umum',
                 \App\Helpers\LaporanPembelian::teksItem($p),
@@ -434,7 +434,7 @@ class ExportController extends Controller
             $data = $penjualan->map(function ($p) {
                 $items = daftar_item($p->details, 'produk', 'nama_produk');
                 return [
-                    $p->tanggal,
+                    Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
                     $p->kode_penjualan,
                     $p->pembeli ?: 'Tunai / Umum',
                     $items,

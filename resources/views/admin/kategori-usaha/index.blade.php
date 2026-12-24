@@ -5,11 +5,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Kategori <strong>Usaha</strong></h1>
-    <p class="text-muted small mb-0">
-      Pilihan kategori di formulir pendaftaran, sesuai jenis usaha.
-      @include('partials.info', ['teks' => 'Kategori nonaktif tidak muncul lagi; data UMKM yang memakainya tetap utuh.'])
-    </p>
+    <h1 class="h3 mb-0">Kategori <strong>Usaha</strong> @include('partials.info', ['teks' => 'Kategori nonaktif tidak muncul lagi; data UMKM yang memakainya tetap utuh.'])</h1>
   </div>
 
   @if($errors->any())
@@ -18,9 +14,9 @@
     </div>
   @endif
 
-  <div class="card border-0 shadow-sm mb-3">
-    <div class="card-body">
-      <h5 class="card-title mb-3">Tambah kategori</h5>
+  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
+    <summary>Tambah kategori</summary>
+    <div class="card-body pt-0">
       <form method="POST" action="{{ route('admin.kategori-usaha.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-6">
@@ -42,7 +38,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </details>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">

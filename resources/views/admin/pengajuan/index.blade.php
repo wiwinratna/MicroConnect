@@ -5,8 +5,7 @@
 <div class="container-fluid p-0">
 
   <div class="mb-3">
-    <h1 class="h3 mb-1">Pengajuan <strong>Pendaftaran</strong></h1>
-    <p class="text-muted small mb-0">Menunggu verifikasi. Akun dibuat setelah disetujui.</p>
+    <h1 class="h3 mb-0">Pengajuan <strong>Pendaftaran</strong></h1>
   </div>
 
   @include('admin.pengajuan._tab', ['jumlahMenunggu' => $pengajuan->count()])
@@ -19,8 +18,6 @@
             <th>Tanggal</th>
             <th>Pemilik</th>
             <th>Usaha</th>
-            <th>Kategori usaha</th>
-            <th>Jenis usaha</th>
             <th>Rekomendasi</th>
             <th class="text-end">Aksi</th>
           </tr>
@@ -28,16 +25,15 @@
         <tbody>
           @forelse($pengajuan as $p)
             <tr>
-              <td class="text-nowrap">{{ $p->tanggal_pengajuan?->format('d/m/Y H:i') }}</td>
+              <td class="text-nowrap">{{ $p->tanggal_pengajuan?->translatedFormat('j M Y') }}</td>
               <td>{{ $p->nama_pemilik }}<div class="text-muted small">{{ $p->email }}</div></td>
               <td>
                 {{ $p->nama_usaha }}
+                <div class="text-muted small">{{ \App\Models\RumpunUsaha::namaDari($p->rumpun) }} · {{ $p->jenisUsaha?->nama }}</div>
                 @if(($ditolakSebelumnya[$p->id] ?? 0) > 0)
                   <div><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Pernah ditolak {{ $ditolakSebelumnya[$p->id] }}&times;</span></div>
                 @endif
               </td>
-              <td>{{ $p->jenisUsaha?->nama }}</td>
-              <td>{{ \App\Models\RumpunUsaha::namaDari($p->rumpun) }}</td>
               <td>
                 {{ $p->penilaian?->levelRekomendasi?->nama_level }}
                 @if($p->perlu_keputusan_admin)
@@ -50,7 +46,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="7" class="text-center text-muted py-4">Tidak ada pengajuan yang menunggu.</td>
+              <td colspan="5" class="text-center text-muted py-4">Tidak ada pengajuan yang menunggu.</td>
             </tr>
           @endforelse
         </tbody>

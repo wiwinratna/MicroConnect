@@ -63,7 +63,7 @@
                             <tr class="border-bottom-faint">
                                 <td class="ps-4" style="white-space: nowrap;">
                                     <span class="fw-bold text-primary">#{{ $t->kode_ticket }}</span>
-                                    <div class="text-muted x-small mt-1">{{ \Carbon\Carbon::parse($t->updated_at)->format('d/m/y H:i') }}</div>
+                                    <div class="text-muted x-small mt-1">{{ \Carbon\Carbon::parse($t->updated_at)->translatedFormat('j M Y, H.i') }}</div>
                                 </td>
                                 <td>
                                     <div class="fw-bold text-dark mb-0">{{ $t->umkm->nama_usaha ?? '-' }}</div>

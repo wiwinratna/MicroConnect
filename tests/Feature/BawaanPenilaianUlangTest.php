@@ -47,9 +47,8 @@ class BawaanPenilaianUlangTest extends TestCase
         $respon = $this->ke($u, '/umkm/penilaian-ulang')->assertOk();
 
         $this->assertTerpilih($respon, $this->pilihanId(1, 'b'));   // 600 juta -> pilihan b
-        $respon->assertSee('Menurut pembukuan Anda, omzet 12 bulan terakhir')
-            ->assertSee('data tersedia 21 hari')
-            ->assertSee('Ubah pilihan jika tidak sesuai');
+        $respon->assertSee('Omzet di pembukuan Anda')
+            ->assertSee('(21 hari)');
     }
 
     public function test_capital_is_prefilled_from_bookkeeping(): void
@@ -61,7 +60,7 @@ class BawaanPenilaianUlangTest extends TestCase
         $respon = $this->ke($u, '/umkm/penilaian-ulang');
 
         $this->assertTerpilih($respon, $this->pilihanId(2, 'b'));
-        $respon->assertSee('modal usaha saat ini');
+        $respon->assertSee('Modal di pembukuan Anda');
     }
 
     public function test_labour_and_recording_habit_are_prefilled_from_last_answers(): void
@@ -73,8 +72,8 @@ class BawaanPenilaianUlangTest extends TestCase
 
         $this->assertTerpilih($respon, $this->pilihanId(3, 'b'));
         $this->assertTerpilih($respon, $this->pilihanId(4, 'c'));
-        $respon->assertSee('Jawaban sebelumnya: 2–3 orang (termasuk pemilik)')
-            ->assertSee('Dari jawaban sebelumnya');
+        $respon->assertSee('Jawaban lalu')
+            ->assertDontSee('Jawaban sebelumnya');
     }
 
     public function test_bookkeeping_overrides_last_answer_for_turnover(): void
@@ -87,7 +86,7 @@ class BawaanPenilaianUlangTest extends TestCase
 
         $this->assertTerpilih($respon, $this->pilihanId(1, 'b'));
         $this->assertTidakTerpilih($respon, $this->pilihanId(1, 'a'));
-        $respon->assertSee('Jawaban sebelumnya: Sampai dengan Rp500 juta');
+        $respon->assertSee('Jawaban lalu');
     }
 
     public function test_last_answer_fills_turnover_when_there_is_no_bookkeeping(): void
@@ -108,7 +107,7 @@ class BawaanPenilaianUlangTest extends TestCase
         $respon = $this->ke($u, '/umkm/penilaian-ulang')->assertOk();
 
         $this->assertDoesNotMatchRegularExpression('/value="\d+"\s+checked/', $respon->getContent());
-        $respon->assertDontSee('Menurut pembukuan Anda');
+        $respon->assertDontSee('di pembukuan Anda');
     }
 
     public function test_short_bookkeeping_is_shown_as_is_with_days_of_data(): void
@@ -118,7 +117,7 @@ class BawaanPenilaianUlangTest extends TestCase
 
         $respon = $this->ke($u, '/umkm/penilaian-ulang');
 
-        $respon->assertSee('data tersedia 2 hari');
+        $respon->assertSee('(2 hari)');
         $this->assertTerpilih($respon, $this->pilihanId(1, 'a')); // angka apa adanya, tidak diproyeksikan
     }
 

@@ -30,7 +30,7 @@
             <tbody>
                 @forelse($daftar as $p)
                     <tr>
-                        <td class="money">{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
+                        <td class="money">{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                         <td class="fw-semibold text-primary">{{ $p->kode_produksi }}</td>
                         <td>
                             @foreach($p->details as $d)

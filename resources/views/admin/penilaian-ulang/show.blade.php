@@ -5,6 +5,7 @@
   $menunggu = $penilaian->status_peninjauan === 'menunggu';
   $levelSaatIni = $penilaian->umkm?->level;
   $sebelumnyaPerIndikator = $sebelumnya ? $sebelumnya->detail->keyBy('indikator_id') : collect();
+  $pembukuan = collect($perbandingan)->keyBy('indikator_id');
 @endphp
 
 @section('content')
@@ -14,83 +15,14 @@
     <div>
       <h1 class="h3 mb-1">Tinjau <strong>Penilaian Ulang</strong></h1>
       <p class="text-muted small mb-0">
-        {{ $penilaian->umkm?->nama_usaha }} &middot; {{ $penilaian->periode?->nama }} &middot; {{ $penilaian->tanggal_penilaian?->format('d/m/Y') }}
+        {{ $penilaian->umkm?->nama_usaha }} &middot; {{ $penilaian->periode?->nama }} &middot; {{ $penilaian->tanggal_penilaian?->translatedFormat('j M Y') }}
         <span class="badge bg-{{ $menunggu ? 'secondary' : 'success' }} ms-1">{{ $menunggu ? 'Menunggu' : 'Selesai' }}</span>
       </p>
     </div>
     <a href="{{ route('admin.penilaian-ulang.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
   </div>
 
-  <div class="row g-3">
-    <div class="col-lg-7">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <h2 class="h5 mb-3">Jawaban</h2>
-          <div class="table-responsive">
-            <table class="table table-sm align-middle">
-              <thead class="table-light">
-                <tr><th>Pertanyaan</th><th>Jawaban sekarang</th><th>Sebelumnya</th><th class="text-end">Skor</th></tr>
-              </thead>
-              <tbody>
-                @foreach($penilaian->detail as $d)
-                  <tr>
-                    <td>{{ $d->indikator?->nama }}</td>
-                    <td>
-                      {{ $d->teks_pilihan }}
-                      @if(in_array($d->pilihan_id, $luarBatas, true))
-                        <span class="badge bg-warning text-dark ms-1">Di luar batas mikro</span>
-                      @endif
-                    </td>
-                    <td class="text-muted small">{{ $sebelumnyaPerIndikator->get($d->indikator_id)?->teks_pilihan ?? '-' }}</td>
-                    <td class="text-end">{{ $d->skor }}</td>
-                  </tr>
-                @endforeach
-              </tbody>
-              <tfoot>
-                <tr class="fw-bold">
-                  <td colspan="3">Total skor</td>
-                  <td class="text-end">{{ $penilaian->total_skor }}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-lg-5">
-      <div class="card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <h2 class="h5 mb-3">Rekomendasi sistem</h2>
-          <p class="mb-1">Level saat ini: <strong>{{ $levelSaatIni?->nama_level ?? '-' }}</strong></p>
-          <p class="mb-1">Level rekomendasi: <strong>{{ $penilaian->levelRekomendasi?->nama_level }}</strong></p>
-          <p class="mb-3">
-            Arah:
-            <span class="badge bg-{{ ['naik' => 'success', 'turun' => 'danger'][$penilaian->arah_rekomendasi] ?? 'secondary' }}">{{ ucfirst($penilaian->arah_rekomendasi) }}</span>
-          </p>
-
-          @if(count($perbandingan))
-            <h3 class="h6 mt-3">Angka dari pembukuan sistem</h3>
-            <p class="text-muted small mb-2">
-              Data tersedia {{ $penilaian->data_sistem['hari_data'] ?? 0 }} hari saat dikirim.
-            </p>
-            @foreach($perbandingan as $p)
-              <div class="border rounded p-2 mb-2 small">
-                <div class="fw-semibold">{{ $p['label'] }}: {{ $p['nilai'] === null ? 'tidak ada data' : rupiah($p['nilai']) }}</div>
-                <div>Saran sistem: {{ $p['disarankan'] ?? '-' }}</div>
-                <div>Dipilih UMKM: {{ $p['dipilih'] ?? '-' }}</div>
-                @if($p['diubah'])
-                  <span class="badge bg-warning text-dark">Diubah UMKM dari saran sistem</span>
-                @elseif($p['disarankan'])
-                  <span class="badge bg-success">Sesuai saran sistem</span>
-                @endif
-              </div>
-            @endforeach
-          @endif
-        </div>
-      </div>
-    </div>
-  </div>
+  @include('admin.penilaian-ulang.partials.ringkasan')
 
   @if($menunggu)
     <div class="card border-0 shadow-sm mt-3">
@@ -117,18 +49,19 @@
               </select>
             </div>
             <div class="col-md-8">
-              <label class="form-label" for="alasan">Alasan <span class="text-muted small">(wajib jika level berbeda dari rekomendasi; terlihat oleh UMKM)</span></label>
+              <label class="form-label" for="alasan">Alasan <span class="text-muted small">(wajib jika berbeda dari rekomendasi; dilihat UMKM)</span></label>
               <textarea name="alasan" id="alasan" rows="2" class="form-control" maxlength="1000">{{ old('alasan') }}</textarea>
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="catatan_peninjauan">Catatan peninjauan</label>
+              <label class="form-label" for="catatan_peninjauan">Catatan peninjauan <span class="text-muted small">(hanya untuk Admin)</span></label>
               <textarea name="catatan_peninjauan" id="catatan_peninjauan" rows="2" class="form-control" maxlength="1000">{{ old('catatan_peninjauan') }}</textarea>
             </div>
             <div class="col-md-6">
-              <label class="form-label" for="tindak_lanjut_pembinaan">Tindak lanjut pembinaan</label>
+              <label class="form-label" for="tindak_lanjut_pembinaan">Pesan pembinaan <span class="text-muted small">(dilihat UMKM)</span></label>
               <textarea name="tindak_lanjut_pembinaan" id="tindak_lanjut_pembinaan" rows="2" class="form-control" maxlength="1000">{{ old('tindak_lanjut_pembinaan') }}</textarea>
             </div>
           </div>
+          @include('admin.penilaian-ulang.partials.dampak-level')
           @include('admin.penilaian-ulang.partials.pendampingan-form')
           <div class="mt-3">
             <button type="submit" class="btn btn-success">Simpan dan tetapkan level</button>
@@ -140,12 +73,25 @@
     <div class="card border-0 shadow-sm mt-3">
       <div class="card-body">
         <h2 class="h5 mb-2">Keputusan</h2>
-        <p class="mb-1">Level akhir: <strong>{{ $penilaian->levelAkhir?->nama_level }}</strong></p>
-        @if($penilaian->alasan_penetapan)<p class="mb-1">Alasan: {{ $penilaian->alasan_penetapan }}</p>@endif
-        @if($penilaian->catatan_peninjauan)<p class="mb-1">Catatan: {{ $penilaian->catatan_peninjauan }}</p>@endif
-        @if($penilaian->tindak_lanjut_pembinaan)<p class="mb-1">Tindak lanjut pembinaan: {{ $penilaian->tindak_lanjut_pembinaan }}</p>@endif
+        <div class="pn-baris"><span>Level akhir</span><b>: {{ $penilaian->levelAkhir?->nama_level }}</b></div>
+        @if($penilaian->levelAkhir && $penilaian->umkm)
+          @php
+            $asal = \App\Helpers\PenjelasanLevel::asal($penilaian);
+          @endphp
+          @if($arah = \App\Helpers\PenjelasanLevel::arah($penilaian->levelAkhir, $asal))
+            <div class="pn-baris"><span>Perubahan level</span><b>: {{ $arah }}</b></div>
+          @endif
+          <div class="pn-baris"><span>Gunanya</span><b>: {{ \App\Helpers\PenjelasanLevel::gunanya($penilaian->levelAkhir, $penilaian->umkm) }}</b></div>
+          @foreach(\App\Helpers\PenjelasanLevel::perubahan($penilaian->levelAkhir, $asal, $penilaian->umkm) as $label => $isi)
+            <div class="pn-baris"><span>{{ $label }}</span><b>: {{ $isi }}</b></div>
+          @endforeach
+          <div class="pn-baris"><span>Langkah UMKM</span><b>: {{ \App\Helpers\PenjelasanLevel::langkah($penilaian, $penilaian->levelAkhir)[0] }}</b></div>
+        @endif
+        @if($penilaian->alasan_penetapan)<div class="pn-baris"><span>Alasan</span><b>: {{ $penilaian->alasan_penetapan }}</b></div>@endif
+        @if($penilaian->catatan_peninjauan)<div class="pn-baris"><span>Catatan</span><b>: {{ $penilaian->catatan_peninjauan }}</b></div>@endif
+        @if($penilaian->tindak_lanjut_pembinaan)<div class="pn-baris"><span>Pesan pembinaan</span><b>: {{ $penilaian->tindak_lanjut_pembinaan }}</b></div>@endif
         @include('admin.penilaian-ulang.partials.pendampingan-hasil')
-        <p class="text-muted small mb-0">Ditinjau {{ $penilaian->tanggal_peninjauan?->format('d/m/Y H:i') }}</p>
+        <p class="text-muted small mb-0">Ditinjau {{ $penilaian->tanggal_peninjauan?->translatedFormat('j M Y, H.i') }}</p>
       </div>
     </div>
   @endif
@@ -164,6 +110,11 @@
   if (form) {
     form.addEventListener('submit', function () {
       form.querySelector('button[type="submit"]').disabled = true;
+    });
+    // Show what the UMKM will read for the level now chosen.
+    document.getElementById('level_akhir_id').addEventListener('change', function () {
+      var pilih = this.value;
+      form.querySelectorAll('[data-dampak]').forEach(function (b) { b.hidden = b.dataset.dampak !== pilih; });
     });
   }
 </script>

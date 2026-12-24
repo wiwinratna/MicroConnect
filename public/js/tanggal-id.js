@@ -3,10 +3,9 @@
  *
  * Native date inputs show the date in the browser's language (11/29/2026 on
  * an English browser). This turns them into a flatpickr calendar that always
- * shows dd/mm/yyyy with Indonesian month and day names. The submitted value
+ * shows the month name ("1 Des 2026"), like the rest of the application. A date
+ * may be picked or typed, as "1 Des 2026" or 01/12/2026. The submitted value
  * stays Y-m-d, so controllers and validation are unchanged.
- * A field may ask for another display with data-tanggal-format (flatpickr
- * tokens, e.g. "d M Y" gives "01 Des 2026"); such a field is picked, not typed.
  * Month inputs (type="month") are left native: the bundled flatpickr has no
  * month picker.
  */
@@ -19,7 +18,7 @@
             longhand: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
         },
         months: {
-            shorthand: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+            shorthand: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'],
             longhand: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus',
                 'September', 'Oktober', 'November', 'Desember']
         },
@@ -31,6 +30,29 @@
         time_24hr: true
     };
     window.MINECT_LOCALE_ID = LOCALE;
+
+    // Reads "1 Des 2026", "1 Desember 2026", 01/12/2026 (day first) and Y-m-d.
+    function parseTanggal(text) {
+        var s = String(text).trim();
+        var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (m) return buat(+m[1], +m[2] - 1, +m[3]);
+        m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+        if (m) return buat(+m[3], +m[2] - 1, +m[1]);
+        m = s.match(/^(\d{1,2})\s+([a-z]{3,})\.?\s+(\d{4})$/i);
+        if (!m) return undefined;
+        var nama = m[2].toLowerCase();
+        var bulan = LOCALE.months.longhand.findIndex(function (panjang, i) {
+            return nama === LOCALE.months.shorthand[i].toLowerCase()
+                || panjang.toLowerCase().indexOf(nama) === 0;
+        });
+        return bulan < 0 ? undefined : buat(+m[3], bulan, +m[1]);
+    }
+
+    // Rejects impossible dates such as 31 Feb instead of rolling them over.
+    function buat(tahun, bulan, hari) {
+        var d = new Date(tahun, bulan, hari);
+        return d.getMonth() === bulan && d.getDate() === hari ? d : undefined;
+    }
 
     // Keep the visible input in step when page scripts change the original
     // (for example a due date that becomes required for partial payments).
@@ -52,13 +74,15 @@
         if (input._flatpickr || input.dataset.tanggalNative !== undefined || typeof window.flatpickr !== 'function') {
             return;
         }
-        var format = input.dataset.tanggalFormat || '';
         var fp = window.flatpickr(input, {
             locale: LOCALE,
             dateFormat: 'Y-m-d',
             altInput: true,
-            altFormat: format || 'd/m/Y',
-            allowInput: !format,
+            altFormat: 'j M Y',
+            allowInput: true,
+            parseDate: parseTanggal,
+            // An unreadable date is cleared, so "required" catches it on submit.
+            errorHandler: function () {},
             disableMobile: true,
             minDate: input.getAttribute('min') || null,
             maxDate: input.getAttribute('max') || null,
@@ -67,8 +91,7 @@
             static: !!input.closest('dialog')
         });
         if (!fp || !fp.altInput) return;
-        fp.altInput.placeholder = format ? 'Pilih tanggal' : 'hh/bb/tttt';
-        if (!format) fp.altInput.setAttribute('inputmode', 'numeric');
+        fp.altInput.placeholder = 'Pilih tanggal';
         fp.altInput.setAttribute('autocomplete', 'off');
         mirror(input, fp);
     }

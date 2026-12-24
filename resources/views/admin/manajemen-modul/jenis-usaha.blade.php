@@ -7,11 +7,7 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'jenis'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Jenis <strong>Usaha</strong></h1>
-    <p class="text-muted small mb-0">
-      Menentukan pertanyaan pendaftaran dan modul yang tampil.
-      @include('partials.info', ['teks' => 'Jenis baru menyalin aturan modul dari jenis yang dipilih. Jenis tidak bisa dihapus, hanya dinonaktifkan.'])
-    </p>
+    <h1 class="h3 mb-0">Jenis <strong>Usaha</strong> @include('partials.info', ['teks' => 'Jenis baru menyalin aturan modul dari jenis yang dipilih. Jenis tidak bisa dihapus, hanya dinonaktifkan. Ditanyakan = muncul pertanyaan Ya/Tidak di formulir pendaftaran.'])</h1>
   </div>
 
   @if($errors->any())
@@ -72,14 +68,9 @@
     </div>
   </div>
 
-  <p class="small text-muted mb-3">
-    Selalu ya, ditanyakan, atau selalu tidak. Berlaku untuk pendaftaran baru.
-    @include('partials.info', ['teks' => 'Ditanyakan = muncul pertanyaan Ya/Tidak di formulir pendaftaran. Data UMKM lama diubah lewat Detail UMKM.'])
-  </p>
-
-  <div class="card border-0 shadow-sm">
-    <div class="card-body">
-      <h5 class="card-title mb-3">Tambah jenis usaha</h5>
+  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
+    <summary>Tambah jenis usaha</summary>
+    <div class="card-body pt-0">
       <form method="POST" action="{{ route('admin.jenis-usaha.store') }}" class="row g-3 align-items-end">
         @csrf
         <div class="col-md-4">
@@ -121,7 +112,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </details>
 
 </div>
 @endsection

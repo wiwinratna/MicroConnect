@@ -11,11 +11,7 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'laporan'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Laporan per <strong>Level</strong></h1>
-    <p class="text-muted small mb-0">
-      Pilih cara tiap laporan muncul untuk tiap level. Berlaku langsung.
-      @include('partials.info', ['teks' => 'Tampil = muncul di daftar laporan. Di Laporan lainnya = tetap bisa dibuka, tapi disimpan di bagian Laporan lainnya. Tidak tersedia = tidak bisa dibuka.'])
-    </p>
+    <h1 class="h3 mb-0">Laporan per <strong>Level</strong> @include('partials.info', ['teks' => 'Tampil = muncul di daftar laporan. Di Laporan lainnya = tetap bisa dibuka, tapi disimpan di bagian Laporan lainnya. Tidak tersedia = tidak bisa dibuka.'])</h1>
   </div>
 
   @if($errors->any())

@@ -19,7 +19,7 @@
             @php $grandTotal += $p->total; @endphp
             <tr>
                 <td class="text-center">{{ $no++ }}</td>
-                <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}</td>
+                <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                 <td>{{ $p->kode_penjualan }}</td>
                 <td>{{ $p->pembeli ?: 'Tunai / Umum' }}</td>
                 <td style="font-size:10px;">

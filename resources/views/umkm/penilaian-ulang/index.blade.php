@@ -3,102 +3,48 @@
 @section('title', 'Penilaian Ulang')
 
 @section('content')
-	<h1 class="h3 mb-3"><strong>Penilaian</strong> Ulang</h1>
+<div class="pn-tengah">
+	<h1 class="pn-judul">Penilaian Ulang</h1>
 
 	@if($status === 'tutup')
 		<div class="card">
-			<div class="card-body text-muted">
-				Belum ada periode penilaian ulang. Anda akan diberi tahu lewat Notifikasi saat dibuka.
-			</div>
+			<div class="card-body pn-kartu text-muted">Belum ada periode penilaian ulang.</div>
 		</div>
 
 	@elseif($status === 'sudah')
 		<div class="card">
-			<div class="card-body">
-				Anda sudah mengisi penilaian pada periode <strong>{{ $periode->nama }}</strong>.
-				Hasilnya muncul di <a href="{{ route('umkm.penilaian.index') }}">Hasil Penilaian</a> setelah ditinjau Admin.
+			<div class="card-body pn-kartu">
+				<p>Anda sudah mengisi penilaian periode ini.</p>
+				<a href="{{ route('umkm.penilaian.index') }}" class="btn btn-primary">Lihat hasil</a>
 			</div>
 		</div>
 
 	@else
-		<div class="alert alert-warning">
-			<strong class="d-block mb-1">Isi penilaian ulang untuk membuka menu lainnya.</strong>
-			Level baru ditetapkan Admin KADIN setelah meninjau jawaban Anda.
-		</div>
-		<p class="text-muted">
-			Periode <strong>{{ $periode->nama }}</strong>
-			({{ $periode->tanggal_mulai->format('d/m/Y') }} - {{ $periode->tanggal_selesai->format('d/m/Y') }}).
-			Jawaban sudah terisi dari data Anda. Ubah bila ada yang tidak sesuai.
+		<p class="pn-lead">
+			Isi penilaian ulang untuk membuka menu lainnya, paling lambat
+			{{ $periode->tanggal_selesai->locale('id')->translatedFormat('j F Y') }}.
 		</p>
 
 		@if($errors->any())
-			<div class="alert alert-danger">
-				<ul class="mb-0 ps-3">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-			</div>
+			<div class="alert alert-danger">{{ $errors->first() }}</div>
 		@endif
 
-		<form method="POST" action="{{ route('umkm.penilaian-ulang.store') }}" id="formPenilaianUlang">
+		<form method="POST" action="{{ route('umkm.penilaian-ulang.store') }}" id="formPenilaianUlang" class="card">
 			@csrf
+			<div class="card-body pn-kartu">
+				@foreach($indikator as $ind)
+					@include('umkm.penilaian-ulang.partials.pertanyaan')
+				@endforeach
 
-			@foreach($indikator as $ind)
-				@php
-					$info      = $bawaan[$ind->id];
-					$terpilih  = (string) old('jawaban.' . $ind->id, $info['pilihan_id']);
-					$jenis     = $jenisSistem[$ind->id] ?? null;
-				@endphp
-				<div class="card mb-3">
-					<div class="card-body">
-						<fieldset>
-							<legend class="h6">{{ $ind->urutan }}. {{ $ind->pertanyaan }}</legend>
-
-							@if($jenis && $sistem['hari_data'] > 0 && $sistem[$jenis] !== null)
-								<div class="alert alert-info py-2 small">
-									Menurut pembukuan Anda, {{ $jenis === 'omzet' ? 'omzet 12 bulan terakhir' : 'modal usaha saat ini' }}
-									<strong>{{ rupiah($sistem[$jenis]) }}</strong>
-									(data tersedia {{ $sistem['hari_data'] }} hari).
-									Ubah pilihan jika tidak sesuai.
-								</div>
-							@elseif($info['sumber'] === 'sebelumnya')
-								<div class="text-muted small mb-2">Dari jawaban sebelumnya.</div>
-							@endif
-
-							@foreach($ind->pilihan as $p)
-								<div class="form-check mb-2">
-									<input class="form-check-input" type="radio"
-										name="jawaban[{{ $ind->id }}]" id="p{{ $p->id }}" value="{{ $p->id }}"
-										@checked($terpilih === (string) $p->id)
-										@if($loop->first) required @endif>
-									<label class="form-check-label" for="p{{ $p->id }}">
-										{{ $p->teks }}
-										@if($p->contoh)
-											<span class="d-block text-muted fst-italic" style="font-size:0.8rem;">{{ $p->contoh }}</span>
-										@endif
-									</label>
-								</div>
-							@endforeach
-
-							@isset($sebelumnya[$ind->id])
-								<div class="text-muted small mt-2">Jawaban sebelumnya: {{ $sebelumnya[$ind->id] }}</div>
-							@endisset
-						</fieldset>
-					</div>
+				<div class="pn-aksi">
+					<button type="submit" class="btn btn-primary" id="btnKirim">Kirim penilaian ulang</button>
 				</div>
-			@endforeach
-
-			<button type="submit" class="btn btn-primary" id="btnKirim">Kirim penilaian ulang</button>
+			</div>
 		</form>
 	@endif
+</div>
 @endsection
 
 @push('scripts')
-<script>
-	// Cegah klik ganda: tombol dikunci setelah formulir lolos pemeriksaan browser.
-	var form = document.getElementById('formPenilaianUlang');
-	if (form) {
-		form.addEventListener('submit', function () {
-			var t = document.getElementById('btnKirim');
-			t.disabled = true; t.textContent = 'Mengirim...';
-		});
-	}
-</script>
+<script src="{{ asset('js/penilaian-ulang.js') }}"></script>
 @endpush

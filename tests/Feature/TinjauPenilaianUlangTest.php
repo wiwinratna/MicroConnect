@@ -73,9 +73,9 @@ class TinjauPenilaianUlangTest extends TestCase
             ->assertSee('Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar') // jawaban sekarang
             ->assertSee('Di luar batas mikro')
             ->assertSee('Lebih dari Rp500 juta sampai dengan Rp1,2 miliar') // saran sistem / sebelumnya
-            ->assertSee('Level rekomendasi')
-            ->assertSee('Angka dari pembukuan sistem')
-            ->assertSee('Diubah UMKM dari saran sistem')
+            ->assertSee('Rekomendasi sistem')
+            ->assertSee('Pembukuan sistem')
+            ->assertSee('Tidak sesuai jawaban. Saran sistem:')
             ->assertSee('Level 2 - Berkembang');                // level saat ini
     }
 
@@ -87,7 +87,7 @@ class TinjauPenilaianUlangTest extends TestCase
         $n = $this->ulangDari($u);
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.penilaian-ulang.show', $n->id))
-            ->assertSee('Sesuai saran sistem');
+            ->assertSee('Sesuai jawaban');
     }
 
     // ---------- FR-24 / FR-25: keputusan ----------
@@ -308,6 +308,6 @@ Rinciannya ada di menu Penilaian > Hasil Penilaian.",
     {
         $p = \App\Models\PeriodePenilaian::firstOrFail();
 
-        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ')';
+        return 'Periode: ' . $p->nama . ' (' . $p->tanggal_mulai->translatedFormat('j F Y') . ' - ' . $p->tanggal_selesai->translatedFormat('j F Y') . ')';
     }
 }

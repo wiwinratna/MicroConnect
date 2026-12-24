@@ -1,6 +1,6 @@
             @if(feature_can('neraca') && $neraca)
             @php
-                $tanggalNeraca = \Carbon\Carbon::parse($neraca['tanggal'])->translatedFormat('d F Y');
+                $tanggalNeraca = \Carbon\Carbon::parse($neraca['tanggal'])->translatedFormat('j F Y');
                 $angka = fn ($n) => $n < 0 ? '(' . rupiah(abs($n)) . ')' : rupiah($n);
             @endphp
             <div class="tab-pane fade" id="tab-neraca">
@@ -8,13 +8,13 @@
                     <a href="{{ route('umkm.export.neraca', ['bulan' => $bulan, 'format' => 'pdf']) }}" class="btn btn-sm btn-action btn-action-pdf" title="Unduh PDF"><i data-feather="file"></i> PDF</a>
                 </div>
                 <div class="row justify-content-center"><div class="col-lg-9">
-                    <h5 class="text-center fw-bold mb-1">Laporan Posisi Keuangan (Neraca)</h5>
+                    <h5 class="text-center fw-bold mb-1">Laporan Posisi Keuangan (Neraca)@if($neraca['isPeriodik']) @include('partials.info', ['teks' => 'Nilai persediaan diambil dari kartu stok karena usaha ini memakai pencatatan periodik.'])@endif</h5>
                     <p class="text-center text-muted mb-4">Per {{ $tanggalNeraca }}</p>
 
                     @unless($neraca['seimbang'])
                         <div class="alert alert-warning" role="alert">
                             Neraca belum seimbang: selisih {{ $angka($neraca['selisih']) }}.
-                            Periksa jurnal manual yang memakai akun persediaan, atau jurnal yang debit dan kreditnya tidak sama.
+                            Periksa jurnal manual.
                         </div>
                     @endunless
 
@@ -52,13 +52,6 @@
                             </tr>
                         </tbody>
                     </table>
-
-                    <p class="small text-muted mb-0">
-                        Total modal sama dengan modal akhir pada Laporan Perubahan Modal.
-                        @if($neraca['isPeriodik'])
-                            Nilai persediaan diambil dari kartu stok karena usaha ini memakai pencatatan periodik.
-                        @endif
-                    </p>
                 </div></div>
             </div>
             @endif

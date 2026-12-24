@@ -56,9 +56,9 @@ class UmkmDashboardController extends Controller
         // The picker always shows the range in use, including the default one.
         $daterange = $tanggalMulai . ' sampai ' . $tanggalAkhir;
         
-        $labelRentang = $start->translatedFormat('d M') . ' - ' . $end->translatedFormat('d M Y');
+        $labelRentang = $start->translatedFormat('j M') . ' - ' . $end->translatedFormat('j M Y');
         if ($start->isSameDay($end)) {
-            $labelRentang = $start->translatedFormat('d F Y');
+            $labelRentang = $start->translatedFormat('j F Y');
         }
 
         // =========================
@@ -91,7 +91,7 @@ class UmkmDashboardController extends Controller
         
         while ($currentDate->lte($end)) {
             $d = $currentDate->toDateString();
-            $labelsGrafik[] = $currentDate->translatedFormat('d M'); // Biar muat & rapi
+            $labelsGrafik[] = $currentDate->translatedFormat('j M'); // Biar muat & rapi
             $dataGrafik[] = (float) ($salesDataRaw[$d] ?? 0);
             $currentDate->addDay();
         }
@@ -147,7 +147,7 @@ class UmkmDashboardController extends Controller
         $layanan = app(\App\Services\DashboardUmkmService::class);
         $ringkasan = $layanan->ringkasan($umkm, $start, $end);
         $harian = $layanan->harian($umkm, $start, $end);
-        $tanggalAkhirLabel = $end->translatedFormat('d M Y');
+        $tanggalAkhirLabel = $end->translatedFormat('j M Y');
         $informasi = $layanan->informasi($umkm, $iuranBelumLunas, modul_boleh('bahan_baku') ? $bahanMenipis->count() : 0);
 
         return view('umkm.dashboard.index', compact(

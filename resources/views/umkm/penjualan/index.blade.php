@@ -148,7 +148,7 @@
                                 </span>
                             </td>
                             <td class="text-nowrap" style="font-weight: 500; font-size: 0.85rem; color: var(--mn-text-main);">
-                                {{ \Carbon\Carbon::parse($d->tanggal)->format('d/m/Y') }}
+                                {{ \Carbon\Carbon::parse($d->tanggal)->translatedFormat('j M Y') }}
                             </td>
                             <td>
                                 <span style="font-size: 0.9rem; font-weight: 600; color: var(--mn-text-main);">{{ $d->pembeli ?? '-' }}</span>
@@ -160,7 +160,7 @@
                                 <div class="d-flex justify-content-center gap-1 flex-nowrap">
                                     <button type="button"
                                             class="btn-action-view btn-open-detail border-0"
-                                            data-tanggal="{{ \Carbon\Carbon::parse($d->tanggal)->format('d/m/Y H:i') }}"
+                                            data-tanggal="{{ \Carbon\Carbon::parse($d->tanggal)->translatedFormat('j M Y, H.i') }}"
                                             data-pembeli="{{ $d->pembeli ?: 'Tunai / Umum' }}"
                                             data-kode="{{ $d->kode_penjualan }}"
                                             data-total="{{ rupiah($d->total) }}"

@@ -166,7 +166,7 @@
 
             <div class="struk-info">
                 <div>No   : {{ $penjualan->kode_penjualan }}</div>
-                <div>Tgl  : {{ \Carbon\Carbon::parse($penjualan->tanggal)->format('d-m-Y H:i') }}</div>
+                <div>Tgl  : {{ \Carbon\Carbon::parse($penjualan->tanggal)->translatedFormat('j M Y, H.i') }}</div>
                 <div>Ops  : {{ auth()->user()->name ?? 'Kasir' }}</div>
                 @if($penjualan->pelanggan_id)
                     <div>Plg  : {{ $penjualan->pelanggan->nama_pelanggan }}</div>

@@ -7,11 +7,7 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'aturan'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-1">Aturan <strong>Modul</strong></h1>
-    <p class="text-muted small mb-0">
-      Modul yang tampil untuk tiap jenis usaha. Berlaku langsung.
-      @include('partials.info', ['teks' => 'UMKM yang jenis usahanya belum dilengkapi tetap melihat semua fitur.'])
-    </p>
+    <h1 class="h3 mb-0">Aturan <strong>Modul</strong> @include('partials.info', ['teks' => 'UMKM yang jenis usahanya belum dilengkapi tetap melihat semua fitur.'])</h1>
   </div>
 
   @if($errors->any())
@@ -38,7 +34,7 @@
           <tbody>
             @foreach($modul as $m)
               <tr>
-                <td class="fw-semibold">{{ $m->nama }}<div class="text-muted small"><code>{{ $m->kode }}</code></div></td>
+                <td class="fw-semibold">{{ $m->nama }}</td>
                 @foreach($rumpun->pluck('kode') as $kodeRumpun)
                   @php $a = ($aturan[$m->id] ?? collect())->firstWhere('rumpun', $kodeRumpun); @endphp
                   <td>
@@ -47,9 +43,13 @@
                         <option value="{{ $nilai }}" @selected(old("aturan.{$m->id}.{$kodeRumpun}.kondisi", $a?->kondisi) === $nilai)>{{ $nama }}</option>
                       @endforeach
                     </select>
-                    <input type="text" name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][label_tampil]" maxlength="150"
-                           class="form-control form-control-sm" placeholder="Label khusus"
-                           value="{{ old("aturan.{$m->id}.{$kodeRumpun}.label_tampil", $a?->label_tampil) }}">
+                    @php $label = old("aturan.{$m->id}.{$kodeRumpun}.label_tampil", $a?->label_tampil); @endphp
+                    <details class="pn-label" @if($label) open @endif>
+                      <summary>Ganti nama menu</summary>
+                      <input type="text" name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][label_tampil]" maxlength="150"
+                             class="form-control form-control-sm" placeholder="{{ $m->nama }}" aria-label="Nama menu {{ $m->nama }}"
+                             value="{{ $label }}">
+                    </details>
                   </td>
                 @endforeach
               </tr>

@@ -7,7 +7,6 @@
     ];
 @endphp
 <div class="mb-3">
-  <div class="text-muted small text-uppercase fw-semibold mb-2" style="letter-spacing:.04em">Manajemen Modul</div>
   <ul class="nav nav-pills gap-2 flex-wrap">
     @foreach($tabs as $kunci => [$label, $rute, $ikon])
       <li class="nav-item">

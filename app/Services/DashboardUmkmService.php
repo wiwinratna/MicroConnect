@@ -81,7 +81,7 @@ class DashboardUmkmService
         $periode = $this->penilaianUlang->periodeBerlaku();
         if ($periode && !$this->penilaianUlang->sudahMengisi($umkm, $periode)) {
             $info[] = $this->item('clipboard-check', 'warning', 'Penilaian ulang dibuka',
-                'Isi kuesioner sampai ' . $periode->tanggal_selesai->translatedFormat('d F Y') . '.',
+                'Isi kuesioner sampai ' . $periode->tanggal_selesai->translatedFormat('j F Y') . '.',
                 route('umkm.penilaian-ulang.index'), 'Isi sekarang');
         }
 

@@ -241,7 +241,7 @@
                         @endphp
                             <tr>
                                 <td class="text-nowrap" style="font-weight: 500; font-size: 0.85rem; color: var(--mn-text-main);">
-                                    {{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}
+                                    {{ \Carbon\Carbon::parse($row->tanggal)->translatedFormat('j M Y') }}
                                 </td>
                                 <td>
                                     <span style="font-size: 0.9rem; font-weight: 600; color: var(--mn-text-main);">{{ $row->supplier ?: '-' }}</span>
@@ -272,7 +272,7 @@
                                     <div class="d-flex justify-content-end gap-1 flex-nowrap">
                                         <button type="button"
                                                 class="btn-action-view btn-open-detail"
-                                                data-tanggal="{{ \Carbon\Carbon::parse($row->tanggal)->format('d/m/Y') }}"
+                                                data-tanggal="{{ \Carbon\Carbon::parse($row->tanggal)->translatedFormat('j M Y') }}"
                                                 data-supplier="{{ $row->supplier ?: '-' }}"
                                                 data-nota="{{ $row->nomor_nota ?: '-' }}"
                                                 data-total="{{ rupiah($row->total) }}"

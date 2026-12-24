@@ -265,7 +265,7 @@
                       </form>
                     @else
                       <div class="text-muted italic" style="font-size: 11px;">
-                        <i data-feather="check-circle" class="me-1 text-success" style="width: 12px;"></i> Terverifikasi {{ $iuran->dibayar_pada?->format('d/m/y') }}
+                        <i data-feather="check-circle" class="me-1 text-success" style="width: 12px;"></i> Terverifikasi {{ $iuran->dibayar_pada?->translatedFormat('j M Y') }}
                       </div>
                     @endif
                   </td>

@@ -293,13 +293,13 @@ Cek status pendaftaran:
             "Periode penilaian ulang MINNECT sudah dibuka.
 
 Nama usaha: B
-Mulai: 01/12/2026
-Selesai: 15/12/2026
+Mulai: 1 Desember 2026
+Selesai: 15 Desember 2026
 
 "
                 . "Silakan masuk dan isi di menu Penilaian > Penilaian Ulang:
 " . route('login'),
-            TemplatPesan::render('periode_dibuka', ['nama_usaha' => 'B', 'tanggal_mulai' => '01/12/2026', 'tanggal_selesai' => '15/12/2026'])
+            TemplatPesan::render('periode_dibuka', ['nama_usaha' => 'B', 'tanggal_mulai' => '1 Desember 2026', 'tanggal_selesai' => '15 Desember 2026'])
         );
         $this->assertSame(
             "Hasil penilaian level usaha Anda di MINNECT.

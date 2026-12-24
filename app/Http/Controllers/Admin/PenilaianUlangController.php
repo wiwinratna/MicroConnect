@@ -66,6 +66,7 @@ class PenilaianUlangController extends Controller
             $pilihUmkm = $dipilih->get($rekam['indikator_id']);
 
             $perbandingan[] = [
+                'indikator_id' => $rekam['indikator_id'],
                 'label'       => $label,
                 'nilai'       => $rekam['nilai'],
                 'disarankan'  => $disarankanId ? PilihanJawaban::find($disarankanId)?->teks : null,

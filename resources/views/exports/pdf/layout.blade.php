@@ -40,7 +40,7 @@
     @yield('content')
 
     <div style="margin-top: 40px; width: 300px; float: right; text-align: center;">
-        <p>Dicetak pada: {{ \Carbon\Carbon::now()->translatedFormat('d F Y H:i') }}</p>
+        <p>Dicetak pada: {{ \Carbon\Carbon::now()->translatedFormat('j F Y, H.i') }}</p>
         <br><br><br>
         <p><strong>{{ auth()->user()->name }}</strong></p>
     </div>

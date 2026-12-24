@@ -64,7 +64,7 @@ class AlurPendampinganTest extends TestCase
         $p = \App\Models\PeriodePenilaian::firstOrFail();
         $harapan = "Hasil penilaian level usaha Anda di MINNECT.\n\n"
             . "Nama usaha: Toko Uji\n"
-            . 'Periode: Penilaian Ulang Uji (' . $p->tanggal_mulai->format('d/m/Y') . ' - ' . $p->tanggal_selesai->format('d/m/Y') . ")\n"
+            . 'Periode: Penilaian Ulang Uji (' . $p->tanggal_mulai->translatedFormat('j F Y') . ' - ' . $p->tanggal_selesai->translatedFormat('j F Y') . ")\n"
             . "Level: Level 1 - Dasar\n\n"
             . "KADIN menawarkan pendampingan untuk usaha Anda:\n"
             . "- Promosi media sosial\n"

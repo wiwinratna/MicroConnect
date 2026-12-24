@@ -27,7 +27,7 @@ class DashboardRentangBawaanTest extends TestCase
 
         $this->ke($u, '/umkm/dashboard')->assertOk()
             ->assertViewHas('daterange', '2026-11-01 sampai 2026-11-20')
-            ->assertViewHas('labelRentang', '01 Nov - 20 Nov 2026');
+            ->assertViewHas('labelRentang', '1 Nov - 20 Nov 2026');
     }
 
     public function test_range_accepts_the_indonesian_and_the_old_separator(): void

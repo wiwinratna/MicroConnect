@@ -27,7 +27,7 @@
             <tr>
                 <td class="text-center">{{ $no++ }}</td>
                 <td>{{ $p->kode_piutang }}</td>
-                <td>{{ \Carbon\Carbon::parse($p->tanggal)->format('d/m/Y') }}<br><small>JT: {{ $p->jatuh_tempo ? \Carbon\Carbon::parse($p->jatuh_tempo)->format('d/m/Y') : '-' }}</small></td>
+                <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}<br><small>JT: {{ $p->jatuh_tempo ? \Carbon\Carbon::parse($p->jatuh_tempo)->translatedFormat('j M Y') : '-' }}</small></td>
                 <td>
                     <b>{{ $p->pelanggan->nama_pelanggan ?? 'Dihapus' }}</b>
                     <br><small>{{ $p->status === 'lunas' ? '(Lunas)' : '(Belum Lunas)' }}</small>

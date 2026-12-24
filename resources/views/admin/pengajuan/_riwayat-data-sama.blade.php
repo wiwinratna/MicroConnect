@@ -5,6 +5,9 @@
   $jumlahDitolak = $lain->where('status', 'ditolak')->where('id', '<', $pengajuan->id)->count();
 @endphp
 
+@if($lain->isEmpty())
+  <p class="text-muted small mb-3">Pengajuan ke-{{ $ke }} dari {{ $riwayat->count() }}. Belum pernah mengajukan sebelumnya.</p>
+@else
 <div class="card border-0 shadow-sm mb-3">
   <div class="card-body">
     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
@@ -14,11 +17,8 @@
         <span class="badge bg-danger">Sebelumnya ditolak {{ $jumlahDitolak }}&times;</span>
       @endif
     </div>
-    <p class="text-muted small mb-0">Dicocokkan dari email, nomor WhatsApp, atau NIB yang sama.</p>
+    <p class="text-muted small mb-0">Email, nomor WhatsApp, atau NIB yang sama.</p>
 
-    @if($lain->isEmpty())
-      <p class="mb-0 mt-2">Belum pernah mengajukan sebelumnya.</p>
-    @else
       <div class="table-responsive mt-2">
         <table class="table table-sm align-middle mb-0">
           <thead class="table-light">
@@ -28,7 +28,7 @@
             @foreach($riwayat as $i => $r)
               <tr @class(['table-active' => $r->id === $pengajuan->id])>
                 <td>{{ $i + 1 }}</td>
-                <td class="text-nowrap">{{ $r->tanggal_pengajuan?->format('d/m/Y H:i') }}</td>
+                <td class="text-nowrap">{{ $r->tanggal_pengajuan?->translatedFormat('j M Y, H.i') }}</td>
                 <td>{{ $r->nama_usaha }}</td>
                 <td>
                   <span class="badge bg-{{ $r->status === 'menunggu' ? 'secondary' : ($r->status === 'disetujui' ? 'success' : 'danger') }}">{{ ucfirst($r->status) }}</span>
@@ -36,7 +36,7 @@
                 <td class="small">{{ $r->alasan_penolakan ?: '-' }}</td>
                 <td class="small text-nowrap">
                   @if($r->tanggal_verifikasi)
-                    {{ $r->tanggal_verifikasi->format('d/m/Y') }}<div class="text-muted">{{ $r->verifikator?->name }}</div>
+                    {{ $r->tanggal_verifikasi->translatedFormat('j M Y') }}<div class="text-muted">{{ $r->verifikator?->name }}</div>
                   @else
                     -
                   @endif
@@ -53,6 +53,6 @@
           </tbody>
         </table>
       </div>
-    @endif
   </div>
 </div>
+@endif

@@ -25,7 +25,7 @@
                 $tKredit += $j->kredit; 
             @endphp
             <tr>
-                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') : '' }}</td>
+                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M Y') : '' }}</td>
                 <td>{{ $b['awal'] ? $j->ref_tipe : '' }}</td>
                 <td>{{ $j->kode_akun }}</td>
                 <td style="{{ $b['kredit'] ? 'padding-left: 24px;' : '' }}">{{ $j->nama_akun }}</td>

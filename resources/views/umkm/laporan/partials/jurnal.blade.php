@@ -24,7 +24,7 @@
                             @forelse(\App\Helpers\JurnalTampilan::baris($jurnal) as $i => $b)
                             @php $j = $b['j']; @endphp
                             <tr @if($b['awal'] && $i > 0) style="border-top: 1px solid var(--bs-border-color);" @endif>
-                                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->format('d/m/Y') : '' }}</td>
+                                <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M Y') : '' }}</td>
                                 <td><span class="badge bg-secondary">{{ $j->kode_akun }}</span></td>
                                 <td><span class="d-inline-block" @if($b['kredit']) style="margin-left: 2rem;" @endif>{{ $j->nama_akun }}</span></td>
                                 <td class="small text-muted">{{ $b['awal'] ? $j->keterangan : '' }}</td>

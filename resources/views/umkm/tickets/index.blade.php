@@ -67,8 +67,8 @@
                             <span class="fw-bold text-primary" style="font-family: 'Courier Prime', monospace; letter-spacing: 1px;">{{ $t->kode_ticket }}</span>
                         </td>
                         <td>
-                            <div class="text-dark fw-semibold small">{{ \Carbon\Carbon::parse($t->created_at)->translatedFormat('d M Y') }}</div>
-                            <div class="text-muted" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($t->created_at)->format('H:i') }} WIB</div>
+                            <div class="text-dark fw-semibold small">{{ \Carbon\Carbon::parse($t->created_at)->translatedFormat('j M Y') }}</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($t->created_at)->format('H.i') }} WIB</div>
                         </td>
                         <td>
                             <span class="text-muted small fw-medium">{{ $t->kategori }}</span>

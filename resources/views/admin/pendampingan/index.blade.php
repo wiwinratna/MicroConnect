@@ -5,30 +5,24 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-1"><strong>Pendampingan</strong> UMKM</h1>
-    <p class="text-muted small mb-0">
-      Satu baris untuk tiap UMKM pada satu periode penilaian ulang. Buka <strong>Detail</strong> untuk melihat opsi dan menandai yang sudah selesai.
-      @include('partials.info', ['teks' => 'Konsultasi lanjutan lewat Ticketing UMKM; WhatsApp hanya untuk pemberitahuan.'])
-    </p>
+    <h1 class="h3 mb-0"><strong>Pendampingan</strong> UMKM @include('partials.info', ['teks' => 'Konsultasi lanjutan lewat Ticketing UMKM; WhatsApp hanya untuk pemberitahuan.'])</h1>
   </div>
 
   @include('admin.pendampingan._tab', ['aktif' => $tab, 'jumlahTab' => $jumlahTab])
 
-  <div class="d-flex flex-wrap gap-2 mb-3" aria-label="Saring per opsi">
-    <a href="{{ route('admin.pendampingan.index', ['status' => $tab]) }}"
-       class="btn btn-sm {{ $opsiId ? 'btn-outline-secondary' : 'btn-secondary' }}">Semua opsi</a>
-    @foreach($opsi as $o)
-      @php $jumlah = (int) ($ringkasan[$o->id] ?? 0); @endphp
-      @if($o->aktif || $jumlah > 0)
-        <a href="{{ route('admin.pendampingan.index', ['status' => $tab, 'opsi' => $o->id]) }}"
-           class="btn btn-sm {{ $opsiId === $o->id ? 'btn-primary' : 'btn-outline-primary' }}"
-           title="{{ $jumlah }} UMKM masih meminta opsi ini">
-          {{ $o->nama }}
-          @if($jumlah > 0)<span class="badge bg-light text-primary ms-1">{{ $jumlah }}</span>@endif
-        </a>
-      @endif
-    @endforeach
-  </div>
+  <form method="GET" action="{{ route('admin.pendampingan.index') }}" class="mb-3" style="max-width: 320px;">
+    <input type="hidden" name="status" value="{{ $tab }}">
+    <select name="opsi" class="form-select" aria-label="Saring per pendampingan" onchange="this.form.submit()">
+      <option value="">Semua pendampingan</option>
+      @foreach($opsi as $o)
+        @php $jumlah = (int) ($ringkasan[$o->id] ?? 0); @endphp
+        @if($o->aktif || $jumlah > 0)
+          <option value="{{ $o->id }}" @selected($opsiId === $o->id)>{{ $o->nama }}{{ $jumlah > 0 ? " ({$jumlah})" : '' }}</option>
+        @endif
+      @endforeach
+    </select>
+    <noscript><button type="submit" class="btn btn-primary mt-2">Tampilkan</button></noscript>
+  </form>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">
@@ -36,11 +30,9 @@
         <thead class="table-light">
           <tr>
             <th>UMKM</th>
-            <th>Periode</th>
             <th>Level</th>
-            <th>Tingkat</th>
-            <th class="text-center">Diminta</th>
-            <th class="text-center">Selesai</th>
+            <th>Kebutuhan</th>
+            <th>Selesai</th>
             <th class="text-end">Aksi</th>
           </tr>
         </thead>
@@ -50,20 +42,18 @@
               <td>
                 <div class="fw-semibold">{{ $n->umkm?->nama_usaha ?? '-' }}</div>
                 <div class="text-muted small">
-                  {{ $n->respon_pendampingan_pada ? 'Dijawab ' . $n->respon_pendampingan_pada->format('d/m/Y') : 'Belum dijawab' }}
+                  {{ $n->periode?->nama ?? '-' }}
                 </div>
               </td>
-              <td>{{ $n->periode?->nama ?? '-' }}</td>
               <td>{{ $n->umkm?->level?->nama_level ?? '-' }}</td>
               <td>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$n->tingkat_pendampingan] ?? '-' }}</td>
-              <td class="text-center">{{ $n->jumlah_diminta }}</td>
-              <td class="text-center">{{ $n->jumlah_selesai }}</td>
+              <td>{{ $n->jumlah_selesai }} dari {{ $n->jumlah_selesai + $n->jumlah_diminta }}</td>
               <td class="text-end text-nowrap">
                 <a href="{{ route('admin.pendampingan.show', $n->id) }}" class="btn btn-sm btn-primary">Detail</a>
               </td>
             </tr>
           @empty
-            <tr><td colspan="7" class="text-center text-muted py-4">Belum ada UMKM pada daftar ini.</td></tr>
+            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada UMKM pada daftar ini.</td></tr>
           @endforelse
         </tbody>
       </table>

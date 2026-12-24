@@ -60,7 +60,7 @@ class ExportLabaModalController extends Controller
 
         $data = $neraca->hitung($umkm, $akhir);
 
-        $title = "Laporan Posisi Keuangan (Neraca) - Per " . Carbon::parse($akhir)->translatedFormat('d F Y');
+        $title = "Laporan Posisi Keuangan (Neraca) - Per " . Carbon::parse($akhir)->translatedFormat('j F Y');
         $filename = "Neraca_" . $umkm->nama_usaha . "_" . $bulan;
 
         return $this->exportService->toPdf('exports.pdf.neraca', $data + compact(

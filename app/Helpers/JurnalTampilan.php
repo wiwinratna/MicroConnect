@@ -16,17 +16,19 @@ class JurnalTampilan
 
     /**
      * @param iterable $jurnal  JurnalUmum rows, already in posting order
-     * @return Collection<int, array{j: object, awal: bool, kredit: bool}>
+     * @return Collection<int, array{j: object, no: int, awal: bool, kredit: bool}> no = entry number
      */
     public static function baris(iterable $jurnal): Collection
     {
         return collect($jurnal)
             ->groupBy(fn ($j) => implode('|', [(string) $j->tanggal, $j->ref_tipe, $j->ref_id, $j->keterangan]))
-            ->flatMap(function (Collection $entri) {
+            ->values()
+            ->flatMap(function (Collection $entri, int $urut) {
                 [$debit, $kredit] = $entri->partition(fn ($j) => (float) $j->debit > 0);
 
                 return $debit->concat($kredit)->values()->map(fn ($j, $i) => [
                     'j'      => $j,
+                    'no'     => $urut + 1,
                     'awal'   => $i === 0,
                     'kredit' => (float) $j->debit <= 0 && (float) $j->kredit > 0,
                 ]);

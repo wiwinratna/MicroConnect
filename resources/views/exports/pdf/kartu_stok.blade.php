@@ -9,7 +9,8 @@
 <table class="table-sm table table-hover table-borderless align-middle">
     <thead class="table-light">
         <tr>
-            <th rowspan="2" class="text-center" style="vertical-align:middle; width:8%;">Tanggal</th>
+            <th rowspan="2" class="text-center" style="vertical-align:middle; width:4%;">No.</th>
+                <th rowspan="2" class="text-center" style="vertical-align:middle; width:8%;">Tanggal</th>
             <th rowspan="2" style="vertical-align:middle; width:20%;">Transaksi</th>
             <th colspan="3" class="text-center">Stok Masuk</th>
             <th colspan="3" class="text-center">Stok Keluar</th>
@@ -33,7 +34,7 @@
             @foreach($saldoAwalBatches as $idx => $batch)
             <tr>
                 @if($idx === 0)
-                <td class="text-left" colspan="2" rowspan="{{ count($saldoAwalBatches) }}"><strong>SALDO AWAL</strong> — Per 1 {{ \Carbon\Carbon::parse($awal)->translatedFormat('F Y') }}</td>
+                <td class="text-left" colspan="3" rowspan="{{ count($saldoAwalBatches) }}"><strong>SALDO AWAL</strong> — Per 1 {{ \Carbon\Carbon::parse($awal)->translatedFormat('F Y') }}</td>
                 @endif
                 <td colspan="3" class="text-center">—</td>
                 <td colspan="3" class="text-center">—</td>
@@ -44,7 +45,7 @@
             @endforeach
         @else
             <tr>
-                <td class="text-left" colspan="2"><strong>SALDO AWAL</strong> — Per 1 {{ \Carbon\Carbon::parse($awal)->translatedFormat('F Y') }}</td>
+                <td class="text-left" colspan="3"><strong>SALDO AWAL</strong> — Per 1 {{ \Carbon\Carbon::parse($awal)->translatedFormat('F Y') }}</td>
                 <td colspan="3" class="text-center">—</td>
                 <td colspan="3" class="text-center">—</td>
                 <td class="text-center text-bold">{{ format_angka($saldoAwalQty) }}</td>
@@ -121,6 +122,7 @@
                 @endphp
                 <tr>
                     @if($i === 0)
+                        <td class="text-center" rowspan="{{ $maxRows }}">{{ $loop->iteration }}</td>
                         <td class="text-center" rowspan="{{ $maxRows }}">{{ $row['tanggal'] ? \Carbon\Carbon::parse($row['tanggal'])->translatedFormat('j M Y') : '-' }}</td>
                         <td rowspan="{{ $maxRows }}">{{ $row['jenis'] }} {!! $row['ref_tipe'] ? '<br><small>('.$row['ref_tipe'].' #'.$row['ref_id'].')</small>' : '' !!}</td>
                     @endif
@@ -158,7 +160,7 @@
                 </tr>
             @endfor
         @empty
-            <tr><td colspan="11" class="text-center">Belum ada mutasi historis atau tidak ada data pada rentang ini.</td></tr>
+            <tr><td colspan="12" class="text-center">Belum ada mutasi historis atau tidak ada data pada rentang ini.</td></tr>
         @endforelse
 
         {{-- TOTAL FOOTER --}}
@@ -175,7 +177,7 @@
                 @foreach($activeBatchesAtEnd as $idx => $batch)
                 <tr style="{{ $idx === 0 ? 'border-top: 2px solid #555;' : '' }}">
                     @if($idx === 0)
-                    <td colspan="2" class="text-left" rowspan="{{ count($activeBatchesAtEnd) }}"><strong>TOTAL PERGERAKAN & SALDO AKHIR</strong></td>
+                    <td colspan="3" class="text-left" rowspan="{{ count($activeBatchesAtEnd) }}"><strong>TOTAL PERGERAKAN & SALDO AKHIR</strong></td>
                     <td class="text-center" rowspan="{{ count($activeBatchesAtEnd) }}"><strong>{{ format_angka($sumMasukQty) }}</strong></td>
                     <td class="text-center" rowspan="{{ count($activeBatchesAtEnd) }}"><strong>—</strong></td>
                     <td class="text-right" rowspan="{{ count($activeBatchesAtEnd) }}"><strong>{{ format_angka($sumMasukNilai) }}</strong></td>
@@ -190,7 +192,7 @@
                 @endforeach
             @else
                 <tr style="border-top: 2px solid #555;">
-                    <td colspan="2" class="text-left"><strong>TOTAL PERGERAKAN & SALDO AKHIR</strong></td>
+                    <td colspan="3" class="text-left"><strong>TOTAL PERGERAKAN & SALDO AKHIR</strong></td>
                     <td class="text-center"><strong>{{ format_angka($sumMasukQty) }}</strong></td>
                     <td class="text-center"><strong>—</strong></td>
                     <td class="text-right"><strong>{{ format_angka($sumMasukNilai) }}</strong></td>

@@ -55,32 +55,17 @@
 
 <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
     <div class="card-header bg-white border-bottom p-3">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div class="kepala-tabel">
             {{-- Filter & Search --}}
-            <form action="{{ route('umkm.coa.index') }}" method="GET" class="d-flex align-items-center gap-2">
-                @if(request('filter_header'))
-                    <input type="hidden" name="filter_header" value="{{ request('filter_header') }}">
-                @endif
-                <div style="position:relative; width: 250px;">
-                    <i data-feather="search" style="width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mn-text-faint);"></i>
-                    <input type="text" name="search" class="form-control" placeholder="Cari kode atau nama akun..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color);">
-                </div>
-                
-                <div class="dropdown">
-                    <button class="btn btn-light d-flex align-items-center gap-2 shadow-sm" type="button" data-bs-toggle="dropdown" style="border-radius: 8px; border: 1px solid var(--mn-border-color); height: 38px; padding: 0 1rem; background: var(--mn-surface);" title="Filter Kategori">
-                        <i data-feather="filter" style="width: 16px; height: 16px; color: {{ request('filter_header') ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};"></i>
-                        <span style="font-size: 0.85rem; font-weight: 500; color: {{ request('filter_header') ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">Filter</span>
-                    </button>
-                    <ul class="dropdown-menu shadow border-0" style="border-radius: 10px; font-size: 0.85rem; padding: 0.5rem; min-width: 160px; margin-top: 5px;">
-                        <li><h6 class="dropdown-header text-uppercase fw-bold" style="font-size: 0.8rem; color: var(--mn-text-faint); letter-spacing: 0.5px;">Filter Berdasarkan</h6></li>
-                        <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['search' => request('search')]) }}">Semua Header</a></li>
-                        <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '1' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '1', 'search' => request('search')]) }}">1 - Aset</a></li>
-                        <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '2' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '2', 'search' => request('search')]) }}">2 - Kewajiban</a></li>
-                        <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '3' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '3', 'search' => request('search')]) }}">3 - Modal</a></li>
-                        <li><a class="dropdown-item rounded-2 py-2 mb-1 {{ request('filter_header') == '4' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '4', 'search' => request('search')]) }}">4 - Pendapatan</a></li>
-                        <li><a class="dropdown-item rounded-2 py-2 {{ request('filter_header') == '5' ? 'bg-primary text-white fw-medium' : '' }}" href="{{ route('umkm.coa.index', ['filter_header' => '5', 'search' => request('search')]) }}">5 - Beban</a></li>
-                    </ul>
-                </div>
+            <form action="{{ route('umkm.coa.index') }}" method="GET" class="saring">
+              @include('partials.saring-cari', ['petunjuk' => 'Cari kode atau nama akun'])
+              <select name="filter_header" class="form-select" aria-label="Header akun">
+                <option value="">Semua header</option>
+                @foreach(['1' => 'Aset', '2' => 'Kewajiban', '3' => 'Modal', '4' => 'Pendapatan', '5' => 'Beban'] as $kode => $nama)
+                  <option value="{{ $kode }}" @selected((string) request('filter_header') === (string) $kode)>{{ $nama }}</option>
+                @endforeach
+              </select>
+              @include('partials.aksi-saring', ['url' => route('umkm.coa.index')])
             </form>
 
             {{-- Action --}}
@@ -93,6 +78,7 @@
         <table class="tabel-aksi table table-borderless table-premium mb-0" style="min-width: 800px;">
             <thead>
                 <tr>
+                    <th class="kol-no">No.</th>
                     <th style="width: 120px;">Header</th>
                     <th style="width: 100px;">Kode</th>
                     <th>Nama Akun</th>
@@ -103,6 +89,7 @@
             <tbody>
                 @forelse($data as $r)
                     <tr>
+                        <td class="kol-no">{{ $data->firstItem() + $loop->index }}</td>
                         <td>
                             @php
                                 $mapHeader = [
@@ -116,7 +103,7 @@
                             <strong class="text-dark" style="font-size: 0.85rem;">{{ $mapHeader[$r->header_akun] ?? $r->header_akun }}</strong>
                         </td>
                         <td>
-                            <span class="badge bg-light text-dark border" style="font-size: 0.8rem; font-family: monospace;">{{ $r->kode_akun }}</span>
+                            {{ $r->kode_akun }}
                         </td>
                         <td>
                             <span style="font-size: 0.9rem; color: var(--mn-text-main);">{{ $r->nama_akun }}</span>
@@ -150,7 +137,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center py-5">
+                        <td colspan="6" class="text-center py-5">
                             <div class="mb-3">
                                 <div style="width: 64px; height: 64px; background: var(--mn-bg-soft); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
                                     <i data-feather="search" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
@@ -160,7 +147,7 @@
                             <p class="text-muted small mb-4">Coba kata kunci atau filter lain.</p>
                             @if(request('search') || request('filter_header'))
                                 <a href="{{ route('umkm.coa.index') }}" class="btn btn-outline-primary shadow-sm" style="border-radius: 8px;">
-                                    Reset Cari & Filter
+                                    Tampilkan semua akun
                                 </a>
                             @else
                                 <a href="{{ route('umkm.coa.create') }}" class="btn btn-primary shadow-sm" style="border-radius: 8px;">

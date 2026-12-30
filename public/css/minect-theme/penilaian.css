@@ -79,8 +79,14 @@
   .pn-aksi .btn { flex: 1; }
 }
 
-/* Admin: forms and extras that stay closed until needed */
-.pn-buka > summary { padding: 1rem 1.35rem; color: var(--mn-link); font-weight: 700; cursor: pointer; }
-.pn-buka > summary small { margin-left: 0.5rem; color: var(--mn-text-muted); font-weight: 400; }
+/* Label above its value, for narrow cards */
+.pn-tumpuk dt { margin-top: 0.75rem; color: var(--mn-text-muted); font-size: 0.875rem; font-weight: 400; }
+.pn-tumpuk dt:first-child { margin-top: 0; }
+.pn-tumpuk dd { margin: 0; font-weight: 600; }
+
+/* Details of a long message */
 .pn-label > summary { color: var(--mn-link); font-size: 0.85rem; cursor: pointer; }
 .pn-label[open] > summary { margin-bottom: 0.35rem; }
+
+/* Label and value rows inside half-width columns */
+.pn-rapat .pn-baris { grid-template-columns: 9rem minmax(0, 1fr); padding: 0.3rem 0; }

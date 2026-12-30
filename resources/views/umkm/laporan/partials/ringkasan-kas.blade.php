@@ -21,8 +21,8 @@
                         Belum ada transaksi di bulan ini.
                     @else
                         {{ $untung ? 'Untung' : 'Rugi' }} bulan ini
-                        @include('partials.info', ['teks' => 'Pendapatan ' . rupiah($totalPendapatan) . ' dikurangi biaya ' . rupiah($totalHpp + $totalBeban) . '. Bisa beda dengan sisa uang kalau ada transaksi yang belum dibayar tunai.'])
                         <div class="pn-level">{{ rupiah(abs($labaBersih)) }}</div>
+                        <div class="small">Pendapatan {{ rupiah($totalPendapatan) }} dikurangi biaya {{ rupiah($totalHpp + $totalBeban) }}.</div>
                     @endif
                 </div>
 

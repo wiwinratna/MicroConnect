@@ -11,7 +11,8 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'laporan'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-0">Laporan per <strong>Level</strong> @include('partials.info', ['teks' => 'Tampil = muncul di daftar laporan. Di Laporan lainnya = tetap bisa dibuka, tapi disimpan di bagian Laporan lainnya. Tidak tersedia = tidak bisa dibuka.'])</h1>
+    <h1 class="h3 mb-1">Laporan per <strong>Level</strong></h1>
+    <p class="text-muted mb-0">Atur laporan yang bisa dibuka pada tiap level.</p>
   </div>
 
   @if($errors->any())
@@ -29,6 +30,7 @@
         <table class="table align-middle mb-0 tabel-laporan-level">
           <thead class="table-light">
             <tr>
+              <th class="kol-no">No.</th>
               <th>Laporan</th>
               @foreach($levels as $level)
                 <th class="text-center">{{ $level->nama_level }}</th>
@@ -38,6 +40,7 @@
           <tbody>
             @foreach($laporan as $kode => [$nama, $kunci])
               <tr>
+                <td class="kol-no">{{ $loop->iteration }}</td>
                 <td class="fw-semibold">{{ $nama }}</td>
                 @foreach($levels as $level)
                   @php $fiturLevel = (array) ($level->fitur ?? []); @endphp
@@ -48,8 +51,8 @@
                   <td class="text-center">
                     <select name="status[{{ $level->id }}][{{ $kode }}]" class="form-select form-select-sm pilihan-laporan"
                             aria-label="{{ $nama }} untuk {{ $level->nama_level }}">
-                      <option value="tampil" @selected($nilai === 'tampil')>Tampil</option>
-                      <option value="lainnya" @selected($nilai === 'lainnya')>Di Laporan lainnya</option>
+                      <option value="tampil" @selected($nilai === 'tampil')>Tampil langsung</option>
+                      <option value="lainnya" @selected($nilai === 'lainnya')>Di dalam menu</option>
                       <option value="tidak" @selected($nilai === 'tidak')>Tidak tersedia</option>
                     </select>
                   </td>

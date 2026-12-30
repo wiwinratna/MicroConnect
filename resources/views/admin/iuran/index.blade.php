@@ -18,6 +18,7 @@
             <table class="tabel-aksi table table-hover align-middle mb-0 table-borderless">
                 <thead class="table-light">
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th class="ps-4">Periode Tagihan</th>
                         <th>Nominal Tanpa Level</th>
                         <th>Batas Waktu</th>
@@ -31,6 +32,7 @@
                 <tbody>
                     @forelse($periodes as $periode)
                         <tr class="border-bottom-faint">
+                            <td class="kol-no">{{ $periodes->firstItem() + $loop->index }}</td>
                             <td class="ps-4">
                                 <div class="fw-bold text-dark">
                                     {{ \Carbon\Carbon::createFromFormat('Y-m', $periode->periode)->translatedFormat('F Y') }}
@@ -39,7 +41,7 @@
                             </td>
                             <td class="fw-bold">{{ rupiah($periode->nominal_default) }}</td>
                             <td>
-                                <div class="text-dark small"><i data-feather="calendar" class="me-1 text-muted" style="width: 12px;"></i>{{ $periode->jatuh_tempo->translatedFormat('j M Y') }}</div>
+                                <div class="text-dark small">{{ $periode->jatuh_tempo->translatedFormat('j M Y') }}</div>
                             </td>
                             <td class="text-center">
                                 @if($periode->status === 'terbit')
@@ -51,23 +53,21 @@
                                 @endif
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-secondary-subtle text-dark rounded-pill">{{ $periode->total_umkm }}</span>
+                                {{ $periode->total_umkm }}
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-success text-white rounded-pill">{{ $periode->total_lunas }}</span>
+                                {{ $periode->total_lunas }}
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-danger text-white rounded-pill">{{ $periode->total_belum_bayar }}</span>
+                                <span class="{{ $periode->total_belum_bayar ? 'text-danger fw-semibold' : '' }}">{{ $periode->total_belum_bayar }}</span>
                             </td>
                             <td class="pe-4 text-end">
-                                <a href="{{ route('admin.iuran-periode.show', $periode->id) }}" class="btn btn-sm btn-action btn-action-view">
-                                    <i data-feather="eye"></i> Monitoring
-                                </a>
+                                <a href="{{ route('admin.iuran-periode.show', $periode->id) }}" class="btn btn-sm btn-outline-primary">Detail</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-muted py-5">
+                            <td colspan="9" class="text-center text-muted py-5">
                                 <i data-feather="list" class="mb-2" style="width: 32px; height: 32px; opacity: 0.2;"></i><br>
                                 Belum ada periode iuran yang tercatat.
                             </td>

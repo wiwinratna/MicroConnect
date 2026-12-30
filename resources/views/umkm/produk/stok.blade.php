@@ -16,10 +16,10 @@
 @endphp
 
 @section('content')
-<div class="dash-head">
+<div class="kepala-tabel mb-3">
     <div>
-        <h1>Stok {{ $produk->nama_produk }}</h1>
-        <p>{{ \App\Models\Produk::ASAL[$produk->asal] ?? '' }} · stok sekarang <b>{{ format_angka($stok) }} {{ $produk->satuan }}</b></p>
+        <h1 class="h3 mb-1">Stok {{ $produk->nama_produk }}</h1>
+        <p class="text-muted mb-0">{{ \App\Models\Produk::ASAL[$produk->asal] ?? '' }} · stok sekarang <b>{{ format_angka($stok) }} {{ $produk->satuan }}</b></p>
     </div>
     <a href="{{ route('umkm.produk.index') }}" class="btn btn-light">&larr; Daftar produk</a>
 </div>
@@ -86,11 +86,12 @@
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
-                        <tr><th>Tanggal</th><th>Keterangan</th><th class="text-end">Masuk</th><th class="text-end">Keluar</th><th class="text-end">Harga / unit</th><th></th></tr>
+                        <tr><th class="kol-no">No.</th><th>Tanggal</th><th>Keterangan</th><th class="text-end">Masuk</th><th class="text-end">Keluar</th><th class="text-end">Harga / unit</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse($riwayat as $m)
                             <tr>
+                                <td class="kol-no">{{ $riwayat->firstItem() + $loop->index }}</td>
                                 <td class="money">{{ \Carbon\Carbon::parse($m->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td>{{ $sumber[$m->ref_tipe] ?? ucfirst(str_replace('_', ' ', (string) $m->ref_tipe)) }}</td>
                                 <td class="text-end text-success fw-semibold">{{ $m->jenis === 'MASUK' ? format_angka($m->qty) : '' }}</td>
@@ -106,7 +107,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada pergerakan stok.</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted py-4">Belum ada pergerakan stok.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

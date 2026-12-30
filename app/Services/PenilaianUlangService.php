@@ -101,7 +101,7 @@ class PenilaianUlangService
         $snapshot = $this->snapshotSistem($bawaan);
 
         try {
-            return DB::transaction(function () use ($umkm, $periodeId, $hasil, $snapshot) {
+            $penilaian = DB::transaction(function () use ($umkm, $periodeId, $hasil, $snapshot) {
                 $periode = PeriodePenilaian::whereKey($periodeId)->lockForUpdate()->firstOrFail();
 
                 if (!$periode->berlaku()) {
@@ -143,6 +143,10 @@ class PenilaianUlangService
 
             throw $e;
         }
+
+        $this->notif->kabariKadin('penilaian_dikirim', $umkm->nama_usaha . ' mengirim penilaian ulang.', $umkm->id, null, $penilaian->id);
+
+        return $penilaian;
     }
 
     /**

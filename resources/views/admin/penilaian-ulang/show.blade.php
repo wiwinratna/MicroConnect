@@ -14,10 +14,7 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h1 class="h3 mb-1">Tinjau <strong>Penilaian Ulang</strong></h1>
-      <p class="text-muted small mb-0">
-        {{ $penilaian->umkm?->nama_usaha }} &middot; {{ $penilaian->periode?->nama }} &middot; {{ $penilaian->tanggal_penilaian?->translatedFormat('j M Y') }}
-        <span class="badge bg-{{ $menunggu ? 'secondary' : 'success' }} ms-1">{{ $menunggu ? 'Menunggu' : 'Selesai' }}</span>
-      </p>
+      <p class="text-muted mb-0">{{ $menunggu ? 'Menunggu keputusan KADIN' : 'Selesai ditinjau' }}</p>
     </div>
     <a href="{{ route('admin.penilaian-ulang.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
   </div>
@@ -37,8 +34,10 @@
 
         <form method="POST" action="{{ route('admin.penilaian-ulang.tetapkan', $penilaian->id) }}" id="formTetapkan">
           @csrf
-          <div class="row g-3">
-            <div class="col-md-4">
+          <div class="row g-4">
+          <div class="col-lg-6">
+          <div class="isian satu">
+            <div>
               <label class="form-label" for="level_akhir_id">Level akhir</label>
               <select name="level_akhir_id" id="level_akhir_id" class="form-select" required>
                 @foreach($levels as $l)
@@ -48,21 +47,28 @@
                 @endforeach
               </select>
             </div>
-            <div class="col-md-8">
-              <label class="form-label" for="alasan">Alasan <span class="text-muted small">(wajib jika berbeda dari rekomendasi; dilihat UMKM)</span></label>
+            <div>
+              <label class="form-label" for="alasan">Alasan</label>
               <textarea name="alasan" id="alasan" rows="2" class="form-control" maxlength="1000">{{ old('alasan') }}</textarea>
+              <div class="form-text">Wajib jika level berbeda dari rekomendasi. Dilihat UMKM.</div>
             </div>
-            <div class="col-md-6">
-              <label class="form-label" for="catatan_peninjauan">Catatan peninjauan <span class="text-muted small">(hanya untuk Admin)</span></label>
-              <textarea name="catatan_peninjauan" id="catatan_peninjauan" rows="2" class="form-control" maxlength="1000">{{ old('catatan_peninjauan') }}</textarea>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="tindak_lanjut_pembinaan">Pesan pembinaan <span class="text-muted small">(dilihat UMKM)</span></label>
+            <div>
+              <label class="form-label" for="tindak_lanjut_pembinaan">Pesan pembinaan</label>
               <textarea name="tindak_lanjut_pembinaan" id="tindak_lanjut_pembinaan" rows="2" class="form-control" maxlength="1000">{{ old('tindak_lanjut_pembinaan') }}</textarea>
+              <div class="form-text">Dilihat UMKM.</div>
+            </div>
+            <div>
+              <label class="form-label" for="catatan_peninjauan">Catatan peninjauan</label>
+              <textarea name="catatan_peninjauan" id="catatan_peninjauan" rows="2" class="form-control" maxlength="1000">{{ old('catatan_peninjauan') }}</textarea>
+              <div class="form-text">Hanya untuk Admin.</div>
             </div>
           </div>
-          @include('admin.penilaian-ulang.partials.dampak-level')
-          @include('admin.penilaian-ulang.partials.pendampingan-form')
+          </div>
+          <div class="col-lg-6">
+            @include('admin.penilaian-ulang.partials.dampak-level')
+            @include('admin.penilaian-ulang.partials.pendampingan-form')
+          </div>
+          </div>
           <div class="mt-3">
             <button type="submit" class="btn btn-success">Simpan dan tetapkan level</button>
           </div>

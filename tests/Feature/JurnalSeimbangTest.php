@@ -8,7 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\SiapkanModul;
 use Tests\TestCase;
 
-/** The "Tidak Balance" label follows the whole transaction, not one description or one page. */
+/** The "Tidak seimbang" label follows the whole transaction, not one description or one page. */
 class JurnalSeimbangTest extends TestCase
 {
     use RefreshDatabase, SiapkanModul;
@@ -40,7 +40,7 @@ class JurnalSeimbangTest extends TestCase
         $this->baris('Produksi PRD-1', 500, 0, 'produksi', 1);
         $this->baris('Produksi PRD-1 (bahan terpakai)', 0, 500, 'produksi', 1);
 
-        $this->halaman()->assertSee('Produksi PRD-1 (bahan terpakai)')->assertDontSee('Tidak Balance');
+        $this->halaman()->assertSee('Produksi PRD-1 (bahan terpakai)')->assertDontSee('Tidak seimbang');
     }
 
     public function test_transaction_split_over_two_pages_is_balanced(): void
@@ -51,18 +51,18 @@ class JurnalSeimbangTest extends TestCase
             $this->baris("Jurnal Manual: {$i}", 0, 150, 'manual');
         }
 
-        $this->halaman()->assertDontSee('Tidak Balance');
-        $this->halaman(2)->assertSee('Jurnal Manual: 1')->assertDontSee('Tidak Balance');
+        $this->halaman()->assertDontSee('Tidak seimbang');
+        $this->halaman(2)->assertSee('Jurnal Manual: 1')->assertDontSee('Tidak seimbang');
     }
 
     public function test_unbalanced_transactions_are_still_marked(): void
     {
         $this->baris('Produksi PRD-2', 500, 0, 'produksi', 2);
         $this->baris('Produksi PRD-2 (bahan terpakai)', 0, 400, 'produksi', 2);
-        $this->halaman()->assertSee('Tidak Balance');
+        $this->halaman()->assertSee('Tidak seimbang');
 
         JurnalUmum::query()->delete();
         $this->baris('Jurnal Manual: timpang', 100, 0, 'manual');
-        $this->halaman()->assertSee('Tidak Balance');
+        $this->halaman()->assertSee('Tidak seimbang');
     }
 }

@@ -38,7 +38,7 @@
         <table class="main" width="100%" cellpadding="0" cellspacing="0">
             <tr>
                 <td class="header">
-                    <h1>🎉 Selamat Datang di MicroConnect!</h1>
+                    <h1>Selamat Datang di MicroConnect!</h1>
                     <p>Akun UMKM Anda telah berhasil dibuat</p>
                 </td>
             </tr>
@@ -68,7 +68,7 @@
 
                     {{-- Credential --}}
                     <div class="credential-box">
-                        <h3>🔐 Informasi Login Anda</h3>
+                        <h3>Informasi Login Anda</h3>
                         <table>
                             <tr>
                                 <td>Email</td>
@@ -84,9 +84,9 @@
                     {{-- Peringatan password sementara --}}
                     <div class="warning-box">
                         @if($user->must_change_password)
-                        <p>⚠️ <strong>Password di atas bersifat SEMENTARA.</strong> Anda <strong>wajib mengganti password</strong> saat pertama kali login demi keamanan akun Anda.</p>
+                        <p><strong>Password di atas bersifat SEMENTARA.</strong> Anda <strong>wajib mengganti password</strong> saat pertama kali login demi keamanan akun Anda.</p>
                         @else
-                        <p>Password di atas adalah kata sandi awal. Sebaiknya diganti lewat menu Profil UMKM agar akun lebih aman.</p>
+                        <p>Password di atas adalah kata sandi awal. Sebaiknya diganti lewat nama Anda di pojok kanan atas, lalu Ganti Password, agar akun lebih aman.</p>
                         @endif
                     </div>
 

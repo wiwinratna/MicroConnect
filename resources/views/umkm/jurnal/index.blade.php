@@ -18,7 +18,8 @@
         <table class="table table-hover mb-0 align-middle" style="font-size: 0.88rem;">
           <thead class="table-light text-uppercase text-secondary" style="letter-spacing:0.4px;">
             <tr>
-              <th class="ps-3" style="width:110px;">Tanggal</th>
+              <th class="kol-no">No.</th>
+              <th style="width:110px;">Tanggal</th>
               <th style="min-width:200px;">Keterangan / Referensi</th>
               <th style="min-width:120px;">Kode Akun</th>
               <th>Nama Akun</th>
@@ -32,7 +33,6 @@
               $grouped = $jurnal->groupBy(function ($j) {
                 return $j->tanggal . '|' . $j->keterangan . '|' . $j->ref_id;
               });
-              $rowNum = 0;
             @endphp
             @forelse($grouped as $key => $items)
               @php
@@ -46,7 +46,8 @@
                 <tr class="{{ $idx > 0 ? 'bg-light bg-opacity-50' : 'border-top border-2' }}"
                   style="{{ $idx === 0 ? 'border-top-color: var(--mn-border-color) !important;' : '' }}">
                   @if($idx === 0)
-                    <td class="ps-3 text-muted fw-medium" rowspan="{{ $groupRows }}"
+                    <td class="kol-no" rowspan="{{ $groupRows }}" style="vertical-align: top; padding-top: 12px;">{{ $loop->parent->iteration }}</td>
+                    <td class="text-muted fw-medium" rowspan="{{ $groupRows }}"
                       style="vertical-align: top; padding-top: 12px;">
                       {{ \Carbon\Carbon::parse($j->tanggal)->isoFormat('D MMM Y') }}
                     </td>
@@ -56,7 +57,7 @@
                       </div>
                       <div class="mt-1">
                         @if(!$isBalanced)
-                          <span class="badge bg-warning text-dark" title="Debit ≠ Kredit - cek data ini">⚠ Tidak Balance</span>
+                          <span class="badge bg-warning text-dark" title="Debit ≠ Kredit - cek data ini">Tidak seimbang</span>
                         @endif
                       </div>
                     </td>
@@ -76,14 +77,14 @@
               {{-- Subtotal per transaksi dihapus sesuai permintaan --}}
             @empty
               <tr>
-                <td colspan="6" class="text-center text-muted py-5">Belum ada catatan jurnal.</td>
+                <td colspan="7" class="text-center text-muted py-5">Belum ada catatan jurnal.</td>
               </tr>
             @endforelse
           </tbody>
           @if($jurnal->count() > 0)
             <tfoot class="table-light fw-bold">
               <tr class="border-top border-2 border-secondary border-opacity-25">
-                <td colspan="4" class="text-end py-3 text-secondary text-uppercase"
+                <td colspan="5" class="text-end py-3 text-secondary text-uppercase"
                   style="letter-spacing: 0.5px; font-size: 0.8rem;">Total</td>
                 <td class="text-end text-success py-3">{{ format_angka($jurnal->sum('debit')) }}</td>
                 <td class="text-end text-danger py-3">{{ format_angka($jurnal->sum('kredit')) }}</td>

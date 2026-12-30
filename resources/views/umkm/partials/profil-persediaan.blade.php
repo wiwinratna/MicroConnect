@@ -4,13 +4,13 @@
 @if(modul_boleh('metode_persediaan'))
 @php
     $pencatatan = [
-        'periodik'  => ['Periodik', 'Stok dihitung tiap akhir bulan.', 'Stok dihitung di akhir bulan (stock opname). Cocok untuk barang banyak dan kecil-kecil, mis. warung sembako. Angka stok baru tepat setelah dihitung.'],
-        'perpetual' => ['Perpetual', 'Stok berubah otomatis tiap transaksi.', 'Stok bertambah dan berkurang otomatis setiap pembelian dan penjualan, jadi selalu terlihat. Cocok bila jenis barang tidak terlalu banyak.'],
+        'periodik'  => ['Periodik', 'Stok dihitung tiap akhir bulan. Cocok untuk barang banyak dan kecil-kecil, misalnya warung sembako.'],
+        'perpetual' => ['Perpetual', 'Stok berubah otomatis tiap transaksi. Cocok bila jenis barang tidak terlalu banyak.'],
     ];
     $penilaian = [
-        'Average' => ['Rata-rata (Average)', 'Paling mudah.', 'Harga modal dihitung rata-rata dari semua pembelian. Disarankan bila Anda ragu.', true],
-        'FIFO'    => ['FIFO (masuk pertama, keluar pertama)', 'Untuk barang yang bisa kedaluwarsa.', 'Barang yang lebih dulu dibeli dianggap lebih dulu terjual, mis. makanan dan minuman.', false],
-        'LIFO'    => ['LIFO (masuk terakhir, keluar pertama)', 'Jarang dipakai.', 'Barang yang terakhir dibeli dianggap lebih dulu terjual. Tidak dianjurkan standar akuntansi di Indonesia.', false],
+        'Average' => ['Rata-rata (Average)', 'Harga modal dirata-rata dari semua pembelian. Paling mudah.', true],
+        'FIFO'    => ['FIFO (masuk pertama, keluar pertama)', 'Untuk barang yang bisa kedaluwarsa, misalnya makanan dan minuman.', false],
+        'LIFO'    => ['LIFO (masuk terakhir, keluar pertama)', 'Jarang dipakai dan tidak dianjurkan standar akuntansi di Indonesia.', false],
     ];
     $pilihPencatatan = old('recording_method', $umkm->recording_method ?? 'periodik');
     $pilihPenilaian = old('inventory_method', $umkm->inventory_method ?? 'Average');
@@ -23,17 +23,16 @@
         <div class="card-body">
             <p class="text-muted mb-3">
                 Tidak yakin? Pakai <b>Periodik</b> dan <b>Rata-rata</b>; bisa diubah lagi.
-                @include('partials.info', ['teks' => 'Menentukan cara menghitung stok dan harga modal (HPP).'])
+                
             </p>
 
             <h6 class="fw-bold mb-2">1. Kapan stok dihitung?</h6>
             <div class="row g-2 mb-4">
-                @foreach($pencatatan as $nilai => [$judul, $penjelasan, $rinci])
+                @foreach($pencatatan as $nilai => [$judul, $penjelasan])
                 <div class="col-md-6">
                     <label class="pilih-kartu h-100 {{ $pilihPencatatan === $nilai ? 'terpilih' : '' }}">
                         <input type="radio" name="recording_method" value="{{ $nilai }}" class="form-check-input me-2" @checked($pilihPencatatan === $nilai)>
                         <span class="fw-semibold">{{ $judul }}</span>
-                        @include('partials.info', ['teks' => $rinci])
                         <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan }}</span>
                     </label>
                 </div>
@@ -42,13 +41,12 @@
 
             <h6 class="fw-bold mb-2">2. Bagaimana harga modal barang dihitung?</h6>
             <div class="row g-2">
-                @foreach($penilaian as $nilai => [$judul, $penjelasan, $rinci, $saran])
+                @foreach($penilaian as $nilai => [$judul, $penjelasan, $saran])
                 <div class="col-md-4">
                     <label class="pilih-kartu h-100 {{ $pilihPenilaian === $nilai ? 'terpilih' : '' }}">
                         <input type="radio" name="inventory_method" value="{{ $nilai }}" class="form-check-input me-2" @checked($pilihPenilaian === $nilai)>
                         <span class="fw-semibold">{{ $judul }}</span>
                         @if($saran)<span class="badge bg-success ms-1">Disarankan</span>@endif
-                        @include('partials.info', ['teks' => $rinci])
                         <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan }}</span>
                     </label>
                 </div>

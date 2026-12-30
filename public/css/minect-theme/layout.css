@@ -112,10 +112,20 @@ body.mn-app { overflow: hidden; }
   .mn-app .footer { display: none; }
 }
 
-/* Role chip in the top bar: tells UMKM and KADIN accounts apart at a glance */
-.mn-peran { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border: 1px solid; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-.mn-peran svg { width: 14px; height: 14px; }
-.mn-peran-umkm { background: #E6F6EE; border-color: #A7DFC1; color: #0F5F38; }
-.mn-peran-kadin { background: #FFF4D6; border-color: #F0D28A; color: #6E4500; }
-html[data-tema="gelap"] .mn-peran-umkm { background: rgba(46,180,110,.15); border-color: rgba(126,220,168,.35); color: #8FE3B4; }
-html[data-tema="gelap"] .mn-peran-kadin { background: rgba(242,190,60,.14); border-color: rgba(245,207,115,.35); color: #F5CF73; }
+/* ACCOUNT MENU: profile, password, text size, dark mode and sign out in one place */
+.mn-menu-akun { min-width: 250px; right: 0; }
+.mn-menu-akun .dropdown-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 1rem; }
+.mn-menu-akun .dropdown-item svg { width: 17px; height: 17px; }
+.mn-menu-akun [aria-pressed="true"]::after { content: "Aktif"; margin-left: auto; color: var(--mn-link); font-size: 0.8rem; font-weight: 700; }
+
+/* Unread count on the bell */
+.mn-lonceng { position: relative; }
+.mn-lonceng-angka { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #C0362C; color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center; }
+
+/* Arrow that points at the place where something is changed (public/js/tunjuk.js) */
+.mn-tunjuk { position: fixed; z-index: 1090; display: flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; pointer-events: none; animation: mnTunjuk 0.9s ease-in-out infinite alternate; }
+.mn-tunjuk span { padding: 0.4rem 0.7rem; border-radius: 0.4rem; background: #16243F; white-space: nowrap; }
+.mn-tunjuk svg { width: 44px; height: 28px; color: #C0362C; }
+.mn-ditunjuk { outline: 3px solid #C0362C; outline-offset: -3px; border-radius: 0.4rem; }
+@keyframes mnTunjuk { from { transform: translateX(-8px); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .mn-tunjuk { animation: none; } }

@@ -22,9 +22,3 @@
         segarkan();
     });
 })();
-
-// (i) hints (partials/info.blade.php): a tap shows the text without ticking the option the hint sits in.
-document.addEventListener('click', function (e) {
-    const info = e.target.closest('.mn-info');
-    if (info) { e.preventDefault(); info.focus(); }
-});

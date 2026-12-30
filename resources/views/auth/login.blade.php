@@ -46,11 +46,11 @@
             <p class="mn-lead"><span class="mn-only-umkm">Masuk untuk mengelola usaha Anda.</span><span class="mn-only-admin">Masuk untuk mengelola UMKM binaan KADIN.</span></p>
 
             @if($errors->any())
-                <div class="mn-notice mn-notice-error" role="alert">⚠️ {{ $errors->first() }}</div>
+                <div class="mn-notice mn-notice-error" role="alert">{{ $errors->first() }}</div>
             @endif
 
             @if(session('error'))
-                <div class="mn-notice mn-notice-error" role="alert">⚠️ {{ session('error') }}</div>
+                <div class="mn-notice mn-notice-error" role="alert">{{ session('error') }}</div>
             @endif
 
             <form method="POST" action="{{ route('login.process') }}" autocomplete="off">
@@ -85,7 +85,7 @@
             </div>
             <div class="mn-only-admin">
                 <div class="mn-notice mn-notice-warn" style="margin: 1.25rem 0 0; text-align: center;">
-                    🔐 Akses terbatas hanya untuk pengurus sah KADIN.<br>Setiap aktivitas akan dicatat dalam log sistem.
+                    Akses terbatas hanya untuk pengurus sah KADIN.<br>Setiap aktivitas akan dicatat dalam log sistem.
                 </div>
             </div>
             <p class="mn-copy">© {{ date('Y') }} MINNECT · Hak Cipta Dilindungi</p>

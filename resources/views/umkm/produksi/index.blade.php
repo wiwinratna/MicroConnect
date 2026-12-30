@@ -3,21 +3,22 @@
 @section('title', 'Produksi')
 
 @section('content')
-<div class="dash-head">
+<div class="kepala-tabel mb-3">
     <div>
-        <h1>Produksi</h1>
-        <p>Bahan berkurang sesuai resep, stok produk bertambah.</p>
+        <h1 class="h3 mb-1">Produksi</h1>
+        <p class="text-muted mb-0">Bahan berkurang sesuai resep, stok produk bertambah.</p>
     </div>
     <a href="{{ route('umkm.produksi.create') }}" class="btn btn-primary"><i data-lucide="plus" style="width:16px;height:16px"></i> Catat Produksi</a>
 </div>
 
-<p class="small text-muted">Catat produksi di sini, lalu jual lewat Kasir atau Penjualan. @include('partials.info', ['teks' => 'Harga pokok produk = nilai bahan terpakai + biaya lain (upah, gas, listrik).'])</p>
+<p class="small text-muted">Catat produksi di sini, lalu jual lewat Kasir atau Penjualan.</p>
 
 <div class="card">
     <div class="table-responsive">
         <table class="tabel-aksi table table-hover align-middle mb-0">
             <thead>
                 <tr>
+                    <th class="kol-no">No.</th>
                     <th>Tanggal</th>
                     <th>Kode</th>
                     <th>Hasil produksi</th>
@@ -30,6 +31,7 @@
             <tbody>
                 @forelse($daftar as $p)
                     <tr>
+                        <td class="kol-no">{{ $daftar->firstItem() + $loop->index }}</td>
                         <td class="money">{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                         <td class="fw-semibold text-primary">{{ $p->kode_produksi }}</td>
                         <td>
@@ -50,7 +52,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada produksi.</td></tr>
+                    <tr><td colspan="8" class="text-center text-muted py-4">Belum ada produksi.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -44,7 +44,7 @@ class KotakNotifikasiTest extends TestCase
         $p = $this->ajukan(['email' => 'dua@example.test', 'username' => 'pemilik_dua', 'no_wa' => '081200000002', 'nama_usaha' => 'Toko Dua']);
         $this->setujui($p, $this->level('L1'));
 
-        $this->actingAs($this->buatAdmin())->get(route('admin.notifikasi.index'))
+        $this->actingAs($this->buatAdmin())->get(route('admin.notifikasi.index', ['kotak' => 'terkirim']))
             ->assertOk()
             ->assertSee('Registrasi diterima')
             ->assertSee('Akun aktif')

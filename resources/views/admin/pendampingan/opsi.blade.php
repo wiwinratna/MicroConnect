@@ -5,7 +5,8 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-0"><strong>Pendampingan</strong> UMKM @include('partials.info', ['teks' => 'Opsi utama disarankan sistem mulai dari tingkat minimalnya (Ringan, Sedang, Berat). Opsi tambahan selalu ditawarkan tanpa dihitung poin. Opsi nonaktif tidak ditawarkan lagi; riwayat tetap utuh.'])</h1>
+    <h1 class="h3 mb-1"><strong>Pendampingan</strong> UMKM</h1>
+    <p class="text-muted mb-0">Opsi utama disarankan mulai dari tingkat minimalnya. Opsi tambahan selalu ditawarkan.</p>
   </div>
 
   @include('admin.pendampingan._tab', ['aktif' => 'opsi'])
@@ -16,9 +17,9 @@
     </div>
   @endif
 
-  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
-    <summary>Tambah opsi</summary>
-    <div class="card-body pt-0">
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Tambah opsi</h2>
       <form method="POST" action="{{ route('admin.pendampingan.opsi.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-3">
@@ -51,14 +52,15 @@
         </div>
       </form>
     </div>
-  </details>
+  </div>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">
       <table class="tabel-aksi table align-middle mb-0">
         <thead class="table-light">
           <tr>
-            <th style="min-width:180px">Nama</th>
+            <th class="kol-no">No.</th>
+            <th style="min-width:230px">Nama</th>
             <th style="min-width:220px">Keterangan</th>
             <th style="width:15%">Kelompok</th>
             <th style="width:13%">Tingkat minimal</th>
@@ -69,8 +71,9 @@
         <tbody>
           @foreach($opsi as $o)
             <tr>
+              <td class="kol-no">{{ $loop->iteration }}</td>
               <td><input type="text" name="nama" form="ubah{{ $o->id }}" class="form-control form-control-sm" maxlength="100" value="{{ $o->nama }}" required aria-label="Nama opsi"></td>
-              <td><input type="text" name="deskripsi" form="ubah{{ $o->id }}" class="form-control form-control-sm" maxlength="255" value="{{ $o->deskripsi }}" aria-label="Keterangan"></td>
+              <td><textarea name="deskripsi" form="ubah{{ $o->id }}" class="form-control form-control-sm isi-penuh" rows="1" maxlength="255" aria-label="Keterangan">{{ $o->deskripsi }}</textarea></td>
               <td>
                 <select name="kelompok" form="ubah{{ $o->id }}" class="form-select form-select-sm" aria-label="Kelompok">
                   <option value="inti" @selected($o->kelompok === 'inti')>Utama</option>

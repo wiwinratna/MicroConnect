@@ -22,12 +22,12 @@
       <div class="table-responsive mt-2">
         <table class="table table-sm align-middle mb-0">
           <thead class="table-light">
-            <tr><th>Ke-</th><th>Diajukan</th><th>Nama usaha</th><th>Status</th><th>Alasan</th><th>Diputuskan</th><th></th></tr>
+            <tr><th class="kol-no">No.</th><th>Diajukan</th><th>Nama usaha</th><th>Status</th><th>Alasan</th><th>Diputuskan</th><th></th></tr>
           </thead>
           <tbody>
             @foreach($riwayat as $i => $r)
               <tr @class(['table-active' => $r->id === $pengajuan->id])>
-                <td>{{ $i + 1 }}</td>
+                <td class="kol-no">{{ $i + 1 }}</td>
                 <td class="text-nowrap">{{ $r->tanggal_pengajuan?->translatedFormat('j M Y, H.i') }}</td>
                 <td>{{ $r->nama_usaha }}</td>
                 <td>

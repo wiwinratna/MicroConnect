@@ -56,16 +56,12 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <h5 class="fw-bold mb-0" style="font-size: 0.95rem;">Riwayat Pengeluaran</h5>
             
-            <div class="d-flex gap-2">
-                <form action="{{ route('umkm.beban.index') }}" method="GET" class="d-flex gap-2 align-items-center">
-                    <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-light border-end-0 text-muted" style="font-size: 0.8rem;"><i data-feather="calendar" style="width:12px; height:12px;"></i></span>
-                        <input type="month" name="bulan" class="form-control form-control-sm border-start-0 ps-0 shadow-none" 
-                               style="width:175px; border-radius: 0 8px 8px 0; font-size:0.8rem;" 
-                               value="{{ $bulan }}" onchange="this.form.submit()">
-                    </div>
+            <div class="d-flex flex-wrap gap-2">
+                <form action="{{ route('umkm.beban.index') }}" method="GET" class="saring">
+                  <input type="month" name="bulan" class="form-control" value="{{ $bulan }}" aria-label="Bulan" required>
+                  @include('partials.aksi-saring', ['url' => route('umkm.beban.index')])
                 </form>
-                <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary btn-sm shadow-sm" style="border-radius:8px; padding: 0.4rem 0.8rem; font-size: 0.8125rem; font-weight: 600;">
+                <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary">
                     <i data-feather="plus" style="width:13px; height:13px; margin-right:4px;"></i> Catat Beban
                 </a>
             </div>
@@ -90,6 +86,7 @@
             <table class="table align-middle mb-0 table-borderless table-premium">
                 <thead>
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th class="ps-4">Tanggal</th>
                         <th>Kategori Beban</th>
                         <th>Keterangan</th>
@@ -103,6 +100,7 @@
                             $icon = $kategori['icon'] ?? 'file';
                         @endphp
                         <tr>
+                            <td class="kol-no">{{ $loop->iteration }}</td>
                             <td class="ps-4">
                                 <div class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($b->tanggal)->translatedFormat('j M') }}</div>
                                 <div class="text-muted x-small" style="font-size: 0.8rem;">{{ \Carbon\Carbon::parse($b->tanggal)->format('Y') }}</div>
@@ -129,7 +127,7 @@
                 </tbody>
                 <tfoot style="background: var(--mn-bg-body);">
                     <tr>
-                        <td colspan="3" class="ps-4 py-3 fw-bold text-dark">TOTAL PENGELUARAN</td>
+                        <td colspan="4" class="ps-4 py-3 fw-bold text-dark">TOTAL PENGELUARAN</td>
                         <td class="text-end pe-4 py-3 fw-bold text-danger h5 mb-0">{{ rupiah($totalBeban) }}</td>
                     </tr>
                 </tfoot>

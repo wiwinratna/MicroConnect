@@ -66,8 +66,8 @@
                 Jawab semua pertanyaan untuk melihat level rekomendasi.
             </div>
 
-            <div class="row g-3">
-                <div class="col-md-5">
+            <div class="isian satu">
+                <div>
                     <label class="form-label small fw-bold text-dark" for="level_id">Level yang ditetapkan</label>
                     <select name="level_id" id="level_id" class="form-select">
                         <option value="">Ikuti rekomendasi sistem</option>
@@ -77,7 +77,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-7">
+                <div>
                     <label class="form-label small fw-bold text-dark" for="alasan">Alasan (wajib jika berbeda dari rekomendasi)</label>
                     <textarea name="alasan" id="alasan" class="form-control" rows="2" maxlength="1000">{{ old('alasan') }}</textarea>
                 </div>

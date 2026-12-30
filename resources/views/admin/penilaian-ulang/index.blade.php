@@ -8,7 +8,7 @@
     <h1 class="h3 mb-0">Tinjau <strong>Penilaian Ulang</strong></h1>
   </div>
 
-  <ul class="nav nav-pills mb-3">
+  <ul class="nav nav-tabs mb-3">
     <li class="nav-item">
       <a class="nav-link {{ $status === 'menunggu' ? 'active' : '' }}" href="{{ route('admin.penilaian-ulang.index', ['status' => 'menunggu']) }}">Menunggu</a>
     </li>
@@ -22,6 +22,7 @@
       <table class="tabel-aksi table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th>Tanggal</th>
             <th>UMKM</th>
             <th>Periode</th>
@@ -34,13 +35,14 @@
         <tbody>
           @forelse($penilaian as $n)
             <tr>
+              <td class="kol-no">{{ $penilaian->firstItem() + $loop->index }}</td>
               <td class="text-nowrap">{{ $n->tanggal_penilaian?->translatedFormat('j M Y') }}</td>
               <td>{{ $n->umkm?->nama_usaha ?? '-' }}</td>
               <td>{{ $n->periode?->nama }}</td>
               <td class="text-center">{{ $n->total_skor }}</td>
               <td>
                 {{ $n->levelRekomendasi?->nama_level }}
-                <span class="badge bg-{{ ['naik' => 'success', 'turun' => 'danger'][$n->arah_rekomendasi] ?? 'secondary' }} ms-1">{{ ucfirst($n->arah_rekomendasi) }}</span>
+                ({{ ucfirst($n->arah_rekomendasi) }})
               </td>
               @if($status === 'selesai') <td>{{ $n->levelAkhir?->nama_level }}</td> @endif
               <td class="text-end">

@@ -7,7 +7,8 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'aturan'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-0">Aturan <strong>Modul</strong> @include('partials.info', ['teks' => 'UMKM yang jenis usahanya belum dilengkapi tetap melihat semua fitur.'])</h1>
+    <h1 class="h3 mb-1">Aturan <strong>Modul</strong></h1>
+    <p class="text-muted mb-0">UMKM yang jenis usahanya belum diisi melihat semua fitur.</p>
   </div>
 
   @if($errors->any())
@@ -25,6 +26,7 @@
         <table class="table align-middle mb-0">
           <thead class="table-light">
             <tr>
+              <th class="kol-no">No.</th>
               <th style="width:18%">Modul</th>
               @foreach($rumpun as $r)
                 <th>Jenis {{ strtolower($r->nama) }}@unless($r->aktif) <span class="badge bg-secondary">Nonaktif</span>@endunless</th>
@@ -34,6 +36,7 @@
           <tbody>
             @foreach($modul as $m)
               <tr>
+                <td class="kol-no">{{ $loop->iteration }}</td>
                 <td class="fw-semibold">{{ $m->nama }}</td>
                 @foreach($rumpun->pluck('kode') as $kodeRumpun)
                   @php $a = ($aturan[$m->id] ?? collect())->firstWhere('rumpun', $kodeRumpun); @endphp
@@ -44,12 +47,9 @@
                       @endforeach
                     </select>
                     @php $label = old("aturan.{$m->id}.{$kodeRumpun}.label_tampil", $a?->label_tampil); @endphp
-                    <details class="pn-label" @if($label) open @endif>
-                      <summary>Ganti nama menu</summary>
-                      <input type="text" name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][label_tampil]" maxlength="150"
-                             class="form-control form-control-sm" placeholder="{{ $m->nama }}" aria-label="Nama menu {{ $m->nama }}"
+                                          <input type="text" name="aturan[{{ $m->id }}][{{ $kodeRumpun }}][label_tampil]" maxlength="150"
+                             class="form-control form-control-sm" placeholder="Nama menu: {{ $m->nama }}" aria-label="Nama menu {{ $m->nama }}"
                              value="{{ $label }}">
-                    </details>
                   </td>
                 @endforeach
               </tr>

@@ -247,7 +247,7 @@ Ringkasan UMKM binaan. Sejak Januari, bila periode penilaian ulang tahun berjala
 - Menyembunyikan modul tidak menghapus data, dan alamat halamannya juga ditolak di server.
 
 **Tab Laporan per Level**
-- Untuk tiap laporan dan level: centang **Tersedia**, lalu centang **Simpan di "Laporan lainnya"** bila laporan itu tidak perlu langsung tampil.
+- Untuk tiap laporan dan level: pilih **Tampil langsung**, **Di dalam menu** (masuk ke menu Laporan Keuangan, Laporan Transaksi, atau Persediaan Barang), atau **Tidak tersedia**.
 - Perubahan langsung berlaku di halaman Laporan dan ekspor UMKM. Semua perubahan tercatat di log audit.
 
 ### 4.5 Keuangan dan komunikasi

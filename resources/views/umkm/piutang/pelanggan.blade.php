@@ -76,10 +76,10 @@
 @endif
 
 <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
-    <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-        <form action="{{ route('umkm.etalase.pelanggan.index') }}" method="GET" style="position:relative; width: 300px;">
-            <i data-feather="search" style="width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mn-text-faint);"></i>
-            <input type="text" name="search" class="form-control" placeholder="Cari nama, alamat, no WA..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color); border-radius: 8px;">
+    <div class="card-header bg-white border-bottom p-3 kepala-tabel">
+        <form action="{{ route('umkm.etalase.pelanggan.index') }}" method="GET" class="saring">
+          @include('partials.saring-cari', ['petunjuk' => 'Cari nama, alamat, atau WA'])
+          @include('partials.aksi-saring', ['url' => route('umkm.etalase.pelanggan.index')])
         </form>
         <a href="{{ route('umkm.etalase.pelanggan.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
             <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Tambah Pelanggan
@@ -89,7 +89,7 @@
         <table class="tabel-aksi table table-borderless table-premium mb-0" style="min-width: 800px;">
             <thead>
                 <tr>
-                    <th style="width: 50px;">#</th>
+                    <th class="kol-no">No.</th>
                     <th>Nama Pelanggan</th>
                     <th style="width: 250px;">Kontak & Info</th>
                     <th style="width: 160px;">Total Piutang</th>
@@ -100,7 +100,7 @@
             <tbody>
                 @forelse($pelanggan as $p)
                     <tr>
-                        <td class="text-muted small">{{ $loop->iteration }}</td>
+                        <td class="kol-no">{{ $loop->iteration }}</td>
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="avatar-circle">

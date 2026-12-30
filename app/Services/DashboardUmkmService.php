@@ -80,29 +80,24 @@ class DashboardUmkmService
 
         $periode = $this->penilaianUlang->periodeBerlaku();
         if ($periode && !$this->penilaianUlang->sudahMengisi($umkm, $periode)) {
-            $info[] = $this->item('clipboard-check', 'warning', 'Penilaian ulang dibuka',
+            $info[] = $this->item('Penilaian ulang dibuka',
                 'Isi kuesioner sampai ' . $periode->tanggal_selesai->translatedFormat('j F Y') . '.',
                 route('umkm.penilaian-ulang.index'), 'Isi sekarang');
         }
 
         if ($iuranBelumLunas) {
-            $info[] = $this->item('wallet', 'danger', 'Iuran belum dibayar',
+            $info[] = $this->item('Iuran belum dibayar',
                 'Iuran ' . rupiah($iuranBelumLunas->nominal) . ' menunggu pembayaran.',
                 route('umkm.iuran.index'), 'Bayar');
         }
 
-        if ($umkm->profilPerluDilengkapi()) {
-            $info[] = $this->item('user-round-pen', 'primary', 'Lengkapi Profil UMKM',
-                'Periksa data usaha dan cara mencatat persediaan.', route('umkm.profile'), 'Buka profil');
-        }
-
         if ($jumlahStokMenipis > 0) {
-            $info[] = $this->item('package', 'warning', 'Stok bahan menipis',
+            $info[] = $this->item('Stok bahan menipis',
                 $jumlahStokMenipis . ' bahan hampir habis.', null, null);
         }
 
         if ($info === []) {
-            $info[] = $this->item('lightbulb', 'success', 'Tips hari ini',
+            $info[] = $this->item('Tips hari ini',
                 'Catat setiap penjualan dan pengeluaran di hari yang sama agar laporan selalu tepat.',
                 route('umkm.laporan.index'), 'Lihat laporan');
         }
@@ -130,8 +125,8 @@ class DashboardUmkmService
         return $lalu > 0 ? round(($sekarang - $lalu) / $lalu * 100, 1) : null;
     }
 
-    private function item(string $ikon, string $warna, string $judul, string $teks, ?string $url, ?string $tombol): array
+    private function item(string $judul, string $teks, ?string $url, ?string $tombol): array
     {
-        return compact('ikon', 'warna', 'judul', 'teks', 'url', 'tombol');
+        return compact('judul', 'teks', 'url', 'tombol');
     }
 }

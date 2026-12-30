@@ -1,18 +1,18 @@
 {{-- Module Management tabs: business types, module rules, reports per level. --}}
 @php
     $tabs = [
-        'jenis'   => ['Jenis Usaha', 'admin.jenis-usaha.index', 'briefcase'],
-        'aturan'  => ['Aturan Modul', 'admin.aturan-modul.index', 'sliders-horizontal'],
-        'laporan' => ['Laporan per Level', 'admin.laporan-level.index', 'file-text'],
+        'jenis'   => ['Jenis Usaha', 'admin.jenis-usaha.index'],
+        'aturan'  => ['Aturan Modul', 'admin.aturan-modul.index'],
+        'laporan' => ['Laporan per Level', 'admin.laporan-level.index'],
     ];
 @endphp
 <div class="mb-3">
-  <ul class="nav nav-pills gap-2 flex-wrap">
-    @foreach($tabs as $kunci => [$label, $rute, $ikon])
+  <ul class="nav nav-tabs flex-wrap">
+    @foreach($tabs as $kunci => [$label, $rute])
       <li class="nav-item">
-        <a href="{{ route($rute) }}" class="nav-link d-flex align-items-center gap-1 {{ $aktif === $kunci ? 'active' : 'bg-white border' }}"
+        <a href="{{ route($rute) }}" class="nav-link {{ $aktif === $kunci ? 'active' : '' }}"
            @if($aktif === $kunci) aria-current="page" @endif>
-          <i data-lucide="{{ $ikon }}" style="width:16px;height:16px"></i> {{ $label }}
+          {{ $label }}
         </a>
       </li>
     @endforeach

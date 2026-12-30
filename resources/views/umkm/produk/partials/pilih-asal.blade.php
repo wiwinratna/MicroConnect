@@ -7,9 +7,9 @@
         $asalTerpilih = $asalBoleh[0];
     }
     $penjelasan = [
-        'dibuat'  => ['Diolah dari bahan.', 'Stok bertambah lewat Produksi (usaha yang mengolah bahan) atau bahan langsung berkurang saat dijual.'],
-        'dibeli'  => ['Barang jadi dari pemasok.', 'Stok bertambah lewat Transaksi → Pembelian.'],
-        'layanan' => ['Tanpa stok.', 'Tidak memakai stok produk, mis. jasa potong rambut atau ongkos antar.'],
+        'dibuat'  => 'Diolah dari bahan.',
+        'dibeli'  => 'Barang jadi dari pemasok. Stok bertambah lewat menu Pembelian.',
+        'layanan' => 'Tanpa stok, misalnya jasa potong rambut atau ongkos antar.',
     ];
 @endphp
 @if(count($asalBoleh) === 1)
@@ -26,8 +26,7 @@
                     <label class="pilih-kartu h-100 {{ $asalTerpilih === $nilai ? 'terpilih' : '' }}">
                         <input type="radio" name="asal" value="{{ $nilai }}" class="form-check-input me-2 js-asal" @checked($asalTerpilih === $nilai)>
                         <span class="fw-semibold">{{ $label }}</span>
-                        @include('partials.info', ['teks' => $penjelasan[$nilai][1]])
-                        <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan[$nilai][0] }}</span>
+                        <span class="d-block text-muted mt-1" style="font-size:0.8rem;">{{ $penjelasan[$nilai] }}</span>
                     </label>
                 </div>
             @endforeach

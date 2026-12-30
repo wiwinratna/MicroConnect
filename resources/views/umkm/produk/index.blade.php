@@ -36,6 +36,7 @@
                     <table class="tabel-aksi table align-middle mb-0 table-hover table-borderless">
                         <thead class="table-light">
                         <tr>
+                            <th class="kol-no">No.</th>
                             <th>Produk</th>
                             <th>Satuan</th>
                             @if($pakaiProduksi)<th class="text-end" title="Bertambah dari produksi atau pembelian">Stok</th>@endif
@@ -49,6 +50,7 @@
                         <tbody>
                         @foreach($data as $p)
                             <tr>
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="d-flex align-items-center">
                                         @if($p->foto_path)

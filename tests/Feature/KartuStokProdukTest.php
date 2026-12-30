@@ -101,12 +101,12 @@ class KartuStokProdukTest extends TestCase
         $this->sebagai($jasa(false))->get(route('umkm.laporan.index'))->assertOk()
             ->assertSee('Ringkasan Kas')
             ->assertDontSee('Rekap Mutasi Stok')
-            ->assertDontSee('Kartu Stok &rarr;', false)
+            ->assertDontSee('>Kartu Stok</a>', false)
             ->assertDontSee('id="tab-stok"', false);
 
         $this->sebagai($jasa(true))->get(route('umkm.laporan.index'))->assertOk()
             ->assertSee('Rekap Mutasi Stok')
-            ->assertSee('Kartu Stok &rarr;', false);
+            ->assertSee('>Kartu Stok</a>', false);
     }
 
     public function test_exports_cover_product_cards_and_the_stock_recap(): void

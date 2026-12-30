@@ -24,7 +24,7 @@
         ['label' => 'Transaksi', 'icon' => 'arrow-left-right', 'items' => [
             $link(modul_boleh('pembelian'), 'Pembelian', 'shopping-cart', 'umkm.pembelian.index', 'umkm.pembelian*'),
             $link(auth()->user()->umkm?->pakaiProduksi() ?? false, 'Produksi', 'factory', 'umkm.produksi.index', 'umkm.produksi*'),
-            $link(modul_boleh('penjualan'), 'Penjualan / Kas', 'banknote', 'umkm.penjualan.index', 'umkm.penjualan*'),
+            $link(modul_boleh('penjualan'), 'Penjualan', 'banknote', 'umkm.penjualan.index', 'umkm.penjualan*'),
             $link(modul_boleh('penjualan'), 'Kasir', 'monitor', 'umkm.etalase.index',
                 request()->routeIs('umkm.etalase*') && !request()->routeIs('umkm.etalase.pelanggan*')),
             $link(feature_can('piutang'), 'Piutang Pelanggan', 'credit-card', 'umkm.piutang.index', 'umkm.piutang*'),

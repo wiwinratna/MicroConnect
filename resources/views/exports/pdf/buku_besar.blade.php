@@ -13,6 +13,7 @@
         <table>
             <thead class="table-light">
                 <tr>
+                    <th width="5%">No.</th>
                     <th width="15%">Tanggal</th>
                     <th width="35%">Keterangan</th>
                     <th class="text-right" width="15%">Debit (Rp)</th>
@@ -31,6 +32,7 @@
                         }
                     @endphp
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M Y') }}</td>
                         <td>{{ $j->keterangan }}</td>
                         <td  class="text-right text-end fw-medium">{{ format_angka($j->debit) }}</td>
@@ -41,7 +43,7 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <th colspan="2" class="text-right">Total Akun {{ $kode }}</th>
+                    <th colspan="3" class="text-right">Total Akun {{ $kode }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['total_debit']) }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['total_kredit']) }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['saldo_akhir']) }}</th>

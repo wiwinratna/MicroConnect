@@ -134,30 +134,31 @@
         <div class="card-body p-4">
            <form method="POST" action="{{ route('admin.umkm.updateLevel', $umkm->id) }}">
             @csrf @method('PUT')
-            <div class="row align-items-center">
-                <div class="col-md-7 mb-3 mb-md-0">
+            <div class="isian satu">
+                <div>
                     <div class="d-flex align-items-center mb-1">
                         <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level aktif</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
                     <p class="text-muted small mb-0">Level menentukan fitur dan iuran.</p>
                 </div>
-                <div class="col-md-5">
-                    <div class="d-flex flex-column gap-2">
-                        <select name="level_id" class="form-select border-0 bg-light rounded-3 shadow-none py-2">
+                <div>
+                    <label class="form-label" for="level_id">Level baru</label>
+                        <select name="level_id" id="level_id" class="form-select">
                           @foreach($levels as $lv)
                             <option value="{{ $lv->id }}" {{ $umkm->level_id == $lv->id ? 'selected' : '' }}>
                               {{ $lv->nama_level }}
                             </option>
                           @endforeach
                         </select>
-                        <textarea name="alasan" class="form-control border-0 bg-light rounded-3 shadow-none" rows="2" maxlength="1000"
-                                  placeholder="Alasan perubahan level (wajib)" aria-label="Alasan perubahan level" required>{{ old('alasan') }}</textarea>
-                        @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
                         @error('level_id')<div class="text-danger small">{{ $message }}</div>@enderror
-                        <button type="submit" class="btn btn-primary px-3 fw-bold rounded-end-3 align-self-end" style="font-size: 12px;">SIMPAN PERUBAHAN</button>
-                    </div>
                 </div>
+                <div>
+                    <label class="form-label" for="alasan_level">Alasan perubahan level</label>
+                        <textarea name="alasan" id="alasan_level" class="form-control" rows="2" maxlength="1000" required>{{ old('alasan') }}</textarea>
+                        @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
+                </div>
+                <div><button type="submit" class="btn btn-primary">Simpan level</button></div>
             </div>
            </form>
         </div>
@@ -238,6 +239,7 @@
           <table class="table table-hover mb-0 table-borderless align-middle">
             <thead class="table-light">
               <tr>
+                <th class="kol-no">No.</th>
                 <th class="ps-4">Periode</th>
                 <th>Nominal</th>
                 <th>Status Pembayaran</th>
@@ -247,6 +249,7 @@
             <tbody>
               @forelse($iuranList as $iuran)
                 <tr class="border-bottom-faint">
+                  <td class="kol-no">{{ $loop->iteration }}</td>
                   <td class="ps-4 fw-bold text-dark">{{ \Carbon\Carbon::createFromFormat('Y-m', $iuran->periode)->isoFormat('MMMM Y') }}</td>
                   <td class="fw-bold">{{ rupiah($iuran->nominal) }}</td>
                   <td>
@@ -271,7 +274,7 @@
                   </td>
                 </tr>
               @empty
-                <tr><td colspan="4" class="text-muted text-center py-5">Belum ada tagihan.</td></tr>
+                <tr><td colspan="5" class="text-muted text-center py-5">Belum ada tagihan.</td></tr>
               @endforelse
             </tbody>
           </table>

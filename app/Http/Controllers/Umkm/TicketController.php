@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Umkm;
 use App\Http\Controllers\Controller;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ class TicketController extends Controller
         return view('umkm.tickets.create');
     }
 
-    public function store(Request $request)
+    public function store(Request $request, NotificationService $notif)
     {
         $request->validate([
             'kategori' => 'required|string',
@@ -33,7 +34,7 @@ class TicketController extends Controller
 
         $umkm = auth()->user()->umkm;
 
-        DB::transaction(function () use ($request, $umkm) {
+        $ticket = DB::transaction(function () use ($request, $umkm) {
             $ticket = Ticket::create([
                 'kode_ticket' => Ticket::generateKode(),
                 'umkm_id' => $umkm->id,
@@ -47,7 +48,11 @@ class TicketController extends Controller
                 'user_id' => auth()->id(),
                 'message' => $request->message,
             ]);
+
+            return $ticket;
         });
+
+        $notif->kabariKadin('tiket_masuk', $umkm->nama_usaha . ' membuat tiket: ' . $ticket->judul, $umkm->id, null, $ticket->id);
 
         return redirect()->route('umkm.tickets.index')->with('success', 'Tiket terkirim.');
     }
@@ -66,7 +71,7 @@ class TicketController extends Controller
         return view('umkm.tickets.show', compact('ticket'));
     }
 
-    public function reply(Request $request, Ticket $ticket)
+    public function reply(Request $request, Ticket $ticket, NotificationService $notif)
     {
         $umkm = auth()->user()->umkm;
         
@@ -90,6 +95,7 @@ class TicketController extends Controller
 
         // Touch ticket updated_at so it bumps to top
         $ticket->touch();
+        $notif->kabariKadin('tiket_masuk', $umkm->nama_usaha . ' membalas tiket: ' . $ticket->judul, $umkm->id, null, $ticket->id);
 
         return back()->with('success', 'Balasan dikirim.');
     }

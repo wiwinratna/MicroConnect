@@ -19,12 +19,11 @@
                         @endforeach
                     </div>
                 @endif
-                <form method="GET" action="{{ route('umkm.laporan.kartu_stok') }}" class="row g-3 align-items-end">
+                <form method="GET" action="{{ route('umkm.laporan.kartu_stok') }}" class="saring">
                     <input type="hidden" name="jenis" value="{{ $jenis }}">
-                    <div class="col-md-5">
+                    <div class="saring-barang">
                         @if($jenis === 'produk')
-                            <label class="form-label small text-muted mb-1" for="ks_produk_id">Pilih Produk</label>
-                            <select name="produk_id" id="ks_produk_id" class="form-select" required>
+                            <select name="produk_id" id="ks_produk_id" class="form-select w-100" aria-label="Produk" required>
                                 <option value="">Pilih produk...</option>
                                 @foreach($produkList as $p)
                                     <option value="{{ $p->id }}" @selected($item && $item->id === $p->id)>{{ $p->nama_produk }} ({{ $p->satuan }})</option>
@@ -34,10 +33,9 @@
                                 <div class="form-text">Belum ada produk yang memakai stok.</div>
                             @endif
                         @else
-                            <label class="form-label small text-muted mb-1" for="ks_bahan_input">Pilih Bahan Baku</label>
                             <input type="hidden" name="bahan_id" id="ks_bahan_id" value="{{ $item->id ?? '' }}">
                             <div class="position-relative">
-                                <input type="text" id="ks_bahan_input" class="form-control"
+                                <input type="text" id="ks_bahan_input" class="form-control w-100" aria-label="Bahan baku"
                                        placeholder="Ketik nama atau kode bahan..."
                                        value="{{ $item ? $item->nama . ' (' . $item->satuan . ')' : '' }}"
                                        autocomplete="off" required>
@@ -47,13 +45,8 @@
                             </div>
                         @endif
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label small text-muted mb-1" for="ks_bulan">Bulan</label>
-                        <input type="month" name="bulan" id="ks_bulan" class="form-control" value="{{ $bulan }}" required>
-                    </div>
-                    <div class="col-md-2">
-                        <button type="submit" class="btn btn-primary">Tampilkan Data</button>
-                    </div>
+                    <input type="month" name="bulan" id="ks_bulan" class="form-control" value="{{ $bulan }}" aria-label="Bulan" required>
+                    @include('partials.aksi-saring', ['url' => route('umkm.laporan.kartu_stok', ['jenis' => $jenis])])
                 </form>
             </div>
         </div>

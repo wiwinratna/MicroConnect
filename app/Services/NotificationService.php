@@ -63,6 +63,32 @@ class NotificationService
         return $perluKirim;
     }
 
+    /** Tell KADIN about something a UMKM or applicant just did. In the app only, never over WhatsApp. */
+    public function kabariKadin(string $jenis, string $isi, ?int $umkmId = null, ?int $pengajuanId = null, ?int $rujukanId = null): void
+    {
+        $this->kabari('kadin', $jenis, $isi, $umkmId, $pengajuanId, $rujukanId);
+    }
+
+    /** Short in-app notice for one UMKM (tickets, mentoring, dues received). */
+    public function kabariUmkm(string $jenis, string $isi, int $umkmId, ?int $rujukanId = null): void
+    {
+        $this->kabari('umkm', $jenis, $isi, $umkmId, null, $rujukanId);
+    }
+
+    /** Called after the activity itself is saved; a failure here must never undo or block it. */
+    private function kabari(string $untuk, string $jenis, string $isi, ?int $umkmId, ?int $pengajuanId, ?int $rujukanId): void
+    {
+        try {
+            Notifikasi::create([
+                'untuk' => $untuk, 'umkm_id' => $umkmId, 'pengajuan_id' => $pengajuanId, 'rujukan_id' => $rujukanId,
+                'no_tujuan' => '-', 'jenis' => $jenis, 'saluran' => 'aplikasi', 'isi' => $isi,
+                'status' => 'terkirim', 'dikirim_pada' => now(),
+            ]);
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+
     public function catatRegistrasiDiterima(PengajuanPendaftaran $pengajuan): array
     {
         return $this->catat('registrasi_diterima', [

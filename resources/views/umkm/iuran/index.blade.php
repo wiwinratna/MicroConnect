@@ -19,6 +19,7 @@
     <table class="tabel-aksi table table-hover mb-0 table-borderless align-middle text-nowrap">
       <thead class="table-light">
         <tr>
+          <th class="kol-no">No.</th>
           <th>Periode</th>
           <th>Nominal</th>
           <th>Jatuh Tempo</th>
@@ -30,6 +31,7 @@
       <tbody>
         @forelse($iuranList as $iuran)
           <tr>
+            <td class="kol-no">{{ $loop->iteration }}</td>
             <td>
               <strong>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuran->periode)->isoFormat('MMMM Y') }}</strong>
               @if($iuran->periode === now()->format('Y-m'))
@@ -55,7 +57,7 @@
             </td>
           </tr>
         @empty
-          <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data iuran.</td></tr>
+          <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data iuran.</td></tr>
         @endforelse
       </tbody>
     </table>

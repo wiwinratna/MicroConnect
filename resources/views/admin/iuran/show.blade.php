@@ -94,6 +94,7 @@
             <table class="table table-hover align-middle mb-0 table-borderless">
                 <thead class="table-light">
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th class="ps-4">Identitas UMKM</th>
                         <th>Nominal Tagihan</th>
                         <th>Batas Waktu</th>
@@ -105,6 +106,7 @@
                 <tbody>
                     @forelse($iuranList as $iuran)
                         <tr class="border-bottom-faint">
+                            <td class="kol-no">{{ $iuranList->firstItem() + $loop->index }}</td>
                             <td class="ps-4">
                                 @if($iuran->umkm)
                                     <a href="{{ route('admin.umkm.show', $iuran->umkm_id) }}" class="text-dark text-decoration-none fw-bold">
@@ -158,7 +160,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-5">
+                            <td colspan="7" class="text-center text-muted py-5">
                                 <i data-feather="file-text" class="mb-2" style="width: 32px; height: 32px; opacity: 0.2;"></i><br>
                                 Belum ada tagihan di periode ini.
                             </td>

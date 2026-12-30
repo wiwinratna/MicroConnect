@@ -1,6 +1,6 @@
 {{-- What the UMKM will read on its result page for the level chosen in the form; one block per level. --}}
-<div class="mt-3">
-  <p class="pn-sub">Yang dibaca UMKM</p>
+<div class="pn-rapat">
+  <h3 class="h6 mb-1">Informasi untuk UMKM</h3>
   @foreach($levels as $l)
     <div data-dampak="{{ $l->id }}" @if((int) old('level_akhir_id', $penilaian->level_rekomendasi_id) !== $l->id) hidden @endif>
       @if($arah = \App\Helpers\PenjelasanLevel::arah($l, $levelSaatIni))

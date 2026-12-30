@@ -92,6 +92,8 @@ class PendaftaranController extends Controller
             report($e);
         }
 
+        $notifikasi->kabariKadin('pengajuan_baru', $pengajuan->nama_usaha . ' mendaftar dan menunggu keputusan.', pengajuanId: $pengajuan->id);
+
         return redirect()->route('register.selesai')->with('pendaftaran_selesai', true);
     }
 

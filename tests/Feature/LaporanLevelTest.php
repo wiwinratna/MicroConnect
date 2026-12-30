@@ -217,7 +217,7 @@ class LaporanLevelTest extends TestCase
         $this->assertContains('jurnal_umum', $fitur);
     }
 
-    // ---------- 2026-11-28: cash summary first, other Dasar reports under "Laporan lainnya" ----------
+    // ---------- 2026-11-28: cash summary first, other Dasar reports inside named menus ----------
 
     public function test_basic_level_sees_cash_summary_first_and_other_reports_tucked_away(): void
     {
@@ -225,37 +225,39 @@ class LaporanLevelTest extends TestCase
         $html = $this->ke($u, '/umkm/laporan')->assertOk()
             ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
             ->assertSee('Uang masuk')->assertSee('Uang keluar')
-            ->assertSee('>Lainnya</button>', false)
+            ->assertSee('>Laporan Keuangan</button>', false)
             ->getContent();
 
-        // Jurnal Umum is still reachable, but inside the "Lainnya" dropdown menu.
-        $blokLainnya = substr($html, strpos($html, 'id="laporanLainnya"'));
-        $this->assertStringContainsString('data-bs-target="#tab-jurnal"', $blokLainnya);
+        // Jurnal Umum is still reachable, but inside the "Laporan Keuangan" menu.
+        $menuKeuangan = substr($html, strpos($html, 'id="laporanKeuangan"'));
+        $this->assertStringContainsString('data-bs-target="#tab-jurnal"', $menuKeuangan);
         $this->ke($u, '/umkm/export/jurnal-umum?bulan=' . now()->format('Y-m'))->assertOk();
     }
 
-    public function test_higher_level_keeps_transaction_reports_in_lainnya_by_default(): void
+    public function test_higher_level_keeps_transaction_reports_in_their_menu_by_default(): void
     {
-        // Owner decision 2026-12-10: purchase, sales and receivable reports sit in "Lainnya";
+        // Owner decision 2026-12-24: purchase, sales and receivable reports sit in "Laporan Transaksi";
         // stock reports sit in "Persediaan Barang"; the rest stay as plain tabs.
         $u = $this->buatUmkm(['rumpun' => null], 'L3');
         $html = $this->ke($u, '/umkm/laporan')->assertOk()
             ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
             ->assertSee('>Persediaan Barang</button>', false)
+            ->assertSee('>Laporan Transaksi</button>', false)
+            ->assertDontSee('>Lainnya</button>', false)
             ->getContent();
 
-        $lainnya = substr($html, strpos($html, 'id="laporanLainnya"'));
+        $transaksi = substr($html, strpos($html, 'id="laporanTransaksi"'));
         foreach (['#tab-beli', '#tab-jual', '#tab-piutang'] as $pane) {
-            $this->assertStringContainsString('data-bs-target="' . $pane . '"', $lainnya);
+            $this->assertStringContainsString('data-bs-target="' . $pane . '"', $transaksi);
         }
         $persediaan = substr($html, strpos($html, 'id="laporanPersediaan"'), 600);
         $this->assertStringContainsString('data-bs-target="#tab-stok"', $persediaan);
-        $utama = substr($html, 0, strpos($html, 'id="laporanPersediaan"'));
+        $utama = substr($html, 0, strpos($html, 'id="laporanTransaksi"'));
         $this->assertStringContainsString('data-bs-target="#tab-labarugi"', $utama);
         $this->assertStringNotContainsString('data-bs-target="#tab-beli"', $utama);
     }
 
-    public function test_admin_can_move_a_report_under_laporan_lainnya(): void
+    public function test_admin_can_move_a_report_into_a_menu(): void
     {
         $admin = $this->buatAdminK3();
         $l2 = $this->levelKode('L2');
@@ -271,8 +273,8 @@ class LaporanLevelTest extends TestCase
         $this->assertNotContains('lainnya:laba_rugi', $fitur);
 
         $u = $this->buatUmkm(['rumpun' => null], 'L2');
-        $html = $this->ke($u, '/umkm/laporan')->assertOk()->assertSee('>Lainnya</button>', false)->getContent();
-        $this->assertStringContainsString('data-bs-target="#tab-bukubesar"', substr($html, strpos($html, 'id="laporanLainnya"')));
+        $html = $this->ke($u, '/umkm/laporan')->assertOk()->assertSee('>Laporan Keuangan</button>', false)->getContent();
+        $this->assertStringContainsString('data-bs-target="#tab-bukubesar"', substr($html, strpos($html, 'id="laporanKeuangan"')));
     }
 
     public function test_settings_page_uses_one_choice_per_report_and_level(): void
@@ -282,7 +284,7 @@ class LaporanLevelTest extends TestCase
 
         $this->sebagai($admin)->get(route('admin.laporan-level.index'))->assertOk()
             ->assertSee('name="status[' . $l2->id . '][buku_besar]"', false)
-            ->assertSee('Di Laporan lainnya')
+            ->assertSee('Di dalam menu')
             ->assertDontSee('type="checkbox"', false);
 
         $this->sebagai($admin)->put(route('admin.laporan-level.update'), [

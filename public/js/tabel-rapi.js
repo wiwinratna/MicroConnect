@@ -5,7 +5,7 @@
  * the longest text, so one column (e.g. "Nama akun") becomes very wide. This
  * measures each column at its natural width and shares the spare width
  * equally between the data columns. The action column of a .tabel-aksi
- * table keeps only the room its buttons need. A table wider than its box
+ * table keeps only the room its buttons need, and so does a leading No. column. A table wider than its box
  * (horizontal scroll) is left as it is.
  */
 (function () {
@@ -44,14 +44,15 @@
         if (sisa <= 0) return;
 
         var aksi = table.classList.contains('tabel-aksi') ? lebar.length - 1 : -1;
-        var jumlahIsi = lebar.length - (aksi >= 0 ? 1 : 0);
+        var no = row.cells[0].classList.contains('kol-no') ? 0 : -1; // the number column stays narrow
+        var jumlahIsi = lebar.length - (aksi >= 0 ? 1 : 0) - (no >= 0 ? 1 : 0);
         var tambahan = sisa / jumlahIsi;
 
         var cg = document.createElement('colgroup');
         cg.setAttribute('data-rapi', '');
         lebar.forEach(function (w, i) {
             var col = document.createElement('col');
-            col.style.width = (i === aksi ? w : w + tambahan) + 'px';
+            col.style.width = (i === aksi || i === no ? w : w + tambahan) + 'px';
             cg.appendChild(col);
         });
         table.insertBefore(cg, table.firstChild);

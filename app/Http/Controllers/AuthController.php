@@ -178,6 +178,6 @@ class AuthController extends Controller
         $tujuan = $user->user_group === 'admin' ? 'admin.dashboard' : 'umkm.dashboard';
 
         return redirect()->route($tujuan)
-            ->with('success', 'Kata sandi diubah.');
+            ->with('success', 'Kata sandi diubah.'); 
     }
 }

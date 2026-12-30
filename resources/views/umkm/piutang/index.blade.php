@@ -114,6 +114,7 @@
             <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium">
                 <thead>
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th class="ps-4">Kode</th>
                         <th>Pelanggan</th>
                         <th class="text-end">Nominal Awal</th>
@@ -140,8 +141,9 @@
                             $waLink = $phoneClean ? "https://wa.me/{$phoneClean}?text=" . rawurlencode($pesan) : '';
                         @endphp
                         <tr class="{{ $isLewat ? 'bg-danger bg-opacity-10' : '' }}">
+                            <td class="kol-no">{{ $piutang->firstItem() + $loop->index }}</td>
                             <td class="ps-4">
-                                <span class="badge bg-light text-dark border" style="font-family: monospace; font-size: 0.8rem;">{{ $p->kode_piutang }}</span>
+                                <span class="text-nowrap">{{ $p->kode_piutang }}</span>
                             </td>
                             <td>
                                 <div class="fw-bold text-dark">{{ $p->pelanggan->nama_pelanggan }}</div>
@@ -181,7 +183,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center py-5 text-muted">Belum ada piutang.</td></tr>
+                        <tr><td colspan="8" class="text-center py-5 text-muted">Belum ada piutang.</td></tr>
                     @endforelse
                 </tbody>
             </table>

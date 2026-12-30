@@ -21,7 +21,7 @@
         @endif
 
         <div class="row">
-            <div class="col-md-8 col-xl-6">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-header">
                         <h5 class="card-title mb-0">Isi Formulir Tiket</h5>
@@ -50,7 +50,7 @@
 
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Pesan / Detail Kendala</label>
-                                <textarea name="message" class="form-control" rows="6" placeholder="Ceritakan kendalanya" required>{{ old('message') }}</textarea>
+                                <textarea name="message" class="form-control" rows="4" placeholder="Ceritakan kendalanya" required>{{ old('message') }}</textarea>
                             </div>
 
                             <div class="text-end"><button type="submit" class="btn btn-primary px-4"><i class="align-middle" data-feather="send"></i> Kirim Tiket</button></div>
@@ -58,7 +58,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-xl-6">
+            <div class="col-lg-4">
                 <div class="card bg-light">
                     <div class="card-body">
                         <h6 class="fw-bold"><i class="align-middle text-primary" data-feather="info"></i> Informasi</h6>

@@ -10,12 +10,13 @@
                         <div class="card bg-light border-0 h-100">
                             <div class="card-header bg-white d-flex justify-content-between align-items-center">
                                 <h6 class="mb-0 fw-bold">{{ $kode }} - {{ $data['nama_akun'] }}</h6>
-                                <span class="badge bg-primary">Saldo ({{ $data['posisi'] }}): {{ rupiah($data['saldo_akhir']) }}</span>
+                                <span class="fw-semibold">Saldo ({{ $data['posisi'] }}): {{ rupiah($data['saldo_akhir']) }}</span>
                             </div>
                             <div class="card-body p-0" style="max-height:300px; overflow-y:auto;">
                                 <table class="table table-sm mb-0 bg-white table-hover table-borderless align-middle" style="font-size:0.85rem">
                                     <thead class="table-light position-sticky top-0">
                                         <tr>
+                                            <th class="kol-no">No.</th>
                                             <th>Tgl</th>
                                             <th>Ket</th>
                                             <th class="text-end">Debit</th>
@@ -25,6 +26,7 @@
                                     <tbody>
                                         @foreach($data['items'] as $item)
                                         <tr>
+                                            <td class="kol-no">{{ $loop->iteration }}</td>
                                             <td>{{ \Carbon\Carbon::parse($item->tanggal)->translatedFormat('j M') }}</td>
                                             <td class="text-truncate" style="max-width:150px;" title="{{ $item->keterangan }}">{{ $item->keterangan }}</td>
                                             <td class="text-end">{{ $item->debit > 0 ? format_angka($item->debit) : '-' }}</td>
@@ -34,7 +36,7 @@
                                     </tbody>
                                     <tfoot class="table-light fw-bold position-sticky bottom-0">
                                         <tr>
-                                            <td colspan="2" class="text-end">Total Mutasi:</td>
+                                            <td colspan="3" class="text-end">Total Mutasi:</td>
                                             <td  class="text-end fw-medium">{{ format_angka($data['total_debit']) }}</td>
                                             <td  class="text-end fw-medium">{{ format_angka($data['total_kredit']) }}</td>
                                         </tr>

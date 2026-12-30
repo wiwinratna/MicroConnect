@@ -1,58 +1,31 @@
-/* DASHBOARDS (admin and UMKM) */
-.dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; margin-bottom: 1.25rem; }
-.dash-head h1 { margin-bottom: 0.2rem; font-size: 1.45rem !important; }
-.dash-head p { margin: 0; color: var(--mn-text-muted); font-size: 0.875rem; }
-.dash-period { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.5rem; }
-.dash-period svg { width: 13px; height: 13px; }
+/* DASHBOARDS (admin and UMKM)
+   Same surface as every other page: a plain heading with the filter on the right, then four
+   white cards with the key figures. Only the figures stand out. */
+.dash-atas { margin-bottom: 1.25rem; }
+.dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.25rem; }
+.dash-head h1 { margin-bottom: 0.15rem; }
+.dash-head p { margin: 0; color: var(--mn-text-muted); }
+.dash-head p a { font-weight: 600; }
 
-.dash-filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  background: var(--mn-surface);
-  border: 1px solid var(--mn-border-color);
-  border-radius: var(--mn-radius-lg);
-}
-.dash-filter .form-control { width: auto !important; max-width: 100%; field-sizing: content; }
-.dash-filter .form-select { width: auto !important; max-width: 100%; }
-.dash-filter > svg { width: 15px; height: 15px; color: var(--mn-text-faint); }
+.angka-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.angka-sel { container-type: inline-size; padding: 1.1rem 1.25rem; border: 1px solid var(--mn-border-color); border-radius: var(--mn-radius-lg); background: var(--mn-surface); box-shadow: var(--mn-shadow-sm); }
+.angka-label { color: var(--mn-text-muted); font-size: 0.875rem; }
+.angka-nilai { margin: 0.15rem 0; font-size: clamp(1.05rem, 11cqi, 1.55rem); font-weight: 800; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.angka-nilai.is-untung { color: var(--mn-success-text); }
+.angka-nilai.is-rugi { color: var(--mn-danger-text); }
+.angka-ket { color: var(--mn-text-muted); font-size: 0.8125rem; line-height: 1.45; }
+@media (max-width: 1199.98px) { .angka-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479.98px) { .angka-grid { grid-template-columns: 1fr; gap: 0.75rem; } }
 
-/* Stat tiles */
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-.stat-grid .card { margin: 0; }
-.stat-tile { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-.stat-label { margin-bottom: 0.35rem; color: var(--mn-text-muted); font-size: 0.8rem; font-weight: 600; }
-.stat-grid .stat-value { margin-bottom: 0.35rem; line-height: 1.25; font-size: clamp(1.15rem, 1.8vw, 1.5rem) !important; white-space: nowrap; }
 .stat-note { color: var(--mn-text-muted); font-size: 0.8125rem; }
-.stat-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--mn-radius-md);
-  background: var(--mn-primary-soft);
-  color: var(--mn-primary);
-}
-.stat-icon svg { width: 20px; height: 20px; }
-.stat-icon.is-warning { background: var(--mn-warning-bg); color: var(--mn-warning-text); }
-.stat-icon.is-danger { background: var(--mn-danger-bg); color: var(--mn-danger-text); }
-.stat-icon.is-success { background: var(--mn-success-bg); color: var(--mn-success-text); }
 
-/* Panels and lists */
+/* Panels and lists: headings of side-by-side cards share one height, so their tables line up */
+.dash-panel > .card-header { display: flex; align-items: center; min-height: 3.5rem; }
 .panel-title { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-size: 0.975rem !important; }
-.panel-title .stat-icon { width: 36px; height: 36px; }
-.panel-title .stat-icon svg { width: 18px; height: 18px; }
 .dash-list { margin: 0; padding: 0; list-style: none; }
 .dash-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--mn-border-color); }
 .dash-list li:last-child { border-bottom: 0; }
 .dash-list .name { margin-bottom: 0.3rem; font-weight: 700; }
-.dash-reason { white-space: normal; text-align: left; }
-.dash-reason svg { width: 11px; height: 11px; margin-right: 0.25rem; }
-.rank-number { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--mn-bg-soft); color: var(--mn-primary); font-size: 0.78rem; font-weight: 700; }
 .dash-empty { padding: 2.25rem 1.25rem; text-align: center; color: var(--mn-text-muted); }
 .dash-empty svg { width: 40px; height: 40px; margin-bottom: 0.5rem; color: var(--mn-secondary); }
 .dash-calm { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border: 1px dashed var(--mn-border-strong); border-radius: var(--mn-radius-md); background: var(--mn-bg-soft); color: var(--mn-text-muted); }
@@ -76,17 +49,10 @@
   box-shadow: -5px 0 0 var(--mn-primary-soft), 5px 0 0 var(--mn-primary-soft);
 }
 
-@media (max-width: 575.98px) {
-  .dash-filter, .dash-head form { width: 100%; }
-  .dash-filter .form-control { flex: 1 1 130px; width: auto; }
-}
-
 /* Admin growth table: numbers right-aligned, one line per cell; badges hug their text */
 .tabel-pertumbuhan th, .tabel-pertumbuhan td { white-space: nowrap; }
-.tabel-pertumbuhan td:first-child { white-space: normal; min-width: 170px; }
+.tabel-pertumbuhan td:nth-child(2) { white-space: normal; min-width: 170px; }
 .tabel-pertumbuhan .money { font-weight: 600; }
-.tabel-pertumbuhan .btn-action { padding: 0.3rem 0.7rem; }
-.tabel-pertumbuhan .btn-action svg { width: 15px; height: 15px; }
 
 /* Clickable cards and list rows: the whole card opens its detail (stretched link) */
 .kartu-klik, .baris-klik { position: relative; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }

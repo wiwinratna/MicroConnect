@@ -17,6 +17,7 @@
             <table class="table align-middle mb-0 table-hover table-borderless" id="detail-table">
                 <thead class="table-light">
                 <tr>
+                    <th class="kol-no">No.</th>
                     <th style="width: 35%">Barang</th>
                     <th style="width: 15%">Jumlah</th>
                     <th style="width: 22%">Harga Beli (Rp)</th>
@@ -26,6 +27,7 @@
                 </thead>
                 <tbody>
                 <tr class="detail-row">
+                    <td class="kol-no nomor-otomatis"></td>
                     <td>
                         <input type="hidden" name="bahan_id[]" class="bahan-id-hidden">
                         <input type="hidden" name="produk_id[]" class="produk-id-hidden">
@@ -64,7 +66,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <th colspan="3" class="text-end">Total Pembelian</th>
+                    <th colspan="4" class="text-end">Total Pembelian</th>
                     <th class="text-end fw-bold text-primary fs-6">
                         Rp <span id="grand-total">0</span>
                     </th>

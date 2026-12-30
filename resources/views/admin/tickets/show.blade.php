@@ -5,34 +5,15 @@
 @section('content')
 <div>
     <div class="container-fluid p-0">
-        <div class="row mb-3">
-            <div class="col-auto">
-                <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary mb-3">&larr; Kembali ke Daftar Tiket</a>
+        <div class="kepala-tabel mb-3">
+            <div>
                 <h1 class="h3 mb-1"><strong>{{ $ticket->kode_ticket }}</strong></h1>
-                <p class="text-muted mb-0">UMKM: <strong>{{ $ticket->umkm->nama_perusahaan ?? '-' }}</strong></p>
+                <p class="text-muted mb-0">UMKM: <strong>{{ $ticket->umkm->nama_usaha ?? '-' }}</strong></p>
                 <p class="text-muted mb-0">Kategori: {{ $ticket->kategori }} | Judul: {{ $ticket->judul }}</p>
             </div>
-            <div class="col-auto ms-auto mt-3 mt-md-0">
-                <div class="card shadow-sm border mt-4">
-                    <div class="card-body py-2 px-3">
-                        <form action="{{ route('admin.tickets.status', $ticket->id) }}" method="POST" class="d-flex align-items-center">
-                            @csrf
-                            @method('PATCH')
-                            <label class="fw-bold me-2 mb-0">Ubah Status:</label>
-                            <select name="status" class="form-select form-select-sm me-2" style="width: 140px;">
-                                <option value="Open" {{ $ticket->status === 'Open' ? 'selected' : '' }}>Menunggu</option>
-                                <option value="In Progress" {{ $ticket->status === 'In Progress' ? 'selected' : '' }}>Diproses</option>
-                                <option value="Resolved" {{ $ticket->status === 'Resolved' ? 'selected' : '' }}>Selesai</option>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-warning">Update</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+            <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
         </div>
 
-        
-        
         @if($errors->any())
             <div class="alert alert-danger">
                 <ul class="mb-0">
@@ -46,8 +27,19 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header bg-light">
-                        <h5 class="card-title mb-0"><i class="align-middle" data-feather="message-circle"></i> Riwayat Konsultasi</h5>
+                    <div class="card-header kepala-tabel">
+                        <h2 class="card-title">Riwayat Konsultasi</h2>
+                    <form action="{{ route('admin.tickets.status', $ticket->id) }}" method="POST" class="saring">
+                        @csrf
+                        @method('PATCH')
+                        <label class="mb-0" for="status">Status</label>
+                        <select name="status" id="status" class="form-select">
+                            <option value="Open" {{ $ticket->status === 'Open' ? 'selected' : '' }}>Menunggu</option>
+                            <option value="In Progress" {{ $ticket->status === 'In Progress' ? 'selected' : '' }}>Diproses</option>
+                            <option value="Resolved" {{ $ticket->status === 'Resolved' ? 'selected' : '' }}>Selesai</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </form>
                     </div>
                     <div class="card-body" style="background-color: var(--mn-bg-body);">
                         
@@ -64,7 +56,7 @@
                                                 @if($isAdmin)
                                                     <i class="align-middle text-success" data-feather="shield"></i> Anda (KADIN)
                                                 @else
-                                                    <i class="align-middle text-primary" data-feather="user"></i> UMKM: {{ $ticket->umkm->nama_perusahaan ?? 'Admin' }}
+                                                    <i class="align-middle text-primary" data-feather="user"></i> {{ $ticket->umkm->nama_usaha ?? 'UMKM' }}
                                                 @endif
                                             </span>
                                             <small class="text-muted ms-3" style="font-size: 0.8rem;">
@@ -86,8 +78,8 @@
                         <form action="{{ route('admin.tickets.reply', $ticket->id) }}" method="POST">
                             @csrf
                             <div class="mb-2">
-                                <label class="fw-bold text-muted mb-1"><i class="align-middle" data-feather="edit-2"></i> Balas Tiket UMKM</label>
-                                <textarea name="message" class="form-control bg-light" rows="4" placeholder="Tulis jawaban" required></textarea>
+                                <label class="form-label" for="message">Balasan</label>
+                                <textarea name="message" id="message" class="form-control" rows="3" placeholder="Tulis jawaban" required></textarea>
                             </div>
                             <div class="text-end">
                                 <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & tandai Diproses</button>

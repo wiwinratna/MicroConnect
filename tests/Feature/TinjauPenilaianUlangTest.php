@@ -74,8 +74,8 @@ class TinjauPenilaianUlangTest extends TestCase
             ->assertSee('Di luar batas mikro')
             ->assertSee('Lebih dari Rp500 juta sampai dengan Rp1,2 miliar') // saran sistem / sebelumnya
             ->assertSee('Rekomendasi sistem')
-            ->assertSee('Pembukuan sistem')
-            ->assertSee('Tidak sesuai jawaban. Saran sistem:')
+            ->assertSee('Catatan di sistem')
+            ->assertSee('Tidak sesuai jawaban, saran sistem:')
             ->assertSee('Level 2 - Berkembang');                // level saat ini
     }
 

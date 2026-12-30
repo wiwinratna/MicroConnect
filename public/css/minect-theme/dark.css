@@ -61,7 +61,6 @@ html[data-tema="gelap"] .mn-app .main {
 
 /* Strong text and links that used the navy brand colour */
 html[data-tema="gelap"] .text-primary { color: var(--mn-link) !important; }
-html[data-tema="gelap"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):not(.nav-link):not(.kpi-level-pill) { color: var(--mn-link); }
 html[data-tema="gelap"] code { color: var(--mn-secondary); }
 html[data-tema="gelap"] .text-body,
 html[data-tema="gelap"] .text-black { color: var(--mn-text-main) !important; }
@@ -191,21 +190,6 @@ html[data-tema="gelap"] .page-item.active .page-link { background: var(--mn-prim
 html[data-tema="gelap"] .page-item.disabled .page-link { background: var(--mn-bg-soft); color: var(--mn-text-faint); }
 
 /* Dashboard pieces with light gradients */
-html[data-tema="gelap"] .stat-icon { background: rgba(127, 166, 234, 0.14) !important; color: #A9C6F5 !important; }
-html[data-tema="gelap"] .stat-icon.is-success { background: rgba(114, 214, 169, 0.14) !important; color: var(--mn-success-text) !important; }
-html[data-tema="gelap"] .stat-icon.is-warning { background: rgba(244, 201, 105, 0.14) !important; color: var(--mn-warning-text) !important; }
-html[data-tema="gelap"] .stat-icon.is-danger { background: rgba(245, 157, 149, 0.14) !important; color: var(--mn-danger-text) !important; }
-html[data-tema="gelap"] .kpi-tren.is-baik { color: var(--mn-success-text); }
-html[data-tema="gelap"] .kpi-tren.is-buruk { color: var(--mn-danger-text); }
-html[data-tema="gelap"] .kpi-level,
-html[data-tema="gelap"] .info-penting,
-html[data-tema="gelap"] .kpi-untung,
-html[data-tema="gelap"] .kpi-rugi { background: var(--mn-surface) !important; border-color: var(--mn-border-color) !important; }
-html[data-tema="gelap"] .kpi-bintang { background: var(--mn-surface-2); }
-html[data-tema="gelap"] .kpi-level-pill { background: var(--mn-primary-soft); color: var(--mn-link); }
-html[data-tema="gelap"] .kpi-kesimpulan.is-untung { background: var(--mn-success-bg); border-color: var(--mn-success-border); color: var(--mn-success-text); }
-html[data-tema="gelap"] .kpi-kesimpulan.is-rugi { background: var(--mn-warning-bg); border-color: var(--mn-warning-border); color: var(--mn-warning-text); }
-html[data-tema="gelap"] .kpi-kesimpulan.is-netral { background: var(--mn-bg-soft); }
 
 /* Alerts and badges keep their meaning colours */
 html[data-tema="gelap"] .alert-success { background: var(--mn-success-bg) !important; border-color: var(--mn-success-border) !important; color: var(--mn-success-text) !important; }
@@ -221,7 +205,6 @@ html[data-tema="gelap"] .bg-light,
 html[data-tema="gelap"] .bg-body-tertiary { color: var(--mn-text-main); }
 html[data-tema="gelap"] .badge.bg-light { color: var(--mn-text-main) !important; }
 html[data-tema="gelap"] .badge.bg-primary-subtle,
-html[data-tema="gelap"] .rank-number,
 html[data-tema="gelap"] .btn-ghost { color: #A9C4F5 !important; }
 html[data-tema="gelap"] .badge.bg-primary-subtle { background: var(--mn-primary-soft) !important; }
 

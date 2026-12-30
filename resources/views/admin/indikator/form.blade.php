@@ -11,7 +11,7 @@
 @endphp
 
 @section('content')
-<div class="container-fluid p-0">
+<div class="container-fluid p-0 halaman-form">
   <h1 class="h3 mb-3">{{ $indikator->exists ? 'Ubah Pertanyaan' : 'Tambah Pertanyaan' }}</h1>
 
   @if($errors->any())

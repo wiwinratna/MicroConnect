@@ -204,6 +204,7 @@
           <table class="table table-sm mb-0 table-hover table-borderless align-middle">
             <thead class="table-light">
               <tr>
+                <th class="kol-no">No.</th>
                 <th>Tanggal</th>
                 <th>Jumlah</th>
                 <th>Metode</th>
@@ -213,6 +214,7 @@
             <tbody>
               @foreach($piutang->pembayaran->sortByDesc('tanggal_bayar') as $bayar)
                 <tr>
+                  <td class="kol-no">{{ $loop->iteration }}</td>
                   <td>{{ \Carbon\Carbon::parse($bayar->tanggal_bayar)->isoFormat('D MMM Y') }}</td>
                   <td  class="text-success fw-semibold text-end fw-medium">{{ rupiah($bayar->jumlah_bayar) }}</td>
                   <td>{{ $bayar->metode_bayar ?? '-' }}</td>

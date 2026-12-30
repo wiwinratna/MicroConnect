@@ -1,16 +1,8 @@
 @extends('layouts.admin')
-@section('title', 'Kotak Notifikasi')
+@section('title', 'Notifikasi terkirim')
 
 @php
-  $labelJenis = [
-    'registrasi_diterima' => 'Registrasi diterima',
-    'akun_aktif'          => 'Akun aktif',
-    'pengajuan_ditolak'   => 'Pengajuan ditolak',
-    'periode_dibuka'      => 'Periode dibuka',
-    'hasil_penilaian'     => 'Hasil penilaian',
-    'iuran_terbit'        => 'Tagihan iuran terbit',
-    'iuran_pengingat'     => 'Pengingat iuran',
-  ];
+  $labelJenis = \App\Models\Notifikasi::LABEL;
   $warnaStatus = ['terkirim' => 'success', 'gagal' => 'danger', 'antri' => 'secondary'];
   // In simulation mode nothing leaves the system, so a WhatsApp row is only "recorded".
   $simulasi = config('minect.notif_driver') !== 'whatsapp';
@@ -19,51 +11,43 @@
 @section('content')
 <div class="container-fluid p-0">
 
-  <div class="mb-4">
-    <h1 class="h3 mb-0">Kotak <strong>Notifikasi</strong></h1>
-  </div>
+  @include('admin.notifikasi._tab', ['aktif' => 'terkirim'])
 
   @if($simulasi)
     <div class="alert alert-info small">
-      <strong>Mode simulasi.</strong> Pesan WhatsApp hanya dicatat, tidak dikirim.
-      @include('partials.info', ['teks' => 'Untuk mengabari pendaftar, pakai tombol Kirim lewat WhatsApp di detail pengajuan.'])
+      <strong>Mode simulasi.</strong> Pesan WhatsApp hanya dicatat. Untuk mengabari pendaftar, pakai tombol Kirim lewat WhatsApp di detail pengajuan.
     </div>
   @endif
 
-  <form method="GET" class="row g-2 mb-3">
-    <div class="col-md-4">
-      <select name="jenis" class="form-select form-select-sm">
-        <option value="">Semua jenis</option>
-        @foreach($jenisList as $j)
-          <option value="{{ $j }}" @selected(request('jenis') === $j)>{{ $labelJenis[$j] ?? $j }}</option>
-        @endforeach
-      </select>
-    </div>
-    <div class="col-md-3">
-      <select name="saluran" class="form-select form-select-sm">
-        <option value="">Semua saluran</option>
-        <option value="whatsapp" @selected(request('saluran') === 'whatsapp')>WhatsApp</option>
-        <option value="aplikasi" @selected(request('saluran') === 'aplikasi')>Aplikasi</option>
-      </select>
-    </div>
-    <div class="col-md-3">
-      <select name="status" class="form-select form-select-sm">
-        <option value="">Semua status</option>
-        @foreach(['antri', 'terkirim', 'gagal'] as $s)
-          <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
-        @endforeach
-      </select>
-    </div>
-    <div class="col-md-auto">
-      <button type="submit" class="btn btn-sm btn-primary">Terapkan</button>
-    </div>
-  </form>
-
   <div class="card border-0 shadow-sm">
+    <div class="card-header">
+      <form method="GET" action="{{ route('admin.notifikasi.index') }}" class="saring">
+        <input type="hidden" name="kotak" value="terkirim">
+        <select name="jenis" class="form-select" aria-label="Jenis">
+          <option value="">Semua jenis</option>
+          @foreach($jenisList as $j)
+            <option value="{{ $j }}" @selected(request('jenis') === $j)>{{ $labelJenis[$j] ?? $j }}</option>
+          @endforeach
+        </select>
+        <select name="saluran" class="form-select" aria-label="Saluran">
+          <option value="">Semua saluran</option>
+          <option value="whatsapp" @selected(request('saluran') === 'whatsapp')>WhatsApp</option>
+          <option value="aplikasi" @selected(request('saluran') === 'aplikasi')>Aplikasi</option>
+        </select>
+        <select name="status" class="form-select" aria-label="Status">
+          <option value="">Semua status</option>
+          @foreach(['antri', 'terkirim', 'gagal'] as $s)
+            <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
+          @endforeach
+        </select>
+        @include('partials.aksi-saring', ['url' => route('admin.notifikasi.index', ['kotak' => 'terkirim'])])
+      </form>
+    </div>
     <div class="table-responsive">
       <table class="table table-hover align-top mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th>Waktu</th>
             <th>Jenis</th>
             <th>Tujuan</th>
@@ -74,6 +58,7 @@
         <tbody>
           @forelse($notifikasi as $n)
             <tr>
+              <td class="kol-no">{{ $notifikasi->firstItem() + $loop->index }}</td>
               <td class="text-nowrap">{{ $n->created_at?->translatedFormat('j M Y, H.i') }}</td>
               <td>{{ $labelJenis[$n->jenis] ?? $n->jenis }}</td>
               <td class="text-nowrap">
@@ -98,7 +83,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada notifikasi.</td></tr>
+            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada notifikasi.</td></tr>
           @endforelse
         </tbody>
       </table>

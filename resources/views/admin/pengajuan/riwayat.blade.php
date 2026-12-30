@@ -14,42 +14,27 @@
 
   @include('admin.pengajuan._tab', ['jumlahMenunggu' => $jumlah['menunggu'] ?? 0])
 
-  <form method="GET" action="{{ route('admin.pengajuan.riwayat') }}" class="card border-0 shadow-sm mb-3">
-    <div class="card-body row g-2 align-items-end">
-      <div class="col-md-2">
-        <label class="form-label small" for="status">Status</label>
-        <select name="status" id="status" class="form-select form-select-sm">
-          <option value="">Semua ({{ $total }})</option>
+  <div class="card border-0 shadow-sm">
+    <div class="card-header">
+      <form method="GET" action="{{ route('admin.pengajuan.riwayat') }}" class="saring">
+        @include('partials.saring-cari', ['petunjuk' => 'Cari usaha, pemilik, email, atau NIB', 'cariNama' => 'cari'])
+        <select name="status" class="form-select" aria-label="Status">
+          <option value="">Semua status ({{ $total }})</option>
           <option value="disetujui" @selected(($filter['status'] ?? '') === 'disetujui')>Disetujui ({{ $jumlah['disetujui'] ?? 0 }})</option>
           <option value="ditolak" @selected(($filter['status'] ?? '') === 'ditolak')>Ditolak ({{ $jumlah['ditolak'] ?? 0 }})</option>
         </select>
-      </div>
-      <div class="col-md-4">
-        <label class="form-label small" for="cari">Cari</label>
-        <input type="search" name="cari" id="cari" class="form-control form-control-sm" maxlength="100"
-               value="{{ $filter['cari'] ?? '' }}" placeholder="Nama usaha, pemilik, email, atau NIB">
-      </div>
-      <div class="col-md-2">
-        <label class="form-label small" for="dari">Diputuskan dari</label>
-        <input type="date" name="dari" id="dari" class="form-control form-control-sm" value="{{ $filter['dari'] ?? '' }}">
-      </div>
-      <div class="col-md-2">
-        <label class="form-label small" for="sampai">Sampai</label>
-        <input type="date" name="sampai" id="sampai" class="form-control form-control-sm" value="{{ $filter['sampai'] ?? '' }}">
-      </div>
-      <div class="col-md-2 d-flex gap-2">
-        <button type="submit" class="btn btn-sm btn-primary flex-fill">Tampilkan</button>
-        <a href="{{ route('admin.pengajuan.riwayat') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-      </div>
-      @error('sampai')<div class="col-12 text-danger small">{{ $message }}</div>@enderror
+        <input type="date" name="dari" class="form-control" aria-label="Diputuskan dari tanggal" value="{{ $filter['dari'] ?? '' }}">
+        <span>sampai</span>
+        <input type="date" name="sampai" class="form-control" aria-label="Diputuskan sampai tanggal" value="{{ $filter['sampai'] ?? '' }}">
+        @include('partials.aksi-saring', ['url' => route('admin.pengajuan.riwayat')])
+      </form>
+      @error('sampai')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
     </div>
-  </form>
-
-  <div class="card border-0 shadow-sm">
     <div class="table-responsive">
       <table class="tabel-aksi table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th>Diputuskan</th>
             <th>Usaha</th>
             <th>Pemilik</th>
@@ -61,6 +46,7 @@
         <tbody>
           @forelse($pengajuan as $p)
             <tr>
+              <td class="kol-no">{{ $pengajuan->firstItem() + $loop->index }}</td>
               <td class="text-nowrap">{{ $p->tanggal_verifikasi?->translatedFormat('j M Y') }}<div class="text-muted small">{{ $p->verifikator?->name ?? '-' }}</div></td>
               <td>{{ $p->nama_usaha }}</td>
               <td>{{ $p->nama_pemilik }}<div class="text-muted small">{{ $p->email }}</div></td>
@@ -80,7 +66,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center text-muted py-4">Belum ada pengajuan yang cocok.</td>
+              <td colspan="7" class="text-center text-muted py-4">Belum ada pengajuan yang cocok.</td>
             </tr>
           @endforelse
         </tbody>

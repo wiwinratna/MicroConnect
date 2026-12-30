@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('markup-text').innerHTML =
             jual >= hpp
                 ? `Markup <strong>${pct}%</strong> — harga jual lebih tinggi Rp ${diff} dari HPP estimasi.`
-                : `⚠ Harga jual lebih rendah Rp ${diff} dari HPP estimasi (rugi).`;
+                : `Harga jual lebih rendah Rp ${diff} dari HPP estimasi (rugi).`;
     }
 
     document.getElementById('btnSimulasi')?.addEventListener('click', runSimulasi);

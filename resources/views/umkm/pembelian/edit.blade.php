@@ -57,7 +57,7 @@
                                placeholder="Contoh: STRUK-8891">
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label class="form-label">Supplier</label>
                         <input type="text"
                                name="supplier"
@@ -66,10 +66,10 @@
                                placeholder="Nama toko / pemasok">
                     </div>
 
-                    <div class="col-md-6">
+                    <div class="col-12 order-1">
                         <label class="form-label">Catatan</label>
                         <textarea name="catatan"
-                                  rows="1"
+                                  rows="2"
                                   class="form-control"
                                   placeholder="Catatan tambahan">{{ old('catatan', $pembelian->catatan) }}</textarea>
                     </div>

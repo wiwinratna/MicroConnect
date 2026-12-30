@@ -3,10 +3,10 @@
 @section('title', 'Catat Produksi')
 
 @section('content')
-<div class="dash-head">
+<div class="kepala-tabel mb-3">
     <div>
-        <h1>Catat Produksi</h1>
-        <p>Pilih produk dan jumlah hasilnya. Bahan dihitung dari resep.</p>
+        <h1 class="h3 mb-1">Catat Produksi</h1>
+        <p class="text-muted mb-0">Pilih produk dan jumlah hasilnya. Bahan dihitung dari resep.</p>
     </div>
     <a href="{{ route('umkm.produksi.index') }}" class="btn btn-light">&larr; Kembali</a>
 </div>

@@ -61,11 +61,12 @@
           <div class="table-responsive">
             <table class="table table-sm align-middle">
               <thead class="table-light">
-                <tr><th>Pertanyaan</th><th>Jawaban</th><th class="text-end">Skor</th></tr>
+                <tr><th class="kol-no">No.</th><th>Pertanyaan</th><th>Jawaban</th><th class="text-end">Skor</th></tr>
               </thead>
               <tbody>
                 @foreach($penilaian?->detail ?? [] as $d)
                   <tr>
+                    <td class="kol-no">{{ $loop->iteration }}</td>
                     <td>{{ $d->indikator?->nama }}</td>
                     <td>{{ $d->teks_pilihan }}</td>
                     <td class="text-end">{{ $d->skor }}</td>
@@ -74,7 +75,7 @@
               </tbody>
               <tfoot>
                 <tr class="fw-bold">
-                  <td colspan="2">Total skor</td>
+                  <td colspan="3">Total skor</td>
                   <td class="text-end">{{ $penilaian?->total_skor }}</td>
                 </tr>
               </tfoot>
@@ -104,16 +105,14 @@
                 </select>
               </div>
               <div class="mb-3">
-                <label class="form-label" for="alasan">Alasan <span class="text-muted small">(wajib jika berbeda dari rekomendasi)</span></label>
+                <label class="form-label" for="alasan">Alasan <span class="text-muted small">(wajib jika level berbeda dari rekomendasi)</span></label>
                 <textarea name="alasan" id="alasan" rows="3" class="form-control" maxlength="1000">{{ old('alasan') }}</textarea>
                 @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
               </div>
               <button type="submit" class="btn btn-success">Setujui dan buat akun</button>
             </form>
 
-            {{-- Rejecting is the less common choice, so its form stays closed until needed. --}}
-            <details class="pn-rinci" @error('alasan_penolakan') open @enderror>
-              <summary>Tolak pengajuan</summary>
+            <hr class="my-4">
               <form method="POST" action="{{ route('admin.pengajuan.tolak', $pengajuan->id) }}" class="form-keputusan"
                     onsubmit="return confirm('Tolak pengajuan ini?');">
                 @csrf
@@ -124,7 +123,6 @@
                 </div>
                 <button type="submit" class="btn btn-outline-danger">Tolak pengajuan</button>
               </form>
-            </details>
           @endif
         </div>
       </div>

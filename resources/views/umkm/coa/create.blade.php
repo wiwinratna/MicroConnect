@@ -2,7 +2,8 @@
 @section('title','Tambah COA')
 
 @section('content')
-<h3 class="mb-3">Tambah Akun COA</h3>
+<div class="halaman-form">
+<h1 class="h3 mb-3">Tambah Akun COA</h1>
 
 @if($errors->any())
   <div class="alert alert-danger">
@@ -15,18 +16,18 @@
     <form method="POST" action="{{ route('umkm.coa.store') }}">
       @csrf
 
-      <div class="row g-3 align-items-end">
-        <div class="col-md-3">
+      <div class="isian">
+        <div>
           <label class="form-label">Header Akun</label>
           <select name="header_akun" id="header_akun" class="form-select" required>
             @foreach([1=>'Aset', 2=>'Kewajiban', 3=>'Modal', 4=>'Pendapatan', 5=>'Beban'] as $v => $l)
               <option value="{{ $v }}" @selected(old('header_akun')=="$v")>{{ $l }}</option>
             @endforeach
           </select>
-          <small class="text-muted">Kode dan posisi terisi otomatis.</small>
+          <div class="form-text">Kode dan posisi terisi otomatis.</div>
         </div>
 
-        <div class="col-md-3">
+        <div>
           <label class="form-label">Kode Akun (Auto)</label>
           <input
             name="kode_akun"
@@ -35,10 +36,10 @@
             value="{{ old('kode_akun') }}"
             readonly
             placeholder="Otomatis">
-          <small class="text-muted" id="kode_hint">-</small>
+          <div class="form-text" id="kode_hint"></div>
         </div>
 
-        <div class="col-md-4">
+        <div>
           <label class="form-label">Nama Akun</label>
           <input
             name="nama_akun"
@@ -49,7 +50,7 @@
             placeholder="Contoh: Kas">
         </div>
 
-        <div class="col-md-2">
+        <div>
           <label class="form-label">Posisi (Auto)</label>
           <input
             name="posisi_dr_cr"
@@ -70,12 +71,13 @@
         </div>
       </div>
 
-      <div class="mt-3 d-flex justify-content-end gap-2">
+      <div class="isian-aksi">
         <a href="{{ route('umkm.coa.index') }}" class="btn btn-light">Batal</a>
         <button class="btn btn-primary">Simpan</button>
       </div>
     </form>
   </div>
+</div>
 </div>
 @endsection
 

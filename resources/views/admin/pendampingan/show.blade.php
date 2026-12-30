@@ -11,14 +11,7 @@
 
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-      <h1 class="h3 mb-1">Pendampingan <strong>{{ $umkm?->nama_usaha }}</strong></h1>
-      <p class="text-muted small mb-0">
-        {{ $penilaian->periode?->nama ?? 'Tanpa periode' }}
-        @if($penilaian->periode)
-          ({{ $penilaian->periode->tanggal_mulai->translatedFormat('j M Y') }} - {{ $penilaian->periode->tanggal_selesai->translatedFormat('j M Y') }})
-        @endif
-        &middot; Level akhir: {{ $penilaian->levelAkhir?->nama_level ?? '-' }}
-      </p>
+      <h1 class="h3 mb-0">Pendampingan <strong>{{ $umkm?->nama_usaha }}</strong></h1>
     </div>
     <div class="d-flex flex-wrap gap-2">
       <a href="{{ route('admin.penilaian-ulang.show', $penilaian->id) }}" class="btn btn-outline-secondary">Lihat penilaian</a>
@@ -30,18 +23,27 @@
     <div class="col-lg-4">
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <p class="pn-sub">Tingkat kebutuhan</p>
-          <p class="pn-level mb-2">{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }}</p>
-          @if(count($rek['faktor']))
-            <ul class="small ps-3 mb-2">
-              @foreach($rek['faktor'] as $f)
-                <li>{{ $f['label'] }}@if($f['poin'] > 0) <span class="text-muted">(+{{ $f['poin'] }})</span>@endif</li>
-              @endforeach
-            </ul>
-          @endif
-          @if($penilaian->tindak_lanjut_pembinaan)
-            <p class="small mb-0"><strong>Pesan pembinaan:</strong> {{ $penilaian->tindak_lanjut_pembinaan }}</p>
-          @endif
+          <h2 class="h5 mb-3">Hasil penilaian ulang</h2>
+          <dl class="pn-tumpuk mb-0">
+            <dt>Periode</dt>
+            <dd>{{ $penilaian->periode?->nama ?? 'Tanpa periode' }}</dd>
+            @if($penilaian->periode)
+              <dt>Tanggal</dt>
+              <dd>{{ $penilaian->periode->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $penilaian->periode->tanggal_selesai->translatedFormat('j M Y') }}</dd>
+            @endif
+            <dt>Level akhir</dt>
+            <dd>{{ $penilaian->levelAkhir?->nama_level ?? '-' }}</dd>
+            <dt>Tingkat kebutuhan pendampingan</dt>
+            <dd>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }}</dd>
+            @if(count($rek['faktor']))
+              <dt>Alasan</dt>
+              @foreach($rek['faktor'] as $f)<dd>{{ $f['label'] }}@if($f['poin'] > 0) (+{{ $f['poin'] }})@endif</dd>@endforeach
+            @endif
+            @if($penilaian->tindak_lanjut_pembinaan)
+              <dt>Pesan pembinaan</dt>
+              <dd>{{ $penilaian->tindak_lanjut_pembinaan }}</dd>
+            @endif
+          </dl>
         </div>
       </div>
     </div>
@@ -58,14 +60,15 @@
           <div class="table-responsive">
             <table class="table align-middle mb-0" id="opsi-pendampingan">
               <thead class="table-light">
-                <tr><th>Pendampingan</th><th>Status</th><th>Tanggal</th><th class="text-end">Aksi</th></tr>
+                <tr><th class="kol-no">No.</th><th>Pendampingan</th><th>Status</th><th>Tanggal</th><th class="text-end">Aksi</th></tr>
               </thead>
               <tbody>
                 @foreach($penilaian->pendampingan as $t)
                   <tr>
+                    <td class="kol-no">{{ $loop->iteration }}</td>
                     <td>
                       {{ $t->opsi?->nama }}
-                      @if($t->opsi?->kelompok === 'opsional')<span class="badge bg-light text-muted border ms-1">opsional</span>@endif
+                      @if($t->opsi?->kelompok === 'opsional')<span class="text-muted">(opsional)</span>@endif
                     </td>
                     <td><span class="badge bg-{{ $warnaStatus[$t->status] ?? 'secondary' }}">{{ \App\Models\PenilaianPendampingan::STATUS[$t->status] ?? $t->status }}</span></td>
                     <td class="small text-muted text-nowrap">

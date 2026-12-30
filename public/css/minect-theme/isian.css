@@ -1,0 +1,46 @@
+/* FILTER ROWS AND FORMS: one look for every page (owner 2026-12-30).
+   .saring        fields in one row, then "Terapkan" and an icon-only reset
+   .halaman-form  centred page of a single form, not wider than needed
+   .isian         two equal columns, tops aligned; .penuh takes the whole row (long text) */
+input.form-control:not([type="file"]):not(.form-control-sm):not(.form-control-lg),
+.form-select:not(.form-select-sm):not(.form-select-lg) { height: 42px; }
+.form-control.bg-light, .form-select.bg-light { background-color: var(--mn-surface) !important; }
+.align-items-end > [class*="col-"] > .btn { height: 42px; }
+
+.saring { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
+.saring .form-control, .saring .form-select { width: auto; max-width: 100%; }
+.saring .form-select { max-width: 17rem; }
+.saring .btn { height: 42px; }
+.saring input[type="month"] { width: 11.5rem; }
+.saring input.flatpickr-input, .saring .flatpickr-input + .form-control { width: 9rem; }
+.saring-cari { position: relative; flex: 1 1 15rem; width: 20rem; max-width: 20rem; }
+.saring .saring-cari .form-control { width: 100%; padding-left: 2.4rem !important; }
+.saring-cari svg { position: absolute; left: 0.85rem; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mn-text-faint); pointer-events: none; }
+.btn-ikon { width: 42px; padding: 0 !important; }
+.btn-ikon svg { width: 17px; height: 17px; }
+.kepala-tabel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.kepala-tabel .saring { flex: 1 1 auto; }
+.kepala-tabel > h2 + .saring { flex: 0 1 auto; }
+
+.halaman-form { max-width: 48rem; margin-inline: auto; }
+.isian { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; align-items: start; }
+.isian > .penuh { grid-column: 1 / -1; }
+.isian.satu { grid-template-columns: minmax(0, 1fr); }
+.isian .form-text { display: block; }
+.isian-aksi { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+
+@media (max-width: 575.98px) {
+  .isian { grid-template-columns: minmax(0, 1fr); }
+  .saring { width: 100%; }
+  .saring > .form-select, .saring > .form-control, .saring-cari, .saring > .flatpickr-wrapper { flex: 1 1 100%; width: 100% !important; max-width: none; }
+  .saring > .btn-primary { flex: 1 1 auto; }
+  /* a date range stays on one line */
+  .saring > .form-control:has(+ span), .saring > .form-select:has(+ span),
+  .saring > span + .form-select, .saring > span + .form-control, .saring > span + input + .form-control { flex: 1 1 30%; width: auto !important; min-width: 0; }
+}
+
+.saring-barang { flex: 1 1 18rem; max-width: 26rem; }
+.saring .saring-barang .form-select { max-width: none; }
+.isian input[type="month"], .isian input[type="time"] { width: 100% !important; max-width: none !important; }
+/* A cell that shows its whole text and grows with it */
+textarea.isi-penuh { min-width: 15rem; min-height: 34px; resize: none; field-sizing: content; }

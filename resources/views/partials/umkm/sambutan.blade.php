@@ -1,5 +1,5 @@
 {{-- After-login guidance, in order: 1) offer to change the initial password (may be skipped,
-     then explain where to change it later), 2) remind to complete the Profil UMKM. --}}
+     then an arrow points at the menu for later), 2) remind to complete the Profil UMKM. --}}
 @if(session('saran_ganti_sandi') || session('ingatkan_profil'))
 <script>
 (async function () {
@@ -7,8 +7,7 @@
 	{
 		const hasil = await Swal.fire({
 			icon: 'info',
-			title: 'Ganti kata sandi?',
-			html: 'Anda masih memakai kata sandi awal. Ganti supaya lebih aman.',
+			title: 'Ganti password awal?',
 			showCancelButton: true,
 			confirmButtonText: 'Ganti sekarang',
 			cancelButtonText: 'Lewati',
@@ -20,12 +19,8 @@
 			return;
 		}
 
-		await Swal.fire({
-			icon: 'info',
-			title: 'Oke',
-			html: 'Ganti kapan saja di <b>Profil UMKM</b>, bagian <b>Ubah password</b>.',
-			confirmButtonText: 'Mengerti'
-		});
+		mnTunjuk('.js-ganti-password', 'Ganti password di sini');
+		return;
 	}
 	@endif
 
@@ -34,7 +29,6 @@
 		const hasil = await Swal.fire({
 			icon: 'question',
 			title: 'Lengkapi Profil UMKM',
-			html: 'Cek data usaha Anda dulu sebelum mulai mencatat.',
 			showCancelButton: true,
 			confirmButtonText: 'Buka Profil UMKM',
 			cancelButtonText: 'Nanti saja',

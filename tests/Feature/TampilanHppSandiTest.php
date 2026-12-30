@@ -108,7 +108,7 @@ class TampilanHppSandiTest extends TestCase
             'no_tujuan' => '628123', 'jenis' => 'akun_aktif', 'saluran' => 'whatsapp', 'isi' => $isi, 'status' => 'terkirim',
         ]);
 
-        $this->sebagai($this->buatAdminK3())->get(route('admin.notifikasi.index'))->assertOk()
+        $this->sebagai($this->buatAdminK3())->get(route('admin.notifikasi.index', ['kotak' => 'terkirim']))->assertOk()
             ->assertDontSee('Rahasia.9x')->assertSeeText('Kata sandi awal: ••••••••')->assertSee('toko_a');
 
         $this->assertStringContainsString('Rahasia.9x', $n->fresh()->isi);

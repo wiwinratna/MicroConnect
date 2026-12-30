@@ -89,10 +89,26 @@ class IuranBulanan extends Model
 
     public function markLunas(): void
     {
+        if ($this->isLunas()) {
+            return; // a second click or callback changes nothing and sends no second notice
+        }
+
         $this->update([
             'status'       => 'lunas',
             'dibayar_pada' => now(),
         ]);
+
+        // KADIN is told only about online payments; a manual confirmation is its own action.
+        $notif = app(\App\Services\NotificationService::class);
+        $isi = 'Iuran ' . \Carbon\Carbon::createFromFormat('Y-m', $this->periode)->startOfMonth()->translatedFormat('F Y')
+            . ' sebesar ' . rupiah($this->nominal) . ' sudah dibayar.';
+
+        if ($this->umkm_id) {
+            $notif->kabariUmkm('iuran_dibayar', $isi, $this->umkm_id);
+        }
+        if (auth()->user()?->user_group !== 'admin') {
+            $notif->kabariKadin('iuran_dibayar', $this->umkm?->nama_usaha . ': ' . $isi, $this->umkm_id);
+        }
     }
 
     /**

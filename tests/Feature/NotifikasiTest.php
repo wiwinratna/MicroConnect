@@ -51,7 +51,8 @@ class NotifikasiTest extends TestCase
     {
         $p = $this->ajukan();
 
-        $this->assertSame(2, Notifikasi::count());
+        $this->assertSame(2, Notifikasi::where('jenis', 'registrasi_diterima')->count());
+        $this->assertSame(1, Notifikasi::untukKadin()->where('jenis', 'pengajuan_baru')->count());
 
         $wa = $this->baris('registrasi_diterima', 'whatsapp');
         $this->assertSame('terkirim', $wa->status);

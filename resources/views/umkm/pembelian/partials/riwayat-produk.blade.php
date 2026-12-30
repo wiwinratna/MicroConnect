@@ -1,19 +1,14 @@
 {{-- Older ready-made product purchases recorded through Produk > Stok, before purchases of
      products moved to the purchase form (owner 2026-12-09). Same rows as the purchase report;
      view or cancel them on the product's stock page. --}}
-<div id="riwayat-pembelian-produk" class="border-top">
-    <div class="px-3 pt-3 pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div>
-            <h2 class="h6 fw-bold mb-0">Pembelian Produk Jadi (catatan lama)</h2>
-            <p class="text-muted mb-0" style="font-size:.85rem;">
-                Dicatat lewat halaman stok produk sebelum 9 Desember 2026.
-            </p>
-        </div>
-    </div>
+<h2 class="h6 fw-bold mt-4 mb-1">Pembelian Produk Jadi (catatan lama)</h2>
+<p class="text-muted small mb-2">Dicatat lewat halaman stok produk sebelum 9 Desember 2026.</p>
+<div id="riwayat-pembelian-produk" class="card border-0 shadow-sm">
     <div class="table-responsive">
         <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 720px;">
             <thead>
                 <tr>
+                    <th class="kol-no">No.</th>
                     <th style="width:110px">Tanggal</th>
                     <th>Barang</th>
                     <th style="width:130px" class="text-end">Jumlah</th>
@@ -25,6 +20,7 @@
             <tbody>
                 @foreach($produkBeli as $m)
                     <tr>
+                        <td class="kol-no">{{ $produkBeli->firstItem() + $loop->index }}</td>
                         <td class="text-nowrap" style="font-weight: 500; font-size: 0.85rem; color: var(--mn-text-main);">
                             {{ \Carbon\Carbon::parse($m->tanggal)->translatedFormat('j M Y') }}
                         </td>

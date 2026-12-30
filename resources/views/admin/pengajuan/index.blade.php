@@ -15,6 +15,7 @@
       <table class="tabel-aksi table table-hover align-middle mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th>Tanggal</th>
             <th>Pemilik</th>
             <th>Usaha</th>
@@ -25,6 +26,7 @@
         <tbody>
           @forelse($pengajuan as $p)
             <tr>
+              <td class="kol-no">{{ $loop->iteration }}</td>
               <td class="text-nowrap">{{ $p->tanggal_pengajuan?->translatedFormat('j M Y') }}</td>
               <td>{{ $p->nama_pemilik }}<div class="text-muted small">{{ $p->email }}</div></td>
               <td>
@@ -46,7 +48,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="5" class="text-center text-muted py-4">Tidak ada pengajuan yang menunggu.</td>
+              <td colspan="6" class="text-center text-muted py-4">Tidak ada pengajuan yang menunggu.</td>
             </tr>
           @endforelse
         </tbody>

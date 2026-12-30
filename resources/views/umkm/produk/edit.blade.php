@@ -85,7 +85,7 @@
                 </div>
 
                 {{-- Foto Upload --}}
-                <div class="col-md-4">
+                <div class="col-md-8">
                     <label class="form-label">Foto Produk</label>
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
@@ -114,9 +114,9 @@
                 </div>
 
                 {{-- Keterangan --}}
-                <div class="col-md-4">
+                <div class="col-12">
                     <label class="form-label">Keterangan</label>
-                    <textarea name="keterangan" class="form-control" rows="4"
+                    <textarea name="keterangan" class="form-control" rows="2"
                               placeholder="Deskripsi singkat produk…">{{ old('keterangan', $produk->keterangan) }}</textarea>
                 </div>
             </div>

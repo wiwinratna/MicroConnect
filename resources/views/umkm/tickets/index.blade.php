@@ -52,6 +52,7 @@
             <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium">
                 <thead>
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th class="ps-4">No. Tiket</th>
                         <th>Tanggal Masuk</th>
                         <th>Kategori</th>
@@ -63,6 +64,7 @@
                 <tbody>
                     @forelse($tickets as $t)
                     <tr>
+                        <td class="kol-no">{{ $loop->iteration }}</td>
                         <td class="ps-4">
                             <span class="fw-bold text-primary" style="font-family: 'Courier Prime', monospace; letter-spacing: 1px;">{{ $t->kode_ticket }}</span>
                         </td>
@@ -88,14 +90,12 @@
                             @endif
                         </td>
                         <td class="text-center pe-4">
-                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-action btn-action-view" style="font-size: 0.8rem; border-radius: 6px;">
-                                <i data-feather="message-square" style="width:12px; height:12px; margin-right:4px;"></i> Detail Percakapan
-                            </a>
+                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan balas</a>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center py-5">
+                        <td colspan="7" class="text-center py-5">
                             <div class="mb-3">
                                 <div style="width: 48px; height: 48px; background: var(--mn-bg-soft); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin: 0 auto;">
                                     <i data-feather="message-circle" style="width: 24px; height: 24px; color: var(--mn-text-faint);"></i>

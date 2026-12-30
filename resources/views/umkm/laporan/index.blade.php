@@ -14,9 +14,9 @@
         <p class="text-muted mb-0">Periode {{ $namaBulan }}.</p>
     </div>
     
-    <form method="GET" action="{{ request()->url() }}" class="d-flex gap-2">
-        <input type="month" name="bulan" class="form-control" value="{{ $bulan }}">
-        <button type="submit" class="btn btn-primary">Terapkan</button>
+    <form method="GET" action="{{ request()->url() }}" class="saring">
+      <input type="month" name="bulan" class="form-control" value="{{ $bulan }}" aria-label="Bulan laporan" required>
+      @include('partials.aksi-saring', ['url' => request()->url()])
     </form>
 </div>
 
@@ -24,65 +24,58 @@
     <div class="card-body">
         {{-- ===================== TAB NAV ===================== --}}
         @php
-            // [report code, label, pane id]; reports placed under "Laporan lainnya" for this
-            // level (Laporan per Level setting) go into a collapsed second row.
+            // [report code, label, pane id, menu]. A report set "di dalam menu" for this level
+            // (Laporan per Level) goes into the named menu of its kind; the others are plain tabs.
+            // Stock reports always sit in "Persediaan Barang". Owner decision 2026-12-24.
             $daftarTab = [
-                ['ringkasan_kas', 'Ringkasan Kas', 'tab-ringkasan'],
-                ['jurnal_umum', 'Jurnal Umum', 'tab-jurnal'],
-                ['buku_besar', 'Buku Besar', 'tab-bukubesar'],
-                ['laba_rugi', 'Laba Rugi', 'tab-labarugi'],
-                ['perubahan_modal', 'Perubahan Modal', 'tab-modal'],
-                ['neraca', 'Neraca', 'tab-neraca'],
-                ['arus_kas', 'Arus Kas', 'tab-kas'],
-                ['kartu_stok', 'Rekap Mutasi Stok', 'tab-stok'],
-                ['laporan_pembelian', 'Laporan Pembelian', 'tab-beli'],
-                ['laporan_penjualan', 'Laporan Penjualan', 'tab-jual'],
-                ['piutang', 'Laporan Piutang', 'tab-piutang'],
+                ['ringkasan_kas', 'Ringkasan Kas', 'tab-ringkasan', 'keuangan'],
+                ['jurnal_umum', 'Jurnal Umum', 'tab-jurnal', 'keuangan'],
+                ['buku_besar', 'Buku Besar', 'tab-bukubesar', 'keuangan'],
+                ['laba_rugi', 'Laba Rugi', 'tab-labarugi', 'keuangan'],
+                ['perubahan_modal', 'Perubahan Modal', 'tab-modal', 'keuangan'],
+                ['neraca', 'Neraca', 'tab-neraca', 'keuangan'],
+                ['arus_kas', 'Arus Kas', 'tab-kas', 'keuangan'],
+                ['laporan_pembelian', 'Laporan Pembelian', 'tab-beli', 'transaksi'],
+                ['laporan_penjualan', 'Laporan Penjualan', 'tab-jual', 'transaksi'],
+                ['piutang', 'Laporan Piutang', 'tab-piutang', 'transaksi'],
+                ['kartu_stok', 'Rekap Mutasi Stok', 'tab-stok', 'persediaan'],
             ];
             // Stock reports also follow the business profile: services without stock have none (2026-12-09).
             $bolehStok = feature_can('kartu_stok') && modul_boleh('kartu_stok');
+            $menuLaporan = [
+                'keuangan'   => ['Laporan Keuangan', 'laporanKeuangan', []],
+                'transaksi'  => ['Laporan Transaksi', 'laporanTransaksi', []],
+                'persediaan' => ['Persediaan Barang', 'laporanPersediaan', []],
+            ];
             $tabUtama = [];
-            $tabLainnya = [];
-            foreach ($daftarTab as $t) {
-                if (!feature_can($t[0]) || ($t[0] === 'kartu_stok' && !$bolehStok)) { continue; }
-                if (laporan_lainnya($t[0])) { $tabLainnya[] = $t; } else { $tabUtama[] = $t; }
+            foreach ($daftarTab as [$kode, $label, $pane, $menu]) {
+                if ($kode === 'kartu_stok' ? !$bolehStok : !feature_can($kode)) { continue; }
+                if ($menu === 'persediaan' || laporan_lainnya($kode)) {
+                    $menuLaporan[$menu][2][] = [$label, $pane];
+                } else {
+                    $tabUtama[] = [$label, $pane];
+                }
             }
         @endphp
-        @php
-            // Stock reports sit in one "Persediaan Barang" menu; reports placed under "Laporan lainnya"
-            // (Laporan per Level setting) go into the "Lainnya" menu. Owner decision 2026-12-10.
-            $stokUtama = $bolehStok && !laporan_lainnya('kartu_stok');
-            $tabStok = array_values(array_filter($tabUtama, fn ($t) => $t[0] === 'kartu_stok'));
-            $tabUtama = array_values(array_filter($tabUtama, fn ($t) => $t[0] !== 'kartu_stok'));
-        @endphp
         <ul class="nav laporan-tab flex-wrap gap-1 mb-2" id="laporanTab" role="tablist">
-            @foreach($tabUtama as [$kode, $label, $pane])
+            @foreach($tabUtama as [$label, $pane])
                 <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#{{ $pane }}" data-tab-utama>{{ $label }}</button></li>
             @endforeach
-            @if($stokUtama)
-                <li class="nav-item dropdown">
-                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Persediaan Barang</button>
-                    <ul class="dropdown-menu" id="laporanPersediaan">
-                        @foreach($tabStok as [$kode, $label, $pane])
-                            <li><button class="dropdown-item" type="button" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
-                        @endforeach
-                        <li><a class="dropdown-item" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
-                    </ul>
-                </li>
-            @endif
-            @if($tabLainnya || ($bolehStok && !$stokUtama))
-                <li class="nav-item dropdown">
-                    <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Lainnya</button>
-                    <ul class="dropdown-menu" id="laporanLainnya">
-                        @foreach($tabLainnya as [$kode, $label, $pane])
-                            <li><button class="dropdown-item" type="button" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
-                        @endforeach
-                        @if($bolehStok && !$stokUtama)
-                            <li><a class="dropdown-item" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok &rarr;</a></li>
-                        @endif
-                    </ul>
-                </li>
-            @endif
+            @foreach($menuLaporan as $menu => [$judulMenu, $idMenu, $isi])
+                @if($isi)
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $judulMenu }}</button>
+                        <ul class="dropdown-menu" id="{{ $idMenu }}">
+                            @foreach($isi as [$label, $pane])
+                                <li><button class="dropdown-item" type="button" data-bs-toggle="tab" data-bs-target="#{{ $pane }}">{{ $label }}</button></li>
+                            @endforeach
+                            @if($menu === 'persediaan')
+                                <li><a class="dropdown-item" href="{{ route('umkm.laporan.kartu_stok') }}">Kartu Stok</a></li>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
+            @endforeach
         </ul>
         <hr class="mt-0 mb-3">
 

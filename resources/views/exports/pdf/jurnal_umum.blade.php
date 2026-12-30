@@ -4,6 +4,7 @@
 <table>
     <thead class="table-light">
         <tr>
+            <th>No.</th>
             <th>Tanggal</th>
             <th>No. Referensi</th>
             <th>Kode Akun</th>
@@ -25,6 +26,7 @@
                 $tKredit += $j->kredit; 
             @endphp
             <tr>
+                <td>{{ $b['awal'] ? $b['no'] : '' }}</td>
                 <td>{{ $b['awal'] ? \Carbon\Carbon::parse($j->tanggal)->translatedFormat('j M Y') : '' }}</td>
                 <td>{{ $b['awal'] ? $j->ref_tipe : '' }}</td>
                 <td>{{ $j->kode_akun }}</td>
@@ -34,12 +36,12 @@
                 <td  class="text-right text-end fw-medium">{{ format_angka($j->kredit) }}</td>
             </tr>
         @empty
-            <tr><td colspan="7" class="text-center">Tidak ada data transaksi.</td></tr>
+            <tr><td colspan="8" class="text-center">Tidak ada data transaksi.</td></tr>
         @endforelse
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="5" class="text-right">Total</th>
+            <th colspan="6" class="text-right">Total</th>
             <th class="text-right">{{ format_angka($tDebit) }}</th>
             <th class="text-right">{{ format_angka($tKredit) }}</th>
         </tr>

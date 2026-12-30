@@ -14,6 +14,7 @@
                     <table class="table align-middle table-hover table-borderless">
                         <thead class="table-light">
                             <tr>
+                                <th class="kol-no">No.</th>
                                 <th>Nama Barang</th>
                                 <th>Jenis</th>
                                 <th class="text-end">Masuk</th>
@@ -25,6 +26,7 @@
                         <tbody>
                             @forelse($stokPerBahan as $stok)
                             <tr>
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td class="fw-semibold">{{ $stok['nama'] }}</td>
                                 <td class="text-muted">{{ $stok['jenis'] }}</td>
                                 <td class="text-end text-success">+ {{ $stok['masuk'] }} {{ $stok['satuan'] }}</td>
@@ -33,14 +35,14 @@
                                 <td class="text-end fw-bold {{ $stok['saldo']>= 0 ? 'text-success' : 'text-warning' }}">{{ $stok['saldo'] }} {{ $stok['satuan'] }}</td>
                             </tr>
                             @empty
-                            <tr><td colspan="6" class="text-center text-muted py-4">Tidak ada pergerakan stok bulan ini.</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted py-4">Tidak ada pergerakan stok bulan ini.</td></tr>
                             @endforelse
                         </tbody>
                         @if(count($stokPerBahan) > 0)
                         {{-- Only the rupiah column is totalled: quantities use different units --}}
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="3" class="text-end">Total Nilai Persediaan Masuk</td>
+                                <td colspan="4" class="text-end">Total Nilai Persediaan Masuk</td>
                                 <td class="text-end">{{ rupiah(collect($stokPerBahan)->sum('nilai_masuk')) }}</td>
                                 <td colspan="2"></td>
                             </tr>

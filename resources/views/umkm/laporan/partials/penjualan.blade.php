@@ -14,12 +14,14 @@
                     <table class="table table-sm align-middle table-hover table-borderless">
                         <thead class="table-light">
                             <tr>
+                                <th class="kol-no">No.</th>
                                 <th>Tanggal</th><th>Pembeli/Ket</th><th>Item Terjual</th><th class="text-end">Total</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($penjualanList as $p)
                             <tr>
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td>{{ $p->pelanggan->nama_pelanggan ?? 'Umum/Kas' }}</td>
                                 <td class="small text-muted">
@@ -28,13 +30,13 @@
                                 <td  class="text-end fw-semibold fw-medium">{{ rupiah($p->total) }}</td>
                             </tr>
                             @empty
-                            <tr><td colspan="4" class="text-center text-muted">Tidak ada penjualan.</td></tr>
+                            <tr><td colspan="5" class="text-center text-muted">Tidak ada penjualan.</td></tr>
                             @endforelse
                         </tbody>
                         @if(count($penjualanList) > 0)
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="3" class="text-end">Total Penjualan</td>
+                                <td colspan="4" class="text-end">Total Penjualan</td>
                                 <td class="text-end text-success">{{ rupiah($totalPenjualan) }}</td>
                             </tr>
                         </tfoot>

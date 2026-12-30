@@ -98,10 +98,10 @@
 @endif
 
 <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
-    <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-        <form action="{{ route('umkm.penjualan.index') }}" method="GET" class="d-flex align-items-center gap-2" style="position:relative; width: 300px;">
-            <i data-feather="search" style="width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mn-text-faint);"></i>
-            <input type="text" name="search" class="form-control" placeholder="Cari kode transaksi atau pembeli..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color);">
+    <div class="card-header bg-white border-bottom p-3 kepala-tabel">
+        <form action="{{ route('umkm.penjualan.index') }}" method="GET" class="saring">
+          @include('partials.saring-cari', ['petunjuk' => 'Cari kode atau pembeli'])
+          @include('partials.aksi-saring', ['url' => route('umkm.penjualan.index')])
         </form>
         <a href="{{ route('umkm.penjualan.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
             <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Penjualan Baru
@@ -121,6 +121,7 @@
             <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th style="width:170px">Kode</th>
                         <th style="width:110px">Tanggal</th>
                         <th>Pembeli</th>
@@ -142,8 +143,9 @@
                             $detailsB64 = base64_encode(json_encode($detailsArr));
                         @endphp
                         <tr class="align-top">
+                            <td class="kol-no">{{ $data->firstItem() + $loop->index }}</td>
                             <td>
-                                <span class="badge bg-light text-dark border" style="font-size: 0.8rem; font-family: monospace;">
+                                <span class="text-nowrap">
                                     {{ $d->kode_penjualan }}
                                 </span>
                             </td>

@@ -70,7 +70,7 @@ class PendampinganAdminTest extends TestCase
         $html = $this->daftar('diminta')->assertSee('Toko Satu')->assertSee('Penilaian Ulang 2026')->getContent();
 
         $this->assertSame(1, substr_count($html, route('admin.pendampingan.show', $n->id)));
-        $this->assertSame(1, substr_count($html, '<div class="fw-semibold">Toko Satu</div>'));
+        $this->assertSame(1, substr_count($html, '<td class="fw-semibold">Toko Satu</td>'));
     }
 
     public function test_tabs_follow_the_umkm_answer_and_progress(): void

@@ -8,8 +8,8 @@
                     <a href="{{ route('umkm.export.neraca', ['bulan' => $bulan, 'format' => 'pdf']) }}" class="btn btn-sm btn-action btn-action-pdf" title="Unduh PDF"><i data-feather="file"></i> PDF</a>
                 </div>
                 <div class="row justify-content-center"><div class="col-lg-9">
-                    <h5 class="text-center fw-bold mb-1">Laporan Posisi Keuangan (Neraca)@if($neraca['isPeriodik']) @include('partials.info', ['teks' => 'Nilai persediaan diambil dari kartu stok karena usaha ini memakai pencatatan periodik.'])@endif</h5>
-                    <p class="text-center text-muted mb-4">Per {{ $tanggalNeraca }}</p>
+                    <h5 class="text-center fw-bold mb-1">Laporan Posisi Keuangan (Neraca)</h5>
+                    <p class="text-center text-muted mb-4">Per {{ $tanggalNeraca }}@if($neraca['isPeriodik'])<br><small>Nilai persediaan diambil dari kartu stok.</small>@endif</p>
 
                     @unless($neraca['seimbang'])
                         <div class="alert alert-warning" role="alert">

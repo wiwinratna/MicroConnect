@@ -13,7 +13,7 @@
 							<label class="pn-ubin" for="pilih-{{ $n->id }}-{{ $t->opsi_id }}">
 								<input type="checkbox" name="pilih[]" value="{{ $t->opsi_id }}"
 									id="pilih-{{ $n->id }}-{{ $t->opsi_id }}" @checked($t->opsi?->kelompok === 'inti')>
-								<span>{{ $t->opsi?->nama }}@if($t->opsi?->deskripsi) @include('partials.info', ['teks' => $t->opsi->deskripsi])@endif</span>
+								<span>{{ $t->opsi?->nama }}@if($t->opsi?->deskripsi)<span class="d-block text-muted small">{{ $t->opsi->deskripsi }}</span>@endif</span>
 							</label>
 						@endforeach
 					</div>

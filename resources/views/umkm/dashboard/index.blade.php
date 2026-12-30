@@ -14,7 +14,7 @@
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
     <div>
-        <strong class="d-block mb-1">⚠️ Iuran belum dibayar</strong>
+        <strong class="d-block mb-1">Iuran belum dibayar</strong>
         <span>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }} · <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>@if($iuranBelumLunas->jatuh_tempo) · tenggat {{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}@endif</span>
     </div>
     <div>
@@ -30,29 +30,24 @@
 <div class="row g-3 mb-3">
     @if(modul_boleh('bahan_baku'))
     <div class="col-xl-5">
-        <div class="card h-100 mb-0">
+        <div class="card dash-panel h-100 mb-0">
             <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
-                    <span class="stat-icon is-warning"><i data-lucide="package"></i></span>
                     Stok Bahan Menipis
                 </h2>
-                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat bahan &rarr;</a>
+                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat bahan</a>
             </div>
             @if($bahanMenipis->count())
                 <ul class="dash-list">
                     @foreach($bahanMenipis as $b)
                         <li>
                             <span class="fw-semibold">{{ $b->nama_bahan }}</span>
-                            <span class="badge bg-danger-subtle">Sisa: {{ format_angka($b->current_stok) }} {{ $b->satuan }}</span>
+                            <span class="text-danger">Sisa {{ format_angka($b->current_stok) }} {{ $b->satuan }}</span>
                         </li>
                     @endforeach
                 </ul>
             @else
-                <div class="card-body">
-                    <div class="dash-calm">
-                        <span aria-hidden="true">✅</span> Stok bahan aman.
-                    </div>
-                </div>
+                <div class="card-body text-muted">Stok bahan aman.</div>
             @endif
         </div>
     </div>
@@ -60,18 +55,18 @@
 
     @if(modul_boleh('penjualan'))
     <div class="{{ modul_boleh('bahan_baku') ? 'col-xl-7' : 'col-12' }}">
-        <div class="card h-100 mb-0">
+        <div class="card dash-panel h-100 mb-0">
             <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
-                    <span class="stat-icon"><i data-lucide="receipt-text"></i></span>
                     Penjualan Terakhir
                 </h2>
-                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat semua &rarr;</a>
+                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat semua</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead>
                         <tr>
+                            <th class="kol-no">No.</th>
                             <th>Tanggal</th>
                             <th>Kode</th>
                             <th>Pembeli</th>
@@ -81,6 +76,7 @@
                     <tbody>
                         @forelse($penjualanTerakhir as $pj)
                             <tr class="baris-klik">
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td class="money">{{ \Carbon\Carbon::parse($pj->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td class="money fw-semibold">
                                     {{-- Opens the sales list filtered to this sale, with its receipt shown --}}
@@ -91,7 +87,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-muted text-center py-3">Belum ada penjualan.</td>
+                                <td colspan="5" class="text-muted text-center py-3">Belum ada penjualan.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -108,7 +104,7 @@
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
             <h2 class="panel-title mb-0">Top 5 Produk ({{ $labelRentang }})</h2>
-            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat produk &rarr;</a>
+            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat produk</a>
         </div>
         <div class="dash-chart">
             <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>

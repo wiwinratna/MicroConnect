@@ -36,7 +36,8 @@
         <table class="table table-hover table-bordered border-light align-middle mb-0" style="font-size: 0.85rem;">
             <thead class="table-light text-secondary text-uppercase" style="letter-spacing: 0.5px;">
                 <tr>
-                    <th rowspan="2" class="align-middle text-start border-end" style="min-width:100px;">TANGGAL</th>
+                    <th rowspan="2" class="kol-no align-middle border-end">NO.</th>
+                        <th rowspan="2" class="align-middle text-start border-end" style="min-width:100px;">TANGGAL</th>
                     <th rowspan="2" class="align-middle text-start border-end" style="min-width:200px;">KETERANGAN</th>
                     <th colspan="3" class="text-center border-end">MASUK (IN)</th>
                     <th colspan="3" class="text-center border-end">KELUAR (OUT)</th>
@@ -63,7 +64,7 @@
                     @foreach($saldoAwalBatches as $idx => $batch)
                     <tr class="fw-bold bg-white">
                         @if($idx === 0)
-                        <td class="text-start text-dark border-end" colspan="2" rowspan="{{ count($saldoAwalBatches) }}">SALDO AWAL — Per 1 {{ $namaBulan }}</td>
+                        <td class="text-start text-dark border-end" colspan="3" rowspan="{{ count($saldoAwalBatches) }}">SALDO AWAL — Per 1 {{ $namaBulan }}</td>
                         @endif
                         <td colspan="3" class="text-muted text-center border-end">—</td>
                         <td colspan="3" class="text-muted text-center border-end">—</td>
@@ -74,7 +75,7 @@
                     @endforeach
                 @else
                     <tr class="fw-bold bg-white">
-                        <td class="text-start text-dark border-end" colspan="2">SALDO AWAL — Per 1 {{ $namaBulan }}</td>
+                        <td class="text-start text-dark border-end" colspan="3">SALDO AWAL — Per 1 {{ $namaBulan }}</td>
                         <td colspan="3" class="text-muted text-center border-end">—</td>
                         <td colspan="3" class="text-muted text-center border-end">—</td>
                         <td class="text-end fw-bold text-dark">{{ format_angka($saldoAwalQty) }}</td>
@@ -211,6 +212,7 @@
                         @endphp
                         <tr>
                             @if($i === 0)
+                                <td class="kol-no border-end" rowspan="{{ $maxRows }}">{{ $loop->iteration }}</td>
                                 <td class="text-start text-muted border-end" rowspan="{{ $maxRows }}">{{ $tgl }}</td>
                                 <td class="border-end text-start" rowspan="{{ $maxRows }}">
                                     @if($isMasuk)
@@ -271,7 +273,7 @@
 
                 @empty
                     <tr>
-                        <td colspan="11" class="text-center text-muted py-5 border-0">
+                        <td colspan="12" class="text-center text-muted py-5 border-0">
                             <i data-feather="folder-minus" style="width: 40px; height: 40px; opacity: 0.3;" class="mb-2"></i>
                             <br>
                             Tidak ada pergerakan stok di <strong>{{ $namaBulan }}</strong>.
@@ -285,7 +287,7 @@
                         @foreach($activeBatches as $idx => $batch)
                         <tr class="fw-bold text-end bg-light" style="{{ $idx === 0 ? 'border-top: 2px solid var(--mn-border-strong);' : '' }}">
                             @if($idx === 0)
-                            <td colspan="2" class="text-start text-dark" rowspan="{{ count($activeBatches) }}">TOTAL PERGERAKAN & SALDO AKHIR</td>
+                            <td colspan="3" class="text-start text-dark" rowspan="{{ count($activeBatches) }}">TOTAL PERGERAKAN & SALDO AKHIR</td>
                             <td class="text-success" rowspan="{{ count($activeBatches) }}">{{ format_angka($sumMasukQty) }}</td>
                             <td class="text-success" rowspan="{{ count($activeBatches) }}">―</td>
                             <td class="text-success" rowspan="{{ count($activeBatches) }}">{{ format_angka($sumMasukNilai) }}</td>
@@ -300,7 +302,7 @@
                         @endforeach
                     @else
                         <tr class="fw-bold text-end bg-light" style="border-top: 2px solid var(--mn-border-strong);">
-                            <td colspan="2" class="text-start text-dark">TOTAL PERGERAKAN & SALDO AKHIR</td>
+                            <td colspan="3" class="text-start text-dark">TOTAL PERGERAKAN & SALDO AKHIR</td>
                             <td class="text-success">{{ format_angka($sumMasukQty) }}</td>
                             <td class="text-success">―</td>
                             <td class="text-success">{{ format_angka($sumMasukNilai) }}</td>

@@ -7,17 +7,16 @@ use App\Models\Notifikasi;
 
 /**
  * Kotak Notifikasi untuk UMKM: hanya salinan aplikasi miliknya sendiri.
+ * Opening the page marks the rows shown as read.
  */
 class NotifikasiController extends Controller
 {
     public function index()
     {
-        $umkm = auth()->user()->umkm;
+        // umkm_id 0 matches nothing: an account without UMKM data sees an empty box.
+        $notifikasi = Notifikasi::untukUmkm(auth()->user()->umkm?->id ?? 0)->latest('id')->paginate(15);
+        $baru = Notifikasi::tandaiDibaca($notifikasi->items());
 
-        $notifikasi = $umkm
-            ? Notifikasi::where('umkm_id', $umkm->id)->where('saluran', 'aplikasi')->latest('id')->paginate(15)
-            : Notifikasi::whereRaw('1 = 0')->paginate(15);
-
-        return view('umkm.notifikasi.index', compact('notifikasi'));
+        return view('umkm.notifikasi.index', compact('notifikasi', 'baru'));
     }
 }

@@ -7,7 +7,8 @@
   @include('admin.manajemen-modul._tab', ['aktif' => 'jenis'])
 
   <div class="mb-4">
-    <h1 class="h3 mb-0">Jenis <strong>Usaha</strong> @include('partials.info', ['teks' => 'Jenis baru menyalin aturan modul dari jenis yang dipilih. Jenis tidak bisa dihapus, hanya dinonaktifkan. Ditanyakan = muncul pertanyaan Ya/Tidak di formulir pendaftaran.'])</h1>
+    <h1 class="h3 mb-1">Jenis <strong>Usaha</strong></h1>
+    <p class="text-muted mb-0">Jenis yang tidak dipakai cukup dinonaktifkan.</p>
   </div>
 
   @if($errors->any())
@@ -21,6 +22,7 @@
       <table class="tabel-aksi table align-middle mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th style="min-width:240px">Jenis usaha</th>
             <th style="min-width:170px">Data persediaan</th>
             <th style="min-width:170px">Data produksi</th>
@@ -32,6 +34,7 @@
         <tbody>
           @foreach($rumpun as $r)
             <tr>
+              <td class="kol-no">{{ $loop->iteration }}</td>
               <td>
                 <form method="POST" action="{{ route('admin.jenis-usaha.update', $r->id) }}" id="ubahJenis{{ $r->id }}">
                   @csrf @method('PUT')
@@ -68,9 +71,9 @@
     </div>
   </div>
 
-  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
-    <summary>Tambah jenis usaha</summary>
-    <div class="card-body pt-0">
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Tambah jenis usaha</h2>
       <form method="POST" action="{{ route('admin.jenis-usaha.store') }}" class="row g-3 align-items-end">
         @csrf
         <div class="col-md-4">
@@ -112,7 +115,7 @@
         </div>
       </form>
     </div>
-  </details>
+  </div>
 
 </div>
 @endsection

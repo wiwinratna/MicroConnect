@@ -47,11 +47,10 @@ class SaranGantiSandiTest extends TestCase
 
         $this->get(route('umkm.dashboard'))
             ->assertOk()
-            ->assertSee('Ganti kata sandi?')
+            ->assertSee('Ganti password awal?')
             ->assertSee('Ganti sekarang')
             ->assertSee('Lewati')
-            ->assertSee('Profil UMKM')      // tempat mengganti nanti
-            ->assertSee('Ubah password');   // nama bagiannya di halaman Profil
+            ->assertSee("mnTunjuk('.js-ganti-password'", false); // arrow at the menu for later
     }
 
     public function test_offer_appears_only_once_per_login(): void
@@ -59,8 +58,8 @@ class SaranGantiSandiTest extends TestCase
         $u = $this->akunBaru();
         $this->masuk($u);
 
-        $this->get(route('umkm.dashboard'))->assertSee('Ganti kata sandi?');
-        $this->get(route('umkm.dashboard'))->assertDontSee('Ganti kata sandi?');
+        $this->get(route('umkm.dashboard'))->assertSee('Ganti password awal?');
+        $this->get(route('umkm.dashboard'))->assertDontSee('Ganti password awal?');
     }
 
     public function test_no_offer_when_password_was_already_changed(): void
@@ -72,7 +71,7 @@ class SaranGantiSandiTest extends TestCase
             ->assertRedirect(route('umkm.dashboard'))
             ->assertSessionMissing('saran_ganti_sandi');
 
-        $this->get(route('umkm.dashboard'))->assertDontSee('Ganti kata sandi?');
+        $this->get(route('umkm.dashboard'))->assertDontSee('Ganti password awal?');
     }
 
     public function test_no_offer_and_no_error_when_initial_password_is_not_configured(): void

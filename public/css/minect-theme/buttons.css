@@ -1,5 +1,9 @@
 /* BUTTONS */
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
   border-radius: var(--mn-radius-md) !important;
   padding: 0.5rem 1rem !important;
   min-height: 38px;
@@ -7,6 +11,7 @@
   font-size: 0.8125rem !important;
   transition: var(--mn-transition) !important;
 }
+.btn.text-start { justify-content: flex-start; }
 .btn:focus-visible { box-shadow: var(--mn-focus-ring) !important; }
 .btn:disabled, .btn.disabled { opacity: 0.55; }
 .btn-sm { padding: 0.32rem 0.75rem !important; min-height: 32px; font-size: 0.8125rem !important; }

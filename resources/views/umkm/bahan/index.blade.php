@@ -5,56 +5,6 @@
 @push('styles')
 <style>
 /* ── Page: full width, sidebar is the natural boundary ── */
-
-/* ── Search bar ── */
-.bb-search-card {
-    background: var(--mn-surface);
-    border: 1px solid var(--mn-border-color);
-    border-radius: 10px;
-    padding: 0.65rem 0.875rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    margin-bottom: 0.875rem;
-}
-.bb-search-icon { color: var(--mn-text-faint); flex-shrink: 0; width: 15px; height: 15px; }
-.bb-search-input {
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    flex: 1;
-    font-size: 0.8125rem;
-    color: var(--mn-text-main);
-    padding: 0 !important;
-    background: transparent !important;
-}
-.bb-search-input::placeholder { color: var(--mn-text-faint); }
-.bb-search-clear {
-    color: var(--mn-text-faint);
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0 4px;
-    line-height: 1;
-    display: flex; align-items: center;
-    transition: color .15s;
-}
-.bb-search-clear:hover { color: var(--mn-text-muted); }
-.bb-search-btn {
-    padding: 0.28rem 0.85rem;
-    font-size: 0.8rem;
-    border-radius: 6px;
-    border: 1px solid var(--mn-border-color);
-    background: var(--mn-bg-body);
-    color: var(--mn-text-muted);
-    font-weight: 500;
-    cursor: pointer;
-    transition: background .15s, border-color .15s;
-    white-space: nowrap;
-}
-.bb-search-btn:hover { background: var(--mn-bg-soft); border-color: var(--mn-border-strong); }
-
 /* ── Table tweaks ── */
 .kode-chip {
     font-family: 'SF Mono', 'Fira Code', monospace;
@@ -81,29 +31,21 @@
         </a>
     </div>
 
-    {{-- Search --}}
-    <form method="GET" action="{{ route('umkm.bahan.index') }}" id="search-form">
-        <div class="bb-search-card">
-            <i data-feather="search" class="bb-search-icon"></i>
-            <input type="text" name="q" id="search-bahan" class="bb-search-input"
-                   placeholder="Cari nama bahan atau kode..."
-                   value="{{ $q ?? '' }}" autocomplete="off">
-            @if($q ?? false)
-                <a href="{{ route('umkm.bahan.index') }}" class="bb-search-clear">
-                    <i data-feather="x" style="width:14px;height:14px;"></i>
-                </a>
-            @endif
-            <button type="submit" class="bb-search-btn">Cari</button>
-        </div>
-    </form>
 
     {{-- Table Card --}}
     <div class="card border-0 shadow-sm">
+        <div class="card-header kepala-tabel">
+            <form method="GET" action="{{ route('umkm.bahan.index') }}" id="search-form" class="saring">
+              @include('partials.saring-cari', ['petunjuk' => 'Cari nama atau kode bahan', 'cariNama' => 'q', 'cariId' => 'search-bahan'])
+              @include('partials.aksi-saring', ['url' => route('umkm.bahan.index')])
+            </form>
+        </div>
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="tabel-aksi table mb-0 table-hover table-borderless align-middle">
                     <thead class="table-light">
                         <tr>
+                            <th class="kol-no">No.</th>
                             <th style="width:110px; padding-left:1.25rem;">Kode</th>
                             <th>Nama Bahan</th>
                             <th style="width:80px;">Satuan</th>
@@ -116,6 +58,7 @@
                     <tbody>
                         @forelse($bahan as $item)
                             <tr class="{{ $item->is_archived ? 'opacity-50' : '' }}">
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td style="padding-left:1.25rem;">
                                     <span class="kode-chip">{{ $item->kode_bahan }}</span>
                                 </td>
@@ -166,7 +109,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center py-5">
+                                <td colspan="8" class="text-center py-5">
                                     @if($q ?? false)
                                         <p class="text-muted mb-1">Tidak ada yang cocok dengan "<strong>{{ $q }}</strong>".</p>
                                         <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan semua</a>

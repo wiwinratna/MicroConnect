@@ -5,7 +5,8 @@
 <div class="container-fluid p-0">
 
   <div class="mb-4">
-    <h1 class="h3 mb-0">Kategori <strong>Usaha</strong> @include('partials.info', ['teks' => 'Kategori nonaktif tidak muncul lagi; data UMKM yang memakainya tetap utuh.'])</h1>
+    <h1 class="h3 mb-1">Kategori <strong>Usaha</strong></h1>
+    <p class="text-muted mb-0">Kategori yang tidak dipakai cukup dinonaktifkan.</p>
   </div>
 
   @if($errors->any())
@@ -14,9 +15,9 @@
     </div>
   @endif
 
-  <details class="card border-0 shadow-sm mb-3 pn-buka" @if($errors->any()) open @endif>
-    <summary>Tambah kategori</summary>
-    <div class="card-body pt-0">
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Tambah kategori</h2>
       <form method="POST" action="{{ route('admin.kategori-usaha.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-6">
@@ -38,13 +39,14 @@
         </div>
       </form>
     </div>
-  </details>
+  </div>
 
   <div class="card border-0 shadow-sm">
     <div class="table-responsive">
       <table class="tabel-aksi table align-middle mb-0">
         <thead class="table-light">
           <tr>
+            <th class="kol-no">No.</th>
             <th>Nama kategori</th>
             <th style="width:26%; min-width:190px">Jenis usaha</th>
             <th style="width:10%">Status</th>
@@ -54,6 +56,7 @@
         <tbody>
           @forelse($kategori as $k)
             <tr>
+              <td class="kol-no">{{ $loop->iteration }}</td>
               <td>
                 <input type="text" name="nama" form="ubah{{ $k->id }}" class="form-control form-control-sm"
                        maxlength="150" value="{{ $k->nama }}" required aria-label="Nama kategori">
@@ -80,7 +83,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="4" class="text-center text-muted py-4">Belum ada kategori usaha.</td></tr>
+            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada kategori usaha.</td></tr>
           @endforelse
         </tbody>
       </table>

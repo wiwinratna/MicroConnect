@@ -18,10 +18,10 @@
   @endif
 
   {{-- BATAS SKOR LEVEL --}}
-  <details class="card pn-buka" @if($errors->any()) open @endif>
-    <summary>Batas skor level <small>{{ $levels->map(fn ($l) => $l->nama_pendek . ' ' . $l->skor_min . '–' . $l->skor_max)->implode(' · ') }}</small></summary>
-    <div class="card-body pt-0">
-      <p class="small mb-3">Isi berurutan dari {{ $rentang[0] }} sampai {{ $rentang[1] }}, tanpa ada yang terlewat.</p>
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Batas skor level</h2>
+      <p class="text-muted mb-3">Isi berurutan dari {{ $rentang[0] }} sampai {{ $rentang[1] }}.</p>
       <form method="POST" action="{{ route('admin.indikator.batas') }}">
         @csrf @method('PUT')
         <div class="row g-3">
@@ -43,9 +43,9 @@
         </div>
       </form>
     </div>
-  </details>
+  </div>
 
-  {{-- DAFTAR PERTANYAAN: pilihan jawaban dibuka saat diklik --}}
+  {{-- DAFTAR PERTANYAAN beserta pilihan jawabannya --}}
   @forelse($indikator as $ind)
     <div class="card">
       <div class="card-body">
@@ -71,26 +71,24 @@
           </div>
         </div>
 
-        <details class="mt-2">
-          <summary class="small fw-semibold" style="cursor: pointer;">Pilihan jawaban dan skor</summary>
-          <div class="table-responsive mt-2">
-            <table class="table table-sm mb-0">
-              <thead><tr><th>Pilihan jawaban</th><th style="width: 90px;">Skor</th></tr></thead>
-              <tbody>
-                @foreach($ind->pilihan as $p)
-                  <tr>
-                    <td>
-                      {{ $p->teks }}
-                      @if($p->contoh)<div class="text-muted small">{{ $p->contoh }}</div>@endif
-                      @if($p->di_luar_batas_mikro)<span class="badge bg-warning-subtle">Di luar batas usaha mikro</span>@endif
-                    </td>
-                    <td class="fw-bold">{{ $p->skor }}</td>
-                  </tr>
-                @endforeach
-              </tbody>
-            </table>
-          </div>
-        </details>
+        <div class="table-responsive mt-3">
+          <table class="tabel-aksi table table-sm mb-0">
+            <thead><tr><th class="kol-no">No.</th><th>Pilihan jawaban</th><th>Skor</th></tr></thead>
+            <tbody>
+              @foreach($ind->pilihan as $p)
+                <tr>
+                  <td class="kol-no">{{ $loop->iteration }}</td>
+                  <td>
+                    {{ $p->teks }}
+                    @if($p->di_luar_batas_mikro)<div class="text-danger small">Di luar batas usaha mikro</div>@endif
+                    @if($p->contoh)<div class="text-muted small">{{ $p->contoh }}</div>@endif
+                  </td>
+                  <td class="fw-bold">{{ $p->skor }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   @empty

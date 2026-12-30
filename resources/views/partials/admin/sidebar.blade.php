@@ -28,7 +28,7 @@
             $link('Iuran Periode', 'credit-card', 'admin.iuran-periode.index', 'admin.iuran-periode.*'),
         ]],
         ['label' => 'Komunikasi', 'icon' => 'messages-square', 'items' => [
-            $link('Kotak Notifikasi', 'bell', 'admin.notifikasi.index', 'admin.notifikasi.*'),
+            $link('Notifikasi', 'bell', 'admin.notifikasi.index', 'admin.notifikasi.*'),
             $link('Ticketing UMKM', 'message-square', 'admin.tickets.index', 'admin.tickets.*'),
         ]],
     ];

@@ -110,17 +110,17 @@ class DashboardController extends Controller
                 $item->status_kesehatan = 'Tidak Aktif';
                 $item->badge_color = 'secondary';
                 $item->score = 0;
-                $item->alasan_prioritas = 'Tidak ada transaksi pada periode ini';
+                $item->alasan_prioritas = 'Belum ada transaksi';
             } elseif ($item->laba_bersih < 0) {
                 $item->status_kesehatan = 'Perlu Pemantauan';
                 $item->badge_color = 'warning';
                 $item->score = 1;
-                $item->alasan_prioritas = 'Mengalami kerugian (Laba Operasional Negatif)';
+                $item->alasan_prioritas = 'Rugi ' . rupiah(abs($item->laba_bersih));
             } elseif ($item->margin !== null && $item->margin < $thresholdMargin) {
                 $item->status_kesehatan = 'Perlu Pemantauan';
                 $item->badge_color = 'warning';
                 $item->score = 1;
-                $item->alasan_prioritas = 'Margin laba operasional rendah (< ' . $thresholdMargin . '%)';
+                $item->alasan_prioritas = 'Laba hanya ' . number_format($item->margin, 1, ',', '.') . '% dari omzet';
             } else {
                 $item->status_kesehatan = 'Sehat';
                 $item->badge_color = 'success';
@@ -142,6 +142,7 @@ class DashboardController extends Controller
 
         // Perlu Perhatian (Waspada, atau trx=0) Top Priorities
         // Kita sorting yang score < 2. Utamakan yg ada trx tapi rugi.
+        $jumlahPantau = $umkmStats->where('score', '<', 2)->count(); // all of them, not only the rows shown
         $warningUmkm = $umkmStats->where('score', '<', 2)
                                  ->sortBy('score') // 0 = tidak aktif, 1 = waspada
                                  ->sortBy('margin') // margin minus prio 1
@@ -162,7 +163,7 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', compact(
             'totalUmkmAktif', 'levelCounts', 'totalOmzet', 'umkmNolTrx', 'openTickets',
-            'topUmkm', 'warningUmkm', 'allUmkm',
+            'topUmkm', 'warningUmkm', 'jumlahPantau', 'allUmkm',
             'startMonth', 'endMonth', 'periodeString', 'pilihanBulan'
         ));
     }

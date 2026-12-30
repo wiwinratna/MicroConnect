@@ -64,3 +64,11 @@
 .card > .card-body:has(> .table-responsive:only-child) { padding: 0 !important; }
 .table.table-borderless > tbody > tr > td { border-bottom: 1px solid var(--mn-border-color) !important; }
 .table > tbody > tr:last-child > td { border-bottom: 0 !important; }
+
+/* Row number, first column of every list table */
+.table .kol-no, .table-premium .kol-no { width: 56px; text-align: center; white-space: nowrap; }
+.notif-isi { min-width: 260px; white-space: normal; }
+/* Input rows number themselves, so adding or removing a row keeps the order. */
+tbody:has(> tr > .nomor-otomatis) { counter-reset: baris; }
+tbody > tr:has(> .nomor-otomatis) { counter-increment: baris; }
+.nomor-otomatis::before { content: counter(baris); }

@@ -9,7 +9,7 @@
 <div class="alert alert-warning d-flex flex-column flex-md-row gap-2 align-items-md-center justify-content-between mb-3" role="status">
   <div>
     <strong class="d-block">Periode penilaian ulang {{ $tahunIni }} belum dibuka.</strong>
-    <span>Buka supaya UMKM bisa mengisi kuesioner. @include('partials.info', ['teks' => 'Dibuka setahun sekali. Selama periode berjalan, UMKM wajib mengisi kuesioner.'])</span>
+    <span>Buka supaya UMKM bisa mengisi kuesioner.</span>
   </div>
   <a href="{{ route('admin.periode.index') }}" class="btn btn-warning text-nowrap">Buka periode</a>
 </div>

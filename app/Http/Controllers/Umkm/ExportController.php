@@ -46,11 +46,12 @@ class ExportController extends Controller
         $filename = "Jurnal_Umum_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Tanggal', 'No. Referensi', 'Kode Akun', 'Nama Akun', 'Keterangan', 'Debit', 'Kredit'];
+            $headers = ['No.', 'Tanggal', 'No. Referensi', 'Kode Akun', 'Nama Akun', 'Keterangan', 'Debit', 'Kredit'];
             // Debit lines first, credit names indented, date once per entry.
             $data = \App\Helpers\JurnalTampilan::baris($jurnal)->map(function ($b) {
                 $j = $b['j'];
                 return [
+                    $b['awal'] ? $b['no'] : '',
                     $b['awal'] ? Carbon::parse($j->tanggal)->translatedFormat('j M Y') : '',
                     $b['awal'] ? $j->ref_tipe : '',
                     $j->kode_akun,
@@ -154,9 +155,10 @@ class ExportController extends Controller
         $filename = "Rekap_Stok_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Jenis', 'Nama Barang', 'Satuan', 'Total Masuk', 'Total Keluar', 'Saldo Berjalan', 'Nilai Masuk (Rp)'];
-            $data = $stokPerBahan->map(function ($s) {
+            $headers = ['No.', 'Jenis', 'Nama Barang', 'Satuan', 'Total Masuk', 'Total Keluar', 'Saldo Berjalan', 'Nilai Masuk (Rp)'];
+            $data = $stokPerBahan->values()->map(function ($s, $i) {
                 return [
+                    $i + 1,
                     $s->jenis,
                     $s->nama,
                     $s->satuan,
@@ -224,13 +226,14 @@ class ExportController extends Controller
         $filename = "Kartu_Stok_" . str_replace(' ', '_', $item->nama) . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Tanggal', 'Transaksi', 'Msk Qty', 'Msk Harga', 'Msk Total', 'Klr Qty', 'Klr Harga', 'Klr Total', 'Sld Qty', 'Sld Harga', 'Sld Total'];
+            $headers = ['No.', 'Tanggal', 'Transaksi', 'Msk Qty', 'Msk Harga', 'Msk Total', 'Klr Qty', 'Klr Harga', 'Klr Total', 'Sld Qty', 'Sld Harga', 'Sld Total'];
             $data = [];
 
             // INJECT SALDO AWAL
             if ($methodStr !== 'AVERAGE' && count($saldoAwalBatches) > 0) {
                 foreach ($saldoAwalBatches as $idx => $batch) {
                     $data[] = [
+                        '',
                         $idx === 0 ? 'SALDO AWAL' : '',
                         $idx === 0 ? "Per 1 " . Carbon::parse($awal)->translatedFormat('M Y') : '',
                         '', '', '', '', '', '',
@@ -241,7 +244,7 @@ class ExportController extends Controller
                 }
             } else {
                 $data[] = [
-                    'SALDO AWAL', "Per 1 " . Carbon::parse($awal)->translatedFormat('M Y'),
+                    '', 'SALDO AWAL', "Per 1 " . Carbon::parse($awal)->translatedFormat('M Y'),
                     '', '', '', '', '', '',
                     $saldoAwalQty,
                     $saldoAwalQty > 0 ? ($saldoAwalNilai / $saldoAwalQty) : 0,
@@ -253,7 +256,7 @@ class ExportController extends Controller
             $sumKeluarQty = 0; $sumKeluarNilai = 0;
             $finalSaldoQty = $saldoAwalQty; $finalSaldoNilai = $saldoAwalNilai;
 
-            foreach ($filteredLedger as $row) {
+            foreach (array_values($filteredLedger) as $urut => $row) {
                 $isMasuk = $row['jenis'] === 'MASUK';
                 $masukNilai = $isMasuk ? ($row['masuk_qty'] * $row['masuk_harga']) : 0;
                 $keluarQtyTotal = $isMasuk ? 0 : $row['keluar_qty'];
@@ -326,7 +329,7 @@ class ExportController extends Controller
                     }
 
                     $data[] = [
-                        $colTgl, $colTrans,
+                        $i === 0 ? $urut + 1 : '', $colTgl, $colTrans,
                         $mQty, $mHrg, $mNil,
                         $kQty, $kHrg, $kNil,
                         $sQty, $sHrg, $sNil
@@ -346,6 +349,7 @@ class ExportController extends Controller
                 if ($methodStr !== 'AVERAGE' && count($activeBatchesAtEnd) > 0) {
                     foreach ($activeBatchesAtEnd as $idx => $batch) {
                         $data[] = [
+                            '',
                             $idx === 0 ? 'TOTAL PERGERAKAN' : '',
                             $idx === 0 ? '& SALDO AKHIR' : '',
                             $idx === 0 ? $sumMasukQty : '',
@@ -361,7 +365,7 @@ class ExportController extends Controller
                     }
                 } else {
                     $data[] = [
-                        'TOTAL PERGERAKAN', '& SALDO AKHIR',
+                        '', 'TOTAL PERGERAKAN', '& SALDO AKHIR',
                         $sumMasukQty,
                         '-',
                         $sumMasukNilai,
@@ -397,8 +401,9 @@ class ExportController extends Controller
         $filename = "Lap_Pembelian_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Tanggal', 'No. Faktur', 'Supplier', 'Item Dibeli', 'Total (Rp)'];
-            $data = $pembelian->map(fn ($p) => [
+            $headers = ['No.', 'Tanggal', 'No. Faktur', 'Supplier', 'Item Dibeli', 'Total (Rp)'];
+            $data = $pembelian->values()->map(fn ($p, $i) => [
+                $i + 1,
                 Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
                 $p->kode,
                 $p->supplier ?: 'Umum',
@@ -430,10 +435,11 @@ class ExportController extends Controller
         $filename = "Lap_Penjualan_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['Tanggal', 'No. Transaksi', 'Pelanggan/Pembeli', 'Item Terjual', 'Catatan', 'Total (Rp)'];
-            $data = $penjualan->map(function ($p) {
+            $headers = ['No.', 'Tanggal', 'No. Transaksi', 'Pelanggan/Pembeli', 'Item Terjual', 'Catatan', 'Total (Rp)'];
+            $data = $penjualan->values()->map(function ($p, $i) {
                 $items = daftar_item($p->details, 'produk', 'nama_produk');
                 return [
+                    $i + 1,
                     Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
                     $p->kode_penjualan,
                     $p->pembeli ?: 'Tunai / Umum',

@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="container-fluid p-0 d-flex justify-content-center">
-    <div style="max-width: 650px; width: 100%;">
+    <div class="halaman-form w-100">
 
         <div class="d-flex align-items-center mb-4">
             <a href="{{ route('admin.iuran-periode.index') }}" class="btn bg-white shadow-sm border rounded-circle p-2 me-3" title="Kembali">
@@ -31,37 +31,37 @@
                     </h5>
                 </div>
                 <div class="card-body p-4">
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold text-dark small">Periode Tagihan <span class="text-danger">*</span></label>
-                            <input type="month" name="periode" class="form-control form-control-lg border-0 bg-light rounded-3 shadow-none custom-input" required
+                    <div class="isian">
+                        <div>
+                            <label class="form-label">Periode Tagihan <span class="text-danger">*</span></label>
+                            <input type="month" name="periode" class="form-control" required
                                    value="{{ old('periode') }}">
-                            <div class="text-muted mt-1" style="font-size: 11px;">Format: Bulan / Tahun Pajak</div>
+                            <div class="form-text">Format: Bulan / Tahun Pajak</div>
                         </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold text-dark small">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
+                        <div>
+                            <label class="form-label">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-0 rounded-start-3 text-muted">Rp</span>
-                                <input type="number" name="nominal_default" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" data-rupiah required
+                                <span class="input-group-text">Rp</span>
+                                <input type="number" name="nominal_default" class="form-control" data-rupiah required
                                        value="{{ old('nominal_default', 50000) }}" min="1000" step="1000">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 11px;">UMKM berlevel mengikuti iuran levelnya.</div>
+                            <div class="form-text">UMKM berlevel mengikuti iuran levelnya.</div>
                         </div>
 
-                        <div class="col-md-12">
-                            <label class="form-label fw-bold text-dark small">Batas Akhir Pelunasan <span class="text-danger">*</span></label>
+                        <div>
+                            <label class="form-label">Batas Akhir Pelunasan <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border-0 rounded-start-3 text-muted"><i data-feather="clock" style="width: 14px;"></i></span>
-                                <input type="date" name="jatuh_tempo" class="form-control form-control-lg border-0 bg-light rounded-end-3 shadow-none custom-input" required
+                                <span class="input-group-text"><i data-feather="clock" style="width: 14px;"></i></span>
+                                <input type="date" name="jatuh_tempo" class="form-control" required
                                        value="{{ old('jatuh_tempo') }}">
                             </div>
-                            <div class="text-muted mt-1" style="font-size: 11px;">Lewat tanggal ini, status jadi "Terlambat".</div>
+                            <div class="form-text">Lewat tanggal ini, status jadi "Terlambat".</div>
                         </div>
 
-                        <div class="col-12">
-                            <label class="form-label fw-bold text-dark small">Keterangan Tambahan</label>
-                            <textarea name="keterangan" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" rows="3"
+                        <div class="penuh">
+                            <label class="form-label">Keterangan Tambahan</label>
+                            <textarea name="keterangan" class="form-control" rows="3"
                                       placeholder="Catatan, bila perlu">{{ old('keterangan') }}</textarea>
                         </div>
                     </div>
@@ -75,10 +75,10 @@
                 </div>
             </div>
 
-            <div class="d-grid">
-                <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm py-3 fw-bold" 
+            <div class="isian-aksi">
+                <button type="submit" class="btn btn-primary"
                         onclick="return confirm('Generate tagihan iuran massal?')">
-                    Buat Periode & Kirim Tagihan <i data-feather="send" class="ms-2" style="width: 18px;"></i>
+                    Buat periode dan kirim tagihan
                 </button>
             </div>
         </form>
@@ -88,7 +88,5 @@
 
 <style>
     .bg-primary-subtle { background-color: rgba(35, 59, 99, 0.08) !important; }
-    .custom-input { transition: all 0.2s ease-in-out; }
-    .custom-input:focus { background-color: var(--mn-bg-soft) !important; transform: translateY(-1px); }
 </style>
 @endsection

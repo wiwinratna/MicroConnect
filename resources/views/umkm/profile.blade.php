@@ -169,14 +169,14 @@
             <div class="mt-4">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header fw-semibold" style="background: linear-gradient(120deg, var(--mn-warning-bg), var(--mn-bg-body));">
-                        🎨 Logo & Tampilan Usaha
+                        Logo & Tampilan Usaha
                     </div>
                     <div class="card-body">
-                        <div class="row g-4 align-items-center">
+                        <div class="row g-4">
                             {{-- Logo Upload --}}
                             <div class="col-md-7">
                                 <label class="form-label fw-semibold">Logo Usaha</label>
-                                <div class="d-flex align-items-center gap-3 mb-2">
+                                <div class="d-flex align-items-start gap-3">
                                     @if($umkm->logo_path)
                                         <img src="{{ asset('storage/' . $umkm->logo_path) }}"
                                              alt="Logo" class="rounded-circle shadow-sm"
@@ -199,7 +199,7 @@
                             {{-- Warna Tema --}}
                             <div class="col-md-5">
                                 <label class="form-label fw-semibold">Warna Tema Mode Etalase</label>
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-start gap-3">
                                     <input type="color" name="warna_tema" id="warnaTemaInput"
                                            class="form-control form-control-color shadow-sm"
                                            value="{{ old('warna_tema', $umkm->warna_tema ?? '#233B63') }}"

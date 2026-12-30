@@ -55,6 +55,7 @@
 	<script src="{{ asset('js/ukuran-huruf.js') }}"></script>
 	<script src="{{ asset('js/tema.js') }}"></script>
 	<script src="{{ asset('js/cari-menu.js') }}"></script>
+	<script src="{{ asset('js/tunjuk.js') }}"></script>
 	<script src="{{ asset('js/wajib.js') }}"></script>
 	<script src="{{ asset('js/angka.js') }}"></script>
 	<script src="{{ asset('vendor/sweetalert2/11.26.26/sweetalert2.all.min.js') }}"></script>

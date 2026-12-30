@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\DB;
  */
 class PendampinganService
 {
+    public function __construct(private NotificationService $notif) {}
+
     /**
      * Save the options Admin offers. Call inside the level-decision transaction.
      *
@@ -52,7 +54,7 @@ class PendampinganService
      */
     public function jawab(int $penilaianId, int $umkmId, array $dipilihIds, bool $tolak): PenilaianLevel
     {
-        return DB::transaction(function () use ($penilaianId, $umkmId, $dipilihIds, $tolak) {
+        $penilaian = DB::transaction(function () use ($penilaianId, $umkmId, $dipilihIds, $tolak) {
             $penilaian = PenilaianLevel::whereKey($penilaianId)->where('umkm_id', $umkmId)
                 ->lockForUpdate()->firstOrFail();
 
@@ -88,12 +90,18 @@ class PendampinganService
 
             return $penilaian;
         });
+
+        $jumlah = $penilaian->pendampingan()->where('status', 'dipilih')->count();
+        $this->notif->kabariKadin('pendampingan_dijawab', $penilaian->umkm?->nama_usaha
+            . ($jumlah ? " memilih {$jumlah} pendampingan." : ' tidak mengikuti pendampingan.'), $umkmId, null, $penilaian->id);
+
+        return $penilaian;
     }
 
     /** Admin marks a requested option as done. */
     public function selesai(int $id, User $admin): PenilaianPendampingan
     {
-        return DB::transaction(function () use ($id, $admin) {
+        $baris = DB::transaction(function () use ($id, $admin) {
             $baris = PenilaianPendampingan::whereKey($id)->lockForUpdate()->firstOrFail();
 
             if ($baris->status !== 'dipilih') {
@@ -104,5 +112,11 @@ class PendampinganService
 
             return $baris;
         });
+
+        if ($umkmId = $baris->penilaian?->umkm_id) {
+            $this->notif->kabariUmkm('pendampingan_selesai', 'Pendampingan ' . $baris->opsi?->nama . ' sudah selesai.', $umkmId);
+        }
+
+        return $baris;
     }
 }

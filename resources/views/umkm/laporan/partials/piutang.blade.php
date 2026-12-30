@@ -22,11 +22,12 @@
                 <div class="table-responsive">
                     <table class="table table-sm table-hover table-borderless align-middle">
                         <thead class="table-light">
-                            <tr><th>Tanggal Catat</th><th>Pelanggan</th><th class="text-end">Nominal Awal</th><th class="text-end">Telah Dibayar</th><th class="text-end">Sisa</th><th>Status</th></tr>
+                            <tr><th class="kol-no">No.</th><th>Tanggal Catat</th><th>Pelanggan</th><th class="text-end">Nominal Awal</th><th class="text-end">Telah Dibayar</th><th class="text-end">Sisa</th><th>Status</th></tr>
                         </thead>
                         <tbody>
                             @forelse($piutangList as $p)
                             <tr>
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td>{{ $p->pelanggan->nama_pelanggan ?? '-' }}</td>
                                 <td  class="text-end fw-medium">{{ rupiah($p->nominal_awal) }}</td>
@@ -38,13 +39,13 @@
                                 </td>
                             </tr>
                             @empty
-                            <tr><td colspan="6" class="text-center text-muted">Tidak ada data piutang.</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted">Tidak ada data piutang.</td></tr>
                             @endforelse
                         </tbody>
                         @if(count($piutangList) > 0)
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="2" class="text-end">Total</td>
+                                <td colspan="3" class="text-end">Total</td>
                                 <td class="text-end">{{ rupiah($totalPiutang) }}</td>
                                 <td class="text-end text-success">{{ rupiah($totalSudahDibayar) }}</td>
                                 <td class="text-end text-danger">{{ rupiah($totalSisaPiutang) }}</td>

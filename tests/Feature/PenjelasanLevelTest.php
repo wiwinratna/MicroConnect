@@ -102,7 +102,7 @@ class PenjelasanLevelTest extends TestCase
         $url = route('admin.penilaian-ulang.show', $n->id);
 
         $this->ke($admin, $url)->assertOk()
-            ->assertSee('Yang dibaca UMKM')
+            ->assertSee('Informasi untuk UMKM')
             ->assertSee('Naik dari Dasar')
             ->assertSee(': Buku Besar, Laba Rugi, Kartu Stok, Laporan Piutang');
 

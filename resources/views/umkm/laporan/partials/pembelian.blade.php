@@ -14,12 +14,14 @@
                     <table class="table table-sm align-middle table-hover table-borderless">
                         <thead class="table-light">
                             <tr>
+                                <th class="kol-no">No.</th>
                                 <th>Tanggal</th><th>Bahan Dibeli</th><th>Supplier/Ket</th><th class="text-end">Total</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($pembelianList as $p)
                             <tr>
+                                <td class="kol-no">{{ $loop->iteration }}</td>
                                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                                 <td class="small text-muted">
                                     {{ \App\Helpers\LaporanPembelian::teksItem($p) }}
@@ -28,13 +30,13 @@
                                 <td  class="text-end fw-semibold fw-medium">{{ rupiah($p->total) }}</td>
                             </tr>
                             @empty
-                            <tr><td colspan="4" class="text-center text-muted">Tidak ada pembelian.</td></tr>
+                            <tr><td colspan="5" class="text-center text-muted">Tidak ada pembelian.</td></tr>
                             @endforelse
                         </tbody>
                         @if(count($pembelianList) > 0)
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="3" class="text-end">Total Pembelian</td>
+                                <td colspan="4" class="text-end">Total Pembelian</td>
                                 <td class="text-end text-danger">{{ rupiah($totalPembelian) }}</td>
                             </tr>
                         </tfoot>

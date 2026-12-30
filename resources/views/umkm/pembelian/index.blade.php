@@ -187,35 +187,32 @@
     </div>
 </div>
 
+<h2 class="h6 fw-bold mb-2">Pembelian per Nota</h2>
 <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
-    <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-        <form action="{{ route('umkm.pembelian.index') }}" method="GET" class="d-flex align-items-center gap-2" style="position:relative; width: 300px;">
-            <i data-feather="search" style="width:16px;height:16px;position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mn-text-faint);"></i>
-            <input type="text" name="search" class="form-control" placeholder="Cari nota, supplier, atau nama barang..." value="{{ request('search') }}" style="padding-left:36px !important; border-radius:8px; border:1px solid var(--mn-border-color); border-radius: 8px;">
+    <div class="card-header bg-white border-bottom p-3 kepala-tabel">
+        <form action="{{ route('umkm.pembelian.index') }}" method="GET" class="saring">
+          @include('partials.saring-cari', ['petunjuk' => 'Cari nota, supplier, atau barang'])
+          @include('partials.aksi-saring', ['url' => route('umkm.pembelian.index')])
         </form>
         <a href="{{ route('umkm.pembelian.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
             <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Pembelian Baru
         </a>
     </div>
     <div class="table-responsive">
-        @if($data->isEmpty() && $produkBeli->isEmpty())
+        @if($data->isEmpty())
             <div class="py-5 text-center">
                 <div class="mb-3">
                     <div style="width: 64px; height: 64px; background: var(--mn-bg-soft); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
                         <i data-feather="shopping-cart" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <p class="text-muted mb-0">Belum ada pembelian.</p>
+                <p class="text-muted mb-0">Belum ada pembelian per nota.</p>
             </div>
-        @elseif($data->isEmpty())
-            <p class="text-muted px-3 py-3 mb-0" style="font-size:.85rem;">Belum ada pembelian per nota.</p>
         @else
-            @if($produkBeli->isNotEmpty())
-                <h2 class="h6 fw-bold px-3 pt-3 mb-2">Pembelian per Nota</h2>
-            @endif
             <table class="tabel-aksi table align-middle mb-0 table-borderless table-premium" style="min-width: 800px;">
                 <thead>
                     <tr>
+                        <th class="kol-no">No.</th>
                         <th style="width:110px">Tanggal</th>
                         <th>Supplier</th>
                         <th style="width:150px">No. Nota</th>
@@ -240,6 +237,7 @@
                             $detailsB64 = base64_encode(json_encode($detailsArr));
                         @endphp
                             <tr>
+                                <td class="kol-no">{{ $data->firstItem() + $loop->index }}</td>
                                 <td class="text-nowrap" style="font-weight: 500; font-size: 0.85rem; color: var(--mn-text-main);">
                                     {{ \Carbon\Carbon::parse($row->tanggal)->translatedFormat('j M Y') }}
                                 </td>
@@ -255,15 +253,13 @@
                                 </td>
                                 <td>
                                     @if($row->nomor_nota)
-                                        <span class="badge bg-light text-dark border" style="font-size: 0.8rem; font-family: monospace;">{{ $row->nomor_nota }}</span>
+                                        <span class="text-nowrap">{{ $row->nomor_nota }}</span>
                                     @else
                                         <span class="text-muted" style="opacity:0.4;">—</span>
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <span style="background: var(--mn-primary-soft); color: var(--mn-primary); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
-                                        {{ $row->details->count() }} item
-                                    </span>
+                                    {{ $row->details->count() }}
                                 </td>
                                 <td class="text-end text-nowrap" style="font-weight: 700; color: var(--mn-text-main);">
                                     {{ rupiah($row->total) }}
@@ -309,13 +305,13 @@
                 </table>
             @endif
         </div>
-        @if($produkBeli->isNotEmpty())
-            @include('umkm.pembelian.partials.riwayat-produk')
+        @if($data->hasPages())
+            <div class="px-3 py-2">{{ $data->links() }}</div>
         @endif
     </div>
 
-@if($data->hasPages())
-    <div class="mt-4">{{ $data->links() }}</div>
+@if($produkBeli->isNotEmpty())
+    @include('umkm.pembelian.partials.riwayat-produk')
 @endif
 
 {{-- ═══════════════════════════ POPUP DETAIL ═══════════════════════════ --}}
@@ -352,7 +348,7 @@
         <table class="pb-table">
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th>No.</th>
                     <th class="col-bahan">Nama Bahan</th>
                     <th class="col-qty">Jumlah</th>
                     <th class="col-harga">Harga / Satuan</th>

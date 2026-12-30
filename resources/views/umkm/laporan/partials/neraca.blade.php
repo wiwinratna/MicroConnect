@@ -36,10 +36,10 @@
                             @include('umkm.laporan.partials.neraca-kelompok', ['judul' => 'Utang Jangka Pendek', 'akun' => $neraca['utangPendek']])
                             @include('umkm.laporan.partials.neraca-kelompok', ['judul' => 'Utang Jangka Panjang', 'akun' => $neraca['utangPanjang']])
                             <tr>
-                                <td class="fw-semibold">Total Utang</td>
+                                <td class="fw-semibold">Total Utang @if(!$neraca['utangPendek'] && !$neraca['utangPanjang'])<span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, 'utang') }}</span>@endif</td>
                                 <td class="text-end fw-semibold">{{ $angka($neraca['totalUtang']) }}</td>
                             </tr>
-                            <tr><td colspan="2" class="fw-semibold pt-3">Modal</td></tr>
+                            <tr><td colspan="2" class="fw-semibold pt-3">Modal <span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, 'modal') }}</span></td></tr>
                             <tr><td class="ps-4">Modal pemilik (setoran dikurangi prive)</td><td class="text-end">{{ $angka($neraca['modalPemilik']) }}</td></tr>
                             <tr><td class="ps-4">{{ $neraca['labaDitahan'] >= 0 ? 'Laba Ditahan' : 'Rugi Ditahan' }}</td><td class="text-end">{{ $angka($neraca['labaDitahan']) }}</td></tr>
                             <tr>

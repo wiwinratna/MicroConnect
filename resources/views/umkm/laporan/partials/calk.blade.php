@@ -14,7 +14,7 @@
                         <div class="alert alert-warning" role="alert">Neraca bulan ini belum seimbang. Periksa jurnal manual.</div>
                     @endunless
 
-                    @foreach(['1. Umum' => $calk['umum'], '2. Kebijakan Akuntansi' => $calk['kebijakan']] as $judul => $isi)
+                    @foreach(['1. Umum' => $calk['umum'], '2. Ikhtisar Kebijakan Akuntansi' => $calk['kebijakan']] as $judul => $isi)
                         <h6 class="fw-bold text-primary border-bottom pb-2 mt-4">{{ $judul }}</h6>
                         @if($loop->last)<p class="mb-2">{{ $calk['pernyataan'] }}</p>@endif
                         <table class="table table-borderless table-sm mb-4 calk-uraian">
@@ -26,22 +26,22 @@
                         </table>
                     @endforeach
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mt-4">3. Rincian Akun</h6>
-                    <table class="table table-borderless table-sm align-middle mb-4">
-                        <tbody>
-                            @foreach($calk['rincian'] as $k)
-                                @if($k['baris'])
-                                    <tr><td colspan="2" class="fw-semibold pt-3">{{ $k['judul'] }}</td></tr>
-                                    @foreach($k['baris'] as $b)
-                                        <tr><td class="ps-4">{{ $b['nama'] }}</td><td class="text-end text-nowrap">{{ $angkaCalk($b['saldo']) }}</td></tr>
+                    @foreach($calk['pos'] as $p)
+                        <h6 class="fw-bold text-primary border-bottom pb-2 mt-4">{{ $p['nomor'] }}. {{ $p['judul'] }}</h6>
+                        <p class="mb-2">{{ $p['penjelasan'] }}</p>
+                        @if($p['baris'] || $p['total'] != 0)
+                            <table class="table table-borderless table-sm align-middle mb-4">
+                                <tbody>
+                                    @foreach($p['baris'] as $b)
+                                        <tr><td>{{ $b['nama'] }}</td><td class="text-end text-nowrap">{{ $angkaCalk($b['saldo']) }}</td></tr>
                                     @endforeach
-                                @endif
-                                <tr class="border-top"><td class="fw-semibold">Total {{ $k['judul'] }}</td><td class="text-end text-nowrap fw-semibold">{{ $angkaCalk($k['total']) }}</td></tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                                    <tr class="border-top"><td class="fw-semibold">Total {{ $p['judul'] }}</td><td class="text-end text-nowrap fw-semibold">{{ $angkaCalk($p['total']) }}</td></tr>
+                                </tbody>
+                            </table>
+                        @endif
+                    @endforeach
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mt-4" id="judul-catatan">4. Catatan Tambahan</h6>
+                    <h6 class="fw-bold text-primary border-bottom pb-2 mt-4" id="judul-catatan">{{ $calk['nomorCatatan'] }}. Catatan Tambahan</h6>
                     @if(auth()->user()->user_group === 'admin')
                         <p class="mb-0" style="white-space: pre-line">{{ $calk['catatan'] ?: 'Tidak ada catatan tambahan.' }}</p>
                     @else

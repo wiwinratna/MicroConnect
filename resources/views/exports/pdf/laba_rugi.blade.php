@@ -4,7 +4,7 @@
 <table style="width: 80%; margin: 0 auto;">
     <tbody>
         {{-- PENDAPATAN --}}
-        <tr><td colspan="2" class="text-bold bg-light">PENDAPATAN USAHA</td></tr>
+        <tr><td colspan="2" class="text-bold bg-light">PENDAPATAN USAHA {{ \App\Services\CalkService::rujukan($calk ?? null, 'pendapatan') }}</td></tr>
         @forelse($pendapatan as $p)
             <tr>
                 <td style="padding-left: 20px;">{{ $p->nama_akun }}</td>
@@ -19,7 +19,7 @@
         </tr>
 
         {{-- HPP --}}
-        <tr><td colspan="2" class="text-bold bg-light">HARGA POKOK PENJUALAN (HPP)</td></tr>
+        <tr><td colspan="2" class="text-bold bg-light">HARGA POKOK PENJUALAN (HPP) {{ \App\Services\CalkService::rujukan($calk ?? null, 'hpp') }}</td></tr>
         @if($isPeriodik)
             <tr>
                 <td style="padding-left: 20px;">Persediaan Awal (bahan dan produk jadi)</td>
@@ -75,7 +75,7 @@
         </tr>
 
         {{-- BEBAN OPERASIONAL --}}
-        <tr><td colspan="2" class="text-bold bg-light">BEBAN OPERASIONAL</td></tr>
+        <tr><td colspan="2" class="text-bold bg-light">BEBAN OPERASIONAL {{ \App\Services\CalkService::rujukan($calk ?? null, 'beban') }}</td></tr>
         @forelse($bebanDetail as $kode => $b)
             <tr>
                 <td style="padding-left: 20px;">{{ $kode }} - {{ $b['nama'] }}</td>

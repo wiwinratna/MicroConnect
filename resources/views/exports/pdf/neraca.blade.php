@@ -23,7 +23,7 @@
         @foreach($kelompok as $judul => $akun)
             <tr><td colspan="2" class="text-bold">{{ $judul }}</td></tr>
             @forelse($akun as $a)
-                <tr><td style="padding-left:20px;">{{ $a['kode'] }} - {{ $a['nama'] }}</td><td class="text-right">{{ $angka($a['saldo']) }}</td></tr>
+                <tr><td style="padding-left:20px;">{{ $a['kode'] }} - {{ $a['nama'] }} {{ \App\Services\CalkService::rujukan($calk ?? null, $a['kode']) }}</td><td class="text-right">{{ $angka($a['saldo']) }}</td></tr>
             @empty
                 <tr><td colspan="2" style="padding-left:20px; color:#777;">Tidak ada saldo</td></tr>
             @endforelse
@@ -38,13 +38,13 @@
         @foreach($kelompokUtang as $judul => $akun)
             <tr><td colspan="2" class="text-bold">{{ $judul }}</td></tr>
             @forelse($akun as $a)
-                <tr><td style="padding-left:20px;">{{ $a['kode'] }} - {{ $a['nama'] }}</td><td class="text-right">{{ $angka($a['saldo']) }}</td></tr>
+                <tr><td style="padding-left:20px;">{{ $a['kode'] }} - {{ $a['nama'] }} {{ \App\Services\CalkService::rujukan($calk ?? null, $a['kode']) }}</td><td class="text-right">{{ $angka($a['saldo']) }}</td></tr>
             @empty
                 <tr><td colspan="2" style="padding-left:20px; color:#777;">Tidak ada saldo</td></tr>
             @endforelse
         @endforeach
-        <tr><td class="text-bold">Total Utang</td><td class="text-right text-bold">{{ $angka($totalUtang) }}</td></tr>
-        <tr><td colspan="2" class="text-bold">Modal</td></tr>
+        <tr><td class="text-bold">Total Utang @if(!$utangPendek && !$utangPanjang){{ \App\Services\CalkService::rujukan($calk ?? null, 'utang') }}@endif</td><td class="text-right text-bold">{{ $angka($totalUtang) }}</td></tr>
+        <tr><td colspan="2" class="text-bold">Modal {{ \App\Services\CalkService::rujukan($calk ?? null, 'modal') }}</td></tr>
         <tr><td style="padding-left:20px;">Modal pemilik (setoran dikurangi prive)</td><td class="text-right">{{ $angka($modalPemilik) }}</td></tr>
         <tr><td style="padding-left:20px;">{{ $labaDitahan >= 0 ? 'Laba ditahan' : 'Rugi ditahan' }}</td><td class="text-right">{{ $angka($labaDitahan) }}</td></tr>
         <tr><td class="text-bold">Total Modal</td><td class="text-right text-bold">{{ $angka($totalModal) }}</td></tr>

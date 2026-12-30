@@ -2,7 +2,7 @@
 <tr><td colspan="2" class="fw-semibold pt-3">{{ $judul }}</td></tr>
 @forelse($akun as $a)
     <tr>
-        <td class="ps-4">{{ $a['kode'] }} &middot; {{ $a['nama'] }}</td>
+        <td class="ps-4">{{ $a['kode'] }} &middot; {{ $a['nama'] }} <span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, $a['kode']) }}</span></td>
         <td class="text-end">{{ $a['saldo'] < 0 ? '(' . rupiah(abs($a['saldo'])) . ')' : rupiah($a['saldo']) }}</td>
     </tr>
 @empty

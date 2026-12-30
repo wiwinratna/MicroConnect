@@ -153,13 +153,40 @@ class LabaModalService
      */
     public function persediaanPer(Umkm $umkm, string $sampai): array
     {
-        $bahan = (float) BahanBaku::where('umkm_id', $umkm->id)->get()
-            ->sum(fn ($b) => $this->persediaan->buildLedger($umkm, 'bahan', $b->id, $sampai)['totalSaldoNilai']);
-
-        $produkIds = StokMutasi::where('umkm_id', $umkm->id)->whereNotNull('produk_id')->distinct()->pluck('produk_id');
-        $produk = (float) $produkIds->sum(fn ($id) => $this->persediaan->buildLedger($umkm, 'produk', (int) $id, $sampai)['totalSaldoNilai']);
+        $barang = collect($this->persediaanPerBarang($umkm, $sampai))->groupBy('jenis');
+        $bahan  = (float) $barang->get('bahan', collect())->sum('nilai');
+        $produk = (float) $barang->get('produk', collect())->sum('nilai');
 
         return ['bahan' => $bahan, 'produk' => $produk];
+    }
+
+    /**
+     * Stock value and quantity of every material and product on a date.
+     *
+     * @return list<array{jenis:string, nama:string, satuan:?string, qty:float, nilai:float}>
+     */
+    public function persediaanPerBarang(Umkm $umkm, string $sampai): array
+    {
+        $hasil = [];
+        $tambah = function (string $jenis, int $id, string $nama, ?string $satuan) use ($umkm, $sampai, &$hasil) {
+            $kartu = $this->persediaan->buildLedger($umkm, $jenis, $id, $sampai);
+            $hasil[] = [
+                'jenis' => $jenis, 'nama' => $nama, 'satuan' => $satuan,
+                'qty' => (float) $kartu['totalSaldoQty'], 'nilai' => (float) $kartu['totalSaldoNilai'],
+            ];
+        };
+
+        foreach (BahanBaku::where('umkm_id', $umkm->id)->get() as $b) {
+            $tambah('bahan', $b->id, $b->nama_bahan, $b->satuan);
+        }
+
+        $produkIds = StokMutasi::where('umkm_id', $umkm->id)->whereNotNull('produk_id')->distinct()->pluck('produk_id');
+        $produk = \App\Models\Produk::whereIn('id', $produkIds)->get()->keyBy('id');
+        foreach ($produkIds as $id) {
+            $tambah('produk', (int) $id, $produk[$id]->nama_produk ?? 'Produk', $produk[$id]->satuan ?? null);
+        }
+
+        return $hasil;
     }
 
     /** Value of materials plus finished goods (from production) in stock on a date. */

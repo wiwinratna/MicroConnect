@@ -178,7 +178,7 @@ Menu **Akuntansi & Laporan → Laporan Keuangan**. Pilih bulan, lalu **Terapkan*
   | Perubahan Modal, Neraca, Arus Kas, CaLK | | | ✓ |
 
 - Tab laporan berupa tulisan biasa; laporan yang sedang dibuka diberi latar biru muda.
-- **CaLK** (Catatan atas Laporan Keuangan) berisi data umum usaha, kebijakan akuntansi, rincian akun, dan **Catatan Tambahan** yang bisa diisi UMKM untuk tiap bulan.
+- **CaLK** (Catatan atas Laporan Keuangan) berisi data umum usaha, kebijakan akuntansi, penjelasan tiap pos (misalnya piutang per pelanggan dan persediaan per barang), dan **Catatan Tambahan** yang bisa diisi UMKM untuk tiap bulan. Nomor catatannya tertulis di Neraca dan Laba Rugi.
 - **Persediaan Barang ▾** (hanya untuk usaha yang memakai persediaan) berisi Rekap Mutasi Stok dan tautan Kartu Stok.
 - **Lainnya ▾** berisi laporan yang tidak perlu langsung tampil. Untuk **Level Dasar**: Jurnal Umum, Laporan Pembelian, Laporan Penjualan. Untuk **Berkembang** dan **Lanjut** (keputusan pemilik 2026-12-10): Laporan Pembelian, Laporan Penjualan, Laporan Piutang, supaya semua tab muat dalam satu baris. Isinya mengikuti pengaturan Admin di Laporan per Level.
 - Tombol PDF/Excel tersedia pada laporan yang mendukung ekspor.

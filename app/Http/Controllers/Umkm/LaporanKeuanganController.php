@@ -83,7 +83,7 @@ class LaporanKeuanganController extends Controller
             'saldoAwalBahan' => $saldoAwalBahan, 'bahanLangsung' => $bahanLangsung, 'biayaProduksiLain' => $biayaProduksiLain, 'pembelianProdukJadi' => $pembelianProdukJadi,
             'beban' => $beban, 'bebanDetail' => $bebanDetail, 'totalBeban' => $totalBeban,
             'labaBersih' => $labaBersih,
-        ] = $hitung->labaRugi($umkm, $awal, $akhir);
+        ] = $labaRugi = $hitung->labaRugi($umkm, $awal, $akhir);
 
         [
             'modalAwal' => $modalAwal, 'setoranModal' => $setoranModal,
@@ -98,8 +98,7 @@ class LaporanKeuanganController extends Controller
         // Notes to the statements (FR-41) reuse the figures above; the Admin may allow them without Neraca.
         $calk = \App\Helpers\FeatureAccess::can('calk')
             ? app(\App\Services\CalkService::class)->susun(
-                $umkm, $bulan, $neraca ?? app(\App\Services\NeracaService::class)->hitung($umkm, $akhir),
-                compact('pendapatan', 'totalPendapatan', 'totalHpp', 'bebanDetail', 'totalBeban')
+                $umkm, $bulan, $neraca ?? app(\App\Services\NeracaService::class)->hitung($umkm, $akhir), $labaRugi
             )
             : null;
 

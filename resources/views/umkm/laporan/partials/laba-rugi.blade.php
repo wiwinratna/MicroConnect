@@ -8,7 +8,7 @@
                     <table class="table table-borderless table-sm table-hover align-middle">
                         <tbody>
                             {{-- Pendapatan --}}
-                            <tr><td colspan="2" class="fw-bold text-primary">PENDAPATAN USAHA</td></tr>
+                            <tr><td colspan="2" class="fw-bold text-primary">PENDAPATAN USAHA <span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, 'pendapatan') }}</span></td></tr>
                             @foreach($pendapatan->groupBy('nama_akun') as $nama => $items)
                                 <tr><td class="ps-4">{{ $nama }}</td><td  class="text-end fw-medium">{{ rupiah($items->sum('kredit') - $items->sum('debit')) }}</td></tr>
                             @endforeach
@@ -16,7 +16,7 @@
                             <tr><td colspan="2">&nbsp;</td></tr>
 
                             {{-- HPP --}}
-                            <tr><td colspan="2" class="fw-bold text-primary">HARGA POKOK PENJUALAN (HPP) / BIAYA PRODUK</td></tr>
+                            <tr><td colspan="2" class="fw-bold text-primary">HARGA POKOK PENJUALAN (HPP) / BIAYA PRODUK <span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, 'hpp') }}</span></td></tr>
                             @if($isPeriodik)
                                 <tr><td class="ps-4">Persediaan Awal (bahan dan produk jadi)</td><td  class="text-end fw-medium">{{ rupiah($persediaanAwal) }}</td></tr>
                                 <tr><td class="ps-4">Pembelian Bahan</td><td  class="text-end fw-medium">{{ rupiah($totalPembelianBulanIni) }}</td></tr>
@@ -46,7 +46,7 @@
                             <tr><td colspan="2">&nbsp;</td></tr>
 
                             {{-- Beban Operasional --}}
-                            <tr><td colspan="2" class="fw-bold text-primary">BEBAN OPERASIONAL</td></tr>
+                            <tr><td colspan="2" class="fw-bold text-primary">BEBAN OPERASIONAL <span class="text-muted fw-normal">{{ \App\Services\CalkService::rujukan($calk ?? null, 'beban') }}</span></td></tr>
                             @foreach($bebanDetail as $b)
                                 <tr><td class="ps-4">{{ $b['nama'] }}</td><td  class="text-end fw-medium">{{ rupiah($b['total']) }}</td></tr>
                             @endforeach

@@ -127,7 +127,7 @@
 @push('scripts')
 <style>
 /* Report tabs: plain text, the open report gets a soft blue background (no capsule borders). */
-.nav.laporan-tab .nav-link { border: 0 !important; border-radius: 10px !important; background: transparent; color: var(--mn-text-muted, #475569) !important; font-weight: 500; padding: .5rem .9rem; cursor: pointer; transition: background .15s, color .15s; }
+.nav.laporan-tab .nav-link { border: 0 !important; border-radius: 10px !important; background: transparent; color: var(--mn-text-muted, #475569) !important; font-weight: 500; padding: .5rem .6rem; cursor: pointer; transition: background .15s, color .15s; }
 .nav.laporan-tab .nav-link:hover:not(.active) { background: var(--mn-bg-soft, rgba(58, 107, 196, .06)); color: var(--mn-primary) !important; }
 .nav.laporan-tab .nav-link.active, .nav.laporan-tab .nav-link.dropdown-toggle.active { background: rgba(58, 107, 196, .12) !important; color: var(--mn-primary) !important; font-weight: 700; }
 .nav.laporan-tab .dropdown-item.active, .nav.laporan-tab .dropdown-item:active { background: rgba(58, 107, 196, .12); color: var(--mn-primary); font-weight: 600; }

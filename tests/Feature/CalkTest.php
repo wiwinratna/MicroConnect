@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\BahanBaku;
 use App\Models\CatatanLaporan;
 use App\Models\JurnalUmum;
+use App\Models\Pelanggan;
+use App\Models\Piutang;
+use App\Models\StokMutasi;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\SiapkanModul;
@@ -56,20 +60,85 @@ class CalkTest extends TestCase
     public function test_details_equal_balance_sheet_and_profit_and_loss(): void
     {
         $respons = $this->halaman();
-        $total = collect($respons->viewData('calk')['rincian'])->pluck('total', 'judul');
+        $pos = $respons->viewData('calk')['pos'];
+        $total = collect($pos)->pluck('total', 'judul');
 
+        // Services without stock have no Persediaan or HPP note.
         $this->assertEquals([
-            'Aset' => 1650000.0, 'Utang' => 200000.0, 'Modal' => 1450000.0,
-            'Pendapatan' => 600000.0, 'Harga Pokok Penjualan' => 0.0, 'Beban' => 150000.0,
+            'Kas' => 1050000.0, 'Piutang Usaha' => 600000.0, 'Utang' => 200000.0, 'Modal' => 1450000.0,
+            'Pendapatan' => 600000.0, 'Beban' => 150000.0,
         ], $total->all());
-        $this->assertEquals($respons->viewData('neraca')['totalAset'], $total['Aset']);
-        $this->assertEquals($respons->viewData('labaBersih'), $total['Pendapatan'] - $total['Harga Pokok Penjualan'] - $total['Beban']);
+        $this->assertSame([3, 4, 5, 6, 7, 8], array_values(array_column($pos, 'nomor')));
+        $this->assertEquals($respons->viewData('neraca')['totalAset'], $total['Kas'] + $total['Piutang Usaha']);
+        $this->assertEquals($respons->viewData('labaBersih'), $total['Pendapatan'] - $total['Beban']);
+        $this->assertSesuaiTotal($pos);
+        // Journal without a receivable record: shown, not hidden.
+        $this->assertSame('Piutang lain', $pos['piutang']['baris'][0]['nama']);
+    }
 
-        foreach ($respons->viewData('calk')['rincian'] as $k) {
-            if ($k['baris']) {
-                $this->assertEqualsWithDelta($k['total'], array_sum(array_column($k['baris'], 'saldo')), 0.01, $k['judul']);
-            }
+    private function assertSesuaiTotal(array $pos): void
+    {
+        foreach ($pos as $p) {
+            $this->assertEqualsWithDelta($p['total'], array_sum(array_column($p['baris'], 'saldo')), 0.01, $p['judul']);
         }
+    }
+
+    public function test_receivables_are_listed_per_customer_on_the_date(): void
+    {
+        $id = $this->user->umkm->id;
+        foreach (['Ani' => 500000, 'Budi' => 100000] as $nama => $nominal) {
+            $pelanggan = Pelanggan::create(['umkm_id' => $id, 'nama_pelanggan' => $nama, 'no_whatsapp' => '628120000000']);
+            $piutang[$nama] = Piutang::create([
+                'umkm_id' => $id, 'pelanggan_id' => $pelanggan->id, 'kode_piutang' => "PT-{$nama}",
+                'tanggal' => '2026-11-05', 'jatuh_tempo' => '2026-12-05', 'nominal_awal' => $nominal, 'sisa' => $nominal,
+            ]);
+        }
+        $piutang['Budi']->catatPembayaran(100000, '2026-11-20');
+        $this->transaksi('2026-11-20', '111', '113', 100000);
+        $piutang['Ani']->catatPembayaran(200000, '2026-12-02', null, null, '2026-12-30');
+        $this->transaksi('2026-12-02', '111', '113', 200000);
+
+        $baris = fn (string $bulan) => $this->halaman($bulan)->viewData('calk')['pos']['piutang']['baris'];
+        $this->assertEquals([['nama' => 'Ani', 'saldo' => 500000.0]], $baris('2026-11'));
+        $this->assertEquals([['nama' => 'Ani', 'saldo' => 300000.0]], $baris('2026-12'));
+    }
+
+    public function test_stock_is_listed_per_item_and_long_lists_are_shortened(): void
+    {
+        $umkm = $this->user->umkm;
+        $umkm->update(['rumpun' => 'barang', 'memiliki_persediaan' => 1, 'inventory_method' => 'Average']);
+        for ($i = 1; $i <= 12; $i++) {
+            $bahan = BahanBaku::create(['kode_bahan' => "BB{$i}", 'umkm_id' => $umkm->id, 'nama_bahan' => "Bahan {$i}", 'satuan' => 'kg', 'stok_awal' => 0]);
+            StokMutasi::create(['umkm_id' => $umkm->id, 'bahan_id' => $bahan->id, 'tanggal' => '2026-11-03', 'jenis' => 'MASUK',
+                'qty' => $i, 'harga_unit' => 1000, 'ref_tipe' => 'pembelian', 'ref_id' => $i]);
+        }
+
+        $pos = $this->halaman()->viewData('calk')['pos'];
+        $this->assertSesuaiTotal($pos);
+        $this->assertEquals(78000.0, $pos['persediaan']['total']);
+        $this->assertCount(10, $pos['persediaan']['baris']);
+        $this->assertSame('Bahan 12 (12 kg)', $pos['persediaan']['baris'][0]['nama']);
+        $this->assertEquals(['nama' => 'Barang lain (3)', 'saldo' => 6000.0], $pos['persediaan']['baris'][9]);
+        $this->assertSame([3, 4, 5, 6, 7, 8, 9, 10], array_values(array_column($pos, 'nomor')));
+
+        // Perpetual: the books decide the total, so a difference gets its own line.
+        $umkm->update(['recording_method' => 'perpetual']);
+        $this->transaksi('2026-11-03', '114', '111', 80000);
+        $pos = $this->halaman()->viewData('calk')['pos'];
+        $this->assertEquals(['nama' => 'Selisih dengan pembukuan', 'saldo' => 2000.0], end($pos['persediaan']['baris']));
+        $this->assertSesuaiTotal($pos);
+    }
+
+    public function test_statements_refer_to_the_note_numbers(): void
+    {
+        $this->halaman()->assertSee('(Catatan 4)')->assertSeeInOrder(['PENDAPATAN USAHA', '(Catatan 7)', 'BEBAN OPERASIONAL', '(Catatan 8)']);
+        foreach (['laba_rugi', 'neraca'] as $laporan) {
+            $this->ke($this->user, route("umkm.export.{$laporan}", ['bulan' => '2026-11', 'format' => 'pdf']))->assertOk();
+        }
+
+        $l2 = $this->buatUmkm([], 'L2');
+        $this->ke($l2, '/umkm/laporan')->assertOk()->assertDontSee('(Catatan');
+        $this->ke($l2, route('umkm.export.laba_rugi', ['format' => 'pdf']))->assertOk();
     }
 
     public function test_general_data_and_policies_follow_the_business(): void

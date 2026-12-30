@@ -60,7 +60,7 @@ class PengajuanAdminTest extends TestCase
             ->assertSee('Toko Maju Jaya')
             ->assertSee('budi.baru@example.test')
             ->assertSee('Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar') // jawaban P1 (skor 3)
-            ->assertSee('Total Skor')
+            ->assertSee('Total skor')
             ->assertSee('Level 2 - Berkembang'); // 3+2+1+2 = 8
     }
 

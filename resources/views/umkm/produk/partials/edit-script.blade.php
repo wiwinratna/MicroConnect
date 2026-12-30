@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function () {
             alert('Gagal menghitung. Coba lagi.');
         } finally {
             this.disabled = false;
-            this.innerText = 'Hitung Estimasi';
+            this.innerText = 'Hitung estimasi';
         }
     });
 });

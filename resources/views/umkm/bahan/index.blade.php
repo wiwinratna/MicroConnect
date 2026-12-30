@@ -27,7 +27,7 @@
             <p class="text-muted mb-0" style="font-size:0.8rem; margin-top:2px;">Daftar bahan dan stoknya.</p>
         </div>
         <a href="{{ route('umkm.bahan.create') }}" class="btn btn-primary">
-            <i data-feather="plus" style="width:13px;height:13px;margin-right:4px;"></i> Tambah Bahan
+            <i data-feather="plus" style="width:13px;height:13px;margin-right:4px;"></i> Tambah bahan
         </a>
     </div>
 
@@ -47,9 +47,9 @@
                         <tr>
                             <th class="kol-no">No.</th>
                             <th style="width:110px; padding-left:1.25rem;">Kode</th>
-                            <th>Nama Bahan</th>
+                            <th>Nama bahan</th>
                             <th style="width:80px;">Satuan</th>
-                            <th style="width:110px;" class="text-end">Stok Terkini</th>
+                            <th style="width:110px;" class="text-end">Stok terkini</th>
                             <th style="width:200px;">Keterangan</th>
                             <th style="width:90px;" class="text-center">Status</th>
                             <th style="width:140px;" class="text-center">Aksi</th>
@@ -99,7 +99,7 @@
                                                 @csrf @method('DELETE')
                                                 <button class="btn btn-sm btn-action" style="color:var(--mn-text-faint);"
                                                         onclick="return confirm('Hapus permanen bahan \'{{ addslashes($item->nama_bahan) }}\' dari sistem?')"
-                                                        title="Hapus Permanen">
+                                                        title="Hapus permanen">
                                                     <i data-feather="trash-2" style="width:12px;height:12px;"></i>
                                                 </button>
                                             </form>
@@ -112,10 +112,10 @@
                                 <td colspan="8" class="text-center py-5">
                                     @if($q ?? false)
                                         <p class="text-muted mb-1">Tidak ada yang cocok dengan "<strong>{{ $q }}</strong>".</p>
-                                        <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan Semua</a>
+                                        <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan semua</a>
                                     @else
                                         <p class="text-muted mb-1">Belum ada bahan baku.</p>
-                                        <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-primary mt-1">+ Tambah Sekarang</a>
+                                        <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-primary mt-1">+ Tambah sekarang</a>
                                     @endif
                                 </td>
                             </tr>
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function confirmDelete(id, nama) {
     Swal.fire({
-        title: 'Hapus Bahan Baku?',
+        title: 'Hapus bahan baku?',
         html: `Anda yakin ingin menghapus <strong>${nama}</strong>?<br>
                <span style="font-size:0.78rem;color:var(--mn-text-muted);margin-top:4px;display:block;">
                Bahan yang sudah dipakai hanya dinonaktifkan.

@@ -5,12 +5,12 @@
     <thead class="table-light">
         <tr>
             <th width="5%">No</th>
-            <th width="15%">Kode Piutang</th>
+            <th width="15%">Kode piutang</th>
             <th width="15%">Tanggal</th>
             <th width="20%">Pelanggan</th>
-            <th width="15%" class="text-right">Nominal Awal</th>
+            <th width="15%" class="text-right">Nominal awal</th>
             <th width="15%" class="text-right">Dibayar</th>
-            <th width="15%" class="text-right">Sisa / Saldo</th>
+            <th width="15%" class="text-right">Sisa / saldo</th>
         </tr>
     </thead>
     <tbody>
@@ -42,7 +42,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="4" class="text-right">Total Akumulasi</th>
+            <th colspan="4" class="text-right">Total akumulasi</th>
             <th class="text-right">{{ format_angka($tAwal) }}</th>
             <th class="text-right text-bold" style="color:#2e7d32;">{{ format_angka($tDibayar) }}</th>
             <th class="text-right text-bold" style="color:#d32f2f; font-size:12px;">{{ format_angka($tSisa) }}</th>

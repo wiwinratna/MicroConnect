@@ -42,7 +42,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="angka-label mb-1">Total Piutang Aktif</p>
+                        <p class="angka-label mb-1">Total piutang aktif</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalSisa) }}</h3>
                     </div>
                     <div class="p-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
@@ -70,7 +70,7 @@
                     <a class="nav-link px-0 pb-3 border-0 rounded-0 position-relative {{ request('status', 'aktif') === 'aktif' ? 'active' : '' }}" 
                        href="?status=aktif" 
                        style="font-size: 0.82rem; font-weight: 600; color: {{ request('status', 'aktif') === 'aktif' ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">
-                        Belum Lunas
+                        Belum lunas
                         @if(request('status', 'aktif') === 'aktif')
                             <div style="position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--mn-primary); border-radius:3px 3px 0 0;"></div>
                         @endif
@@ -80,7 +80,7 @@
                     <a class="nav-link px-0 pb-3 border-0 rounded-0 position-relative {{ request('status') === 'lunas' ? 'active' : '' }}" 
                        href="?status=lunas"
                        style="font-size: 0.82rem; font-weight: 600; color: {{ request('status') === 'lunas' ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">
-                        Sudah Lunas
+                        Sudah lunas
                         @if(request('status') === 'lunas')
                             <div style="position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--mn-primary); border-radius:3px 3px 0 0;"></div>
                         @endif
@@ -90,7 +90,7 @@
                     <a class="nav-link px-0 pb-3 border-0 rounded-0 position-relative {{ request('status') === 'semua' ? 'active' : '' }}" 
                        href="?status=semua"
                        style="font-size: 0.82rem; font-weight: 600; color: {{ request('status') === 'semua' ? 'var(--mn-primary)' : 'var(--mn-text-muted)' }};">
-                        Semua Data
+                        Semua data
                         @if(request('status') === 'semua')
                             <div style="position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--mn-primary); border-radius:3px 3px 0 0;"></div>
                         @endif
@@ -104,7 +104,7 @@
                     <i data-feather="users" style="width:13px; height:13px; margin-right:4px;"></i> Pelanggan
                 </a>
                 <a href="{{ route('umkm.piutang.create') }}" class="btn btn-primary btn-sm shadow-sm" style="border-radius:8px; padding: 0.4rem 0.8rem; font-size: 0.78rem; font-weight: 600;">
-                    <i data-feather="plus" style="width:13px; height:13px; margin-right:4px;"></i> Tambah Piutang
+                    <i data-feather="plus" style="width:13px; height:13px; margin-right:4px;"></i> Tambah piutang
                 </a>
             </div>
         </div>
@@ -117,9 +117,9 @@
                         <th class="kol-no">No.</th>
                         <th class="ps-4">Kode</th>
                         <th>Pelanggan</th>
-                        <th class="text-end">Nominal Awal</th>
-                        <th class="text-end">Sisa Tagihan</th>
-                        <th>Jatuh Tempo</th>
+                        <th class="text-end">Nominal awal</th>
+                        <th class="text-end">Sisa tagihan</th>
+                        <th>Jatuh tempo</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -157,21 +157,21 @@
                                 <div class="small fw-semibold {{ $isLewat ? 'text-danger' : 'text-dark' }}">
                                     {{ $p->jatuh_tempo->translatedFormat('j M Y') }}
                                 </div>
-                                @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.8rem;">Lewat Tempo</span> @endif
+                                @if($isLewat) <span class="badge bg-danger p-1" style="font-size: 0.8rem;">Lewat tempo</span> @endif
                             </td>
                             <td class="text-center">
                                 <span class="badge bg-{{ $variant }} {{ $variant === 'warning' ? 'text-dark' : '' }} border-0 shadow-none" style="font-size: 0.8rem; border-radius: 6px; padding: 0.4rem 0.6rem;">
-                                    {{ \Illuminate\Support\Str::title(str_replace('_', ' ', $p->status)) }}
+                                    {{ \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', $p->status)) }}
                                 </span>
                             </td>
                             <td class="text-center">
                                 <div class="d-flex justify-content-center gap-1">
                                     @if($p->status !== 'lunas')
-                                    <button type="button" class="btn-action btn-action-pay" title="Catat Bayar" onclick="bukaBayar({{ $p->id }}, '{{ addslashes($p->pelanggan->nama_pelanggan) }}', {{ $p->sisa }}, '{{ $p->kode_piutang }}')">
+                                    <button type="button" class="btn-action btn-action-pay" title="Catat bayar" onclick="bukaBayar({{ $p->id }}, '{{ addslashes($p->pelanggan->nama_pelanggan) }}', {{ $p->sisa }}, '{{ $p->kode_piutang }}')">
                                         <i data-feather="dollar-sign" style="width:14px; height:14px;"></i>
                                     </button>
                                     @if($phoneClean)
-                                    <a href="{{ $waLink }}" target="_blank" class="btn-action btn-action-whatsapp" title="WhatsApp Reminder">
+                                    <a href="{{ $waLink }}" target="_blank" class="btn-action btn-action-whatsapp" title="WhatsApp reminder">
                                         <i data-feather="message-circle" style="width:14px; height:14px;"></i>
                                     </a>
                                     @endif
@@ -199,7 +199,7 @@
 <dialog id="dialogBayarPiutang">
     <div style="padding: 1.5rem; border-bottom: 1px solid var(--mn-bg-soft); display: flex; justify-content: space-between; align-items: start;">
         <div>
-            <h5 class="fw-bold text-dark mb-1">Catat Pembayaran</h5>
+            <h5 class="fw-bold text-dark mb-1">Catat pembayaran</h5>
             <div class="text-muted small" id="dialogMeta">Memuat info...</div>
         </div>
         <button type="button" class="btn-close" onclick="document.getElementById('dialogBayarPiutang').close()"></button>
@@ -208,17 +208,17 @@
         @csrf
         <div style="padding: 1.5rem;">
             <div class="alert alert-warning border-0 d-flex justify-content-between align-items-center mb-4" style="border-radius:10px;">
-                <span class="small fw-semibold">Sisa Tagihan:</span>
+                <span class="small fw-semibold">Sisa tagihan:</span>
                 <span class="fw-bold h5 mb-0" id="dialogSisa">Rp 0</span>
             </div>
 
             <div class="row g-3">
                 <div class="col-6">
-                    <label class="form-label small fw-bold">Tanggal Bayar</label>
+                    <label class="form-label small fw-bold">Tanggal bayar</label>
                     <input type="date" name="tanggal_bayar" class="form-control" value="{{ date('Y-m-d') }}" required>
                 </div>
                 <div class="col-6">
-                    <label class="form-label small fw-bold">Nominal Bayar</label>
+                    <label class="form-label small fw-bold">Nominal bayar</label>
                     <div class="kotak-rp">
                         <span>Rp</span>
                         <input type="text" id="jumlahBayarDisplay" class="form-control input-nominal" inputmode="numeric" placeholder="0" required>
@@ -226,17 +226,17 @@
                     </div>
                 </div>
                 <div class="col-12 text-end">
-                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">Bayar Lunas</button>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">Bayar lunas</button>
                 </div>
 
                 <div id="jatuhTempoBaruGroup" class="col-12" style="display:none;">
-                    <label class="form-label small fw-bold text-danger">Jatuh Tempo Sisa Tagihan</label>
+                    <label class="form-label small fw-bold text-danger">Jatuh tempo sisa tagihan</label>
                     <input type="date" name="jatuh_tempo_baru" id="jatuhTempoBaruInput" class="form-control">
                     <div class="small text-muted mt-1">Tenggat untuk sisa tagihan.</div>
                 </div>
 
                 <div class="col-12">
-                    <label class="form-label small fw-bold">Metode Bayar</label>
+                    <label class="form-label small fw-bold">Metode bayar</label>
                     <select name="metode_bayar" class="form-select">
                         <option value="">-- Pilih --</option>
                         <option>Tunai</option><option>Transfer Bank</option><option>QRIS</option>
@@ -246,7 +246,7 @@
         </div>
         <div style="padding: 1rem 1.5rem 1.5rem; display: flex; gap: 0.5rem; justify-content: flex-end;">
             <button type="button" class="btn btn-white border px-4" onclick="document.getElementById('dialogBayarPiutang').close()">Batal</button>
-            <button type="submit" class="btn btn-primary px-4 fw-bold">Simpan Pembayaran</button>
+            <button type="submit" class="btn btn-primary px-4 fw-bold">Simpan pembayaran</button>
         </div>
     </form>
 </dialog>

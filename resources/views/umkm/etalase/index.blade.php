@@ -1,6 +1,6 @@
 @extends('layouts.etalase')
 
-@section('title', 'Katalog Produk')
+@section('title', 'Katalog produk')
 
 {{-- Inject Search Bar to Navbar Center --}}
 @section('navbar_center')
@@ -18,8 +18,8 @@
     <div class="col-xl-9 col-lg-8">
         
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="fw-bold mb-0 text-dark">Katalog Produk</h4>
-            <span class="badge bg-white text-dark border shadow-sm px-3 py-2 rounded-pill">{{ $produk->count() }} Jenis Produk</span>
+            <h4 class="fw-bold mb-0 text-dark">Katalog produk</h4>
+            <span class="badge bg-white text-dark border shadow-sm px-3 py-2 rounded-pill">{{ $produk->count() }} jenis produk</span>
         </div>
 
         
@@ -54,7 +54,7 @@
                 <div class="col-12 text-center py-5">
                     <div class="bg-white p-5 rounded-4 shadow-sm border text-muted">
                         <i data-feather="box" style="width:64px;height:64px; opacity:0.3;" class="mb-3"></i>
-                        <h5 class="fw-bold text-dark">Belum Ada Produk</h5>
+                        <h5 class="fw-bold text-dark">Belum ada produk</h5>
                         <p class="mb-0">Tambahkan produk aktif di menu Produk.</p>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                 <div class="cart-kosong-ikon bg-light rounded-circle mb-2">
                     <i data-feather="shopping-cart" style="width:32px;height:32px;opacity:0.4;"></i>
                 </div>
-                <h6 class="fw-semibold text-dark">Keranjang Kosong</h6>
+                <h6 class="fw-semibold text-dark">Keranjang kosong</h6>
                 <p class="small mb-0">Klik produk untuk menambah.</p>
             </div>
 
@@ -106,7 +106,7 @@
                     
                     <div class="input-group mb-2 bg-light rounded-3 p-1 border">
                         <span class="input-group-text border-0 bg-transparent text-muted px-2 py-1"><i data-feather="user" style="width:14px;"></i></span>
-                        <input type="text" name="pembeli" class="form-control form-control-sm border-0 bg-transparent fw-semibold px-1" placeholder="Nama Pembeli">
+                        <input type="text" name="pembeli" class="form-control form-control-sm border-0 bg-transparent fw-semibold px-1" placeholder="Nama pembeli">
                     </div>
                     
                     <div class="mb-2 position-relative">

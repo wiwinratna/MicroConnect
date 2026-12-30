@@ -118,7 +118,7 @@ class RekomendasiPendampinganTest extends TestCase
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.penilaian-ulang.show', $n->id))
             ->assertOk()
-            ->assertSee('Rekomendasi Pendampingan')
+            ->assertSee('Rekomendasi pendampingan')
             ->assertSee('Berat')
             ->assertSee('Level turun 2 tingkat')
             ->assertSee('Kemasan (packaging)')

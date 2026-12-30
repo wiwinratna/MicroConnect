@@ -84,8 +84,8 @@ class ModulAksesTest extends TestCase
 
         $this->ke($u, '/umkm/dashboard')
             ->assertOk()
-            ->assertDontSee('Stok Bahan Menipis')
-            ->assertDontSee('Stok Bahan Menipis');
+            ->assertDontSee('Stok bahan menipis')
+            ->assertDontSee('Stok bahan menipis');
     }
 
     public function test_json_request_to_hidden_module_gets_403(): void
@@ -105,7 +105,7 @@ class ModulAksesTest extends TestCase
         $this->assertTersedia($u, self::URL['kartu']); // laporan Berkembang ke atas (Tabel 3.9)
         $this->ke($u, self::URL['profil'])->assertSee('Bagaimana harga modal barang dihitung?');
         $this->ke($u, self::URL['sidebar'])->assertSee('/umkm/bahan-baku', false)->assertSee('/umkm/kartu-stok', false);
-        $this->ke($u, '/umkm/dashboard')->assertSee('Stok Bahan Menipis');
+        $this->ke($u, '/umkm/dashboard')->assertSee('Stok bahan menipis');
     }
 
     public function test_service_never_shows_production(): void
@@ -158,7 +158,7 @@ class ModulAksesTest extends TestCase
         }
 
         $this->ke($u, self::URL['profil'])->assertSee('Bagaimana harga modal barang dihitung?');
-        $this->ke($u, '/umkm/dashboard')->assertSee('Stok Bahan Menipis')->assertSee('Stok Bahan Menipis');
+        $this->ke($u, '/umkm/dashboard')->assertSee('Stok bahan menipis')->assertSee('Stok bahan menipis');
         $this->ke($u, self::URL['sidebar'])->assertSee('Produk Jadi'); // label v1.0 tetap
     }
 

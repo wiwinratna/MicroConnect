@@ -11,6 +11,6 @@
     <strong class="d-block">Periode penilaian ulang {{ $tahunIni }} belum dibuka.</strong>
     <span>Buka supaya UMKM bisa mengisi kuesioner.</span>
   </div>
-  <a href="{{ route('admin.periode.index') }}" class="btn btn-warning text-nowrap">Buka Periode</a>
+  <a href="{{ route('admin.periode.index') }}" class="btn btn-warning text-nowrap">Buka periode</a>
 </div>
 @endif

@@ -1,9 +1,9 @@
 {{-- Purchase lines: each row is a material or a bought-ready product from master data. --}}
 <div class="card shadow-sm border-0">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span class="fw-semibold">Detail Barang yang Dibeli</span>
+        <span class="fw-semibold">Detail barang yang dibeli</span>
         <button type="button" class="btn btn-sm btn-outline-primary" id="btn-add-row">
-            + Tambah Baris
+            + Tambah baris
         </button>
     </div>
     <div class="card-body">
@@ -20,7 +20,7 @@
                     <th class="kol-no">No.</th>
                     <th style="width: 35%">Barang</th>
                     <th style="width: 15%">Jumlah</th>
-                    <th style="width: 22%">Harga Beli (Rp)</th>
+                    <th style="width: 22%">Harga beli (Rp)</th>
                     <th style="width: 20%" class="text-end">Subtotal (Rp)</th>
                     <th style="width: 8%"></th>
                 </tr>
@@ -66,7 +66,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <th colspan="4" class="text-end">Total Pembelian</th>
+                    <th colspan="4" class="text-end">Total pembelian</th>
                     <th class="text-end fw-bold text-primary fs-6">
                         Rp <span id="grand-total">0</span>
                     </th>

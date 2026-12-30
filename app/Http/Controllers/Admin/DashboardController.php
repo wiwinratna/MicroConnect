@@ -104,20 +104,20 @@ class DashboardController extends Controller
             }
 
             // Hitung Status Kesehatan & Alasan Prioritas
-            // 3 Status: Tidak Aktif | Perlu Pemantauan | Sehat
+            // 3 Status: Tidak aktif | Perlu pemantauan | Sehat
             $item->alasan_prioritas = '';
             if ($item->trx == 0) {
-                $item->status_kesehatan = 'Tidak Aktif';
+                $item->status_kesehatan = 'Tidak aktif';
                 $item->badge_color = 'secondary';
                 $item->score = 0;
                 $item->alasan_prioritas = 'Belum ada transaksi';
             } elseif ($item->laba_bersih < 0) {
-                $item->status_kesehatan = 'Perlu Pemantauan';
+                $item->status_kesehatan = 'Perlu pemantauan';
                 $item->badge_color = 'warning';
                 $item->score = 1;
                 $item->alasan_prioritas = 'Rugi ' . rupiah(abs($item->laba_bersih));
             } elseif ($item->margin !== null && $item->margin < $thresholdMargin) {
-                $item->status_kesehatan = 'Perlu Pemantauan';
+                $item->status_kesehatan = 'Perlu pemantauan';
                 $item->badge_color = 'warning';
                 $item->score = 1;
                 $item->alasan_prioritas = 'Laba hanya ' . number_format($item->margin, 1, ',', '.') . '% dari omzet';

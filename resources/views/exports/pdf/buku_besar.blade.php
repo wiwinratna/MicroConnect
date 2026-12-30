@@ -5,8 +5,8 @@
     <div style="margin-bottom: 25px;">
         <table class="mb-2 table table-hover table-borderless align-middle">
             <tr>
-                <td style="border:none; padding:0;"><strong>Nama Akun:</strong> {{ $kode }} - {{ $akunBuku['nama_akun'] }}</td>
-                <td style="border:none; padding:0;" class="text-right"><strong>Posisi Normal:</strong> {{ $akunBuku['posisi'] }}</td>
+                <td style="border:none; padding:0;"><strong>Nama akun:</strong> {{ $kode }} - {{ $akunBuku['nama_akun'] }}</td>
+                <td style="border:none; padding:0;" class="text-right"><strong>Posisi normal:</strong> {{ $akunBuku['posisi'] }}</td>
             </tr>
         </table>
         
@@ -18,7 +18,7 @@
                     <th width="35%">Keterangan</th>
                     <th class="text-right" width="15%">Debit (Rp)</th>
                     <th class="text-right" width="15%">Kredit (Rp)</th>
-                    <th class="text-right" width="20%">Saldo Berjalan</th>
+                    <th class="text-right" width="20%">Saldo berjalan</th>
                 </tr>
             </thead>
             <tbody>
@@ -43,7 +43,7 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <th colspan="3" class="text-right">Total Akun {{ $kode }}</th>
+                    <th colspan="3" class="text-right">Total akun {{ $kode }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['total_debit']) }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['total_kredit']) }}</th>
                     <th class="text-right">{{ format_angka($akunBuku['saldo_akhir']) }}</th>

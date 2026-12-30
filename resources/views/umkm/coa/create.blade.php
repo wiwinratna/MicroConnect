@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="halaman-form">
-<h1 class="h3 mb-3">Tambah Akun COA</h1>
+<h1 class="h3 mb-3">Tambah akun COA</h1>
 
 @if($errors->any())
   <div class="alert alert-danger">
@@ -18,7 +18,7 @@
 
       <div class="isian">
         <div>
-          <label class="form-label">Header Akun</label>
+          <label class="form-label">Header akun</label>
           <select name="header_akun" id="header_akun" class="form-select" required>
             @foreach([1=>'Aset', 2=>'Kewajiban', 3=>'Modal', 4=>'Pendapatan', 5=>'Beban'] as $v => $l)
               <option value="{{ $v }}" @selected(old('header_akun')=="$v")>{{ $l }}</option>
@@ -28,7 +28,7 @@
         </div>
 
         <div>
-          <label class="form-label">Kode Akun (Auto)</label>
+          <label class="form-label">Kode akun (auto)</label>
           <input
             name="kode_akun"
             id="kode_akun"
@@ -40,7 +40,7 @@
         </div>
 
         <div>
-          <label class="form-label">Nama Akun</label>
+          <label class="form-label">Nama akun</label>
           <input
             name="nama_akun"
             id="nama_akun"
@@ -51,7 +51,7 @@
         </div>
 
         <div>
-          <label class="form-label">Posisi (Auto)</label>
+          <label class="form-label">Posisi (auto)</label>
           <input
             name="posisi_dr_cr"
             id="posisi_dr_cr"

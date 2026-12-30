@@ -25,8 +25,8 @@ class PerbaikanDashboardCoaTest extends TestCase
 
         $this->ke($u, '/umkm/dashboard')
             ->assertOk()
-            ->assertSee('Penjualan Terakhir')
-            ->assertDontSee('Stok Bahan Menipis');
+            ->assertSee('Penjualan terakhir')
+            ->assertDontSee('Stok bahan menipis');
     }
 
     public function test_edit_page_opens_with_current_account(): void
@@ -35,7 +35,7 @@ class PerbaikanDashboardCoaTest extends TestCase
 
         $this->ke($u, '/umkm/coa/' . $this->buatAkun($u)->id . '/edit')
             ->assertOk()
-            ->assertSee('Edit Akun COA')
+            ->assertSee('Edit akun COA')
             ->assertSee('Kas Kecil')
             ->assertSee('value="119"', false);
     }

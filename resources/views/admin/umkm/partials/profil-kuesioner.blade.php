@@ -1,13 +1,13 @@
 {{-- Jenis usaha, kuesioner, penetapan level, dan persetujuan pada formulir Admin. --}}
 <div class="col-12">
     <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Jenis Usaha</h5></div>
+        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Jenis usaha</h5></div>
         <div class="card-body p-4">
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark" for="rumpun">Jenis Usaha <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-bold text-dark" for="rumpun">Jenis usaha <span class="text-danger">*</span></label>
                     <select name="rumpun" id="rumpun" class="form-select" required>
-                        <option value="">-- Pilih Jenis Usaha --</option>
+                        <option value="">-- Pilih jenis usaha --</option>
                         @foreach(\App\Models\RumpunUsaha::pilihan() as $r)
                             <option value="{{ $r->kode }}" data-tanya-produksi="{{ $r->tanyaProduksi() ? 1 : 0 }}"
                                     data-tanya-persediaan="{{ $r->tanyaPersediaan() ? 1 : 0 }}"
@@ -16,9 +16,9 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label small fw-bold text-dark" for="jenis_usaha_id">Kategori Usaha <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-bold text-dark" for="jenis_usaha_id">Kategori usaha <span class="text-danger">*</span></label>
                     <select name="jenis_usaha_id" id="jenis_usaha_id" class="form-select" required>
-                        <option value="">-- Pilih Kategori Usaha --</option>
+                        <option value="">-- Pilih kategori usaha --</option>
                         @foreach($jenisUsaha as $j)
                             <option value="{{ $j->id }}" data-untuk="{{ $j->rumpun_bawaan }}" @selected(old('jenis_usaha_id') == $j->id)>{{ $j->nama }}</option>
                         @endforeach
@@ -41,7 +41,7 @@
 
 <div class="col-12">
     <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Kuesioner Kesiapan Usaha</h5></div>
+        <div class="card-header bg-white border-bottom py-3"><h5 class="card-title mb-0">Kuesioner kesiapan usaha</h5></div>
         <div class="card-body p-4">
             @foreach($indikator as $ind)
                 <fieldset class="mb-3">
@@ -68,9 +68,9 @@
 
             <div class="isian satu">
                 <div>
-                    <label class="form-label small fw-bold text-dark" for="level_id">Level yang Ditetapkan</label>
+                    <label class="form-label small fw-bold text-dark" for="level_id">Level yang ditetapkan</label>
                     <select name="level_id" id="level_id" class="form-select">
-                        <option value="">Ikuti Rekomendasi Sistem</option>
+                        <option value="">Ikuti rekomendasi sistem</option>
                         @foreach($levels as $lv)
                             <option value="{{ $lv->id }}" data-min="{{ $lv->skor_min }}" data-max="{{ $lv->skor_max }}"
                                     data-nama="{{ $lv->nama_level }}" @selected(old('level_id') == $lv->id)>{{ $lv->nama_level }}</option>

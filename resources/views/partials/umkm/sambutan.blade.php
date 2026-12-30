@@ -9,7 +9,7 @@
 			icon: 'info',
 			title: 'Ganti password awal?',
 			showCancelButton: true,
-			confirmButtonText: 'Ganti Sekarang',
+			confirmButtonText: 'Ganti sekarang',
 			cancelButtonText: 'Lewati',
 			reverseButtons: true
 		});
@@ -31,7 +31,7 @@
 			title: 'Lengkapi Profil UMKM',
 			showCancelButton: true,
 			confirmButtonText: 'Buka Profil UMKM',
-			cancelButtonText: 'Nanti Saja',
+			cancelButtonText: 'Nanti saja',
 			reverseButtons: true
 		});
 

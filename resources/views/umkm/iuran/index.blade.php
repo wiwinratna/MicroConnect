@@ -13,7 +13,7 @@
 
 {{-- Riwayat Iuran --}}
 <div class="card border-0 shadow-sm">
-  <div class="card-header bg-transparent fw-semibold">Riwayat Iuran</div>
+  <div class="card-header bg-transparent fw-semibold">Riwayat iuran</div>
   <div class="card-body p-0">
     <div class="table-responsive">
     <table class="tabel-aksi table table-hover mb-0 table-borderless align-middle text-nowrap">
@@ -22,9 +22,9 @@
           <th class="kol-no">No.</th>
           <th>Periode</th>
           <th>Nominal</th>
-          <th>Jatuh Tempo</th>
+          <th>Jatuh tempo</th>
           <th>Status</th>
-          <th>Dibayar Pada</th>
+          <th>Dibayar pada</th>
           <th>Aksi</th>
         </tr>
       </thead>
@@ -35,7 +35,7 @@
             <td>
               <strong>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuran->periode)->isoFormat('MMMM Y') }}</strong>
               @if($iuran->periode === now()->format('Y-m'))
-                <span class="badge bg-primary ms-1">Bulan Ini</span>
+                <span class="badge bg-primary ms-1">Bulan ini</span>
               @endif
             </td>
             <td class="text-end fw-medium">{{ rupiah($iuran->nominal) }}</td>

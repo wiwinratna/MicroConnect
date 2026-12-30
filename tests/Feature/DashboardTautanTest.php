@@ -32,8 +32,8 @@ class DashboardTautanTest extends TestCase
             ->assertSee($laporan . '#tab-ringkasan', false)
             ->assertSee($laporan . '#tab-labarugi', false)
             ->assertSee($laporan . '#tab-kas', false)
-            ->assertSee('Lihat Rincian Pengeluaran')
-            ->assertSee('Lihat Rincian Sisa Kas');
+            ->assertSee('Lihat rincian Pengeluaran')
+            ->assertSee('Lihat rincian Sisa kas');
         $this->assertSame(4, substr_count($res->getContent(), 'class="stretched-link"'));
     }
 

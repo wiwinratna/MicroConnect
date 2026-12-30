@@ -10,7 +10,7 @@
                         {{-- Ringkasan Arus Kas --}}
                         <div class="card bg-light border-0 mb-4 pb-2">
                             <div class="card-body">
-                                <h6 class="fw-bold border-bottom pb-2 mb-3">Ringkasan Mutasi Kas</h6>
+                                <h6 class="fw-bold border-bottom pb-2 mb-3">Ringkasan mutasi kas</h6>
                                 <table class="table table-borderless table-sm align-middle mb-0">
                                     <tbody>
                                         <tr>
@@ -43,7 +43,7 @@
                         {{-- Rincian Arus Kas Berdasarkan Aktivitas --}}
                         <div class="mb-3 mt-4 d-flex align-items-center">
                             <i data-feather="pie-chart" class="text-primary me-2"></i>
-                            <h6 class="fw-bold mb-0">Rincian Arus Kas Berdasarkan Sumber</h6>
+                            <h6 class="fw-bold mb-0">Rincian Arus Kas berdasarkan sumber</h6>
                         </div>
                         
                         @foreach($arusKasGrup as $namaGrup => $grup)

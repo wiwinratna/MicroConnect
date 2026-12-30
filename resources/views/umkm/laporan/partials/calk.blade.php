@@ -51,7 +51,7 @@
                             <input type="hidden" name="bulan" value="{{ $bulan }}">
                             <textarea name="isi" rows="4" maxlength="2000" class="form-control @error('isi') is-invalid @enderror" aria-labelledby="judul-catatan" placeholder="Contoh: usaha memiliki 1 oven yang belum dicatat.">{{ old('isi', $calk['catatan']) }}</textarea>
                             @error('isi')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            <div class="text-end mt-3"><button type="submit" class="btn btn-primary">Simpan Catatan</button></div>
+                            <div class="text-end mt-3"><button type="submit" class="btn btn-primary">Simpan catatan</button></div>
                         </form>
                     @endif
                 </div></div>

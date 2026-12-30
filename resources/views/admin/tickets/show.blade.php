@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Tiket: ' . $ticket->kode_ticket)
+@section('title', 'Kelola tiket: ' . $ticket->kode_ticket)
 
 @section('content')
 <div>
@@ -11,7 +11,7 @@
                 <p class="text-muted mb-0">UMKM: <strong>{{ $ticket->umkm->nama_usaha ?? '-' }}</strong></p>
                 <p class="text-muted mb-0">Kategori: {{ $ticket->kategori }} | Judul: {{ $ticket->judul }}</p>
             </div>
-            <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Kembali ke Daftar</a>
+            <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
         </div>
 
         @if($errors->any())
@@ -28,7 +28,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header kepala-tabel">
-                        <h2 class="card-title">Riwayat Konsultasi</h2>
+                        <h2 class="card-title">Riwayat konsultasi</h2>
                     <form action="{{ route('admin.tickets.status', $ticket->id) }}" method="POST" class="saring">
                         @csrf
                         @method('PATCH')
@@ -82,7 +82,7 @@
                                 <textarea name="message" id="message" class="form-control" rows="3" placeholder="Tulis jawaban" required></textarea>
                             </div>
                             <div class="text-end">
-                                <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & Tandai Diproses</button>
+                                <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & tandai Diproses</button>
                             </div>
                         </form>
                     </div>

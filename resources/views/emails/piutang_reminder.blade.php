@@ -29,7 +29,7 @@
         <table class="main table table-hover table-borderless align-middle" width="100%" cellpadding="0" cellspacing="0">
             <tr>
                 <td class="header">
-                    <h1>Pengingat Tagihan</h1>
+                    <h1>Pengingat tagihan</h1>
                 </td>
             </tr>
             <tr>
@@ -52,34 +52,34 @@
                     <div class="invoice-box">
                         <table>
                             <tr>
-                                <td>Kode Piutang / Invoice</td>
+                                <td>Kode piutang / invoice</td>
                                 <td>{{ $piutang->kode_piutang }}</td>
                             </tr>
                             <tr>
-                                <td>Tanggal Cetak</td>
+                                <td>Tanggal cetak</td>
                                 <td>{{ $piutang->tanggal->isoFormat('D MMMM Y') }}</td>
                             </tr>
                             <tr>
-                                <td>Jatuh Tempo</td>
+                                <td>Jatuh tempo</td>
                                 <td>
                                     {{ $tglJatuhTempo->isoFormat('D MMMM Y') }}
                                     @if($sisaHari < 0)
                                         <div style="margin-top: 4px;"><span class="badge badge-danger">Terlambat {{ abs(intval($sisaHari)) }} hari</span></div>
                                     @elseif($sisaHari == 0)
-                                        <div style="margin-top: 4px;"><span class="badge badge-warning">Hari Ini</span></div>
+                                        <div style="margin-top: 4px;"><span class="badge badge-warning">Hari ini</span></div>
                                     @endif
                                 </td>
                             </tr>
                             <tr>
-                                <td>Total Nominal Awal</td>
+                                <td>Total nominal awal</td>
                                 <td class="text-end fw-medium">{{ rupiah($piutang->nominal_awal) }}</td>
                             </tr>
                             <tr>
-                                <td>Sudah Dibayar</td>
+                                <td>Sudah dibayar</td>
                                 <td style="color:#198754;" class="text-end fw-medium">{{ rupiah($piutang->sudah_dibayar) }}</td>
                             </tr>
                             <tr class="total-row">
-                                <td>Sisa Tagihan</td>
+                                <td>Sisa tagihan</td>
                                 <td class="text-end fw-medium">{{ rupiah($piutang->sisa) }}</td>
                             </tr>
                         </table>

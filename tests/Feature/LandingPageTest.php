@@ -18,7 +18,7 @@ class LandingPageTest extends TestCase
     public function test_current_features_and_levels_are_listed(): void
     {
         $this->get(route('landing'))->assertOk()
-            ->assertSeeInOrder(['Penilaian Kesiapan Usaha', 'Menu Barang dan Jasa', 'Penilaian Ulang', 'Pendampingan'])
+            ->assertSeeInOrder(['Penilaian kesiapan usaha', 'Menu barang dan jasa', 'Penilaian Ulang', 'Pendampingan'])
             ->assertSeeInOrder(['Level 1', 'Dasar', 'Level 2', 'Berkembang', 'Level 3', 'Lanjut', 'Neraca'])
             ->assertSee('Level ditetapkan Admin KADIN');
     }

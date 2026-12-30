@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Catat Beban')
+@section('title', 'Catat beban')
 
 @push('styles')
 <style>
@@ -82,9 +82,9 @@
 <div class="row align-items-center mb-4 g-3">
     <div class="col-6">
         <a href="{{ route('umkm.beban.index') }}" class="text-decoration-none text-muted small fw-semibold d-flex align-items-center gap-1">
-            <i data-feather="chevron-left" style="width:14px; height:14px;"></i> Kembali ke Riwayat
+            <i data-feather="chevron-left" style="width:14px; height:14px;"></i> Kembali ke riwayat
         </a>
-        <h1 class="h3 mb-1 mt-1"><strong>Catat Beban</strong> Usaha</h1>
+        <h1 class="h3 mb-1 mt-1"><strong>Catat beban</strong> usaha</h1>
     </div>
     <div class="col-6 text-end">
         <div class="text-muted small">Dibayar dari kas.</div>
@@ -107,12 +107,12 @@
                 <div class="card-body p-4">
                     <div class="row g-3">
                         <div class="col-md-3">
-                            <label class="form-label-premium">Tanggal Transaksi <span class="text-danger">*</span></label>
+                            <label class="form-label-premium">Tanggal transaksi <span class="text-danger">*</span></label>
                             <input type="date" name="tanggal" class="form-control form-control-premium"
                                    value="{{ old('tanggal', date('Y-m-d')) }}" required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label-premium">Nominal Biaya <span class="text-danger">*</span></label>
+                            <label class="form-label-premium">Nominal biaya <span class="text-danger">*</span></label>
                             <div class="kotak-rp">
                                 <span>Rp</span>
                                 <input type="text" id="nominal_display" class="form-control input-nominal"
@@ -121,7 +121,7 @@
                             <input type="hidden" name="nominal" id="nominal_hidden" value="{{ old('nominal') }}">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label-premium">Keterangan / Memo <span class="text-danger">*</span></label>
+                            <label class="form-label-premium">Keterangan / memo <span class="text-danger">*</span></label>
                             <input type="text" name="keterangan" class="form-control form-control-premium"
                                    placeholder="Bayar listrik Maret"
                                    value="{{ old('keterangan') }}" required maxlength="200">
@@ -134,7 +134,7 @@
         {{-- Kategori Selection --}}
         <div class="col-lg-12">
             <div class="mb-2 d-flex justify-content-between align-items-center">
-                <label class="form-label-premium mb-0">Pilih Kategori Beban <span class="text-danger">*</span></label>
+                <label class="form-label-premium mb-0">Pilih kategori beban <span class="text-danger">*</span></label>
                 <div class="badge bg-light text-muted border px-2 py-1 x-small" id="selected-hint" style="font-size: 0.8rem;">BELUM DIPILIH</div>
             </div>
             
@@ -168,7 +168,7 @@
                 <i data-feather="book-open" style="width:20px; height:20px;"></i>
             </div>
             <div class="small">
-                <span class="text-muted fw-semibold">Integrasi Akuntansi:</span>
+                <span class="text-muted fw-semibold">Integrasi akuntansi:</span>
                 <span class="ms-1 fw-bold text-dark">Dr. <span id="info-beban-label">Beban</span> / Cr. Kas (111)</span>
                 <div class="text-muted x-small">Jurnal dibuat otomatis.</div>
             </div>
@@ -182,7 +182,7 @@
         <div class="d-flex gap-2">
             <a href="{{ route('umkm.beban.index') }}" class="btn btn-white border px-4" style="border-radius:10px;">Batal</a>
             <button type="submit" class="btn btn-primary px-5 fw-bold shadow-sm" style="border-radius:10px;">
-                <i data-feather="save" style="width:16px; height:16px; margin-right:6px;"></i> Simpan Catatan Beban
+                <i data-feather="save" style="width:16px; height:16px; margin-right:6px;"></i> Simpan catatan beban
             </button>
         </div>
     </div>

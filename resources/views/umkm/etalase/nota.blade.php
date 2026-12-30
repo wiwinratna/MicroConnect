@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>Struk Pembayaran #{{ $penjualan->kode_penjualan }}</title>
+    <title>Struk pembayaran #{{ $penjualan->kode_penjualan }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link href="{{ asset('vendor/fonts/courier-prime.css') }}" rel="stylesheet">
     <style>
@@ -173,7 +173,7 @@
                 @elseif($penjualan->pembeli)
                     <div>Plg  : {{ $penjualan->pembeli }}</div>
                 @else
-                    <div>Plg  : Tunai / Umum</div>
+                    <div>Plg  : Tunai / umum</div>
                 @endif
             </div>
 
@@ -182,7 +182,7 @@
             <div class="item-list">
                 @foreach($penjualan->details as $d)
                 <div style="margin-bottom: 0.75rem;">
-                    <div class="item-name">{{ $d->produk->nama_produk ?? 'Item Dihapus' }}</div>
+                    <div class="item-name">{{ $d->produk->nama_produk ?? 'Item dihapus' }}</div>
                     <div class="item-row">
                         <div>{{ format_angka($d->qty) }} x {{ format_angka($d->harga) }}</div>
                         <div style="font-weight: 700;">{{ format_angka($d->subtotal) }}</div>

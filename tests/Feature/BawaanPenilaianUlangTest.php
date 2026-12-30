@@ -72,8 +72,8 @@ class BawaanPenilaianUlangTest extends TestCase
 
         $this->assertTerpilih($respon, $this->pilihanId(3, 'b'));
         $this->assertTerpilih($respon, $this->pilihanId(4, 'c'));
-        $respon->assertSee('Jawaban Lalu')
-            ->assertDontSee('Jawaban Sebelumnya');
+        $respon->assertSee('Jawaban lalu')
+            ->assertDontSee('Jawaban sebelumnya');
     }
 
     public function test_bookkeeping_overrides_last_answer_for_turnover(): void
@@ -86,7 +86,7 @@ class BawaanPenilaianUlangTest extends TestCase
 
         $this->assertTerpilih($respon, $this->pilihanId(1, 'b'));
         $this->assertTidakTerpilih($respon, $this->pilihanId(1, 'a'));
-        $respon->assertSee('Jawaban Lalu');
+        $respon->assertSee('Jawaban lalu');
     }
 
     public function test_last_answer_fills_turnover_when_there_is_no_bookkeeping(): void

@@ -11,7 +11,7 @@
 <div class="card border-0 shadow-sm mb-3">
   <div class="card-body">
     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-      <h2 class="h5 mb-0">Riwayat Pengajuan</h2>
+      <h2 class="h5 mb-0">Riwayat pengajuan</h2>
       <span class="badge bg-primary">Pengajuan ke-{{ $ke }} dari {{ $riwayat->count() }}</span>
       @if($jumlahDitolak > 0)
         <span class="badge bg-danger">Sebelumnya ditolak {{ $jumlahDitolak }}&times;</span>
@@ -22,7 +22,7 @@
       <div class="table-responsive mt-2">
         <table class="table table-sm align-middle mb-0">
           <thead class="table-light">
-            <tr><th class="kol-no">No.</th><th>Diajukan</th><th>Nama Usaha</th><th>Status</th><th>Alasan</th><th>Diputuskan</th><th></th></tr>
+            <tr><th class="kol-no">No.</th><th>Diajukan</th><th>Nama usaha</th><th>Status</th><th>Alasan</th><th>Diputuskan</th><th></th></tr>
           </thead>
           <tbody>
             @foreach($riwayat as $i => $r)
@@ -43,7 +43,7 @@
                 </td>
                 <td class="text-end">
                   @if($r->id === $pengajuan->id)
-                    <span class="text-muted small">Sedang Dibuka</span>
+                    <span class="text-muted small">Sedang dibuka</span>
                   @else
                     <a href="{{ route('admin.pengajuan.show', $r->id) }}" class="btn btn-sm btn-outline-secondary">Lihat</a>
                   @endif

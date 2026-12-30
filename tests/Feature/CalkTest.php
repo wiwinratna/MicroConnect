@@ -159,16 +159,16 @@ class CalkTest extends TestCase
         $respons = $this->halaman()->assertSee('Catatan atas Laporan Keuangan (CaLK)')
             ->assertSee('mengacu pada SAK EMKM')->assertDontSee('sesuai dengan SAK EMKM');
         $calk = $respons->viewData('calk');
-        $this->assertSame('Bolu Uji', $calk['umum']['Nama Usaha']);
+        $this->assertSame('Bolu Uji', $calk['umum']['Nama usaha']);
         $this->assertArrayNotHasKey('NIB', $calk['umum']);
         $this->assertArrayNotHasKey('Persediaan', $calk['kebijakan']);
-        $this->assertStringContainsString('Belum ada aset tetap', $calk['kebijakan']['Aset Tetap']);
+        $this->assertStringContainsString('Belum ada aset tetap', $calk['kebijakan']['Aset tetap']);
 
         $this->user->umkm->update(['rumpun' => 'barang', 'recording_method' => 'perpetual', 'inventory_method' => 'FIFO']);
         $this->transaksi('2026-11-20', '121', '111', 100000);
         $kebijakan = $this->halaman()->viewData('calk')['kebijakan'];
         $this->assertSame('Dicatat secara perpetual dan dinilai dengan metode masuk pertama keluar pertama (FIFO).', $kebijakan['Persediaan']);
-        $this->assertSame('Penyusutan tidak dihitung otomatis.', $kebijakan['Aset Tetap']);
+        $this->assertSame('Penyusutan tidak dihitung otomatis.', $kebijakan['Aset tetap']);
     }
 
     public function test_own_note_is_kept_per_month_and_can_be_removed(): void
@@ -210,6 +210,6 @@ class CalkTest extends TestCase
         $this->simpan('Catatan untuk KADIN.');
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.umkm.laporan', $this->user->umkm->id) . '?bulan=2026-11')->assertOk()
-            ->assertSee('Catatan untuk KADIN.')->assertDontSee('Simpan Catatan');
+            ->assertSee('Catatan untuk KADIN.')->assertDontSee('Simpan catatan');
     }
 }

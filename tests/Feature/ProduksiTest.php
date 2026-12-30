@@ -178,6 +178,6 @@ class ProduksiTest extends TestCase
 
         $this->ke($this->u, '/umkm/dashboard')->assertSee('Produksi');
         $this->ke($this->u, route('umkm.produk.index'))->assertOk()->assertSee('Stok');
-        $this->ke($this->u, route('umkm.produksi.create'))->assertOk()->assertSee('Bahan yang Akan Terpakai')->assertSee('Roti');
+        $this->ke($this->u, route('umkm.produksi.create'))->assertOk()->assertSee('Bahan yang akan terpakai')->assertSee('Roti');
     }
 }

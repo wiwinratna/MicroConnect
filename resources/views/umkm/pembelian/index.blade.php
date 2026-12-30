@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Riwayat Pembelian')
+@section('title', 'Riwayat pembelian')
 
 @push('styles')
 <style>
@@ -182,12 +182,12 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1">Riwayat <strong>Pembelian</strong></h1>
+        <h1 class="h3 mb-1">Riwayat <strong>pembelian</strong></h1>
         <p class="text-muted mb-0" style="font-size:.85rem;">Semua belanja usaha Anda.</p>
     </div>
 </div>
 
-<h2 class="h6 fw-bold mb-2">Pembelian per Nota</h2>
+<h2 class="h6 fw-bold mb-2">Pembelian per nota</h2>
 <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
     <div class="card-header bg-white border-bottom p-3 kepala-tabel">
         <form action="{{ route('umkm.pembelian.index') }}" method="GET" class="saring">
@@ -195,7 +195,7 @@
           @include('partials.aksi-saring', ['url' => route('umkm.pembelian.index')])
         </form>
         <a href="{{ route('umkm.pembelian.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
-            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Pembelian Baru
+            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Pembelian baru
         </a>
     </div>
     <div class="table-responsive">
@@ -216,8 +216,8 @@
                         <th style="width:110px">Tanggal</th>
                         <th>Supplier</th>
                         <th style="width:150px">No. Nota</th>
-                        <th style="width:110px" class="text-center">Jumlah Item</th>
-                        <th style="width:150px" class="text-end">Total Pembelian</th>
+                        <th style="width:110px" class="text-center">Jumlah item</th>
+                        <th style="width:150px" class="text-end">Total pembelian</th>
                         <th style="width:100px" class="text-end">Aksi</th>
                     </tr>
                 </thead>
@@ -247,7 +247,7 @@
                                         <a href="{{ asset('storage/' . $row->bukti_pembelian) }}" target="_blank"
                                            class="ms-2 badge bg-primary text-white text-decoration-none shadow-sm"
                                            style="font-size:0.8rem; border-radius: 6px;">
-                                            Lihat Bukti
+                                            Lihat bukti
                                         </a>
                                     @endif
                                 </td>
@@ -273,7 +273,7 @@
                                                 data-nota="{{ $row->nomor_nota ?: '-' }}"
                                                 data-total="{{ rupiah($row->total) }}"
                                                 data-b64="{{ $detailsB64 }}"
-                                                title="Lihat Detail">
+                                                title="Lihat detail">
                                             <i data-feather="eye" style="width: 14px; height: 14px;"></i>
                                         </button>
                                         
@@ -286,13 +286,13 @@
                                             </button>
                                         @else
                                             <a href="{{ route('umkm.pembelian.edit', $row->id) }}"
-                                               class="btn-action-edit" title="Edit Pembelian">
+                                               class="btn-action-edit" title="Edit pembelian">
                                                 <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                             </a>
                                             <form action="{{ route('umkm.pembelian.destroy', $row->id) }}" method="POST" class="d-inline-block m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus Riwayat Pembelian ini? Stok bahan yang sudah masuk akan ditarik kembali.');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn-action-edit text-danger" title="Hapus Pembelian" style="background:var(--mn-danger-bg); border-color:var(--mn-danger-bg);">
+                                                <button type="submit" class="btn-action-edit text-danger" title="Hapus pembelian" style="background:var(--mn-danger-bg); border-color:var(--mn-danger-bg);">
                                                     <i data-feather="trash-2" style="width: 14px; height: 14px;"></i>
                                                 </button>
                                             </form>
@@ -321,8 +321,8 @@
     {{-- Header --}}
     <div class="pb-header">
         <div>
-            <p class="pb-eyebrow">Riwayat Pembelian</p>
-            <h5 class="pb-title" id="pb-title">Detail Pembelian</h5>
+            <p class="pb-eyebrow">Riwayat pembelian</p>
+            <h5 class="pb-title" id="pb-title">Detail pembelian</h5>
         </div>
         <button class="pb-close" id="pb-close-top">&times;</button>
     </div>
@@ -338,7 +338,7 @@
             <span class="pb-meta-value" id="pb-nota">—</span>
         </div>
         <div class="pb-meta-item pb-meta-total">
-            <span class="pb-meta-label">Total Pembelian</span>
+            <span class="pb-meta-label">Total pembelian</span>
             <span class="pb-meta-value" id="pb-total">—</span>
         </div>
     </div>
@@ -349,9 +349,9 @@
             <thead>
                 <tr>
                     <th>No.</th>
-                    <th class="col-bahan">Nama Bahan</th>
+                    <th class="col-bahan">Nama bahan</th>
                     <th class="col-qty">Jumlah</th>
-                    <th class="col-harga">Harga / Satuan</th>
+                    <th class="col-harga">Harga / satuan</th>
                     <th class="col-sub">Subtotal</th>
                 </tr>
             </thead>
@@ -396,7 +396,7 @@
         }
 
         // Fill header & meta
-        title.textContent   = 'Detail Pembelian \u2014 ' + tanggal;
+        title.textContent   = 'Detail pembelian \u2014 ' + tanggal;
         elSup.textContent   = supplier;
         elNota.textContent  = nota;
         elTotal.textContent = total;

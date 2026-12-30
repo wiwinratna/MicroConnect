@@ -1,7 +1,7 @@
             @if(feature_can('laporan_penjualan'))
             <div class="tab-pane fade" id="tab-jual">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0">Riwayat Penjualan Produk</h5>
+                    <h5 class="mb-0">Riwayat penjualan produk</h5>
                     <div class="d-flex align-items-center gap-3">
                         <h5 class="mb-0 fw-bold text-success">Total: {{ rupiah($totalPenjualan) }}</h5>
                         <div class="border-start ps-3 gap-2 d-flex">
@@ -15,7 +15,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="kol-no">No.</th>
-                                <th>Tanggal</th><th>Pembeli/Ket</th><th>Item Terjual</th><th class="text-end">Total</th>
+                                <th>Tanggal</th><th>Pembeli/ket</th><th>Item terjual</th><th class="text-end">Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -36,7 +36,7 @@
                         @if(count($penjualanList) > 0)
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="4" class="text-end">Total Penjualan</td>
+                                <td colspan="4" class="text-end">Total penjualan</td>
                                 <td class="text-end text-success">{{ rupiah($totalPenjualan) }}</td>
                             </tr>
                         </tfoot>

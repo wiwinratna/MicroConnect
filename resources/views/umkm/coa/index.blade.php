@@ -60,7 +60,7 @@
             <form action="{{ route('umkm.coa.index') }}" method="GET" class="saring">
               @include('partials.saring-cari', ['petunjuk' => 'Cari kode atau nama akun'])
               <select name="filter_header" class="form-select" aria-label="Header akun">
-                <option value="">Semua Header</option>
+                <option value="">Semua header</option>
                 @foreach(['1' => 'Aset', '2' => 'Kewajiban', '3' => 'Modal', '4' => 'Pendapatan', '5' => 'Beban'] as $kode => $nama)
                   <option value="{{ $kode }}" @selected((string) request('filter_header') === (string) $kode)>{{ $nama }}</option>
                 @endforeach
@@ -70,7 +70,7 @@
 
             {{-- Action --}}
             <a href="{{ route('umkm.coa.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
-                <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Tambah Akun
+                <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Tambah akun
             </a>
         </div>
     </div>
@@ -81,8 +81,8 @@
                     <th class="kol-no">No.</th>
                     <th style="width: 120px;">Header</th>
                     <th style="width: 100px;">Kode</th>
-                    <th>Nama Akun</th>
-                    <th style="width: 140px;">Posisi Normal</th>
+                    <th>Nama akun</th>
+                    <th style="width: 140px;">Posisi normal</th>
                     <th class="text-end" style="width: 100px;">Aksi</th>
                 </tr>
             </thead>
@@ -143,15 +143,15 @@
                                     <i data-feather="search" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">Akun Tidak Ditemukan</h6>
+                            <h6 class="fw-bold text-dark mb-1">Akun tidak ditemukan</h6>
                             <p class="text-muted small mb-4">Coba kata kunci atau filter lain.</p>
                             @if(request('search') || request('filter_header'))
                                 <a href="{{ route('umkm.coa.index') }}" class="btn btn-outline-primary shadow-sm" style="border-radius: 8px;">
-                                    Tampilkan Semua Akun
+                                    Tampilkan semua akun
                                 </a>
                             @else
                                 <a href="{{ route('umkm.coa.create') }}" class="btn btn-primary shadow-sm" style="border-radius: 8px;">
-                                    <i data-feather="plus" style="width:14px;height:14px; margin-right:4px;"></i> Tambah Akun
+                                    <i data-feather="plus" style="width:14px;height:14px; margin-right:4px;"></i> Tambah akun
                                 </a>
                             @endif
                         </td>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function confirmDeleteCoa(id, nama) {
     Swal.fire({
-        title: 'Konfirmasi Hapus',
+        title: 'Konfirmasi hapus',
         html: `Hapus akun <strong>${nama}</strong>?<br><br>
                <span style="font-size:0.85rem; color:var(--mn-danger-text);">
                Kalau akun ini sudah dipakai di jurnal, laporan bisa tidak seimbang.

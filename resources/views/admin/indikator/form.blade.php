@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', $indikator->exists ? 'Ubah Pertanyaan' : 'Tambah Pertanyaan')
+@section('title', $indikator->exists ? 'Ubah pertanyaan' : 'Tambah pertanyaan')
 
 @php
     $sistem = $indikator->exists && \App\Services\IndikatorService::namaSistem($indikator->nama);
@@ -12,7 +12,7 @@
 
 @section('content')
 <div class="container-fluid p-0 halaman-form">
-  <h1 class="h3 mb-3">{{ $indikator->exists ? 'Ubah Pertanyaan' : 'Tambah Pertanyaan' }}</h1>
+  <h1 class="h3 mb-3">{{ $indikator->exists ? 'Ubah pertanyaan' : 'Tambah pertanyaan' }}</h1>
 
   @if($errors->any())
     <div class="alert alert-danger">
@@ -28,18 +28,18 @@
       <div class="card-body">
         <div class="row g-3">
           <div class="col-md-9">
-            <label class="form-label" for="nama">Nama Indikator</label>
+            <label class="form-label" for="nama">Nama indikator</label>
             <input type="text" id="nama" name="nama" class="form-control" maxlength="150" required
                    value="{{ old('nama', $indikator->nama) }}" placeholder="Contoh: Pemasaran" @readonly($sistem)>
             @if($sistem)<div class="form-text">Dipakai sistem, tidak bisa diubah.</div>@endif
           </div>
           <div class="col-md-3">
-            <label class="form-label" for="urutan">Urutan Tampil</label>
+            <label class="form-label" for="urutan">Urutan tampil</label>
             <input type="number" id="urutan" name="urutan" class="form-control" min="1" max="255" required
                    value="{{ old('urutan', $indikator->urutan) }}">
           </div>
           <div class="col-12">
-            <label class="form-label" for="pertanyaan">Pertanyaan yang Dibaca UMKM</label>
+            <label class="form-label" for="pertanyaan">Pertanyaan yang dibaca UMKM</label>
             <textarea id="pertanyaan" name="pertanyaan" rows="2" class="form-control" maxlength="1000" required>{{ old('pertanyaan', $indikator->pertanyaan) }}</textarea>
           </div>
           <div class="col-12">
@@ -52,8 +52,8 @@
 
     <div class="card">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h2 class="card-title">Pilihan Jawaban dan Skor</h2>
-        <button type="button" class="btn btn-sm btn-outline-primary" id="tambahPilihan">Tambah Pilihan</button>
+        <h2 class="card-title">Pilihan jawaban dan skor</h2>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="tambahPilihan">Tambah pilihan</button>
       </div>
       <div class="card-body" id="daftarPilihan" data-berikutnya="{{ count($pilihan) }}">
         @foreach(array_values($pilihan) as $i => $p)
@@ -68,7 +68,7 @@
 
     <div class="d-flex justify-content-end gap-2">
       <a href="{{ route('admin.indikator.index') }}" class="btn btn-light">Batal</a>
-      <button type="submit" class="btn btn-primary">Simpan Pertanyaan</button>
+      <button type="submit" class="btn btn-primary">Simpan pertanyaan</button>
     </div>
   </form>
 </div>

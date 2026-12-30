@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1">Produksi</h1>
         <p class="text-muted mb-0">Bahan berkurang sesuai resep, stok produk bertambah.</p>
     </div>
-    <a href="{{ route('umkm.produksi.create') }}" class="btn btn-primary"><i data-lucide="plus" style="width:16px;height:16px"></i> Catat Produksi</a>
+    <a href="{{ route('umkm.produksi.create') }}" class="btn btn-primary"><i data-lucide="plus" style="width:16px;height:16px"></i> Catat produksi</a>
 </div>
 
 <p class="small text-muted">Catat produksi di sini, lalu jual lewat Kasir atau Penjualan.</p>
@@ -21,10 +21,10 @@
                     <th class="kol-no">No.</th>
                     <th>Tanggal</th>
                     <th>Kode</th>
-                    <th>Hasil Produksi</th>
-                    <th class="text-end">Nilai Bahan</th>
-                    <th class="text-end">Biaya Lain</th>
-                    <th class="text-end">Harga Pokok Total</th>
+                    <th>Hasil produksi</th>
+                    <th class="text-end">Nilai bahan</th>
+                    <th class="text-end">Biaya lain</th>
+                    <th class="text-end">Harga pokok total</th>
                     <th class="text-center">Aksi</th>
                 </tr>
             </thead>

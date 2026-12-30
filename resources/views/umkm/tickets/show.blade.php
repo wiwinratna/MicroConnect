@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Detail Tiket: ' . $ticket->kode_ticket)
+@section('title', 'Detail tiket: ' . $ticket->kode_ticket)
 
 @push('styles')
 <style>
@@ -39,7 +39,7 @@
 @section('content')
 <div class="mb-4">
     <a href="{{ route('umkm.tickets.index') }}" class="text-decoration-none text-muted small fw-semibold d-flex align-items-center gap-1 mb-2">
-        <i data-feather="chevron-left" style="width:14px; height:14px;"></i> Kembali ke Daftar Tiket
+        <i data-feather="chevron-left" style="width:14px; height:14px;"></i> Kembali ke daftar tiket
     </a>
     <div class="d-flex justify-content-between align-items-end">
         <div>
@@ -112,7 +112,7 @@
                                     <i data-feather="lock" style="width:12px; height:12px; margin-right:3px; margin-bottom:2px;"></i> Hanya Anda dan tim KADIN yang bisa membaca.
                                 </div>
                                 <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm d-flex align-items-center gap-2" style="border-radius:10px;">
-                                    Kirim Balasan <i data-feather="send" style="width:14px; height:14px;"></i>
+                                    Kirim balasan <i data-feather="send" style="width:14px; height:14px;"></i>
                                 </button>
                             </div>
                         </form>

@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Edit Pelanggan')
+@section('title', 'Edit pelanggan')
 
 @push('styles')
 <style>
@@ -39,9 +39,9 @@
        style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
-        Kembali ke Daftar Pelanggan
+        Kembali ke daftar pelanggan
     </a>
-    <h1 class="h3 mb-0">Ubah <strong>Pelanggan</strong></h1>
+    <h1 class="h3 mb-0">Ubah <strong>pelanggan</strong></h1>
     <p class="text-muted" style="font-size:.78rem;margin-top:2px;">Data dan kontak pelanggan.</p>
 </div>
 
@@ -60,24 +60,24 @@
                     @method('PUT')
 
                     {{-- SECTION 1: PROFIL DASAR --}}
-                    <p class="section-label">Profil & Identitas Pelanggan</p>
+                    <p class="section-label">Profil & identitas pelanggan</p>
                     
                     <div class="row g-4 mb-4">
                         <div class="col-md-6">
-                            <label class="form-label">Nama Pelanggan <span class="req">*</span></label>
+                            <label class="form-label">Nama pelanggan <span class="req">*</span></label>
                             <input type="text" name="nama_pelanggan" class="form-control"
                                    value="{{ old('nama_pelanggan', $pelanggan->nama_pelanggan) }}"
-                                   required placeholder="Nama Individu / Panggilan" autofocus>
+                                   required placeholder="Nama individu / panggilan" autofocus>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Nama Instansi / Toko / Perusahaan</label>
+                            <label class="form-label">Nama instansi / toko / perusahaan</label>
                             <input type="text" name="nama_instansi" class="form-control"
                                    value="{{ old('nama_instansi', $pelanggan->nama_instansi) }}"
                                    placeholder="Contoh: PT. Maju Bersama">
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Nama PIC / Penanggung Jawab</label>
+                            <label class="form-label">Nama PIC / penanggung jawab</label>
                             <input type="text" name="nama_pic" class="form-control"
                                    value="{{ old('nama_pic', $pelanggan->nama_pic) }}"
                                    placeholder="Bila perlu">
@@ -89,12 +89,12 @@
                                    placeholder="Untuk administrasi">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Upload Foto KTP</label>
+                            <label class="form-label">Upload foto KTP</label>
                             <div class="upload-zone {{ $pelanggan->foto_ktp ? 'has-file' : '' }}" id="ktpZone">
                                 <input type="file" name="foto_ktp" id="foto_ktp" accept="image/*">
                                 <div class="placeholder-content">
                                     <i data-feather="upload-cloud" style="width:24px;height:24px;color:var(--mn-text-faint);margin-bottom:.5rem;"></i>
-                                    <div style="font-size:.78rem;font-weight:600;color:var(--mn-text-muted);">Klik / Seret foto baru</div>
+                                    <div style="font-size:.78rem;font-weight:600;color:var(--mn-text-muted);">Klik / seret foto baru</div>
                                     <div style="font-size:0.8rem;color:var(--mn-text-faint);">Kosongkan bila tidak diganti</div>
                                 </div>
                                 <img src="{{ $pelanggan->foto_ktp ? asset('storage/'.$pelanggan->foto_ktp) : '' }}" class="preview-img" id="ktpPreview" alt="Preview KTP">
@@ -103,7 +103,7 @@
                     </div>
 
                     {{-- SECTION 2: KONTAK & ALAMAT --}}
-                    <p class="section-label mt-2">Kontak & Alamat Pengiriman</p>
+                    <p class="section-label mt-2">Kontak & alamat pengiriman</p>
                     
                     <div class="row g-4 mb-2">
                         <div class="col-md-4">
@@ -135,12 +135,12 @@
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label">Alamat Lengkap</label>
+                            <label class="form-label">Alamat lengkap</label>
                             <textarea name="alamat" class="form-control" rows="2"
                                       placeholder="Alamat domisili atau pengiriman...">{{ old('alamat', $pelanggan->alamat) }}</textarea>
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Catatan Tambahan</label>
+                            <label class="form-label">Catatan tambahan</label>
                             <input type="text" name="catatan" class="form-control"
                                    value="{{ old('catatan', $pelanggan->catatan) }}"
                                    placeholder="Info tambahan tentang pelanggan ini...">
@@ -150,7 +150,7 @@
                     <div class="action-footer">
                         <button type="submit" class="btn btn-primary px-4">
                             <i data-feather="save" style="width:14px;height:14px;margin-right:5px;"></i>
-                            Simpan Perubahan
+                            Simpan perubahan
                         </button>
                         <a href="{{ route('umkm.etalase.pelanggan.index') }}" class="btn btn-outline-secondary px-4">Batal</a>
                     </div>

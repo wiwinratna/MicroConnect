@@ -28,7 +28,7 @@
             <th>Periode</th>
             <th class="text-center">Skor</th>
             <th>Rekomendasi</th>
-            @if($status === 'selesai') <th>Level Akhir</th> @endif
+            @if($status === 'selesai') <th>Level akhir</th> @endif
             <th class="text-end">Aksi</th>
           </tr>
         </thead>

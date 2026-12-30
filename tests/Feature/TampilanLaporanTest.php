@@ -90,7 +90,7 @@ class TampilanLaporanTest extends TestCase
 
         $this->get('/umkm/laporan?bulan=' . now()->format('Y-m'))->assertOk()
             ->assertSee('laporan-tab', false)
-            ->assertSeeInOrder(['<tfoot>', 'Total Penjualan', 'Rp 10.000', '</tfoot>'], false)
+            ->assertSeeInOrder(['<tfoot>', 'Total penjualan', 'Rp 10.000', '</tfoot>'], false)
             // Journal footer: total debit equals total credit (cash sale, revenue at item price).
             ->assertSeeInOrder(['<tfoot>', '>Total</td>', '10.000', '10.000', '</tfoot>'], false);
     }
@@ -119,9 +119,9 @@ class TampilanLaporanTest extends TestCase
 
         $this->sebagai($u)->get('/umkm/laporan?bulan=' . now()->format('Y-m'))->assertOk()
             ->assertSeeInOrder(['<tfoot>', '>Total</td>', 'Rp 150.000', 'Rp 40.000', 'Rp 110.000', '</tfoot>'], false)
-            ->assertSeeInOrder(['<tfoot>', 'Total Nilai Persediaan Masuk', 'Rp 22.000', '</tfoot>'], false)
+            ->assertSeeInOrder(['<tfoot>', 'Total nilai persediaan masuk', 'Rp 22.000', '</tfoot>'], false)
             // Stock columns hold quantities, so they must not be labelled as cash.
-            ->assertSeeInOrder(['Mutasi Stok Persediaan', '>Masuk</th>', 'Keluar (Pakai/Jual)'], false)
+            ->assertSeeInOrder(['Mutasi stok persediaan', '>Masuk</th>', 'Keluar (pakai/jual)'], false)
             ->assertDontSee('Kas Masuk (Beli)');
     }
 }

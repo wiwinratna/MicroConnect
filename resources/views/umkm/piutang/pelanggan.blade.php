@@ -58,7 +58,7 @@
         <a href="{{ route('umkm.piutang.index') }}" 
            class="btn btn-outline-secondary btn-sm"
            style="border-radius:6px; font-weight:500; display:flex; align-items:center; gap:6px; padding: 0.4rem 0.8rem;">
-            <i data-feather="arrow-left" style="width:14px;height:14px;"></i> Kembali ke Piutang
+            <i data-feather="arrow-left" style="width:14px;height:14px;"></i> Kembali ke piutang
         </a>
     </div>
 </div>
@@ -82,7 +82,7 @@
           @include('partials.aksi-saring', ['url' => route('umkm.etalase.pelanggan.index')])
         </form>
         <a href="{{ route('umkm.etalase.pelanggan.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
-            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Tambah Pelanggan
+            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Tambah pelanggan
         </a>
     </div>
     <div class="table-responsive">
@@ -90,9 +90,9 @@
             <thead>
                 <tr>
                     <th class="kol-no">No.</th>
-                    <th>Nama Pelanggan</th>
-                    <th style="width: 250px;">Kontak & Info</th>
-                    <th style="width: 160px;">Total Piutang</th>
+                    <th>Nama pelanggan</th>
+                    <th style="width: 250px;">Kontak & info</th>
+                    <th style="width: 160px;">Total piutang</th>
                     <th style="width: 140px;">Status</th>
                     <th class="text-end" style="width: 100px;">Aksi</th>
                 </tr>
@@ -120,7 +120,7 @@
                                             {{ $p->alamat }}
                                         </span>
                                     @else
-                                        <span class="text-muted" style="font-size: 0.8rem; font-style: italic; margin-top: 1px;">Pelanggan Reguler</span>
+                                        <span class="text-muted" style="font-size: 0.8rem; font-style: italic; margin-top: 1px;">Pelanggan reguler</span>
                                     @endif
                                 </div>
                             </div>
@@ -161,17 +161,17 @@
                         <td>
                             @if($total > 0)
                                 <span style="background: var(--mn-danger-bg); color: var(--mn-danger-text); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
-                                    Ada Piutang
+                                    Ada piutang
                                 </span>
                             @else
                                 <span style="background: var(--mn-success-bg); color: var(--mn-success-text); font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.6rem; border-radius: 6px; display: inline-block;">
-                                    Lunas / Bersih
+                                    Lunas / bersih
                                 </span>
                             @endif
                         </td>
                         <td class="text-end">
                             <div class="d-flex justify-content-end gap-1">
-                                <a href="{{ route('umkm.etalase.pelanggan.edit', $p->id) }}" class="btn-action-edit" title="Edit Pelanggan">
+                                <a href="{{ route('umkm.etalase.pelanggan.edit', $p->id) }}" class="btn-action-edit" title="Edit pelanggan">
                                     <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                 </a>
                                 <form method="POST" action="{{ route('umkm.etalase.pelanggan.destroy', $p->id) }}" onsubmit="return confirm('Hapus pelanggan ini beserta data hutangnya?')">
@@ -191,10 +191,10 @@
                                     <i data-feather="users" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">Belum Ada Pelanggan</h6>
+                            <h6 class="fw-bold text-dark mb-1">Belum ada pelanggan</h6>
                             <p class="text-muted small mb-4" style="max-width: 300px; margin: 0 auto;">Daftar pelanggan Anda masih kosong. Tambahkan pelanggan pertama untuk mulai mencatat histori piutang secara terstruktur.</p>
                             <a href="{{ route('umkm.etalase.pelanggan.create') }}" class="btn btn-primary px-4 shadow-sm" style="border-radius: 8px;">
-                                <i data-feather="plus" style="width:14px;height:14px; margin-right:4px;"></i> Tambah Pelanggan Pertama
+                                <i data-feather="plus" style="width:14px;height:14px; margin-right:4px;"></i> Tambah pelanggan pertama
                             </a>
                         </td>
                     </tr>

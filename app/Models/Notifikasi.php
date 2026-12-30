@@ -27,20 +27,20 @@ class Notifikasi extends Model
 
     /** Name of each type as shown on screen. */
     public const LABEL = [
-        'registrasi_diterima'  => 'Registrasi Diterima',
-        'akun_aktif'           => 'Akun Aktif',
-        'pengajuan_ditolak'    => 'Pengajuan Ditolak',
-        'periode_dibuka'       => 'Periode Penilaian Dibuka',
-        'hasil_penilaian'      => 'Hasil Penilaian',
-        'iuran_terbit'         => 'Tagihan Iuran Terbit',
-        'iuran_pengingat'      => 'Pengingat Iuran',
-        'pengajuan_baru'       => 'Pengajuan Baru',
-        'penilaian_dikirim'    => 'Penilaian Ulang Masuk',
-        'pendampingan_dijawab' => 'Jawaban Pendampingan',
-        'tiket_masuk'          => 'Pesan Tiket Masuk',
-        'tiket_dibalas'        => 'Tiket Dibalas',
-        'pendampingan_selesai' => 'Pendampingan Selesai',
-        'iuran_dibayar'        => 'Iuran Dibayar',
+        'registrasi_diterima'  => 'Registrasi diterima',
+        'akun_aktif'           => 'Akun aktif',
+        'pengajuan_ditolak'    => 'Pengajuan ditolak',
+        'periode_dibuka'       => 'Periode penilaian dibuka',
+        'hasil_penilaian'      => 'Hasil penilaian',
+        'iuran_terbit'         => 'Tagihan iuran terbit',
+        'iuran_pengingat'      => 'Pengingat iuran',
+        'pengajuan_baru'       => 'Pengajuan baru',
+        'penilaian_dikirim'    => 'Penilaian ulang masuk',
+        'pendampingan_dijawab' => 'Jawaban pendampingan',
+        'tiket_masuk'          => 'Pesan tiket masuk',
+        'tiket_dibalas'        => 'Tiket dibalas',
+        'pendampingan_selesai' => 'Pendampingan selesai',
+        'iuran_dibayar'        => 'Iuran dibayar',
     ];
 
     /** Activity coming in to KADIN; shared by all Admin accounts. */

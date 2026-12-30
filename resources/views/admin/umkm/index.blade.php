@@ -10,7 +10,7 @@
       <p class="text-muted small mb-0">Data dan status UMKM binaan.</p>
     </div>
     <a href="{{ route('admin.umkm.create') }}" class="btn btn-primary px-3 rounded-pill">
-        <i data-feather="plus" class="me-1" style="width: 16px;"></i> Daftarkan UMKM Baru
+        <i data-feather="plus" class="me-1" style="width: 16px;"></i> Daftarkan UMKM baru
     </a>
   </div>
 
@@ -36,7 +36,7 @@
             <i data-feather="user-check" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div class="angka-label">UMKM Aktif</div>
+            <div class="angka-label">UMKM aktif</div>
             <div class="h4 fw-bold mb-0 text-success">{{ $totalAktif }}</div>
           </div>
         </div>
@@ -49,7 +49,7 @@
             <i data-feather="clock" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div class="angka-label">Belum Bayar Iuran</div>
+            <div class="angka-label">Belum bayar iuran</div>
             <div class="h4 fw-bold mb-0 text-danger">{{ $iuranBelumBayar }}</div>
           </div>
         </div>
@@ -63,13 +63,13 @@
         <form method="GET" action="{{ route('admin.umkm.index') }}" class="saring">
           @include('partials.saring-cari', ['petunjuk' => 'Cari nama usaha atau kode'])
           <select name="level" class="form-select" aria-label="Level">
-            <option value="">Semua Level</option>
+            <option value="">Semua level</option>
             @foreach($levels as $lv)
               <option value="{{ $lv->id }}" @selected(request('level') == $lv->id)>{{ $lv->nama_level }}</option>
             @endforeach
           </select>
           <select name="status" class="form-select" aria-label="Status">
-            <option value="">Semua Status</option>
+            <option value="">Semua status</option>
             <option value="aktif" @selected(request('status') === 'aktif')>Aktif</option>
             <option value="nonaktif" @selected(request('status') === 'nonaktif')>Nonaktif</option>
           </select>
@@ -82,11 +82,11 @@
           <tr>
             <th class="kol-no">No.</th>
             <th class="ps-4">Kode</th>
-            <th>Nama Usaha</th>
+            <th>Nama usaha</th>
             <th>Level</th>
-            <th>Kategori Usaha</th>
+            <th>Kategori usaha</th>
             <th>Aktivitas</th>
-            <th>Metode Inv</th>
+            <th>Metode inv</th>
             <th>Status</th>
             <th class="pe-4"></th>
           </tr>

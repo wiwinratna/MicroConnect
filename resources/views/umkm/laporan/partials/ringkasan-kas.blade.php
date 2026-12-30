@@ -20,7 +20,7 @@
                     @if($kasIn == 0 && $kasOut == 0 && $totalPendapatan == 0)
                         Belum ada transaksi di bulan ini.
                     @else
-                        {{ $untung ? 'Untung' : 'Rugi' }} Bulan Ini
+                        {{ $untung ? 'Untung' : 'Rugi' }} bulan ini
                         <div class="pn-level">{{ rupiah(abs($labaBersih)) }}</div>
                         <div class="small">Pendapatan {{ rupiah($totalPendapatan) }} dikurangi biaya {{ rupiah($totalHpp + $totalBeban) }}.</div>
                     @endif
@@ -29,21 +29,21 @@
                 <div class="row g-3 mb-4">
                     <div class="col-md-4">
                         <div class="ringkasan-kartu border-success">
-                            <div class="ringkasan-label">Uang Masuk</div>
+                            <div class="ringkasan-label">Uang masuk</div>
                             <div class="ringkasan-angka text-success">{{ rupiah($kasIn) }}</div>
                             <div class="ringkasan-bar"><span class="bg-success" style="width: {{ round($kasIn / $skala * 100) }}%"></span></div>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="ringkasan-kartu border-danger">
-                            <div class="ringkasan-label">Uang Keluar</div>
+                            <div class="ringkasan-label">Uang keluar</div>
                             <div class="ringkasan-angka text-danger">{{ rupiah($kasOut) }}</div>
                             <div class="ringkasan-bar"><span class="bg-danger" style="width: {{ round($kasOut / $skala * 100) }}%"></span></div>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="ringkasan-kartu border-primary">
-                            <div class="ringkasan-label">Sisa Uang</div>
+                            <div class="ringkasan-label">Sisa uang</div>
                             <div class="ringkasan-angka">{{ rupiah($kasAkhirPeriode) }}</div>
                             <div class="small text-muted">Awal bulan {{ rupiah($kasAwalPeriode) }}</div>
                         </div>
@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="row g-3">
-                    @foreach([['Dari Mana Uang Masuk?', $masukPerSumber, 'text-success'], ['Untuk Apa Uang Keluar?', $keluarPerSumber, 'text-danger']] as [$judul, $daftar, $warna])
+                    @foreach([['Dari mana uang masuk?', $masukPerSumber, 'text-success'], ['Untuk apa uang keluar?', $keluarPerSumber, 'text-danger']] as [$judul, $daftar, $warna])
                     <div class="col-md-6">
                         <div class="border rounded-3 p-3 h-100">
                             <h6 class="fw-bold mb-3">{{ $judul }}</h6>

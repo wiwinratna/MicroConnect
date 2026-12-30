@@ -1,13 +1,13 @@
 @extends('layouts.auth')
 
-@section('title', 'Ganti Password | Sistem KADIN')
+@section('title', 'Ganti password | Sistem KADIN')
 
 @section('content')
 <main class="mn-center">
     <span class="mn-center-logo">@include('partials.logo', ['tinggi' => '48px'])</span>
 
     <div class="mn-panel">
-        <h1 class="mn-title">Ganti Password</h1>
+        <h1 class="mn-title">Ganti password</h1>
         @if(auth()->user()->must_change_password)
             <p class="mn-lead">Password Anda bersifat sementara dan harus diganti</p>
             <div class="mn-notice mn-notice-warn">
@@ -18,7 +18,7 @@
             <p class="mn-lead">Anda boleh mengganti password sekarang atau nanti</p>
             <div class="mn-notice mn-notice-warn">
                 Akun Anda masih memakai password awal. Sebaiknya diganti, tetapi tidak wajib.
-                Kalau dilewati, Anda bisa mengganti kapan saja lewat <strong>nama Anda di pojok kanan atas, lalu Ganti Password</strong>.
+                Kalau dilewati, Anda bisa mengganti kapan saja lewat <strong>nama Anda di pojok kanan atas, lalu ganti password</strong>.
             </div>
         @endif
 
@@ -34,7 +34,7 @@
             @csrf
 
             <div class="mn-field">
-                <label class="form-label" for="current_password">Password Lama</label>
+                <label class="form-label" for="current_password">Password lama</label>
                 <div class="mn-password">
                     <input class="form-control" type="password" id="current_password" name="current_password" required
                            placeholder="Password yang Anda pakai untuk masuk" autofocus>
@@ -43,7 +43,7 @@
             </div>
 
             <div class="mn-field">
-                <label class="form-label" for="password">Password Baru</label>
+                <label class="form-label" for="password">Password baru</label>
                 <div class="mn-password">
                     <input class="form-control" type="password" id="password" name="password" required
                            placeholder="Minimal 6 karakter" minlength="6">
@@ -52,7 +52,7 @@
             </div>
 
             <div class="mn-field">
-                <label class="form-label" for="password_confirmation">Konfirmasi Password Baru</label>
+                <label class="form-label" for="password_confirmation">Konfirmasi password baru</label>
                 <div class="mn-password">
                     <input class="form-control" type="password" id="password_confirmation" name="password_confirmation" required
                            placeholder="Ulangi password baru" minlength="6">
@@ -60,12 +60,12 @@
                 </div>
             </div>
 
-            <button type="submit" class="mn-submit">Ganti Password &amp; Lanjutkan</button>
+            <button type="submit" class="mn-submit">Ganti password &amp; lanjutkan</button>
         </form>
 
         @unless(auth()->user()->must_change_password)
             <p class="mn-below">
-                <a href="{{ auth()->user()->user_group === 'admin' ? route('admin.dashboard') : route('umkm.dashboard') }}">Nanti Saja</a>
+                <a href="{{ auth()->user()->user_group === 'admin' ? route('admin.dashboard') : route('umkm.dashboard') }}">Nanti saja</a>
             </p>
         @endunless
 

@@ -38,7 +38,7 @@
         <table class="main" width="100%" cellpadding="0" cellspacing="0">
             <tr>
                 <td class="header">
-                    <h1>Selamat Datang di MicroConnect!</h1>
+                    <h1>Selamat datang di MicroConnect!</h1>
                     <p>Akun UMKM Anda telah berhasil dibuat</p>
                 </td>
             </tr>
@@ -52,11 +52,11 @@
                     <div class="info-box">
                         <table>
                             <tr>
-                                <td>Nama Usaha</td>
+                                <td>Nama usaha</td>
                                 <td>{{ $umkm->nama_usaha ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Kategori Usaha</td>
+                                <td>Kategori usaha</td>
                                 <td>{{ $umkm->jenis_usaha ?? '-' }}</td>
                             </tr>
                             <tr>
@@ -68,7 +68,7 @@
 
                     {{-- Credential --}}
                     <div class="credential-box">
-                        <h3>Informasi Login Anda</h3>
+                        <h3>Informasi login Anda</h3>
                         <table>
                             <tr>
                                 <td>Email</td>
@@ -91,7 +91,7 @@
                     </div>
 
                     {{-- Instruksi Login --}}
-                    <p><strong>Cara Login:</strong></p>
+                    <p><strong>Cara login:</strong></p>
                     <ol class="steps">
                         <li>Buka halaman login: <a href="{{ $loginUrl }}">{{ $loginUrl }}</a></li>
                         <li>Masukkan email dan password di atas</li>
@@ -102,7 +102,7 @@
                     </ol>
 
                     <p style="text-align: center; margin-top: 24px;">
-                        <a href="{{ $loginUrl }}" class="btn-login">Login Sekarang</a>
+                        <a href="{{ $loginUrl }}" class="btn-login">Login sekarang</a>
                     </p>
 
                     <p style="margin-top: 24px;">Jika Anda memiliki pertanyaan, silakan hubungi Admin KADIN melalui fitur <strong>Pengaduan & Konsultasi</strong> di dalam sistem.</p>

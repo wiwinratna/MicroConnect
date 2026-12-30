@@ -80,26 +80,26 @@ class DashboardUmkmService
 
         $periode = $this->penilaianUlang->periodeBerlaku();
         if ($periode && !$this->penilaianUlang->sudahMengisi($umkm, $periode)) {
-            $info[] = $this->item('Penilaian Ulang Dibuka',
+            $info[] = $this->item('Penilaian ulang dibuka',
                 'Isi kuesioner sampai ' . $periode->tanggal_selesai->translatedFormat('j F Y') . '.',
-                route('umkm.penilaian-ulang.index'), 'Isi Sekarang');
+                route('umkm.penilaian-ulang.index'), 'Isi sekarang');
         }
 
         if ($iuranBelumLunas) {
-            $info[] = $this->item('Iuran Belum Dibayar',
+            $info[] = $this->item('Iuran belum dibayar',
                 'Iuran ' . rupiah($iuranBelumLunas->nominal) . ' menunggu pembayaran.',
                 route('umkm.iuran.index'), 'Bayar');
         }
 
         if ($jumlahStokMenipis > 0) {
-            $info[] = $this->item('Stok Bahan Menipis',
+            $info[] = $this->item('Stok bahan menipis',
                 $jumlahStokMenipis . ' bahan hampir habis.', null, null);
         }
 
         if ($info === []) {
-            $info[] = $this->item('Tips Hari Ini',
+            $info[] = $this->item('Tips hari ini',
                 'Catat setiap penjualan dan pengeluaran di hari yang sama agar laporan selalu tepat.',
-                route('umkm.laporan.index'), 'Lihat Laporan');
+                route('umkm.laporan.index'), 'Lihat laporan');
         }
 
         return $info;

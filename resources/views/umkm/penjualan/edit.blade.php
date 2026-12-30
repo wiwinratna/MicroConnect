@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Edit Penjualan')
+@section('title', 'Edit penjualan')
 
 @push('styles')
 <style>
@@ -50,7 +50,7 @@
     <div class="col-xl-9">
         <div class="d-flex justify-content-between align-items-start page-header">
             <div>
-                <h1 class="page-title">Ubah <strong>Penjualan</strong></h1>
+                <h1 class="page-title">Ubah <strong>penjualan</strong></h1>
                 <p class="page-subtitle"><strong>{{ $penjualan->kode_penjualan }}</strong>. Stok dan jurnal menyesuaikan otomatis.</p>
             </div>
             <a href="{{ route('umkm.penjualan.index') }}" class="btn btn-light shadow-sm" style="border-radius: 10px; padding: 0.625rem 1.25rem; font-weight: 600; color: var(--mn-text-muted); font-size: 0.8125rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -75,22 +75,22 @@
             <div class="premium-card mb-4">
                 <div class="p-4 p-md-5">
                     <div class="card-section-title">
-                        <i data-feather="info"></i> Informasi Utama Transaksi
+                        <i data-feather="info"></i> Informasi utama transaksi
                     </div>
 
                     <div class="row">
                         <div class="col-md-3">
                             <div class="form-group-custom">
-                                <label class="label-custom">Tanggal Penjualan</label>
+                                <label class="label-custom">Tanggal penjualan</label>
                                 <input type="date" name="tanggal" class="input-custom" required value="{{ old('tanggal', $penjualan->tanggal->format('Y-m-d')) }}">
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="form-group-custom">
-                                <label class="label-custom">Metode Pembayaran</label>
+                                <label class="label-custom">Metode pembayaran</label>
                                 <select name="metode_pembayaran" id="metode_pembayaran" class="input-custom select-custom" onchange="togglePiutangFields()">
-                                    <option value="tunai" {{ old('metode_pembayaran', $penjualan->piutang ? 'piutang' : 'tunai') == 'tunai' ? 'selected' : '' }}>Tunai (Lunas)</option>
-                                    <option value="piutang" {{ old('metode_pembayaran', $penjualan->piutang ? 'piutang' : 'tunai') == 'piutang' ? 'selected' : '' }}>Piutang (Kredit)</option>
+                                    <option value="tunai" {{ old('metode_pembayaran', $penjualan->piutang ? 'piutang' : 'tunai') == 'tunai' ? 'selected' : '' }}>Tunai (lunas)</option>
+                                    <option value="piutang" {{ old('metode_pembayaran', $penjualan->piutang ? 'piutang' : 'tunai') == 'piutang' ? 'selected' : '' }}>Piutang (kredit)</option>
                                 </select>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                         </div>
                         <div class="col-md-3">
                             <div class="form-group-custom">
-                                <label class="label-custom">Kode Transaksi</label>
+                                <label class="label-custom">Kode transaksi</label>
                                 <input type="text" class="input-custom bg-light" value="{{ $penjualan->kode_penjualan }}" readonly style="font-family: monospace;">
                             </div>
                         </div>
@@ -134,9 +134,9 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group-custom">
-                                    <label class="label-custom">Pelanggan Terdaftar</label>
+                                    <label class="label-custom">Pelanggan terdaftar</label>
                                     <select name="pelanggan_id" id="pelanggan_id" class="input-custom select-custom">
-                                        <option value="">-- Pilih Pelanggan --</option>
+                                        <option value="">-- Pilih pelanggan --</option>
                                         @foreach($pelanggan as $plg)
                                             <option value="{{ $plg->id }}" {{ old('pelanggan_id', $penjualan->piutang->pelanggan_id ?? '') == $plg->id ? 'selected' : '' }}>{{ $plg->nama_pelanggan }}</option>
                                         @endforeach
@@ -145,7 +145,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group-custom">
-                                    <label class="label-custom">Batas Waktu Jatuh Tempo</label>
+                                    <label class="label-custom">Batas waktu jatuh tempo</label>
                                     <input type="date" name="jatuh_tempo" id="jatuh_tempo" class="input-custom" value="{{ old('jatuh_tempo', optional(optional($penjualan->piutang)->jatuh_tempo)->format('Y-m-d')) }}">
                                 </div>
                             </div>
@@ -153,20 +153,20 @@
                     </div>
 
                     <div class="form-group-custom mt-2">
-                        <label class="label-custom">Catatan Tambahan</label>
+                        <label class="label-custom">Catatan tambahan</label>
                         <textarea name="catatan" class="input-custom" rows="2" placeholder="Tulis catatan internal jika ada...">{{ old('catatan', $penjualan->catatan) }}</textarea>
                     </div>
 
                     <div class="mt-5 mb-4">
                         <div class="card-section-title">
-                            <i data-feather="package"></i> Rincian Produk Dijual
+                            <i data-feather="package"></i> Rincian produk dijual
                         </div>
                     </div>
 
                     <div id="rows-container">
                         <div class="row g-2 mb-2 d-none d-md-flex" style="padding: 0 1.25rem;">
                             <div class="col-md-8"><span class="label-custom m-0">Produk</span></div>
-                            <div class="col-md-3 text-center"><span class="label-custom m-0">Kuantitas (Qty)</span></div>
+                            <div class="col-md-3 text-center"><span class="label-custom m-0">Kuantitas (qty)</span></div>
                             <div class="col-md-1"></div>
                         </div>
 
@@ -183,7 +183,7 @@
                                     <div class="col-md-8">
                                         <label class="label-custom d-md-none">Produk</label>
                                         <select name="produk_id[]" class="input-custom select-custom" required>
-                                            <option value="">- Pilih Produk -</option>
+                                            <option value="">- Pilih produk -</option>
                                             @foreach($produk as $p)
                                                 <option value="{{ $p->id }}" {{ $det->produk_id == $p->id ? 'selected' : '' }}>{{ $p->nama_produk }} — {{ rupiah($p->harga_jual) }}</option>
                                             @endforeach
@@ -205,7 +205,7 @@
 
                         <div class="mt-4">
                             <button type="button" class="btn-add-row" onclick="addRow()">
-                                <i data-feather="plus-circle" style="width: 16px; height: 16px;"></i> Tambah Baris Produk
+                                <i data-feather="plus-circle" style="width: 16px; height: 16px;"></i> Tambah baris produk
                             </button>
                         </div>
                     </div>
@@ -216,7 +216,7 @@
                         Stok dihitung ulang saat disimpan.
                     </div>
                     <button type="submit" class="btn btn-primary btn-submit-premium">
-                        Simpan Perubahan Penjualan
+                        Simpan perubahan penjualan
                     </button>
                 </div>
             </div>

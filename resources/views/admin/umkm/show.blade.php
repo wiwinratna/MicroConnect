@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Detail Profil UMKM')
+@section('title', 'Detail profil UMKM')
 
 @section('content')
 <div class="container-fluid p-0">
@@ -10,7 +10,7 @@
             <i data-feather="arrow-left" class="text-dark"></i>
         </a>
         <div>
-            <h1 class="h3 mb-1"><strong>{{ $umkm->nama_usaha ?? 'Proyek Tanpa Nama' }}</strong></h1>
+            <h1 class="h3 mb-1"><strong>{{ $umkm->nama_usaha ?? 'Proyek tanpa nama' }}</strong></h1>
             <p class="text-muted small mb-0"><i data-feather="hash" class="me-1" style="width: 12px;"></i>{{ $umkm->kode_umkm }} &bull; <i data-feather="mail" class="me-1 ms-2" style="width: 12px;"></i>{{ $umkm->user->email }}</p>
         </div>
     </div>
@@ -22,7 +22,7 @@
         @csrf @method('PATCH')
         <button type="submit" class="btn {{ $umkm->status === 'aktif' ? 'btn-outline-danger' : 'btn-success' }} px-3 rounded-pill btn-sm d-flex align-items-center shadow-sm">
           <i data-feather="{{ $umkm->status === 'aktif' ? 'user-x' : 'user-check' }}" class="me-1" style="width: 14px;"></i>
-          {{ $umkm->status === 'aktif' ? 'Nonaktifkan UMKM' : 'Pulihkan Akun' }}
+          {{ $umkm->status === 'aktif' ? 'Nonaktifkan UMKM' : 'Pulihkan akun' }}
         </button>
       </form>
     </div>
@@ -42,14 +42,14 @@
                 <span class="position-absolute bottom-0 end-0 badge bg-{{ $umkm->status === 'aktif' ? 'success' : 'secondary' }} rounded-circle p-2 border border-white" style="width: 12px; height: 12px;"></span>
              </div>
              <h4 class="fw-bold text-dark mb-1">{{ $umkm->nama_usaha ?? '—' }}</h4>
-             <div class="badge bg-secondary-subtle text-secondary rounded-pill px-3 fw-normal small">{{ $umkm->jenis_usaha ?? 'Kategori Belum Diisi' }}</div>
+             <div class="badge bg-secondary-subtle text-secondary rounded-pill px-3 fw-normal small">{{ $umkm->jenis_usaha ?? 'Kategori belum diisi' }}</div>
           </div>
 
           <div class="p-3 bg-light rounded-4 mb-4">
               <div class="d-flex align-items-center mb-3">
                   <div class="bg-white p-2 rounded-3 shadow-sm me-3"><i data-feather="credit-card" class="text-muted" style="width: 16px;"></i></div>
                   <div>
-                      <div class="text-muted x-small text-uppercase fw-bold" style="letter-spacing: 0.5px;">NIB / Izin Usaha</div>
+                      <div class="text-muted x-small text-uppercase fw-bold" style="letter-spacing: 0.5px;">NIB / izin usaha</div>
                       <div class="fw-bold text-dark">{{ $umkm->nib ?? '—' }}</div>
                   </div>
               </div>
@@ -63,7 +63,7 @@
               <div class="d-flex align-items-start border-top pt-3">
                   <div class="bg-white p-2 rounded-3 shadow-sm me-3 mt-1"><i data-feather="map-pin" class="text-muted" style="width: 16px;"></i></div>
                   <div>
-                      <div class="text-muted x-small text-uppercase fw-bold" style="letter-spacing: 0.5px;">Lokasi Operasional</div>
+                      <div class="text-muted x-small text-uppercase fw-bold" style="letter-spacing: 0.5px;">Lokasi operasional</div>
                       <div class="text-dark small lh-sm">{{ $umkm->alamat ?? 'Alamat belum tercatat.' }}</div>
                   </div>
               </div>
@@ -72,7 +72,7 @@
           <div class="row g-2">
               <div class="col-6">
                 <div class="p-3 border rounded-3 text-center">
-                    <div class="text-muted x-small text-uppercase mb-1">Metode Stok</div>
+                    <div class="text-muted x-small text-uppercase mb-1">Metode stok</div>
                     <div class="fw-bold text-dark x-small">{{ $umkm->inventory_method }}</div>
                 </div>
               </div>
@@ -85,7 +85,7 @@
           </div>
           
           <div class="mt-4 pt-3 border-top text-center">
-             <span class="text-muted x-small"><i data-feather="calendar" class="me-1" style="width: 12px;"></i>Terdaftar Sejak: {{ $umkm->created_at->isoFormat('D MMM Y') }}</span>
+             <span class="text-muted x-small"><i data-feather="calendar" class="me-1" style="width: 12px;"></i>Terdaftar sejak: {{ $umkm->created_at->isoFormat('D MMM Y') }}</span>
           </div>
         </div>
       </div>
@@ -100,7 +100,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white border-start border-4 border-success">
                 <div class="card-body p-4 d-flex align-items-center justify-content-between">
                     <div>
-                        <p class="text-muted small fw-bold text-uppercase mb-2">Omzet (30 Hari)</p>
+                        <p class="text-muted small fw-bold text-uppercase mb-2">Omzet (30 hari)</p>
                         <h2 class="fw-bold text-dark mb-0">{{ rupiah($penjualanBulanIni) }}</h2>
                     </div>
                     <div class="p-3 bg-success-subtle text-success rounded-4">
@@ -113,7 +113,7 @@
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white border-start border-4 border-danger">
                 <div class="card-body p-4 d-flex align-items-center justify-content-between">
                     <div>
-                        <p class="text-muted small fw-bold text-uppercase mb-2">Tunggakan Iuran / Piutang</p>
+                        <p class="text-muted small fw-bold text-uppercase mb-2">Tunggakan iuran / piutang</p>
                         <h2 class="fw-bold text-danger mb-0">{{ rupiah($totalPiutangAktif) }}</h2>
                     </div>
                     <div class="p-3 bg-danger-subtle text-danger rounded-4">
@@ -128,7 +128,7 @@
       <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
             <h5 class="card-title mb-0 fw-bold d-flex align-items-center text-dark">
-                <i data-feather="award" class="text-warning me-2" style="width: 18px;"></i> Pengaturan Membership & Level
+                <i data-feather="award" class="text-warning me-2" style="width: 18px;"></i> Pengaturan membership & level
             </h5>
         </div>
         <div class="card-body p-4">
@@ -137,13 +137,13 @@
             <div class="isian satu">
                 <div>
                     <div class="d-flex align-items-center mb-1">
-                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level Aktif</span>
+                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level aktif</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
                     <p class="text-muted small mb-0">Level menentukan fitur dan iuran.</p>
                 </div>
                 <div>
-                    <label class="form-label" for="level_id">Level Baru</label>
+                    <label class="form-label" for="level_id">Level baru</label>
                         <select name="level_id" id="level_id" class="form-select">
                           @foreach($levels as $lv)
                             <option value="{{ $lv->id }}" {{ $umkm->level_id == $lv->id ? 'selected' : '' }}>
@@ -154,11 +154,11 @@
                         @error('level_id')<div class="text-danger small">{{ $message }}</div>@enderror
                 </div>
                 <div>
-                    <label class="form-label" for="alasan_level">Alasan Perubahan Level</label>
+                    <label class="form-label" for="alasan_level">Alasan perubahan level</label>
                         <textarea name="alasan" id="alasan_level" class="form-control" rows="2" maxlength="1000" required>{{ old('alasan') }}</textarea>
                         @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
                 </div>
-                <div><button type="submit" class="btn btn-primary">Simpan Level</button></div>
+                <div><button type="submit" class="btn btn-primary">Simpan level</button></div>
             </div>
            </form>
         </div>
@@ -167,7 +167,7 @@
       {{-- Profil usaha: jenis, kategori, persediaan, produksi (FR-27) --}}
       <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-header bg-white py-3 border-bottom">
-            <h5 class="card-title mb-0 fw-bold text-dark">Profil Usaha</h5>
+            <h5 class="card-title mb-0 fw-bold text-dark">Profil usaha</h5>
         </div>
         <div class="card-body p-4">
           @if(!$umkm->rumpun)
@@ -186,9 +186,9 @@
             @csrf @method('PUT')
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label" for="rumpun">Jenis Usaha</label>
+                <label class="form-label" for="rumpun">Jenis usaha</label>
                 <select name="rumpun" id="rumpun" class="form-select" required>
-                  <option value="">-- Pilih Jenis Usaha --</option>
+                  <option value="">-- Pilih jenis usaha --</option>
                   @foreach(\App\Models\RumpunUsaha::urut()->get() as $r)
                     @continue(!$r->aktif && $r->kode !== $umkm->rumpun)
                     <option value="{{ $r->kode }}" @selected(old('rumpun', $umkm->rumpun) === $r->kode)>{{ $r->nama }}</option>
@@ -196,9 +196,9 @@
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="jenis_usaha_id">Kategori Usaha</label>
+                <label class="form-label" for="jenis_usaha_id">Kategori usaha</label>
                 <select name="jenis_usaha_id" id="jenis_usaha_id" class="form-select">
-                  <option value="">-- Tidak Diubah --</option>
+                  <option value="">-- Tidak diubah --</option>
                   @foreach($jenisUsaha as $j)
                     <option value="{{ $j->id }}" data-untuk="{{ $j->rumpun_bawaan }}" @selected((int) old('jenis_usaha_id', $umkm->jenis_usaha_id) === $j->id)>{{ $j->nama }}</option>
                   @endforeach
@@ -216,13 +216,13 @@
                 <label class="form-label" for="memiliki_persediaan">Memiliki persediaan barang?</label>
                 <select name="memiliki_persediaan" id="memiliki_persediaan" class="form-select">
                   <option value="">-- Pilih --</option>
-                  <option value="1" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '1')>Ya, Ada</option>
-                  <option value="0" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '0')>Tidak Ada</option>
+                  <option value="1" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '1')>Ya, ada</option>
+                  <option value="0" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '0')>Tidak ada</option>
                 </select>
               </div>
             </div>
             <div class="mt-3">
-              <button type="submit" class="btn btn-primary">Simpan Profil Usaha</button>
+              <button type="submit" class="btn btn-primary">Simpan profil usaha</button>
             </div>
           </form>
         </div>
@@ -232,7 +232,7 @@
       <div class="card border-0 shadow-sm rounded-4 overflow-hidden border-top border-4 border-primary">
         <div class="card-header bg-white py-3 border-bottom">
             <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
-                <i data-feather="file-text" class="text-primary me-2" style="width: 18px;"></i> Riwayat Penagihan Terakhir
+                <i data-feather="file-text" class="text-primary me-2" style="width: 18px;"></i> Riwayat penagihan terakhir
             </h5>
         </div>
         <div class="table-responsive">
@@ -242,7 +242,7 @@
                 <th class="kol-no">No.</th>
                 <th class="ps-4">Periode</th>
                 <th>Nominal</th>
-                <th>Status Pembayaran</th>
+                <th>Status pembayaran</th>
                 <th class="pe-4 text-end">Aksi Admin</th>
               </tr>
             </thead>

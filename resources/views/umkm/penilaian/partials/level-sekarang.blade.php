@@ -15,7 +15,7 @@
 	@endphp
 	<div class="card mb-3">
 		<div class="card-body pn-kartu">
-			<p class="pn-sub">Level Usaha Anda</p>
+			<p class="pn-sub">Level usaha Anda</p>
 			<p class="pn-level">
 				{{ $level->nama_pendek }}
 				@if($arah)<small class="pn-arah">{{ $arah }}</small>@endif
@@ -37,18 +37,18 @@
 				@endforeach
 				<div class="pn-baris"><dt>Langkah Anda</dt><dd>: {{ $langkah }}</dd></div>
 				@if($kurang > 0 && $jenis !== 'tunggu')
-					<div class="pn-baris"><dt>Level Berikutnya</dt><dd>: {{ $berikut->nama_pendek }}, {{ $kurang }} poin lagi</dd></div>
+					<div class="pn-baris"><dt>Level berikutnya</dt><dd>: {{ $berikut->nama_pendek }}, {{ $kurang }} poin lagi</dd></div>
 				@endif
 			</dl>
 
 			@if($jenis !== 'tunggu')
 				<div class="pn-aksi mt-3">
 					@if($jenis === 'tawaran')
-						<a href="#pendampingan-{{ $n->id }}" class="btn btn-primary">Lihat Tawaran</a>
+						<a href="#pendampingan-{{ $n->id }}" class="btn btn-primary">Lihat tawaran</a>
 					@elseif($jenis === 'catat')
-						<a href="{{ route('umkm.penjualan.index') }}" class="btn btn-primary">Catat Penjualan</a>
+						<a href="{{ route('umkm.penjualan.index') }}" class="btn btn-primary">Catat penjualan</a>
 					@else
-						<a href="{{ route('umkm.laporan.index') }}" class="btn btn-primary">Buka Laporan</a>
+						<a href="{{ route('umkm.laporan.index') }}" class="btn btn-primary">Buka laporan</a>
 					@endif
 				</div>
 			@endif

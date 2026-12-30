@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Tambah Bahan Baku')
+@section('title', 'Tambah bahan baku')
 
 @push('styles')
 <style>
@@ -176,9 +176,9 @@
            style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:0.75rem;transition:color .15s;"
            onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
             <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
-            Kembali ke Daftar Bahan Baku
+            Kembali ke daftar bahan baku
         </a>
-        <h1 class="h3 mb-0">Tambah Bahan Baku <strong>Baru</strong></h1>
+        <h1 class="h3 mb-0">Tambah bahan baku <strong>baru</strong></h1>
         <p class="text-muted mb-0" style="font-size:0.78rem;margin-top:2px;">Data bahan dan stok awal, bila ada.</p>
     </div>
 
@@ -198,11 +198,11 @@
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body" style="padding:1.25rem 1.5rem;">
 
-                <p class="form-section-label">Informasi Dasar</p>
+                <p class="form-section-label">Informasi dasar</p>
                 {{-- Nama + Satuan dalam satu row --}}
                 <div class="isian">
                     <div>
-                        <label class="form-label">Nama Bahan <span class="text-danger">*</span></label>
+                        <label class="form-label">Nama bahan <span class="text-danger">*</span></label>
                         <input type="text" name="nama_bahan"
                                class="form-control @error('nama_bahan') is-invalid @enderror"
                                value="{{ old('nama_bahan') }}"
@@ -241,7 +241,7 @@
                     <i data-feather="layers"></i>
                 </div>
                 <div>
-                    <p class="saldo-section-title">Saldo Awal Persediaan</p>
+                    <p class="saldo-section-title">Saldo awal persediaan</p>
                     <p class="saldo-section-desc">Isi jumlah, lalu harga per unit atau total nilai.</p>
                 </div>
             </div>
@@ -251,7 +251,7 @@
 
                 {{-- Qty --}}
                 <div class="field-group">
-                    <label class="form-label">Qty Awal</label>
+                    <label class="form-label">Qty awal</label>
                     <input type="number" step="0.001" min="0"
                            name="stok_awal" id="stok_awal"
                            class="form-control"
@@ -262,7 +262,7 @@
 
                 {{-- Harga / Unit --}}
                 <div class="field-group">
-                    <label class="form-label">Harga / Unit</label>
+                    <label class="form-label">Harga / unit</label>
                     <div class="kotak-rp">
                         <span>Rp</span>
                         <input type="text" id="harga_display"
@@ -277,7 +277,7 @@
 
                 {{-- Total Nilai --}}
                 <div class="field-group">
-                    <label class="form-label">Total Nilai</label>
+                    <label class="form-label">Total nilai</label>
                     <div class="kotak-rp">
                         <span>Rp</span>
                         <input type="text" id="nilai_display"
@@ -302,7 +302,7 @@
         <div class="form-footer">
             <button type="submit" class="btn btn-primary">
                 <i data-feather="save" style="width:13px;height:13px;margin-right:4px;"></i>
-                Simpan Bahan Baku
+                Simpan bahan baku
             </button>
             <a href="{{ route('umkm.bahan.index') }}" class="btn btn-outline-secondary">Batal</a>
         </div>

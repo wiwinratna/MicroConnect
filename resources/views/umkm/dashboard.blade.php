@@ -12,7 +12,7 @@
 		<div class="col-sm-6 col-xl-3">
 			<div class="card">
 				<div class="card-body">
-					<h5 class="card-title mb-3">Total Penjualan Bulan Ini</h5>
+					<h5 class="card-title mb-3">Total penjualan bulan ini</h5>
 					<h1 class="mt-1 mb-3">Rp 0</h1>
 					<p class="text-muted mb-0">Nanti diisi dari data transaksi.</p>
 				</div>

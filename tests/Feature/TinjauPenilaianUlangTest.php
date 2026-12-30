@@ -73,8 +73,8 @@ class TinjauPenilaianUlangTest extends TestCase
             ->assertSee('Lebih dari Rp1,2 miliar sampai dengan Rp2 miliar') // jawaban sekarang
             ->assertSee('Di luar batas mikro')
             ->assertSee('Lebih dari Rp500 juta sampai dengan Rp1,2 miliar') // saran sistem / sebelumnya
-            ->assertSee('Rekomendasi Sistem')
-            ->assertSee('Catatan di Sistem')
+            ->assertSee('Rekomendasi sistem')
+            ->assertSee('Catatan di sistem')
             ->assertSee('Tidak sesuai jawaban, saran sistem:')
             ->assertSee('Level 2 - Berkembang');                // level saat ini
     }
@@ -87,7 +87,7 @@ class TinjauPenilaianUlangTest extends TestCase
         $n = $this->ulangDari($u);
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.penilaian-ulang.show', $n->id))
-            ->assertSee('Sesuai Jawaban');
+            ->assertSee('Sesuai jawaban');
     }
 
     // ---------- FR-24 / FR-25: keputusan ----------
@@ -148,7 +148,7 @@ class TinjauPenilaianUlangTest extends TestCase
         $this->assertSame($this->levelKode('L2')->id, $u->umkm->fresh()->level_id);
 
         $this->ke($u, '/umkm/penilaian')->assertOk()
-            ->assertSee('Alasan Penetapan')->assertSee('Masih dalam masa pembinaan.')->assertSee('Level 2 - Berkembang');
+            ->assertSee('Alasan penetapan')->assertSee('Masih dalam masa pembinaan.')->assertSee('Level 2 - Berkembang');
     }
 
     public function test_reason_is_hidden_from_umkm_when_level_equals_recommendation(): void
@@ -157,7 +157,7 @@ class TinjauPenilaianUlangTest extends TestCase
 
         $this->tetapkan($n, 'L1', ['alasan' => 'Tidak perlu tampil.']);
 
-        $this->ke($u, '/umkm/penilaian')->assertOk()->assertDontSee('Alasan Penetapan')->assertDontSee('Tidak perlu tampil.');
+        $this->ke($u, '/umkm/penilaian')->assertOk()->assertDontSee('Alasan penetapan')->assertDontSee('Tidak perlu tampil.');
     }
 
     public function test_result_notification_is_sent_with_reason_only_when_different(): void

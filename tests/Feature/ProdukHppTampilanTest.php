@@ -45,7 +45,7 @@ class ProdukHppTampilanTest extends TestCase
 
         $this->sebagai($u)->get(route('umkm.produk.index'))->assertOk()
             ->assertSee('Potong Rambut')
-            ->assertDontSee('HPP / Unit')
+            ->assertDontSee('HPP / unit')
             ->assertDontSee('Belum ada');
     }
 
@@ -63,7 +63,7 @@ class ProdukHppTampilanTest extends TestCase
         $this->assertEqualsWithDelta(6000.0, $oli->fresh()->hargaPokokStok($u->umkm), 0.001);
 
         $this->sebagai($u)->get(route('umkm.produk.index'))->assertOk()
-            ->assertSee('HPP / Unit')
+            ->assertSee('HPP / unit')
             ->assertSee(rupiah(6000))
             ->assertSee('Tanpa HPP')
             ->assertSee('Belum ada'); // Busi: no stock-in yet

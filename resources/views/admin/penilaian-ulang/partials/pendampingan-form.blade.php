@@ -6,8 +6,8 @@
 @endphp
 
 <div class="mt-4 pn-rapat" id="rekomendasi-pendampingan">
-  <h3 class="h6 mb-1">Rekomendasi Pendampingan</h3>
-  <div class="pn-baris"><span>Tingkat Kebutuhan</span><b>: {{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }} ({{ $rek['poin'] }} poin)</b></div>
+  <h3 class="h6 mb-1">Rekomendasi pendampingan</h3>
+  <div class="pn-baris"><span>Tingkat kebutuhan</span><b>: {{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }} ({{ $rek['poin'] }} poin)</b></div>
   @forelse($rek['faktor'] as $f)
     <div class="pn-baris"><span>{{ $loop->first ? 'Alasan' : '' }}</span><b>: {{ $f['label'] }}@if($f['poin'] > 0) (+{{ $f['poin'] }})@endif</b></div>
   @empty
@@ -16,7 +16,7 @@
 
   <p class="text-muted mt-3 mb-2">Yang dicentang adalah saran sistem. Ubah bila perlu.</p>
   <div class="row g-3">
-    @foreach(['inti' => 'Pendampingan Utama', 'opsional' => 'Pendampingan tambahan (opsional)'] as $kunci => $judul)
+    @foreach(['inti' => 'Pendampingan utama', 'opsional' => 'Pendampingan tambahan (opsional)'] as $kunci => $judul)
       @if(isset($kelompok[$kunci]))
         <fieldset class="col-md-6">
           <legend class="form-label fw-semibold">{{ $judul }}</legend>

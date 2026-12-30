@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Tambah Produk Baru')
+@section('title', 'Tambah produk baru')
 
 @include('umkm.produk.partials.create-style')
 
@@ -13,9 +13,9 @@
        style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
-        Kembali ke Daftar Produk
+        Kembali ke daftar produk
     </a>
-    <h1 class="h3 mb-0">Tambah Produk <strong>Baru</strong></h1>
+    <h1 class="h3 mb-0">Tambah produk <strong>baru</strong></h1>
     <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Data produk dan resepnya, bila ada.</p>
 </div>
 
@@ -34,7 +34,7 @@
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
-                Informasi Produk
+                Informasi produk
                 @if(isset($kode))
                     <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-border-strong);font-family:monospace;">{{ $kode }}</span>
                 @endif
@@ -43,14 +43,14 @@
             {{-- Nama + Satuan --}}
             <div class="isian">
                 <div>
-                    <label class="form-label">Nama Produk <span class="text-danger">*</span></label>
+                    <label class="form-label">Nama produk <span class="text-danger">*</span></label>
                     <input type="text" name="nama_produk" class="form-control"
                            value="{{ old('nama_produk') }}"
                            placeholder="Contoh: Dimsum Ayam Original"
                            required autofocus>
                 </div>
                 <div>
-                    <label class="form-label">Satuan Produk <span class="text-danger">*</span></label>
+                    <label class="form-label">Satuan produk <span class="text-danger">*</span></label>
                     <div class="ac-wrap" id="satuanProdukWrap">
                         <input type="text" name="satuan_produk" id="satuanProdukInp"
                                class="form-control"
@@ -61,7 +61,7 @@
                 </div>
 
                 <div>
-                    <label class="form-label">Harga Jual <span class="text-danger">*</span></label>
+                    <label class="form-label">Harga jual <span class="text-danger">*</span></label>
                     <div class="kotak-rp">
                         <span>Rp</span>
                         <input type="text" id="harga_jual_display" class="form-control input-nominal"
@@ -76,32 +76,32 @@
                         <span>Est. HPP: <strong id="harga_pokok_display">{{ old('harga_pokok') ? 'Rp '.number_format(old('harga_pokok'),0,',','.') : '—' }}</strong></span>
                         <button type="button" class="btn-sim-link" id="btnSimulasi">
                             <i data-feather="bar-chart-2" style="width:11px;height:11px;"></i>
-                            Hitung Estimasi
+                            Hitung estimasi
                         </button>
                     </div>
                     {{-- Selalu tampilkan tombol jika belum ada HPP --}}
                     <div id="btnSimWrapper" style="{{ old('harga_pokok') ? 'display:none;' : '' }} margin-top:6px;">
                         <button type="button" class="btn-sim-link" id="btnSimulasiAlt">
                             <i data-feather="bar-chart-2" style="width:11px;height:11px;"></i>
-                            Hitung Estimasi HPP
+                            Hitung estimasi HPP
                         </button>
                     </div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="form-label">Foto Produk</label>
+                    <label class="form-label">Foto produk</label>
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
                         <div id="fotoPH">
-                            <i data-feather="image"></i> Pilih Foto <small>JPG, PNG, WebP, maks 2MB</small>
+                            <i data-feather="image"></i> Pilih foto <small>JPG, PNG, WebP, maks 2MB</small>
                         </div>
                         <div id="fotoPrev" class="foto-prev-row" style="display:none;">
                             <img id="fotoPrevImg" src="" alt="" class="foto-prev-thumb">
                             <div>
                                 <span class="foto-prev-name" id="fotoName">—</span>
                                 <span class="foto-prev-size" id="fotoSize"></span>
-                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus Pilihan</button>
+                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus pilihan</button>
                             </div>
                         </div>
                     </div>
@@ -121,7 +121,7 @@
     {{-- ══ CARD 2: Komposisi / Resep ══ --}}
     <div class="card border-0 shadow-sm mb-3" id="kartuResep">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
-            <p class="section-label">Komposisi / Resep
+            <p class="section-label">Komposisi / resep
                 <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">Per 1 unit produk</span>
             </p>
 
@@ -155,22 +155,22 @@
 
             <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="btn-add-row">
                 <i data-feather="plus" style="width:12px;height:12px;margin-right:3px;"></i>
-                Tambah Bahan
+                Tambah bahan
             </button>
 
             {{-- Simulation result (inline, collapsible) --}}
             <div class="sim-result" id="sim-result">
                 <div class="sim-result-grid">
                     <div class="sr-card">
-                        <span class="sr-label">Biaya Bahan</span>
+                        <span class="sr-label">Biaya bahan</span>
                         <span class="sr-val" id="biaya_bahan_display">Rp 0</span>
                     </div>
                     <div class="sr-card">
-                        <span class="sr-label">Overhead / Unit</span>
+                        <span class="sr-label">Overhead / unit</span>
                         <span class="sr-val" id="overhead_display">Rp 0</span>
                     </div>
                     <div class="sr-card accent">
-                        <span class="sr-label">HPP Estimasi</span>
+                        <span class="sr-label">HPP estimasi</span>
                         <span class="sr-val" id="hpp_display">Rp 0</span>
                     </div>
                 </div>
@@ -185,7 +185,7 @@
     <div class="form-footer">
         <button type="submit" class="btn btn-primary">
             <i data-feather="save" style="width:13px;height:13px;margin-right:4px;"></i>
-            Simpan Produk
+            Simpan produk
         </button>
         <a href="{{ route('umkm.produk.index') }}" class="btn btn-outline-secondary">Batal</a>
     </div>

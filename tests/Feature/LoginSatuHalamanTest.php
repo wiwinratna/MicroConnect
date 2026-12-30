@@ -38,9 +38,9 @@ class LoginSatuHalamanTest extends TestCase
     {
         $this->get('/login')->assertOk()
             ->assertSee('data-peran="umkm"', false)
-            ->assertSee('Akses UMKM')->assertSee('Akses Admin')->assertSee('Masuk ke Akun')
+            ->assertSee('Akses UMKM')->assertSee('Akses Admin')->assertSee('Masuk ke akun')
             ->assertSee('Admin')
-            ->assertSee('Portal UMKM Binaan')
+            ->assertSee('Portal UMKM binaan')
             ->assertSee('Panel KADIN')
             ->assertSee(route('login.process'), false);
     }

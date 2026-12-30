@@ -11,13 +11,13 @@
 {{-- kalau edit, tampilkan kode produk --}}
 @if(!empty($produk))
     <div class="mb-3">
-        <label class="form-label">Kode Produk</label>
+        <label class="form-label">Kode produk</label>
         <input type="text" class="form-control" value="{{ $produk->kode_produk }}" disabled>
     </div>
 @endif
 
 <div class="mb-3">
-    <label class="form-label">Nama Produk</label>
+    <label class="form-label">Nama produk</label>
     <input type="text" name="nama_produk" class="form-control"
            value="{{ old('nama_produk', $produk->nama_produk ?? '') }}" required>
 </div>
@@ -30,7 +30,7 @@
                placeholder="Makanan, Minuman, dll.">
     </div>
     <div class="col-md-4 mb-3">
-        <label class="form-label">Harga Jual (Rp)</label>
+        <label class="form-label">Harga jual (Rp)</label>
         <input type="number" step="0.01" name="harga_jual" class="form-control"
                value="{{ old('harga_jual', $produk->harga_jual ?? '') }}" required>
     </div>
@@ -39,7 +39,7 @@
             <input class="form-check-input" type="checkbox" name="aktif" id="aktif"
                    {{ old('aktif', $produk->aktif ?? true) ? 'checked' : '' }}>
             <label class="form-check-label" for="aktif">
-                Produk Aktif
+                Produk aktif
             </label>
         </div>
     </div>

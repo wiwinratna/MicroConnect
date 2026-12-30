@@ -13,8 +13,8 @@
                             <tr>
                                 <th class="kol-no">No.</th>
                                 <th>Tanggal</th>
-                                <th>Kode Akun</th>
-                                <th>Nama Akun</th>
+                                <th>Kode akun</th>
+                                <th>Nama akun</th>
                                 <th>Keterangan</th>
                                 <th class="text-end">Debit</th>
                                 <th class="text-end">Kredit</th>

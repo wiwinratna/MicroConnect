@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Edit Produk')
+@section('title', 'Edit produk')
 
 @include('umkm.produk.partials.edit-style')
 
@@ -13,9 +13,9 @@
        style="display:inline-flex;align-items:center;gap:.35rem;font-size:0.8rem;font-weight:500;color:var(--mn-text-muted);text-decoration:none;margin-bottom:.7rem;transition:color .15s;"
        onmouseover="this.style.color='var(--mn-text-main)'" onmouseout="this.style.color='var(--mn-text-muted)'">
         <i data-feather="arrow-left" style="width:13px;height:13px;"></i>
-        Kembali ke Daftar Produk
+        Kembali ke daftar produk
     </a>
-    <h1 class="h3 mb-0">Ubah <strong>Produk</strong></h1>
+    <h1 class="h3 mb-0">Ubah <strong>produk</strong></h1>
     <p class="text-muted mb-0" style="font-size:.78rem;margin-top:2px;">Data produk dan resepnya.</p>
 </div>
 
@@ -33,19 +33,19 @@
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
-                Informasi Produk
+                Informasi produk
                 <span class="kode-ghost">{{ $produk->kode_produk }}</span>
             </p>
 
             {{-- Nama + Satuan --}}
             <div class="isian">
                 <div>
-                    <label class="form-label">Nama Produk <span class="text-danger">*</span></label>
+                    <label class="form-label">Nama produk <span class="text-danger">*</span></label>
                     <input type="text" name="nama_produk" class="form-control"
                            value="{{ old('nama_produk', $produk->nama_produk) }}" required autofocus>
                 </div>
                 <div>
-                    <label class="form-label">Satuan Produk <span class="text-danger">*</span></label>
+                    <label class="form-label">Satuan produk <span class="text-danger">*</span></label>
                     {{-- Searchable autocomplete: direct text input with custom value allowed --}}
                     <div class="ac-wrap" id="satuanProdukWrap">
                         <input type="text"
@@ -62,7 +62,7 @@
 
                 {{-- Harga Jual --}}
                 <div>
-                    <label class="form-label">Harga Jual <span class="text-danger">*</span></label>
+                    <label class="form-label">Harga jual <span class="text-danger">*</span></label>
                     <div class="kotak-rp">
                         <span>Rp</span>
                         {{-- Display: formatted (text), Hidden: raw number --}}
@@ -84,25 +84,25 @@
 
                 {{-- Foto Upload --}}
                 <div>
-                    <label class="form-label">Foto Produk</label>
+                    <label class="form-label">Foto produk</label>
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
                         <div id="fotoPH" class="foto-placeholder">
-                            <i data-feather="image"></i> Pilih Foto <small>JPG, PNG, WebP</small>
+                            <i data-feather="image"></i> Pilih foto <small>JPG, PNG, WebP</small>
                         </div>
                         <div id="fotoPrev" class="foto-preview-row" style="display:none;">
                             <img id="fotoPrevImg" src="" alt="" class="foto-prev-thumb">
                             <div class="foto-prev-meta">
                                 <span class="foto-prev-name" id="fotoName">—</span>
                                 <span class="foto-prev-size" id="fotoSize"></span>
-                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus Pilihan</button>
+                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus pilihan</button>
                             </div>
                         </div>
                     </div>
                     @if($produk->foto_path)
                         <div class="foto-existing">
                             <img src="{{ asset('storage/'.$produk->foto_path) }}" alt="Foto produk">
-                            <span class="foto-existing-label">Foto Saat Ini</span>
+                            <span class="foto-existing-label">Foto saat ini</span>
                         </div>
                     @endif
                 </div>
@@ -123,7 +123,7 @@
     <div class="card border-0 shadow-sm mb-3" id="kartuResep">
         <div class="card-body" style="padding:1.25rem 1.5rem;">
             <p class="section-label">
-                Komposisi / Resep
+                Komposisi / resep
                 <span style="text-transform:none;letter-spacing:0;font-weight:400;font-size:0.8rem;color:var(--mn-text-faint);">Per 1 unit produk</span>
             </p>
 
@@ -190,7 +190,7 @@
 
             <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="add-row">
                 <i data-feather="plus" style="width:12px;height:12px;margin-right:3px;"></i>
-                Tambah Bahan
+                Tambah bahan
             </button>
         </div>
     </div>
@@ -199,7 +199,7 @@
     <div class="form-footer">
         <button type="submit" class="btn btn-primary">
             <i data-feather="save" style="width:13px;height:13px;margin-right:4px;"></i>
-            Simpan Perubahan
+            Simpan perubahan
         </button>
         <a href="{{ route('umkm.produk.index') }}" class="btn btn-outline-secondary">Batal</a>
     </div>
@@ -212,7 +212,7 @@
         <div class="sim-head">
             <span class="sim-title">
                 <i data-feather="bar-chart-2" style="width:14px;height:14px;color:var(--mn-primary);vertical-align:-.15em;margin-right:5px;"></i>
-                Simulasi Harga Jual
+                Simulasi harga jual
             </span>
             <button class="sim-x" onclick="closeSim()">✕</button>
         </div>
@@ -222,25 +222,25 @@
             </p>
             <div class="d-flex align-items-end gap-3">
                 <div style="flex:1;">
-                    <label class="form-label" style="font-size:.78rem;">Target Margin (%)</label>
+                    <label class="form-label" style="font-size:.78rem;">Target margin (%)</label>
                     <input type="number" id="input_margin" class="form-control" value="30" min="0" step="1">
                 </div>
                 <button type="button" id="btnHitungHpp" class="btn btn-primary" style="height:38px;white-space:nowrap;">
-                    Hitung Estimasi
+                    Hitung estimasi
                 </button>
             </div>
             <div id="hasilHpp" style="display:none;">
                 <div class="sim-grid">
-                    <div class="sc"><span class="sl">Biaya Bahan</span><span class="sv" id="res_biaya_bahan">—</span></div>
+                    <div class="sc"><span class="sl">Biaya bahan</span><span class="sv" id="res_biaya_bahan">—</span></div>
                     <div class="sc"><span class="sl">Overhead</span><span class="sv" id="res_overhead">—</span></div>
-                    <div class="sc full"><span class="sl">HPP Estimasi</span><span class="sv" id="res_hpp_total">—</span></div>
+                    <div class="sc full"><span class="sl">HPP estimasi</span><span class="sv" id="res_hpp_total">—</span></div>
                     <div class="sc green">
-                        <span class="sl">Saran Harga (Margin <span id="res_margin_target">30</span>%)</span>
+                        <span class="sl">Saran harga (margin <span id="res_margin_target">30</span>%)</span>
                         <span class="sv" id="res_saran_harga">—</span>
-                        <button type="button" class="btn btn-sm btn-success mt-2 w-100" id="btnGunakanHarga">Gunakan Harga Ini</button>
+                        <button type="button" class="btn btn-sm btn-success mt-2 w-100" id="btnGunakanHarga">Gunakan harga ini</button>
                     </div>
                     <div class="sc indigo">
-                        <span class="sl">Margin Aktual</span>
+                        <span class="sl">Margin aktual</span>
                         <span class="sv" id="res_margin_aktual">—</span>
                         <div style="font-size:0.8rem;color:var(--mn-text-muted);margin-top:3px;">Dari <span id="res_harga_now">—</span></div>
                     </div>

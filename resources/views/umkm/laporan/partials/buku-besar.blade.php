@@ -36,7 +36,7 @@
                                     </tbody>
                                     <tfoot class="table-light fw-bold position-sticky bottom-0">
                                         <tr>
-                                            <td colspan="3" class="text-end">Total Mutasi:</td>
+                                            <td colspan="3" class="text-end">Total mutasi:</td>
                                             <td  class="text-end fw-medium">{{ format_angka($data['total_debit']) }}</td>
                                             <td  class="text-end fw-medium">{{ format_angka($data['total_kredit']) }}</td>
                                         </tr>

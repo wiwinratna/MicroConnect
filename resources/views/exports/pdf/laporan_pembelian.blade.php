@@ -8,7 +8,7 @@
             <th width="12%">Tanggal</th>
             <th width="20%">No. Faktur / Ref</th>
             <th width="23%">Supplier</th>
-            <th width="25%">Item Dibeli</th>
+            <th width="25%">Item dibeli</th>
             <th width="15%" class="text-right">Total (Rp)</th>
         </tr>
     </thead>
@@ -20,7 +20,7 @@
                 <td class="text-center">{{ $no++ }}</td>
                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                 <td>{{ $p->kode }}</td>
-                <td>{{ $p->supplier ?: ($p->catatan === \App\Helpers\LaporanPembelian::KET_PRODUK ? '-' : 'Umum (Tanpa Nama)') }}</td>
+                <td>{{ $p->supplier ?: ($p->catatan === \App\Helpers\LaporanPembelian::KET_PRODUK ? '-' : 'Umum (tanpa nama)') }}</td>
                 <td style="font-size:10px;">
                     @foreach($p->items as $item)
                         <div>- {{ $item }}</div>
@@ -34,7 +34,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="5" class="text-right">Total Pembelian</th>
+            <th colspan="5" class="text-right">Total pembelian</th>
             <th class="text-right text-bold" style="font-size:12px;">{{ format_angka($grandTotal) }}</th>
         </tr>
     </tfoot>

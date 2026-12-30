@@ -16,10 +16,10 @@
         @if($profil ?? null)
             <a class="dropdown-item" href="{{ $profil }}"><i data-lucide="user"></i> Profil UMKM</a>
         @endif
-        <a class="dropdown-item js-ganti-password" href="{{ route('password.change') }}"><i data-lucide="key-round"></i> Ganti Password</a>
+        <a class="dropdown-item js-ganti-password" href="{{ route('password.change') }}"><i data-lucide="key-round"></i> Ganti password</a>
         <div class="dropdown-divider my-1"></div>
-        <button type="button" class="dropdown-item js-ukuran-huruf" aria-pressed="false"><i data-lucide="a-large-small"></i> Huruf Besar</button>
-        <button type="button" class="dropdown-item js-tema" aria-pressed="false"><i data-lucide="moon"></i> Mode Gelap</button>
+        <button type="button" class="dropdown-item js-ukuran-huruf" aria-pressed="false"><i data-lucide="a-large-small"></i> Huruf besar</button>
+        <button type="button" class="dropdown-item js-tema" aria-pressed="false"><i data-lucide="moon"></i> Mode gelap</button>
         <div class="dropdown-divider my-1"></div>
         <form method="POST" action="{{ route('logout') }}">
             @csrf

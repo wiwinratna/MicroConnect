@@ -122,11 +122,11 @@ class IuranBulanan extends Model
 
         return match ($this->status) {
             'lunas'       => 'Lunas',
-            'pending'     => 'Menunggu Pembayaran',
+            'pending'     => 'Menunggu pembayaran',
             'expire'      => 'Kedaluwarsa',
             'cancel'      => 'Dibatalkan',
             'deny'        => 'Ditolak',
-            default       => 'Belum Bayar',
+            default       => 'Belum bayar',
         };
     }
 

@@ -1,10 +1,10 @@
 @extends('layouts.umkm')
-@section('title', 'Detail Piutang ' . $piutang->kode_piutang)
+@section('title', 'Detail piutang ' . $piutang->kode_piutang)
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
-    <h1 class="h3 mb-1"><strong>Detail</strong> Piutang</h1>
+    <h1 class="h3 mb-1"><strong>Detail</strong> piutang</h1>
     <p class="text-muted mb-0">{{ $piutang->kode_piutang }} &mdash; {{ $piutang->pelanggan->nama_pelanggan }}</p>
   </div>
   <a href="{{ route('umkm.piutang.index') }}" class="btn btn-outline-secondary">← Kembali</a>
@@ -17,13 +17,13 @@
   {{-- Info Piutang --}}
   <div class="col-md-5">
     <div class="card border-0 shadow-sm h-100">
-      <div class="card-header bg-transparent fw-semibold">Informasi Tagihan</div>
+      <div class="card-header bg-transparent fw-semibold">Informasi tagihan</div>
       <div class="card-body">
         <table class="table table-sm table-borderless mb-0 table-hover align-middle">
           <tr><td class="text-muted">Pelanggan</td><td><strong>{{ $piutang->pelanggan->nama_pelanggan }}</strong></td></tr>
           <tr><td class="text-muted">No WA</td><td>{{ $piutang->pelanggan->no_whatsapp ?? '-' }}</td></tr>
           <tr><td class="text-muted">Tanggal</td><td>{{ $piutang->tanggal->isoFormat('D MMM Y') }}</td></tr>
-          <tr><td class="text-muted">Jatuh Tempo</td>
+          <tr><td class="text-muted">Jatuh tempo</td>
             <td>
               {{ $piutang->jatuh_tempo->isoFormat('D MMM Y') }}
               @if($piutang->status !== 'lunas' && $piutang->jatuh_tempo->isPast())
@@ -31,8 +31,8 @@
               @endif
             </td>
           </tr>
-          <tr><td class="text-muted">Nominal Awal</td><td class="text-end fw-medium">{{ rupiah($piutang->nominal_awal) }}</td></tr>
-          <tr><td class="text-muted">Sudah Dibayar</td><td  class="text-success text-end fw-medium">{{ rupiah($piutang->sudah_dibayar) }}</td></tr>
+          <tr><td class="text-muted">Nominal awal</td><td class="text-end fw-medium">{{ rupiah($piutang->nominal_awal) }}</td></tr>
+          <tr><td class="text-muted">Sudah dibayar</td><td  class="text-success text-end fw-medium">{{ rupiah($piutang->sudah_dibayar) }}</td></tr>
           <tr><td class="text-muted">Sisa</td>
             <td>
               @if($piutang->sisa > 0)
@@ -49,7 +49,7 @@
               @elseif($piutang->status === 'sebagian')
                 <span class="badge bg-warning text-dark">Sebagian</span>
               @else
-                <span class="badge bg-danger">Belum Lunas</span>
+                <span class="badge bg-danger">Belum lunas</span>
               @endif
             </td>
           </tr>
@@ -84,7 +84,7 @@
                 <i data-feather="message-circle" style="width: 18px;"></i> Hubungi WhatsApp
               </a>
               <button type="button" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3" 
-                      onclick="navigator.clipboard.writeText(`{{ $pesan }}`); alert('Pesan berhasil disalin!');" title="Salin Pesan">
+                      onclick="navigator.clipboard.writeText(`{{ $pesan }}`); alert('Pesan berhasil disalin!');" title="Salin pesan">
                 <i data-feather="copy" style="width: 18px;"></i>
               </button>
             </div>
@@ -101,12 +101,12 @@
         {{-- Email Reminder Box --}}
         <div class="mt-3 pt-3 border-top">
           <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
-            <i data-feather="mail" style="width: 18px;"></i> Email Pengingat
+            <i data-feather="mail" style="width: 18px;"></i> Email pengingat
           </h6>
           
           @if($piutang->pelanggan->email)
             <div class="mb-2 small">
-              <span class="text-muted">Otomasi (H-3, H-0, Telat):</span> 
+              <span class="text-muted">Otomasi (H-3, H-0, telat):</span> 
               @if($piutang->email_reminder_enabled)
                 <span class="badge bg-success-subtle text-success">Aktif @ {{ \Carbon\Carbon::parse($piutang->reminder_send_time)->format('H.i') }} WIB</span>
               @else
@@ -115,7 +115,7 @@
             </div>
 
             <div class="mb-3 small">
-              <span class="text-muted">Riwayat Pengiriman:</span> 
+              <span class="text-muted">Riwayat pengiriman:</span> 
               @if($piutang->last_email_reminder_sent_at)
                 <strong>{{ $piutang->last_email_reminder_sent_at->isoFormat('D MMM Y, HH.mm') }}</strong>
                 <span class="text-muted">({{ $piutang->email_reminder_count }}x terkirim)</span>
@@ -128,10 +128,10 @@
               <form method="POST" action="{{ route('umkm.piutang.email.send', $piutang->id) }}" onsubmit="return confirm('Kirim email pengingat manual sekarang?')" class="flex-grow-1">
                 @csrf
                 <button type="submit" class="btn btn-primary fw-bold w-100 d-flex align-items-center justify-content-center gap-2">
-                  <i data-feather="send" style="width: 18px;"></i> Kirim Email
+                  <i data-feather="send" style="width: 18px;"></i> Kirim email
                 </button>
               </form>
-              <a href="{{ route('umkm.piutang.email.preview', $piutang->id) }}" target="_blank" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3" title="Preview Email">
+              <a href="{{ route('umkm.piutang.email.preview', $piutang->id) }}" target="_blank" class="btn btn-outline-secondary d-flex align-items-center justify-content-center px-3" title="Preview email">
                 <i data-feather="eye" style="width: 18px;"></i>
               </a>
             </div>
@@ -153,7 +153,7 @@
     {{-- Form Bayar (hanya tampil jika belum lunas) --}}
     @if($piutang->status !== 'lunas')
     <div class="card border-0 shadow-sm mb-4">
-      <div class="card-header bg-transparent fw-semibold">Catat Pembayaran</div>
+      <div class="card-header bg-transparent fw-semibold">Catat pembayaran</div>
       <div class="card-body">
         <form method="POST" action="{{ route('umkm.piutang.bayar', $piutang->id) }}">
           @csrf
@@ -164,7 +164,7 @@
           @endif
           <div class="row g-2">
             <div class="col-md-4">
-              <label class="form-label small">Tanggal Bayar</label>
+              <label class="form-label small">Tanggal bayar</label>
               <input type="date" name="tanggal_bayar" class="form-control form-control-sm" required value="{{ date('Y-m-d') }}">
             </div>
             <div class="col-md-4">
@@ -186,7 +186,7 @@
               <input type="text" name="catatan" class="form-control form-control-sm" placeholder="Catatan">
             </div>
             <div class="col-12 d-flex justify-content-end">
-              <button type="submit" class="btn btn-success btn-sm">Simpan Pembayaran</button>
+              <button type="submit" class="btn btn-success btn-sm">Simpan pembayaran</button>
             </div>
           </div>
         </form>
@@ -196,7 +196,7 @@
 
     {{-- Riwayat Pembayaran --}}
     <div class="card border-0 shadow-sm">
-      <div class="card-header bg-transparent fw-semibold">Riwayat Pembayaran</div>
+      <div class="card-header bg-transparent fw-semibold">Riwayat pembayaran</div>
       <div class="card-body p-0">
         @if($piutang->pembayaran->isEmpty())
           <p class="text-muted text-center py-3 mb-0">Belum ada pembayaran.</p>

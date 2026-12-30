@@ -83,6 +83,6 @@ class LabaDashboardAdminTest extends TestCase
 
         $this->assertEqualsWithDelta(0, $baris->laba_bersih, 0.01);
         $this->assertNull($baris->margin);
-        $this->assertSame('Tidak Aktif', $baris->status_kesehatan);
+        $this->assertSame('Tidak aktif', $baris->status_kesehatan);
     }
 }

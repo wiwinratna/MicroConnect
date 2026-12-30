@@ -1,11 +1,11 @@
 @extends('layouts.umkm')
 
-@section('title', 'Edit Informasi Pembelian')
+@section('title', 'Edit informasi pembelian')
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1 class="h3 mb-1"><strong>Ubah</strong> Pembelian #{{ $pembelian->kode_pembelian }}</h1>
+            <h1 class="h3 mb-1"><strong>Ubah</strong> pembelian #{{ $pembelian->kode_pembelian }}</h1>
             <p class="text-muted mb-0">
                 Ubah nota, catatan, dan bukti. 
                 <br><span class="text-danger fw-semibold"><i data-feather="lock" style="width:14px; height:14px;"></i> Barang, jumlah, dan harga tidak bisa diubah.</span>
@@ -35,21 +35,21 @@
             <div class="card-body">
                 <div class="row g-3">
                     <div class="col-md-4">
-                        <label class="form-label text-muted">Kode Transaksi</label>
+                        <label class="form-label text-muted">Kode transaksi</label>
                         <input type="text"
                                class="form-control"
                                value="{{ $pembelian->kode_pembelian }}"
                                disabled>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label text-muted">Tanggal Transaksi</label>
+                        <label class="form-label text-muted">Tanggal transaksi</label>
                         <input type="date"
                                class="form-control"
                                value="{{ $pembelian->tanggal }}"
                                disabled>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Nomor Nota Vendor</label>
+                        <label class="form-label">Nomor nota vendor</label>
                         <input type="text"
                                name="nomor_nota"
                                class="form-control"
@@ -75,7 +75,7 @@
                     </div>
 
                     <div class="col-12 mt-4">
-                        <label class="form-label fw-bold">Bukti Pembelian (PDF/Gambar)</label>
+                        <label class="form-label fw-bold">Bukti pembelian (PDF/gambar)</label>
                         
                         @if($pembelian->bukti_pembelian)
                             <div class="mb-3 p-3 bg-light rounded d-flex justify-content-between align-items-center">
@@ -83,7 +83,7 @@
                                     <i data-feather="check-circle" class="text-success me-2"></i>
                                     <span class="fw-medium">Bukti sudah tersimpan</span>
                                 </div>
-                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat Bukti</a>
+                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat bukti</a>
                             </div>
                         @else
                             <div class="mb-3 p-3 bg-light rounded text-muted">
@@ -100,7 +100,7 @@
 
         <div class="mt-4 pb-5 d-flex justify-content-end">
             <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark px-5 shadow-sm">
-                <i data-feather="save" class="me-1"></i> Simpan Perubahan
+                <i data-feather="save" class="me-1"></i> Simpan perubahan
             </button>
         </div>
     </form>

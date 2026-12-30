@@ -7,8 +7,8 @@
             <th width="5%">No</th>
             <th width="12%">Tanggal</th>
             <th width="18%">No. Transaksi</th>
-            <th width="20%">Pelanggan/Pembeli</th>
-            <th width="20%">Item Terjual</th>
+            <th width="20%">Pelanggan/pembeli</th>
+            <th width="20%">Item terjual</th>
             <th width="10%">Catatan</th>
             <th width="15%" class="text-right">Total (Rp)</th>
         </tr>
@@ -21,7 +21,7 @@
                 <td class="text-center">{{ $no++ }}</td>
                 <td>{{ \Carbon\Carbon::parse($p->tanggal)->translatedFormat('j M Y') }}</td>
                 <td>{{ $p->kode_penjualan }}</td>
-                <td>{{ $p->pembeli ?: 'Tunai / Umum' }}</td>
+                <td>{{ $p->pembeli ?: 'Tunai / umum' }}</td>
                 <td style="font-size:10px;">
                     @foreach($p->details as $d)
                         <div>- {{ $d->produk->nama_produk ?? 'Dihapus' }} ({{ jumlah_satuan($d->qty, $d->produk->satuan ?? null) }})</div>
@@ -36,7 +36,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="6" class="text-right">Total Penjualan</th>
+            <th colspan="6" class="text-right">Total penjualan</th>
             <th class="text-right text-bold" style="font-size:12px;">{{ format_angka($grandTotal) }}</th>
         </tr>
     </tfoot>

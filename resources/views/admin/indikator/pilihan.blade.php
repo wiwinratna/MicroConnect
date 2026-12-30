@@ -2,7 +2,7 @@
 <div class="row g-2 align-items-start border-bottom pb-3 mb-3 baris-pilihan">
   <input type="hidden" name="pilihan[{{ $i }}][id]" value="{{ $p['id'] ?? '' }}">
   <div class="col-md-8">
-    <label class="form-label">Teks Pilihan</label>
+    <label class="form-label">Teks pilihan</label>
     <input type="text" name="pilihan[{{ $i }}][teks]" class="form-control" maxlength="255" required value="{{ $p['teks'] ?? '' }}">
   </div>
   <div class="col-6 col-md-2">
@@ -20,12 +20,12 @@
   <div class="col-md-4">
     <label class="form-check mt-2">
       <input type="checkbox" class="form-check-input" name="pilihan[{{ $i }}][di_luar_batas_mikro]" value="1" @checked(!empty($p['di_luar_batas_mikro']))>
-      <span class="form-check-label">Di Luar Batas Usaha Mikro</span>
+      <span class="form-check-label">Di luar batas usaha mikro</span>
     </label>
   </div>
   @if($sistem)
     <div class="col-md-4">
-      <label class="form-label">Rupiah, Lebih dari</label>
+      <label class="form-label">Rupiah, lebih dari</label>
       <input type="number" name="pilihan[{{ $i }}][nilai_min]" class="form-control" min="0" step="1" value="{{ $p['nilai_min'] ?? '' }}">
     </div>
     <div class="col-md-4">

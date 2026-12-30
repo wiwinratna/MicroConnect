@@ -14,7 +14,7 @@
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
     <div>
-        <strong class="d-block mb-1">Iuran Belum Dibayar</strong>
+        <strong class="d-block mb-1">Iuran belum dibayar</strong>
         <span>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }} · <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>@if($iuranBelumLunas->jatuh_tempo) · tenggat {{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}@endif</span>
     </div>
     <div>
@@ -33,9 +33,9 @@
         <div class="card dash-panel h-100 mb-0">
             <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
-                    Stok Bahan Menipis
+                    Stok bahan menipis
                 </h2>
-                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat Bahan</a>
+                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat bahan</a>
             </div>
             @if($bahanMenipis->count())
                 <ul class="dash-list">
@@ -58,9 +58,9 @@
         <div class="card dash-panel h-100 mb-0">
             <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="panel-title">
-                    Penjualan Terakhir
+                    Penjualan terakhir
                 </h2>
-                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat Semua</a>
+                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat semua</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -103,8 +103,8 @@
 <div class="card">
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-            <h2 class="panel-title mb-0">Top 5 Produk ({{ $labelRentang }})</h2>
-            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat Produk</a>
+            <h2 class="panel-title mb-0">Top 5 produk ({{ $labelRentang }})</h2>
+            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat produk</a>
         </div>
         <div class="dash-chart">
             <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>
@@ -186,7 +186,7 @@
         data: {
             labels: topLabels,
             datasets: [{
-                label: 'Qty Terjual',
+                label: 'Qty terjual',
                 data: topData,
                 backgroundColor: '#5B91E2',
                 borderRadius: 10

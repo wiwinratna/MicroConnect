@@ -9,7 +9,7 @@
 @endif
 
 <div class="mb-3">
-    <label class="form-label">Nama Bahan</label>
+    <label class="form-label">Nama bahan</label>
     <input type="text" name="nama_bahan" class="form-control"
            value="{{ old('nama_bahan', $bahan->nama_bahan ?? '') }}" required>
 </div>

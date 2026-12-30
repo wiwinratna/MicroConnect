@@ -1,11 +1,11 @@
 @extends('layouts.umkm')
 
-@section('title', 'Buat Tiket Baru')
+@section('title', 'Buat tiket baru')
 
 @section('content')
 <div>
     <div class="container-fluid p-0">
-        <h1 class="h3 mb-3"><strong>Buat Tiket</strong> Pengaduan & Konsultasi</h1>
+        <h1 class="h3 mb-3"><strong>Buat tiket</strong> Pengaduan & Konsultasi</h1>
 
         @if($errors->any())
         <div class="alert alert-danger alert-dismissible" role="alert">
@@ -24,15 +24,15 @@
             <div class="col-lg-8">
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="card-title mb-0">Isi Formulir Tiket</h5>
+                        <h5 class="card-title mb-0">Isi formulir tiket</h5>
                     </div>
                     <div class="card-body">
                         <form action="{{ route('umkm.tickets.store') }}" method="POST">
                             @csrf
                             <div class="mb-3">
-                                <label class="form-label fw-bold">Kategori Permasalahan</label>
+                                <label class="form-label fw-bold">Kategori permasalahan</label>
                                 <select name="kategori" class="form-select w-100" required>
-                                    <option value="" disabled selected>-- Pilih Kategori --</option>
+                                    <option value="" disabled selected>-- Pilih kategori --</option>
                                     <option value="Kendala Penggunaan Sistem">Kendala Penggunaan Sistem</option>
                                     <option value="Kendala Pencatatan Transaksi">Kendala Pencatatan Transaksi</option>
                                     <option value="Kendala Laporan Keuangan">Kendala Laporan Keuangan</option>
@@ -44,16 +44,16 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fw-bold">Judul / Topik Singkat</label>
+                                <label class="form-label fw-bold">Judul / topik singkat</label>
                                 <input type="text" name="judul" class="form-control" placeholder="Contoh: Salah catat beban listrik" value="{{ old('judul') }}" required>
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fw-bold">Pesan / Detail Kendala</label>
+                                <label class="form-label fw-bold">Pesan / detail kendala</label>
                                 <textarea name="message" class="form-control" rows="4" placeholder="Ceritakan kendalanya" required>{{ old('message') }}</textarea>
                             </div>
 
-                            <div class="text-end"><button type="submit" class="btn btn-primary px-4"><i class="align-middle" data-feather="send"></i> Kirim Tiket</button></div>
+                            <div class="text-end"><button type="submit" class="btn btn-primary px-4"><i class="align-middle" data-feather="send"></i> Kirim tiket</button></div>
                         </form>
                     </div>
                 </div>

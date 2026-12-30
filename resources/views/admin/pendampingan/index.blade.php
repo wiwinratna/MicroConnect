@@ -15,7 +15,7 @@
       <form method="GET" action="{{ route('admin.pendampingan.index') }}" class="saring">
         <input type="hidden" name="status" value="{{ $tab }}">
         <select name="opsi" class="form-select" aria-label="Pendampingan">
-          <option value="">Semua Pendampingan</option>
+          <option value="">Semua pendampingan</option>
           @foreach($opsi as $o)
             @php $jumlah = (int) ($ringkasan[$o->id] ?? 0); @endphp
             @if($o->aktif || $jumlah > 0)

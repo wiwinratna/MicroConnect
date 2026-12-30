@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Daftar Tiket Pengaduan UMKM')
+@section('title', 'Daftar tiket pengaduan UMKM')
 
 @section('content')
 <div>
     <div class="container-fluid p-0">
-        <h1 class="h3 mb-3"><strong>Tiket</strong> Pengaduan</h1>
+        <h1 class="h3 mb-3"><strong>Tiket</strong> pengaduan</h1>
 
         
 
@@ -13,13 +13,13 @@
             <div class="card-header bg-white border-bottom">
                 <form action="{{ route('admin.tickets.index') }}" method="GET" class="saring">
                   <select name="status" class="form-select" aria-label="Status">
-                    <option value="">Semua Status</option>
+                    <option value="">Semua status</option>
                     @foreach(['Open' => 'Menunggu', 'In Progress' => 'Diproses', 'Resolved' => 'Selesai'] as $nilai => $label)
                       <option value="{{ $nilai }}" @selected(request('status') === $nilai)>{{ $label }}</option>
                     @endforeach
                   </select>
                   <select name="kategori" class="form-select" aria-label="Kategori">
-                    <option value="">Semua Kategori</option>
+                    <option value="">Semua kategori</option>
                     @foreach(['Kendala Penggunaan Sistem', 'Kendala Pencatatan Transaksi', 'Kendala Laporan Keuangan', 'Kendala Akun / Login', 'Kendala Iuran', 'Konsultasi Usaha', 'Lainnya'] as $nilai)
                       <option value="{{ $nilai }}" @selected(request('kategori') === $nilai)>{{ $nilai }}</option>
                     @endforeach
@@ -33,7 +33,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="kol-no">No.</th>
-                                <th class="ps-4">Nomor Tiket</th>
+                                <th class="ps-4">Nomor tiket</th>
                                 <th>Kendala / UMKM</th>
                                 <th class="text-center">Status</th>
                                 <th class="text-end pe-4">Aksi</th>
@@ -62,7 +62,7 @@
                                     @endif
                                 </td>
                                 <td class="text-end pe-4">
-                                    <a href="{{ route('admin.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan Balas</a>
+                                    <a href="{{ route('admin.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan balas</a>
                                 </td>
                             </tr>
                             @empty

@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Buat Periode Iuran Baru')
+@section('title', 'Buat periode iuran baru')
 
 @section('content')
 <div class="container-fluid p-0 d-flex justify-content-center">
@@ -10,7 +10,7 @@
                 <i data-feather="arrow-left" class="text-dark"></i>
             </a>
             <div>
-                <h1 class="h3 mb-1">Buat <strong>Periode Iuran</strong></h1>
+                <h1 class="h3 mb-1">Buat <strong>periode iuran</strong></h1>
                 <p class="text-muted small mb-0">Tagihan dibuat untuk semua UMKM aktif.</p>
             </div>
         </div>
@@ -27,20 +27,20 @@
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
                 <div class="card-header bg-white border-bottom py-3">
                     <h5 class="card-title mb-0 d-flex align-items-center">
-                        <i data-feather="calendar" class="me-2 text-primary" style="width: 18px;"></i> Konfigurasi Penagihan
+                        <i data-feather="calendar" class="me-2 text-primary" style="width: 18px;"></i> Konfigurasi penagihan
                     </h5>
                 </div>
                 <div class="card-body p-4">
                     <div class="isian">
                         <div>
-                            <label class="form-label">Periode Tagihan <span class="text-danger">*</span></label>
+                            <label class="form-label">Periode tagihan <span class="text-danger">*</span></label>
                             <input type="month" name="periode" class="form-control" required
                                    value="{{ old('periode') }}">
-                            <div class="form-text">Format: Bulan / Tahun Pajak</div>
+                            <div class="form-text">Format: Bulan / tahun pajak</div>
                         </div>
 
                         <div>
-                            <label class="form-label">Nominal untuk UMKM Tanpa Level <span class="text-danger">*</span></label>
+                            <label class="form-label">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
                             <div class="kotak-rp">
                                 <span>Rp</span>
                                 <input type="number" name="nominal_default" class="form-control" data-rupiah required
@@ -50,7 +50,7 @@
                         </div>
 
                         <div>
-                            <label class="form-label">Batas Akhir Pelunasan <span class="text-danger">*</span></label>
+                            <label class="form-label">Batas akhir pelunasan <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text"><i data-feather="clock" style="width: 14px;"></i></span>
                                 <input type="date" name="jatuh_tempo" class="form-control" required
@@ -60,7 +60,7 @@
                         </div>
 
                         <div class="penuh">
-                            <label class="form-label">Keterangan Tambahan</label>
+                            <label class="form-label">Keterangan tambahan</label>
                             <textarea name="keterangan" class="form-control" rows="3"
                                       placeholder="Catatan, bila perlu">{{ old('keterangan') }}</textarea>
                         </div>
@@ -78,7 +78,7 @@
             <div class="isian-aksi">
                 <button type="submit" class="btn btn-primary"
                         onclick="return confirm('Generate tagihan iuran massal?')">
-                    Buat Periode dan Kirim Tagihan
+                    Buat periode dan kirim tagihan
                 </button>
             </div>
         </form>

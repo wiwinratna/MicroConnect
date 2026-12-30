@@ -34,7 +34,7 @@ class UmkmAccountCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Selamat Datang di MicroConnect KADIN — Informasi Akun Anda',
+            subject: 'Selamat datang di MicroConnect KADIN — Informasi akun Anda',
         );
     }
 

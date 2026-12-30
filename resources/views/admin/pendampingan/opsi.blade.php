@@ -19,7 +19,7 @@
 
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-      <h2 class="h5 mb-3">Tambah Opsi</h2>
+      <h2 class="h5 mb-3">Tambah opsi</h2>
       <form method="POST" action="{{ route('admin.pendampingan.opsi.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-3">
@@ -35,11 +35,11 @@
           <label class="form-label" for="kelompok">Kelompok</label>
           <select name="kelompok" id="kelompok" class="form-select" required>
             <option value="inti" @selected(old('kelompok', 'inti') === 'inti')>Utama</option>
-            <option value="opsional" @selected(old('kelompok') === 'opsional')>Tambahan (Opsional)</option>
+            <option value="opsional" @selected(old('kelompok') === 'opsional')>Tambahan (opsional)</option>
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label" for="tingkat_minimal">Tingkat Minimal</label>
+          <label class="form-label" for="tingkat_minimal">Tingkat minimal</label>
           <select name="tingkat_minimal" id="tingkat_minimal" class="form-select">
             <option value="">-</option>
             @foreach(\App\Models\OpsiPendampingan::TINGKAT as $nilai => $label)
@@ -63,7 +63,7 @@
             <th style="min-width:230px">Nama</th>
             <th style="min-width:220px">Keterangan</th>
             <th style="width:15%">Kelompok</th>
-            <th style="width:13%">Tingkat Minimal</th>
+            <th style="width:13%">Tingkat minimal</th>
             <th style="width:8%">Status</th>
             <th class="text-end" style="width:18%">Aksi</th>
           </tr>

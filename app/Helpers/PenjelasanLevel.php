@@ -62,10 +62,10 @@ class PenjelasanLevel
         $baris = [];
 
         if ($baru = array_diff_key($kini, $lama)) {
-            $baris['Laporan Baru'] = implode(', ', $baru);
+            $baris['Laporan baru'] = implode(', ', $baru);
         }
         if ($hilang = array_diff_key($lama, $kini)) {
-            $baris['Tidak Tampil'] = implode(', ', $hilang) . ' (data tetap tersimpan)';
+            $baris['Tidak tampil'] = implode(', ', $hilang) . ' (data tetap tersimpan)';
         }
 
         return $baris ?: ['Laporan' => 'Tidak berubah'];

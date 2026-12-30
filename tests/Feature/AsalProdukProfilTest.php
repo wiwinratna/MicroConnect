@@ -54,7 +54,7 @@ class AsalProdukProfilTest extends TestCase
         $u = $this->umkm('barang', true, false);
 
         $this->sebagai($u)->get(route('umkm.produk.create'))->assertOk()
-            ->assertDontSee('Asal Produk')
+            ->assertDontSee('Asal produk')
             ->assertSee('name="asal" value="dibeli"', false);
 
         $this->sebagai($u)->post(route('umkm.produk.store'), [

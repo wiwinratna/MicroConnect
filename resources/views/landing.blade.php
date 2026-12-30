@@ -40,14 +40,14 @@
     <header class="hero mn-grain" id="home">
         <div class="container hero-inner">
             <div class="reveal">
-                <span class="badge">UMKM Binaan KADIN Bengkalis</span>
+                <span class="badge">UMKM binaan KADIN Bengkalis</span>
                 <h1 class="hero-title">Pencatatan keuangan sesuai <span class="text-primary">level dan jenis usaha</span> Anda</h1>
                 <p class="hero-desc">Daftar, jawab empat pertanyaan singkat, lalu catat usaha dengan menu dan laporan yang sesuai kebutuhan.</p>
                 <div class="hero-actions">
                     <a href="{{ route('register') }}" class="btn btn-primary">Daftar UMKM</a>
                     <a href="{{ route('login') }}" class="btn btn-outline">Masuk</a>
                 </div>
-                <p class="hero-status">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek Status Pendaftaran</a></p>
+                <p class="hero-status">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek status pendaftaran</a></p>
             </div>
             <div class="hero-video reveal delay-1">
                 <div class="video-container">
@@ -70,20 +70,20 @@
                     <img src="{{ asset('assets/img/dashboard-preview.jpg') }}?v=3" alt="Tampilan dashboard UMKM di MINNECT dengan data contoh" loading="lazy">
                 </div>
                 <div class="info-card audience">
-                    <h3>Dirancang Khusus Untuk:</h3>
+                    <h3>Dirancang khusus untuk:</h3>
                     <div class="audience-row">
                         <div class="icon-box"><i data-lucide="users"></i></div>
                         <div><strong>KADIN Bengkalis</strong><small>Meninjau pendaftaran, menetapkan level, dan mendampingi</small></div>
                     </div>
                     <div class="audience-row">
                         <div class="icon-box"><i data-lucide="briefcase"></i></div>
-                        <div><strong>UMKM Binaan</strong><small>Mencatat usaha dan melihat laporannya sendiri</small></div>
+                        <div><strong>UMKM binaan</strong><small>Mencatat usaha dan melihat laporannya sendiri</small></div>
                     </div>
                 </div>
             </div>
             <div class="about-text reveal delay-1">
                 <span class="badge">Tentang MINNECT</span>
-                <h2>Latar Belakang Sistem</h2>
+                <h2>Latar belakang sistem</h2>
                 <p>MINNECT menghubungkan KADIN Bengkalis dengan UMKM binaan. UMKM mencatat usahanya, dan KADIN memantau perkembangannya.</p>
                 <p>Setiap UMKM punya kesiapan dan jenis usaha yang berbeda. Karena itu, menu dan laporan di MINNECT menyesuaikan level serta usaha barang atau jasa.</p>
             </div>
@@ -94,17 +94,17 @@
     <section id="masalah">
         <div class="container">
             <div class="reveal">
-                <h2 class="section-title">Masalah yang Dijawab</h2>
+                <h2 class="section-title">Masalah yang dijawab</h2>
                 <p class="section-subtitle">Kebutuhan UMKM dan KADIN Bengkalis yang menjadi dasar pengembangan MINNECT.</p>
             </div>
             <div class="card-grid card-grid-3">
                 @foreach([
-                    ['clock', 'Laporan Tidak Rutin', 'UMKM kesulitan menyusun dan menyampaikan laporan usaha secara berkala.'],
-                    ['layers', 'Data Tersebar', 'Catatan keuangan dan stok tersimpan di berbagai tempat dan mudah hilang.'],
-                    ['eye-off', 'Sulit Dipantau', 'KADIN kesulitan melihat perkembangan semua UMKM binaan dalam satu tempat.'],
-                    ['gauge', 'Level Belum Terukur', 'Level UMKM ditentukan tanpa kuesioner dan ukuran yang jelas.'],
-                    ['shuffle', 'Menu Belum Sesuai Usaha', 'Usaha jasa tetap melihat menu stok yang tidak dibutuhkan.'],
-                    ['life-buoy', 'Pendampingan Belum Terarah', 'Belum ada data UMKM yang perlu didampingi dan bidang yang dibutuhkan.'],
+                    ['clock', 'Laporan tidak rutin', 'UMKM kesulitan menyusun dan menyampaikan laporan usaha secara berkala.'],
+                    ['layers', 'Data tersebar', 'Catatan keuangan dan stok tersimpan di berbagai tempat dan mudah hilang.'],
+                    ['eye-off', 'Sulit dipantau', 'KADIN kesulitan melihat perkembangan semua UMKM binaan dalam satu tempat.'],
+                    ['gauge', 'Level belum terukur', 'Level UMKM ditentukan tanpa kuesioner dan ukuran yang jelas.'],
+                    ['shuffle', 'Menu belum sesuai usaha', 'Usaha jasa tetap melihat menu stok yang tidak dibutuhkan.'],
+                    ['life-buoy', 'Pendampingan belum terarah', 'Belum ada data UMKM yang perlu didampingi dan bidang yang dibutuhkan.'],
                 ] as [$ikon, $judul, $isi])
                     <div class="info-card reveal">
                         <div class="icon-box warn"><i data-lucide="{{ $ikon }}"></i></div>
@@ -120,7 +120,7 @@
     <section style="padding-top: 0;">
         <div class="container">
             <div class="solution-box reveal">
-                <h2>Satu Sistem untuk UMKM dan KADIN</h2>
+                <h2>Satu sistem untuk UMKM dan KADIN</h2>
                 <p>Pendaftaran, pencatatan transaksi, laporan, penilaian level, dan pendampingan berjalan di satu tempat.</p>
             </div>
         </div>
@@ -140,9 +140,9 @@
             <ol class="workflow reveal delay-1">
                 @foreach([
                     ['Daftar', 'Isi data pemilik dan usaha secara mandiri.'],
-                    ['Jawab Kuesioner', 'Omzet, modal, tenaga kerja, dan kebiasaan mencatat.'],
+                    ['Jawab kuesioner', 'Omzet, modal, tenaga kerja, dan kebiasaan mencatat.'],
                     ['Verifikasi KADIN', 'Admin memeriksa data dan menetapkan level.'],
-                    ['Catat Transaksi', 'Laporan keuangan tersusun otomatis sesuai level.'],
+                    ['Catat transaksi', 'Laporan keuangan tersusun otomatis sesuai level.'],
                     ['Penilaian Ulang', 'Level ditinjau kembali, lalu ditawarkan pendampingan bila perlu.'],
                 ] as [$judul, $isi])
                     <li>
@@ -164,19 +164,19 @@
             </div>
             <div class="benefits-grid">
                 <div class="info-card reveal">
-                    <h3><i data-lucide="award" class="text-primary"></i> Bagi UMKM Binaan</h3>
+                    <h3><i data-lucide="award" class="text-primary"></i> Bagi UMKM binaan</h3>
                     <ul class="benefit-list">
-                        <li><i data-lucide="circle-check"></i> <span><strong>Laporan Lebih Mudah:</strong> Cukup catat transaksi, laporan tersusun otomatis.</span></li>
-                        <li><i data-lucide="circle-check"></i> <span><strong>Menu Sesuai Usaha:</strong> Usaha barang dan jasa melihat menu yang dibutuhkan saja.</span></li>
-                        <li><i data-lucide="circle-check"></i> <span><strong>Pendampingan Sesuai Pilihan:</strong> Pilih bidang yang diinginkan, misalnya promosi atau kemasan.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Laporan lebih mudah:</strong> Cukup catat transaksi, laporan tersusun otomatis.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Menu sesuai usaha:</strong> Usaha barang dan jasa melihat menu yang dibutuhkan saja.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Pendampingan sesuai pilihan:</strong> Pilih bidang yang diinginkan, misalnya promosi atau kemasan.</span></li>
                     </ul>
                 </div>
                 <div class="info-card reveal delay-1">
                     <h3><i data-lucide="shield" class="text-primary"></i> Bagi KADIN Bengkalis</h3>
                     <ul class="benefit-list">
-                        <li><i data-lucide="circle-check"></i> <span><strong>Level Lebih Terukur:</strong> Rekomendasi level dihitung dari empat indikator, lalu ditetapkan Admin.</span></li>
-                        <li><i data-lucide="circle-check"></i> <span><strong>Pemantauan di Satu Tempat:</strong> Omzet, laba, dan aktivitas UMKM terlihat di dashboard.</span></li>
-                        <li><i data-lucide="circle-check"></i> <span><strong>Pendampingan Terarah:</strong> UMKM yang membutuhkan bidang yang sama dapat didampingi bersama.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Level lebih terukur:</strong> Rekomendasi level dihitung dari empat indikator, lalu ditetapkan Admin.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Pemantauan di satu tempat:</strong> Omzet, laba, dan aktivitas UMKM terlihat di dashboard.</span></li>
+                        <li><i data-lucide="circle-check"></i> <span><strong>Pendampingan terarah:</strong> UMKM yang membutuhkan bidang yang sama dapat didampingi bersama.</span></li>
                     </ul>
                 </div>
             </div>

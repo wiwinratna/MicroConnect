@@ -7,8 +7,8 @@
             <th>No.</th>
             <th>Tanggal</th>
             <th>No. Referensi</th>
-            <th>Kode Akun</th>
-            <th>Nama Akun</th>
+            <th>Kode akun</th>
+            <th>Nama akun</th>
             <th>Keterangan</th>
             <th class="text-right">Debit</th>
             <th class="text-right">Kredit</th>

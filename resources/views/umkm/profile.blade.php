@@ -42,8 +42,8 @@
                                     <i data-feather="user"></i>
                                 </div>
                                 <div>
-                                    <h5 class="mb-0">Data Akun</h5>
-                                    <small class="text-muted">Informasi Pemilik Akun</small>
+                                    <h5 class="mb-0">Data akun</h5>
+                                    <small class="text-muted">Informasi pemilik akun</small>
                                 </div>
                             </div>
                         </div>
@@ -51,7 +51,7 @@
                         <div class="profile-card-body">
                             {{-- NAMA --}}
                             <div class="mb-3">
-                                <label class="form-label">Nama Pengguna</label>
+                                <label class="form-label">Nama pengguna</label>
                                 <input type="text" name="name"
                                        class="form-control"
                                        value="{{ old('name', $user->name) }}" required>
@@ -59,7 +59,7 @@
 
                             {{-- EMAIL --}}
                             <div class="mb-3">
-                                <label class="form-label">Email Usaha (dipakai untuk masuk)</label>
+                                <label class="form-label">Email usaha (dipakai untuk masuk)</label>
                                 <input type="email" name="email"
                                        class="form-control"
                                        value="{{ old('email', $user->email) }}" required>
@@ -74,20 +74,20 @@
 
                             {{-- PASSWORD LAMA: wajib bila mengganti password (FR-13) --}}
                             <div class="mb-3">
-                                <label class="form-label">Password Lama</label>
+                                <label class="form-label">Password lama</label>
                                 <input type="password" name="current_password" class="form-control @error('current_password') is-invalid @enderror" autocomplete="current-password">
                                 @error('current_password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                             </div>
 
                             {{-- PASSWORD --}}
                             <div class="mb-3">
-                                <label class="form-label">Password Baru</label>
+                                <label class="form-label">Password baru</label>
                                 <input type="password" name="password" class="form-control">
                             </div>
 
                             {{-- PASSWORD CONFIRM --}}
                             <div class="mb-0">
-                                <label class="form-label">Konfirmasi Password Baru</label>
+                                <label class="form-label">Konfirmasi password baru</label>
                                 <input type="password" name="password_confirmation" class="form-control">
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                                     <i data-feather="briefcase"></i>
                                 </div>
                                 <div>
-                                    <h5 class="mb-0">Data Usaha</h5>
+                                    <h5 class="mb-0">Data usaha</h5>
                                     <small class="text-muted">Informasi usaha yang terdaftar</small>
                                 </div>
                             </div>
@@ -120,7 +120,7 @@
                         <div class="profile-card-body">
                             {{-- NAMA USAHA --}}
                             <div class="mb-3">
-                                <label class="form-label">Nama Usaha</label>
+                                <label class="form-label">Nama usaha</label>
                                 <input type="text" name="nama_usaha"
                                        class="form-control"
                                        value="{{ old('nama_usaha', $umkm->nama_usaha) }}">
@@ -136,13 +136,13 @@
 
                             {{-- ALAMAT --}}
                             <div class="mb-3">
-                                <label class="form-label">Alamat Usaha</label>
+                                <label class="form-label">Alamat usaha</label>
                                 <textarea name="alamat" class="form-control" rows="2">{{ old('alamat', $umkm->alamat) }}</textarea>
                             </div>
 
                             {{-- KATEGORI USAHA --}}
                             <div class="mb-3">
-                                <label class="form-label">Kategori Usaha</label>
+                                <label class="form-label">Kategori usaha</label>
                                 <input type="text" name="jenis_usaha" class="form-control"
                                        value="{{ old('jenis_usaha', $umkm->jenis_usaha) }}"
                                        placeholder="Contoh: Kuliner, Bengkel, Perdagangan...">
@@ -150,7 +150,7 @@
 
                             {{-- NO WHATSAPP --}}
                             <div class="mb-3">
-                                <label class="form-label">Nomor WhatsApp Usaha <span class="text-danger">*</span></label>
+                                <label class="form-label">Nomor WhatsApp usaha <span class="text-danger">*</span></label>
                                 <input type="text" name="no_whatsapp" class="form-control" required
                                        {{-- Stored as 62...; shown as 08... like the registration form (saving normalises it back). --}}
                                        value="{{ old('no_whatsapp', preg_replace('/^62/', '0', (string) $umkm->no_whatsapp)) }}"
@@ -169,13 +169,13 @@
             <div class="mt-4">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header fw-semibold" style="background: linear-gradient(120deg, var(--mn-warning-bg), var(--mn-bg-body));">
-                        Logo & Tampilan Usaha
+                        Logo & tampilan usaha
                     </div>
                     <div class="card-body">
                         <div class="row g-4">
                             {{-- Logo Upload --}}
                             <div class="col-md-7">
-                                <label class="form-label fw-semibold">Logo Usaha</label>
+                                <label class="form-label fw-semibold">Logo usaha</label>
                                 <div class="d-flex align-items-start gap-3">
                                     @if($umkm->logo_path)
                                         <img src="{{ asset('storage/' . $umkm->logo_path) }}"
@@ -198,7 +198,7 @@
 
                             {{-- Warna Tema --}}
                             <div class="col-md-5">
-                                <label class="form-label fw-semibold">Warna Tema Mode Etalase</label>
+                                <label class="form-label fw-semibold">Warna tema Mode Etalase</label>
                                 <div class="d-flex align-items-start gap-3">
                                     <input type="color" name="warna_tema" id="warnaTemaInput"
                                            class="form-control form-control-color shadow-sm"
@@ -230,7 +230,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <div class="level-chip-icon">⭐</div>
                         <div>
-                            <div class="small text-muted mb-0">Level UMKM Saat Ini</div>
+                            <div class="small text-muted mb-0">Level UMKM saat ini</div>
                             <div class="fw-semibold">
                                 @if($umkm->level)
                                     {{ $umkm->level->nama_level }}
@@ -256,7 +256,7 @@
             {{-- BUTTON SIMPAN --}}
             <div class="mt-4 mb-2">
                 <button type="submit" class="btn btn-primary btn-lg profile-save-btn">
-                    Simpan Perubahan
+                    Simpan perubahan
                 </button>
             </div>
         </form>

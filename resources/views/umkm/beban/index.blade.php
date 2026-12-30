@@ -32,7 +32,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="angka-label mb-1">Total Beban Bulan Ini</p>
+                        <p class="angka-label mb-1">Total beban bulan ini</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalBeban) }}</h3>
                     </div>
                     <div class="p-3 bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
@@ -54,7 +54,7 @@
     {{-- Card Header with Filter & Action --}}
     <div class="card-header bg-white border-bottom px-4 py-3">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <h5 class="fw-bold mb-0" style="font-size: 0.95rem;">Riwayat Pengeluaran</h5>
+            <h5 class="fw-bold mb-0" style="font-size: 0.95rem;">Riwayat pengeluaran</h5>
             
             <div class="d-flex flex-wrap gap-2">
                 <form action="{{ route('umkm.beban.index') }}" method="GET" class="saring">
@@ -62,7 +62,7 @@
                   @include('partials.aksi-saring', ['url' => route('umkm.beban.index')])
                 </form>
                 <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary">
-                    <i data-feather="plus" style="width:13px; height:13px; margin-right:4px;"></i> Catat Beban
+                    <i data-feather="plus" style="width:13px; height:13px; margin-right:4px;"></i> Catat beban
                 </a>
             </div>
         </div>
@@ -75,10 +75,10 @@
                         <i data-feather="file-text" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <h5 class="text-dark fw-bold mb-1">Belum Ada Beban</h5>
+                <h5 class="text-dark fw-bold mb-1">Belum ada beban</h5>
                 <p class="text-muted mb-4 small">Pilih bulan lain atau catat beban baru.</p>
                 <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary px-4 py-2" style="border-radius:8px; font-weight:600; font-size:0.85rem;">
-                    Catat Beban Pertama
+                    Catat beban pertama
                 </a>
             </div>
         @else
@@ -88,7 +88,7 @@
                     <tr>
                         <th class="kol-no">No.</th>
                         <th class="ps-4">Tanggal</th>
-                        <th>Kategori Beban</th>
+                        <th>Kategori beban</th>
                         <th>Keterangan</th>
                         <th class="text-end pe-4">Nominal</th>
                     </tr>

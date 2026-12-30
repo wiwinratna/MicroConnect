@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Detail Monitoring Iuran')
+@section('title', 'Detail monitoring iuran')
 
 @section('content')
 <div class="container-fluid p-0">
@@ -10,7 +10,7 @@
                 <i data-feather="chevron-left" class="text-dark"></i>
             </a>
             <div>
-                <h1 class="h3 mb-1">Monitoring Iuran <strong>{{ $periode->periodeFormatted() }}</strong></h1>
+                <h1 class="h3 mb-1">Monitoring iuran <strong>{{ $periode->periodeFormatted() }}</strong></h1>
                 <p class="text-muted small mb-0">
                     <i data-feather="dollar-sign" class="me-1" style="width: 12px;"></i>Nominal mengikuti level &bull;
                     <i data-feather="calendar" class="me-1" style="width: 12px;"></i>Tempo: {{ $periode->jatuh_tempo->translatedFormat('j M Y') }}
@@ -22,7 +22,7 @@
             <form action="{{ route('admin.iuran-periode.pengingat', $periode->id) }}" method="POST" class="d-inline">
                 @csrf
                 <button class="btn btn-warning text-nowrap" onclick="return confirm('Kirim pengingat iuran ke {{ $totalBelumBayar }} UMKM yang belum bayar?')">
-                    <i data-lucide="bell-ring" class="align-middle me-1"></i>Kirim Pengingat ke yang Belum Bayar
+                    <i data-lucide="bell-ring" class="align-middle me-1"></i>Kirim pengingat ke yang belum bayar
                 </button>
             </form>
         @endif
@@ -76,7 +76,7 @@
                         <i data-feather="trending-up" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <p class="angka-label mb-1">Dana Terkumpul</p>
+                        <p class="angka-label mb-1">Dana terkumpul</p>
                         <h4 class="fw-bold mb-0 text-dark">{{ rupiah($totalPendapatan) }}</h4>
                     </div>
                 </div>
@@ -87,7 +87,7 @@
     {{-- Tabel UMKM --}}
     <div class="card border-0 shadow-sm overflow-hidden">
         <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0 fw-bold text-dark">Daftar Tagihan Berjalan</h5>
+            <h5 class="card-title mb-0 fw-bold text-dark">Daftar tagihan berjalan</h5>
             <div class="badge bg-light text-dark fw-normal border">Unit: KADIN Bengkalis</div>
         </div>
         <div class="table-responsive">
@@ -96,11 +96,11 @@
                     <tr>
                         <th class="kol-no">No.</th>
                         <th class="ps-4">Identitas UMKM</th>
-                        <th>Nominal Tagihan</th>
-                        <th>Batas Waktu</th>
+                        <th>Nominal tagihan</th>
+                        <th>Batas waktu</th>
                         <th class="text-center">Status</th>
-                        <th>Verifikasi Pelunasan</th>
-                        <th class="pe-4 text-end">Aksi Konfirmasi</th>
+                        <th>Verifikasi pelunasan</th>
+                        <th class="pe-4 text-end">Aksi konfirmasi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -110,11 +110,11 @@
                             <td class="ps-4">
                                 @if($iuran->umkm)
                                     <a href="{{ route('admin.umkm.show', $iuran->umkm_id) }}" class="text-dark text-decoration-none fw-bold">
-                                        {{ $iuran->umkm->nama_usaha ?? 'Tanpa Nama' }}
+                                        {{ $iuran->umkm->nama_usaha ?? 'Tanpa nama' }}
                                     </a>
                                     <div class="text-muted x-small">ID: {{ $iuran->umkm->kode_umkm }}</div>
                                 @else
-                                    <span class="text-danger fw-bold"><i data-feather="trash-2" class="me-1" style="width: 12px;"></i>UMKM Telah Dihapus</span>
+                                    <span class="text-danger fw-bold"><i data-feather="trash-2" class="me-1" style="width: 12px;"></i>UMKM telah dihapus</span>
                                 @endif
                             </td>
                             <td class="fw-bold text-dark">{{ rupiah($iuran->nominal) }}</td>
@@ -146,7 +146,7 @@
                                     <form action="{{ route('admin.iuran-periode.konfirmasi', [$periode->id, $iuran->id]) }}" method="POST" class="d-inline">
                                         @csrf
                                         <button class="btn btn-sm btn-success rounded-pill px-3 shadow-none border-0" onclick="return confirm('Konfirmasi pelunasan iuran UMKM ini?')">
-                                            Konfirmasi Lunas
+                                            Konfirmasi lunas
                                         </button>
                                     </form>
                                 @elseif($iuran->isLunas())

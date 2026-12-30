@@ -46,7 +46,7 @@ class ExportController extends Controller
         $filename = "Jurnal_Umum_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['No.', 'Tanggal', 'No. Referensi', 'Kode Akun', 'Nama Akun', 'Keterangan', 'Debit', 'Kredit'];
+            $headers = ['No.', 'Tanggal', 'No. referensi', 'Kode akun', 'Nama akun', 'Keterangan', 'Debit', 'Kredit'];
             // Debit lines first, credit names indented, date once per entry.
             $data = \App\Helpers\JurnalTampilan::baris($jurnal)->map(function ($b) {
                 $j = $b['j'];
@@ -155,7 +155,7 @@ class ExportController extends Controller
         $filename = "Rekap_Stok_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['No.', 'Jenis', 'Nama Barang', 'Satuan', 'Total Masuk', 'Total Keluar', 'Saldo Berjalan', 'Nilai Masuk (Rp)'];
+            $headers = ['No.', 'Jenis', 'Nama barang', 'Satuan', 'Total masuk', 'Total keluar', 'Saldo berjalan', 'Nilai masuk (Rp)'];
             $data = $stokPerBahan->values()->map(function ($s, $i) {
                 return [
                     $i + 1,
@@ -226,7 +226,7 @@ class ExportController extends Controller
         $filename = "Kartu_Stok_" . str_replace(' ', '_', $item->nama) . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['No.', 'Tanggal', 'Transaksi', 'Msk Qty', 'Msk Harga', 'Msk Total', 'Klr Qty', 'Klr Harga', 'Klr Total', 'Sld Qty', 'Sld Harga', 'Sld Total'];
+            $headers = ['No.', 'Tanggal', 'Transaksi', 'Msk qty', 'Msk harga', 'Msk total', 'Klr qty', 'Klr harga', 'Klr total', 'Sld qty', 'Sld harga', 'Sld total'];
             $data = [];
 
             // INJECT SALDO AWAL
@@ -401,7 +401,7 @@ class ExportController extends Controller
         $filename = "Lap_Pembelian_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['No.', 'Tanggal', 'No. Faktur', 'Supplier', 'Item Dibeli', 'Total (Rp)'];
+            $headers = ['No.', 'Tanggal', 'No. faktur', 'Supplier', 'Item dibeli', 'Total (Rp)'];
             $data = $pembelian->values()->map(fn ($p, $i) => [
                 $i + 1,
                 Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
@@ -435,14 +435,14 @@ class ExportController extends Controller
         $filename = "Lap_Penjualan_" . $umkm->nama_usaha . "_" . $bulan;
 
         if ($format === 'excel') {
-            $headers = ['No.', 'Tanggal', 'No. Transaksi', 'Pelanggan/Pembeli', 'Item Terjual', 'Catatan', 'Total (Rp)'];
+            $headers = ['No.', 'Tanggal', 'No. transaksi', 'Pelanggan/pembeli', 'Item terjual', 'Catatan', 'Total (Rp)'];
             $data = $penjualan->values()->map(function ($p, $i) {
                 $items = daftar_item($p->details, 'produk', 'nama_produk');
                 return [
                     $i + 1,
                     Carbon::parse($p->tanggal)->translatedFormat('j M Y'),
                     $p->kode_penjualan,
-                    $p->pembeli ?: 'Tunai / Umum',
+                    $p->pembeli ?: 'Tunai / umum',
                     $items,
                     $p->catatan,
                     $p->total

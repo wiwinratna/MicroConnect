@@ -41,10 +41,10 @@ class HasilPenilaianTest extends TestCase
         $this->actingAs($u)->get(route('umkm.penilaian.index'))
             ->assertOk()
             ->assertSee('Penilaian awal')
-            ->assertSee('Total Skor')
+            ->assertSee('Total skor')
             ->assertSee('Lebih dari Rp100 juta sampai dengan Rp500 juta') // jawaban P2 (b), salinan teks
             ->assertSee('Melakukan pencatatan setiap hari.')              // jawaban P4 (b)
-            ->assertSee('Level Rekomendasi Sistem')
+            ->assertSee('Level rekomendasi sistem')
             ->assertSee('Level 1 - Dasar');
     }
 
@@ -54,7 +54,7 @@ class HasilPenilaianTest extends TestCase
 
         $this->actingAs($u)->get(route('umkm.penilaian.index'))
             ->assertOk()
-            ->assertDontSee('Alasan Penetapan')
+            ->assertDontSee('Alasan penetapan')
             ->assertDontSee('Alasan yang tidak perlu tampil.');
     }
 
@@ -64,7 +64,7 @@ class HasilPenilaianTest extends TestCase
 
         $this->actingAs($u)->get(route('umkm.penilaian.index'))
             ->assertOk()
-            ->assertSee('Alasan Penetapan')
+            ->assertSee('Alasan penetapan')
             ->assertSee('Usaha sudah rapi dan berjalan lama.')
             ->assertSee('Level 2 - Berkembang');
     }

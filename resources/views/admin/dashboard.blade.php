@@ -14,9 +14,9 @@
     <div class="col-12 col-xl-6 d-flex">
       <div class="card dash-panel flex-fill mb-0" id="perlu-pemantauan">
         <div class="card-header d-flex justify-content-between align-items-center gap-2">
-          <h2 class="panel-title">Perlu Pemantauan</h2>
+          <h2 class="panel-title">Perlu pemantauan</h2>
           @if($jumlahPantau > count($warningUmkm))
-            <a href="#daftar-pertumbuhan" class="dash-lihat">Lihat Semua ({{ format_angka($jumlahPantau) }})</a>
+            <a href="#daftar-pertumbuhan" class="dash-lihat">Lihat semua ({{ format_angka($jumlahPantau) }})</a>
           @endif
         </div>
         <div class="table-responsive">
@@ -41,7 +41,7 @@
 
     <div class="col-12 col-xl-6 d-flex">
       <div class="card dash-panel flex-fill mb-0">
-        <div class="card-header"><h2 class="panel-title">UMKM Terbaik Periode Ini</h2></div>
+        <div class="card-header"><h2 class="panel-title">UMKM terbaik periode ini</h2></div>
         <div class="table-responsive">
           <table class="table align-middle mb-0">
             <thead><tr><th class="kol-no">No.</th><th>UMKM</th><th class="text-end">Omzet</th><th class="text-end">Laba</th></tr></thead>
@@ -66,8 +66,8 @@
   {{-- Tabel All UMKM --}}
   <div class="card" id="daftar-pertumbuhan">
     <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
-      <h2 class="panel-title">Daftar Pertumbuhan Seluruh UMKM</h2>
-      <a href="{{ route('admin.umkm.index') }}" class="dash-lihat">Lihat Data UMKM</a>
+      <h2 class="panel-title">Daftar pertumbuhan seluruh UMKM</h2>
+      <a href="{{ route('admin.umkm.index') }}" class="dash-lihat">Lihat data UMKM</a>
     </div>
 
     <div class="table-responsive">

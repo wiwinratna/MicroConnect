@@ -342,7 +342,7 @@ public function hitungHpp(Produk $produk, Request $request)
 
     return redirect()
         ->route('umkm.produk.edit', $produk->id)
-        ->with('success', 'HPP Estimasi: Rp ' . number_format($hpp, 0, ',', '.') .
+        ->with('success', 'HPP estimasi: Rp ' . number_format($hpp, 0, ',', '.') .
             ($overheadPerUnit > 0 ? ' (termasuk overhead Rp ' . number_format($overheadPerUnit, 0, ',', '.') . '/unit)' : ''));
 }
 

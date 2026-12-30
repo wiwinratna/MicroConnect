@@ -1,5 +1,5 @@
 @extends('layouts.umkm')
-@section('title', 'Daftar Tiket Pengaduan')
+@section('title', 'Daftar tiket pengaduan')
 
 @push('styles')
 <style>
@@ -40,9 +40,9 @@
     {{-- Card Header with Actions --}}
     <div class="card-header bg-white border-bottom px-4 py-3">
         <div class="d-flex justify-content-between align-items-center">
-            <h5 class="fw-bold mb-0" style="font-size: 0.95rem;">Daftar Tiket Aktif</h5>
+            <h5 class="fw-bold mb-0" style="font-size: 0.95rem;">Daftar tiket aktif</h5>
             <a href="{{ route('umkm.tickets.create') }}" class="btn btn-primary btn-sm shadow-sm" style="border-radius:8px; padding: 0.45rem 1rem; font-size: 0.8125rem; font-weight: 600;">
-                <i data-feather="plus" style="width:14px; height:14px; margin-right:4px;"></i> Buat Tiket Baru
+                <i data-feather="plus" style="width:14px; height:14px; margin-right:4px;"></i> Buat tiket baru
             </a>
         </div>
     </div>
@@ -54,9 +54,9 @@
                     <tr>
                         <th class="kol-no">No.</th>
                         <th class="ps-4">No. Tiket</th>
-                        <th>Tanggal Masuk</th>
+                        <th>Tanggal masuk</th>
                         <th>Kategori</th>
-                        <th>Judul Kendala</th>
+                        <th>Judul kendala</th>
                         <th>Status</th>
                         <th class="text-center pe-4">Aksi</th>
                     </tr>
@@ -90,7 +90,7 @@
                             @endif
                         </td>
                         <td class="text-center pe-4">
-                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan Balas</a>
+                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan balas</a>
                         </td>
                     </tr>
                     @empty
@@ -101,7 +101,7 @@
                                     <i data-feather="message-circle" style="width: 24px; height: 24px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="text-dark fw-bold mb-1">Daftar Tiket Kosong</h6>
+                            <h6 class="text-dark fw-bold mb-1">Daftar tiket kosong</h6>
                             <p class="text-muted mb-0 small">Belum ada tiket.</p>
                         </td>
                     </tr>

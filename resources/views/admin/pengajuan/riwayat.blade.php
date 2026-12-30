@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Riwayat Pengajuan')
+@section('title', 'Riwayat pengajuan')
 
 @php
   $total = ($jumlah['disetujui'] ?? 0) + ($jumlah['ditolak'] ?? 0);
@@ -19,7 +19,7 @@
       <form method="GET" action="{{ route('admin.pengajuan.riwayat') }}" class="saring">
         @include('partials.saring-cari', ['petunjuk' => 'Cari usaha, pemilik, email, atau NIB', 'cariNama' => 'cari'])
         <select name="status" class="form-select" aria-label="Status">
-          <option value="">Semua Status ({{ $total }})</option>
+          <option value="">Semua status ({{ $total }})</option>
           <option value="disetujui" @selected(($filter['status'] ?? '') === 'disetujui')>Disetujui ({{ $jumlah['disetujui'] ?? 0 }})</option>
           <option value="ditolak" @selected(($filter['status'] ?? '') === 'ditolak')>Ditolak ({{ $jumlah['ditolak'] ?? 0 }})</option>
         </select>
@@ -42,7 +42,7 @@
             <th>Usaha</th>
             <th>Pemilik</th>
             <th>Status</th>
-            <th>Level Akhir / Alasan</th>
+            <th>Level akhir / alasan</th>
             <th class="text-end">Aksi</th>
           </tr>
         </thead>

@@ -4,21 +4,21 @@
     $perLevel = $levelCounts->filter(fn ($total, $kode) => filled($kode))
         ->map(fn ($total, $kode) => label_level($kode) . ': ' . $total)->implode(', ');
     $angka = [
-        ['label' => 'Total Omzet UMKM', 'nilai' => rupiah($totalOmzet), 'ket' => $periodeString, 'url' => '#daftar-pertumbuhan'],
-        ['label' => 'UMKM Aktif', 'nilai' => format_angka($totalUmkmAktif), 'ket' => $perLevel ?: 'Belum ada level',
+        ['label' => 'Total omzet UMKM', 'nilai' => rupiah($totalOmzet), 'ket' => $periodeString, 'url' => '#daftar-pertumbuhan'],
+        ['label' => 'UMKM aktif', 'nilai' => format_angka($totalUmkmAktif), 'ket' => $perLevel ?: 'Belum ada level',
          'url' => route('admin.umkm.index', ['status' => 'aktif'])],
-        ['label' => 'UMKM Tanpa Transaksi', 'nilai' => format_angka($umkmNolTrx), 'ket' => 'Belum mencatat pada periode ini', 'url' => '#perlu-pemantauan'],
-        ['label' => 'Tiket Terbuka', 'nilai' => format_angka($openTickets), 'ket' => 'Menunggu balasan KADIN',
+        ['label' => 'UMKM tanpa transaksi', 'nilai' => format_angka($umkmNolTrx), 'ket' => 'Belum mencatat pada periode ini', 'url' => '#perlu-pemantauan'],
+        ['label' => 'Tiket terbuka', 'nilai' => format_angka($openTickets), 'ket' => 'Menunggu balasan KADIN',
          'url' => route('admin.tickets.index', ['status' => 'Open'])],
     ];
 @endphp
 <section class="dash-atas">
     <div class="dash-head">
         <div>
-            <h1 class="h3">Selamat Datang, {{ $namaSapa }}!<span class="visually-hidden mn-peran-kadin">Akun KADIN</span></h1>
+            <h1 class="h3">Selamat datang, {{ $namaSapa }}!<span class="visually-hidden mn-peran-kadin">Akun KADIN</span></h1>
             <p>
                 @if($jumlahPantau)
-                    <a href="#perlu-pemantauan">{{ format_angka($jumlahPantau) }} UMKM Perlu Dipantau</a>
+                    <a href="#perlu-pemantauan">{{ format_angka($jumlahPantau) }} UMKM perlu dipantau</a>
                 @else
                     Semua UMKM sehat pada periode ini.
                 @endif

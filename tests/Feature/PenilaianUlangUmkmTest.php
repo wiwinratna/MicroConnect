@@ -30,7 +30,7 @@ class PenilaianUlangUmkmTest extends TestCase
         $this->ke($u, '/umkm/penilaian-ulang')->assertOk()
             ->assertSee('paling lambat')
             ->assertSee('Berapa hasil penjualan (omzet) usaha Anda dalam satu tahun terakhir?')
-            ->assertSee('Kirim Penilaian Ulang');
+            ->assertSee('Kirim penilaian ulang');
     }
 
     public function test_form_is_closed_without_period_or_outside_it(): void
@@ -188,7 +188,7 @@ class PenilaianUlangUmkmTest extends TestCase
 
         $this->ke($u, '/umkm/penilaian')->assertOk()
             ->assertSee('Penilaian ulang')
-            ->assertSee('Level Rekomendasi Sistem')
+            ->assertSee('Level rekomendasi sistem')
             ->assertSee('(turun)')
             ->assertSee('Menunggu tinjauan Admin');
     }

@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Cek Status Pendaftaran | MINNECT')
+@section('title', 'Cek status pendaftaran | MINNECT')
 
 @php($hasil = session('hasil'))
 
@@ -9,7 +9,7 @@
     <span class="mn-center-logo">@include('partials.logo', ['tinggi' => '48px'])</span>
 
     <div class="mn-panel">
-        <h1 class="mn-title">Cek Status Pendaftaran</h1>
+        <h1 class="mn-title">Cek status pendaftaran</h1>
         @unless($hasil)
             <p class="mn-lead">Masukkan email dan nomor WhatsApp yang Anda pakai saat mendaftar.</p>
         @endunless
@@ -29,20 +29,20 @@
                     <strong>{{ $hasil['nama_usaha'] }}: disetujui.</strong><br>
                     Akun aktif sejak {{ $hasil['tanggal_verifikasi'] }}.
                 </div>
-                <a href="{{ route('login') }}" class="mn-submit mn-link-button">Ke Halaman Masuk</a>
+                <a href="{{ route('login') }}" class="mn-submit mn-link-button">Ke halaman masuk</a>
             @else
                 <div class="mn-notice mn-notice-warn" role="status">
                     <strong>{{ $hasil['nama_usaha'] }}: belum dapat disetujui.</strong><br>
                     Alasan: {{ $hasil['alasan'] }}
                 </div>
-                <a href="{{ route('register') }}" class="mn-submit mn-link-button">Ajukan Ulang</a>
+                <a href="{{ route('register') }}" class="mn-submit mn-link-button">Ajukan ulang</a>
             @endif
             <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid var(--mn-border, #e5e7eb);">
         @endif
 
         {{-- After a result the form is only needed to check another registration. --}}
         <details class="mn-cek" @if(!$hasil || $errors->any()) open @endif>
-            <summary @unless($hasil) hidden @endunless>Cek Pendaftaran Lain</summary>
+            <summary @unless($hasil) hidden @endunless>Cek pendaftaran lain</summary>
             <form method="POST" action="{{ route('register.status.cek') }}">
                 @csrf
                 <div class="mn-field">
@@ -55,7 +55,7 @@
                     <input class="form-control" type="tel" id="no_wa" name="no_wa" value="{{ old('no_wa') }}"
                            placeholder="081234567890" maxlength="20" required>
                 </div>
-                <button type="submit" class="mn-submit">Cek Status</button>
+                <button type="submit" class="mn-submit">Cek status</button>
             </form>
         </details>
 

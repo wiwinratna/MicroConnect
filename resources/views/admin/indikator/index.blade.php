@@ -8,7 +8,7 @@
     <div>
       <h1 class="h3 mb-0">Indikator Penilaian</h1>
     </div>
-    <a href="{{ route('admin.indikator.create') }}" class="btn btn-primary">Tambah Pertanyaan</a>
+    <a href="{{ route('admin.indikator.create') }}" class="btn btn-primary">Tambah pertanyaan</a>
   </div>
 
   @if($errors->any())
@@ -20,7 +20,7 @@
   {{-- BATAS SKOR LEVEL --}}
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-      <h2 class="h5 mb-3">Batas Skor Level</h2>
+      <h2 class="h5 mb-3">Batas skor level</h2>
       <p class="text-muted mb-3">Isi berurutan dari {{ $rentang[0] }} sampai {{ $rentang[1] }}.</p>
       <form method="POST" action="{{ route('admin.indikator.batas') }}">
         @csrf @method('PUT')
@@ -39,7 +39,7 @@
           @endforeach
         </div>
         <div class="mt-3 text-end">
-          <button type="submit" class="btn btn-primary">Simpan Batas Skor</button>
+          <button type="submit" class="btn btn-primary">Simpan batas skor</button>
         </div>
       </form>
     </div>
@@ -73,7 +73,7 @@
 
         <div class="table-responsive mt-3">
           <table class="tabel-aksi table table-sm mb-0">
-            <thead><tr><th class="kol-no">No.</th><th>Pilihan Jawaban</th><th>Skor</th></tr></thead>
+            <thead><tr><th class="kol-no">No.</th><th>Pilihan jawaban</th><th>Skor</th></tr></thead>
             <tbody>
               @foreach($ind->pilihan as $p)
                 <tr>

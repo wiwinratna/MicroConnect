@@ -18,7 +18,7 @@ class JenisUsaha extends Model
     {
         $pilihan = RumpunUsaha::urut()->pluck('nama', 'kode')->all();
 
-        return $pilihan + [self::SEMUA_JENIS => 'Semua Jenis Usaha'];
+        return $pilihan + [self::SEMUA_JENIS => 'Semua jenis usaha'];
     }
 
     protected $table = 'jenis_usaha';

@@ -33,7 +33,7 @@ class PengingatProfilTest extends TestCase
 
         $this->masuk($u)->assertRedirect(route('umkm.dashboard'))->assertSessionHas('ingatkan_profil', true);
         $this->get(route('umkm.dashboard'))->assertOk()
-            ->assertSee('Lengkapi Profil UMKM')->assertSee('Lengkapi Profil UMKM Dulu')
+            ->assertSee('Lengkapi Profil UMKM')->assertSee('Lengkapi Profil UMKM dulu')
             ->assertDontSee('@if(', false)->assertDontSee('@endif', false);
 
         $this->sebagai($u)->put(route('umkm.profile.update'), [
@@ -48,7 +48,7 @@ class PengingatProfilTest extends TestCase
 
         auth()->logout();
         $this->masuk($u)->assertSessionMissing('ingatkan_profil');
-        $this->get(route('umkm.dashboard'))->assertDontSee('Lengkapi Profil UMKM Dulu');
+        $this->get(route('umkm.dashboard'))->assertDontSee('Lengkapi Profil UMKM dulu');
     }
 
     public function test_profile_explains_inventory_methods_when_module_applies(): void

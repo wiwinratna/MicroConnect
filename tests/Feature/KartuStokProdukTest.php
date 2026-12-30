@@ -123,6 +123,6 @@ class KartuStokProdukTest extends TestCase
         $this->sebagai($this->u)->get(route('umkm.export.rekap_stok', ['bulan' => '2026-11', 'format' => 'pdf']))
             ->assertOk()->assertHeader('content-type', 'application/pdf');
         $this->sebagai($this->u)->get(route('umkm.laporan.index', ['bulan' => '2026-11']))
-            ->assertOk()->assertSee('Mutasi Stok Persediaan')->assertSee('Beras 5 kg');
+            ->assertOk()->assertSee('Mutasi stok persediaan')->assertSee('Beras 5 kg');
     }
 }

@@ -7,7 +7,7 @@
       <h1 class="h3 mb-1"><strong>Jurnal</strong> Umum</h1>
       <p class="text-muted mb-0">Catatan otomatis dan manual.</p>
     </div>
-    <a href="{{ route('umkm.jurnal.create') }}" class="btn btn-primary">+ Jurnal Manual</a>
+    <a href="{{ route('umkm.jurnal.create') }}" class="btn btn-primary">+ Jurnal manual</a>
   </div>
 
 
@@ -20,9 +20,9 @@
             <tr>
               <th class="kol-no">No.</th>
               <th style="width:110px;">Tanggal</th>
-              <th style="min-width:200px;">Keterangan / Referensi</th>
-              <th style="min-width:120px;">Kode Akun</th>
-              <th>Nama Akun</th>
+              <th style="min-width:200px;">Keterangan / referensi</th>
+              <th style="min-width:120px;">Kode akun</th>
+              <th>Nama akun</th>
               <th class="text-end" style="width:150px;">Debit (Rp)</th>
               <th class="text-end" style="width:150px;">Kredit (Rp)</th>
             </tr>
@@ -57,7 +57,7 @@
                       </div>
                       <div class="mt-1">
                         @if(!$isBalanced)
-                          <span class="badge bg-warning text-dark" title="Debit ≠ Kredit - cek data ini">Tidak Seimbang</span>
+                          <span class="badge bg-warning text-dark" title="Debit ≠ kredit - cek data ini">Tidak seimbang</span>
                         @endif
                       </div>
                     </td>

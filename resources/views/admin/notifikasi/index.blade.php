@@ -24,18 +24,18 @@
       <form method="GET" action="{{ route('admin.notifikasi.index') }}" class="saring">
         <input type="hidden" name="kotak" value="terkirim">
         <select name="jenis" class="form-select" aria-label="Jenis">
-          <option value="">Semua Jenis</option>
+          <option value="">Semua jenis</option>
           @foreach($jenisList as $j)
             <option value="{{ $j }}" @selected(request('jenis') === $j)>{{ $labelJenis[$j] ?? $j }}</option>
           @endforeach
         </select>
         <select name="saluran" class="form-select" aria-label="Saluran">
-          <option value="">Semua Saluran</option>
+          <option value="">Semua saluran</option>
           <option value="whatsapp" @selected(request('saluran') === 'whatsapp')>WhatsApp</option>
           <option value="aplikasi" @selected(request('saluran') === 'aplikasi')>Aplikasi</option>
         </select>
         <select name="status" class="form-select" aria-label="Status">
-          <option value="">Semua Status</option>
+          <option value="">Semua status</option>
           @foreach(['antri', 'terkirim', 'gagal'] as $s)
             <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
           @endforeach
@@ -67,7 +67,7 @@
               </td>
               <td style="min-width: 240px;">
                 <details class="pn-label">
-                  <summary>Lihat Pesan</summary>
+                  <summary>Lihat pesan</summary>
                   @include('partials.isi-pesan', ['isi' => $n->isiTersamar()])
                 </details>
               </td>

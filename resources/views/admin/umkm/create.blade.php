@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Daftarkan UMKM Baru')
+@section('title', 'Daftarkan UMKM baru')
 
 @section('content')
 <div class="container-fluid p-0 d-flex justify-content-center">
@@ -10,7 +10,7 @@
                 <i data-feather="arrow-left" class="text-dark"></i>
             </a>
             <div>
-                <h1 class="h3 mb-1">Daftarkan <strong>UMKM Baru</strong></h1>
+                <h1 class="h3 mb-1">Daftarkan <strong>UMKM baru</strong></h1>
                 <p class="text-muted small mb-0">Akun dan profil usaha sekaligus.</p>
             </div>
         </div>
@@ -30,16 +30,16 @@
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                         <div class="card-header bg-white border-bottom py-3">
                             <h5 class="card-title mb-0 d-flex align-items-center">
-                                <i data-feather="lock" class="me-2 text-primary" style="width: 16px;"></i> Akun Usaha
+                                <i data-feather="lock" class="me-2 text-primary" style="width: 16px;"></i> Akun usaha
                             </h5>
                         </div>
                         <div class="card-body p-4">
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-dark">Nama Pemilik <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-bold text-dark">Nama pemilik <span class="text-danger">*</span></label>
                                 <input type="text" name="name" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" required value="{{ old('name') }}" placeholder="Nama sesuai KTP">
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-bold text-dark">Email Usaha (dipakai untuk masuk) <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-bold text-dark">Email usaha (dipakai untuk masuk) <span class="text-danger">*</span></label>
                                 <input type="email" name="email" class="form-control border-0 bg-light rounded-3 shadow-none custom-input" required value="{{ old('email') }}" placeholder="email@contoh.com">
                                 <div class="form-text">Satu email untuk satu usaha.</div>
                             </div>
@@ -58,17 +58,17 @@
                     <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
                         <div class="card-header bg-white border-bottom py-3">
                             <h5 class="card-title mb-0 d-flex align-items-center">
-                                <i data-feather="briefcase" class="me-2 text-primary" style="width: 16px;"></i> Informasi Usaha
+                                <i data-feather="briefcase" class="me-2 text-primary" style="width: 16px;"></i> Informasi usaha
                             </h5>
                         </div>
                         <div class="card-body p-4">
                             <div class="row g-3">
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Nama Usaha <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-bold text-dark">Nama usaha <span class="text-danger">*</span></label>
                                     <input type="text" name="nama_usaha" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('nama_usaha') }}" placeholder="Contoh: Kedai Kopi Makmur">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Nomor WhatsApp Usaha <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-bold text-dark">Nomor WhatsApp usaha <span class="text-danger">*</span></label>
                                     <input type="text" name="no_whatsapp" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('no_whatsapp') }}" placeholder="08xxxxxxxxxx">
                                 </div>
                                 <div class="col-md-12">
@@ -77,7 +77,7 @@
                                     <div class="form-text">Nomor Induk Berusaha, 13 angka. Boleh dikosongkan.</div>
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label small fw-bold text-dark">Alamat Usaha <span class="text-danger">*</span></label>
+                                    <label class="form-label small fw-bold text-dark">Alamat usaha <span class="text-danger">*</span></label>
                                     <input type="text" name="alamat" required class="form-control border-0 bg-light rounded-3 shadow-none custom-input" value="{{ old('alamat') }}" placeholder="Jl. Raya Utama No. 123">
                                 </div>
                             </div>
@@ -97,14 +97,14 @@
                                     <p class="text-muted small mb-0">Pengaturan akuntansi & inventori</p>
                                 </div>
                                 <div class="col-lg-4">
-                                    <label class="form-label small fw-bold text-muted text-uppercase mb-1">Pencatatan Stok</label>
+                                    <label class="form-label small fw-bold text-muted text-uppercase mb-1">Pencatatan stok</label>
                                     <select name="recording_method" class="form-select border-0 bg-light rounded-3 shadow-none custom-input">
                                         <option value="periodik" {{ old('recording_method', 'periodik') === 'periodik' ? 'selected' : '' }}>Periodik</option>
                                         <option value="perpetual" {{ old('recording_method') === 'perpetual' ? 'selected' : '' }}>Perpetual</option>
                                     </select>
                                 </div>
                                 <div class="col-lg-4">
-                                    <label class="form-label small fw-bold text-muted text-uppercase mb-1">Penilaian Persediaan</label>
+                                    <label class="form-label small fw-bold text-muted text-uppercase mb-1">Penilaian persediaan</label>
                                     <select name="inventory_method" class="form-select border-0 bg-light rounded-3 shadow-none custom-input">
                                         <option value="Average" {{ old('inventory_method', 'Average') === 'Average' ? 'selected' : '' }}>Average</option>
                                         <option value="FIFO" {{ old('inventory_method') === 'FIFO' ? 'selected' : '' }}>FIFO</option>
@@ -120,7 +120,7 @@
 
             <div class="d-flex justify-content-end mb-5">
                 <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm py-3 fw-bold">
-                    Konfirmasi & Daftarkan UMKM <i data-feather="user-plus" class="ms-2" style="width: 18px;"></i>
+                    Konfirmasi & daftarkan UMKM <i data-feather="user-plus" class="ms-2" style="width: 18px;"></i>
                 </button>
             </div>
         </form>

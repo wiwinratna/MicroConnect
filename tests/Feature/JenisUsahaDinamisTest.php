@@ -171,7 +171,7 @@ class JenisUsahaDinamisTest extends TestCase
     public function test_business_type_is_labelled_jenis_usaha_not_jenis_produk(): void
     {
         $this->sebagaiTamu();
-        $this->get(route('register'))->assertOk()->assertSee('Jenis Usaha')->assertDontSee('Jenis produk');
+        $this->get(route('register'))->assertOk()->assertSee('Jenis usaha')->assertDontSee('Jenis produk');
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.jenis-usaha.index'))
             ->assertOk()->assertSee('Jenis Usaha')->assertDontSee('Jenis produk')->assertDontSee('Jenis Produk');

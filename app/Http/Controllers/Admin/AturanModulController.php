@@ -16,11 +16,11 @@ use Illuminate\Validation\Rule;
 class AturanModulController extends Controller
 {
     public const KONDISI = [
-        'selalu'                   => 'Selalu Ditampilkan',
-        'jika_memiliki_persediaan' => 'Jika Memiliki Persediaan',
-        'jika_melakukan_produksi'  => 'Jika Melakukan Produksi',
-        'tidak_ditampilkan'        => 'Tidak Ditampilkan',
-        'sesuai_level'             => 'Sesuai Level',
+        'selalu'                   => 'Selalu ditampilkan',
+        'jika_memiliki_persediaan' => 'Jika memiliki persediaan',
+        'jika_melakukan_produksi'  => 'Jika melakukan produksi',
+        'tidak_ditampilkan'        => 'Tidak ditampilkan',
+        'sesuai_level'             => 'Sesuai level',
     ];
 
     public function index()

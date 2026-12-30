@@ -49,10 +49,10 @@ class CalkService
     private function umum(Umkm $umkm): array
     {
         return array_filter([
-            'Nama Usaha'     => $umkm->nama_usaha,
-            'Nama Pemilik'   => $umkm->user?->name,
-            'Jenis Usaha'    => $umkm->rumpun ? RumpunUsaha::where('kode', $umkm->rumpun)->value('nama') : null,
-            'Kategori Usaha' => $umkm->jenis_usaha,
+            'Nama usaha'     => $umkm->nama_usaha,
+            'Nama pemilik'   => $umkm->user?->name,
+            'Jenis usaha'    => $umkm->rumpun ? RumpunUsaha::where('kode', $umkm->rumpun)->value('nama') : null,
+            'Kategori usaha' => $umkm->jenis_usaha,
             'NIB'            => $umkm->nib,
             'Alamat'         => $umkm->alamat,
         ]);
@@ -62,9 +62,9 @@ class CalkService
     private function kebijakan(Umkm $umkm, array $neraca): array
     {
         $kebijakan = [
-            'Dasar Penyusunan'      => 'Biaya historis dan dasar akrual, dalam mata uang Rupiah.',
-            'Pendapatan dan Beban'  => 'Dicatat pada tanggal transaksi, termasuk penjualan yang belum dibayar pelanggan.',
-            'Piutang Usaha'         => 'Disajikan sebesar sisa tagihan kepada pelanggan.',
+            'Dasar penyusunan'      => 'Biaya historis dan dasar akrual, dalam mata uang Rupiah.',
+            'Pendapatan dan beban'  => 'Dicatat pada tanggal transaksi, termasuk penjualan yang belum dibayar pelanggan.',
+            'Piutang usaha'         => 'Disajikan sebesar sisa tagihan kepada pelanggan.',
         ];
 
         if ($this->punyaPersediaan($umkm, $neraca)) {
@@ -73,7 +73,7 @@ class CalkService
                 . " dan dinilai dengan metode {$metode}.";
         }
 
-        $kebijakan['Aset Tetap'] = ($neraca['asetTidakLancar'] ? '' : 'Belum ada aset tetap yang dicatat. ')
+        $kebijakan['Aset tetap'] = ($neraca['asetTidakLancar'] ? '' : 'Belum ada aset tetap yang dicatat. ')
             . 'Penyusutan tidak dihitung otomatis.';
 
         return $kebijakan;

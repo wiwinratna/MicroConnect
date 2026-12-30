@@ -85,7 +85,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1">Riwayat <strong>Penjualan</strong></h1>
+        <h1 class="h3 mb-1">Riwayat <strong>penjualan</strong></h1>
         <p class="text-muted mb-0" style="font-size:.85rem;">Semua penjualan Anda.</p>
     </div>
 </div>
@@ -104,7 +104,7 @@
           @include('partials.aksi-saring', ['url' => route('umkm.penjualan.index')])
         </form>
         <a href="{{ route('umkm.penjualan.create') }}" class="btn btn-primary shadow-sm" style="border-radius:8px; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight:500;">
-            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Penjualan Baru
+            <i data-feather="plus" style="width:14px;height:14px; margin-right:6px; margin-bottom: 2px;"></i> Penjualan baru
         </a>
     </div>
     <div class="table-responsive">
@@ -163,12 +163,12 @@
                                     <button type="button"
                                             class="btn-action-view btn-open-detail border-0"
                                             data-tanggal="{{ \Carbon\Carbon::parse($d->tanggal)->translatedFormat('j M Y, H.i') }}"
-                                            data-pembeli="{{ $d->pembeli ?: 'Tunai / Umum' }}"
+                                            data-pembeli="{{ $d->pembeli ?: 'Tunai / umum' }}"
                                             data-kode="{{ $d->kode_penjualan }}"
                                             data-total="{{ rupiah($d->total) }}"
                                             data-total-raw="{{ format_angka($d->total) }}"
                                             data-b64="{{ $detailsB64 }}"
-                                            title="Lihat Detail (Struk)">
+                                            title="Lihat detail (struk)">
                                         <i data-feather="eye" style="width: 14px; height: 14px;"></i>
                                     </button>
                                 @if($d->isLocked())
@@ -180,13 +180,13 @@
                                     </button>
                                 @else
                                     <a href="{{ route('umkm.penjualan.edit', $d->id) }}"
-                                       class="btn-action-edit text-decoration-none" title="Edit Penjualan" style="border: 1px solid var(--mn-border-color); background: var(--mn-surface);">
+                                       class="btn-action-edit text-decoration-none" title="Edit penjualan" style="border: 1px solid var(--mn-border-color); background: var(--mn-surface);">
                                         <i data-feather="edit-2" style="width: 14px; height: 14px;"></i>
                                     </a>
                                     <form action="{{ route('umkm.penjualan.destroy', $d->id) }}" method="POST" class="d-inline-block m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus Riwayat Penjualan ini? Stok produk dan jurnal akan ditarik kembali.');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-action-edit text-danger" title="Hapus Penjualan" style="background:var(--mn-danger-bg); border-color:var(--mn-danger-bg);">
+                                        <button type="submit" class="btn-action-edit text-danger" title="Hapus penjualan" style="background:var(--mn-danger-bg); border-color:var(--mn-danger-bg);">
                                             <i data-feather="trash-2" style="width: 14px; height: 14px;"></i>
                                         </button>
                                     </form>
@@ -215,18 +215,18 @@
                 <img src="{{ asset('storage/' . auth()->user()->umkm->logo_path) }}" class="struk-logo">
             @endif
             <div class="struk-brand">{{ auth()->user()->umkm->nama_umkm }}</div>
-            <div class="struk-address">{{ auth()->user()->umkm->alamat ?? 'Digital Receipt' }}</div>
+            <div class="struk-address">{{ auth()->user()->umkm->alamat ?? 'Digital receipt' }}</div>
         </div>
 
         <div class="struk-divider"></div>
 
         <div class="struk-meta">
             <div class="struk-meta-row">
-                <span>No Ref</span>
+                <span>No ref</span>
                 <span class="struk-meta-val" id="pb-kode">—</span>
             </div>
             <div class="struk-meta-row">
-                <span>Tgl/Jam</span>
+                <span>Tgl/jam</span>
                 <span class="struk-meta-val" id="pb-tanggal">—</span>
             </div>
             <div class="struk-meta-row">
@@ -263,7 +263,7 @@
 
     <div class="struk-actions">
         <button class="btn-struk-print" onclick="window.print()">
-            <i data-feather="printer" style="width:14px; height:14px;"></i> Cetak Struk
+            <i data-feather="printer" style="width:14px; height:14px;"></i> Cetak struk
         </button>
         <button class="btn-struk-close" id="pb-close-bot">Tutup</button>
     </div>

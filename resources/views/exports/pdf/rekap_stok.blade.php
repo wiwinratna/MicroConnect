@@ -6,12 +6,12 @@
         <tr>
             <th>No</th>
             <th>Jenis</th>
-            <th>Nama Barang</th>
+            <th>Nama barang</th>
             <th>Satuan</th>
-            <th class="text-right">Total Masuk</th>
-            <th class="text-right">Total Keluar</th>
-            <th class="text-right">Saldo Berjalan</th>
-            <th class="text-right">Nilai Masuk (Rp)</th>
+            <th class="text-right">Total masuk</th>
+            <th class="text-right">Total keluar</th>
+            <th class="text-right">Saldo berjalan</th>
+            <th class="text-right">Nilai masuk (Rp)</th>
         </tr>
     </thead>
     <tbody>
@@ -34,7 +34,7 @@
     </tbody>
     <tfoot>
         <tr>
-            <th colspan="7" class="text-right">Total Nilai Persediaan Masuk</th>
+            <th colspan="7" class="text-right">Total nilai persediaan masuk</th>
             <th class="text-right">{{ format_angka($totalNilaiMasuk) }}</th>
         </tr>
     </tfoot>

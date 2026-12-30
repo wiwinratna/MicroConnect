@@ -1,7 +1,7 @@
             @if(feature_can('laporan_pembelian'))
             <div class="tab-pane fade" id="tab-beli">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="mb-0">Riwayat Pembelian Bahan Baku</h5>
+                    <h5 class="mb-0">Riwayat pembelian bahan baku</h5>
                     <div class="d-flex align-items-center gap-3">
                         <h5 class="mb-0 fw-bold text-danger">Total: {{ rupiah($totalPembelian) }}</h5>
                         <div class="border-start ps-3 gap-2 d-flex">
@@ -15,7 +15,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="kol-no">No.</th>
-                                <th>Tanggal</th><th>Bahan Dibeli</th><th>Supplier/Ket</th><th class="text-end">Total</th>
+                                <th>Tanggal</th><th>Bahan dibeli</th><th>Supplier/ket</th><th class="text-end">Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -36,7 +36,7 @@
                         @if(count($pembelianList) > 0)
                         <tfoot>
                             <tr class="border-top fw-bold">
-                                <td colspan="4" class="text-end">Total Pembelian</td>
+                                <td colspan="4" class="text-end">Total pembelian</td>
                                 <td class="text-end text-danger">{{ rupiah($totalPembelian) }}</td>
                             </tr>
                         </tfoot>

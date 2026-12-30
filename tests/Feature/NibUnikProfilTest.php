@@ -31,7 +31,7 @@ class NibUnikProfilTest extends TestCase
         $saya = $this->buatUmkm(['rumpun' => 'barang'], 'L2');
 
         $this->sebagai($saya)->get(route('umkm.profile'))->assertOk()
-            ->assertSee('Email Usaha (dipakai untuk masuk)')
-            ->assertSee('Nomor WhatsApp Usaha');
+            ->assertSee('Email usaha (dipakai untuk masuk)')
+            ->assertSee('Nomor WhatsApp usaha');
     }
 }

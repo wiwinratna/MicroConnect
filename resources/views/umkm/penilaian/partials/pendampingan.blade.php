@@ -3,7 +3,7 @@
 	<div class="card mb-3" id="pendampingan-{{ $n->id }}">
 		<div class="card-body pn-kartu">
 			@if($n->respon_pendampingan_pada === null)
-				<p class="pn-judul mb-1">Tawaran Pendampingan dari KADIN</p>
+				<p class="pn-judul mb-1">Tawaran pendampingan dari KADIN</p>
 				<p class="pn-lead">Pilih yang ingin diikuti. Hanya bisa dikirim sekali.</p>
 
 				<form method="POST" action="{{ route('umkm.penilaian.pendampingan', $n->id) }}" class="form-pendampingan">
@@ -18,8 +18,8 @@
 						@endforeach
 					</div>
 					<div class="pn-aksi">
-						<button type="submit" name="aksi" value="tolak" class="btn btn-outline-secondary">Tidak Perlu</button>
-						<button type="submit" name="aksi" value="ikuti" class="btn btn-primary">Ikuti yang Dipilih</button>
+						<button type="submit" name="aksi" value="tolak" class="btn btn-outline-secondary">Tidak perlu</button>
+						<button type="submit" name="aksi" value="ikuti" class="btn btn-primary">Ikuti yang dipilih</button>
 					</div>
 				</form>
 			@else
@@ -28,12 +28,12 @@
 					@foreach($n->pendampingan as $t)
 						<div class="pn-baris">
 							<dt>{{ $t->opsi?->nama }}</dt>
-							<dd>: {{ ['selesai' => 'Selesai', 'dipilih' => 'Diikuti'][$t->status] ?? 'Tidak Diikuti' }}</dd>
+							<dd>: {{ ['selesai' => 'Selesai', 'dipilih' => 'Diikuti'][$t->status] ?? 'Tidak diikuti' }}</dd>
 						</div>
 					@endforeach
 				</dl>
 			@endif
-			<p class="small mt-3 mb-0"><a href="{{ route('umkm.tickets.index') }}">Tanya lewat Tiket</a></p>
+			<p class="small mt-3 mb-0"><a href="{{ route('umkm.tickets.index') }}">Tanya lewat tiket</a></p>
 		</div>
 	</div>
 @endif

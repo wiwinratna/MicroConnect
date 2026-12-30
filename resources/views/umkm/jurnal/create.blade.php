@@ -1,10 +1,10 @@
 @extends('layouts.umkm')
-@section('title','Tambah Jurnal Manual')
+@section('title','Tambah jurnal manual')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
-    <h1 class="h3 mb-1"><strong>Tambah</strong> Jurnal Manual</h1>
+    <h1 class="h3 mb-1"><strong>Tambah</strong> jurnal manual</h1>
     <p class="text-muted mb-0">Untuk koreksi atau transaksi di luar menu lain.</p>
   </div>
   <a href="{{ route('umkm.jurnal.index') }}" class="btn btn-outline-secondary">&larr; Kembali</a>
@@ -31,7 +31,7 @@
         <input type="date" name="tanggal" class="form-control" required value="{{ old('tanggal', date('Y-m-d')) }}">
       </div>
       <div class="col-md-9">
-        <label class="form-label">Keterangan Transaksi</label>
+        <label class="form-label">Keterangan transaksi</label>
         <input type="text" name="keterangan" class="form-control" required placeholder="Contoh: Bayar listrik bulan ini" value="{{ old('keterangan') }}">
       </div>
     </div>
@@ -44,7 +44,7 @@
         <div class="col-md-5">
           <label class="form-label small mb-1">Akun (COA)</label>
           <select name="kode_akun[]" class="form-select" required>
-            <option value="">- Pilih Akun -</option>
+            <option value="">- Pilih akun -</option>
             @foreach($coa as $c)
               <option value="{{ $c->kode_akun }}">{{ $c->kode_akun }} - {{ $c->nama_akun }}</option>
             @endforeach
@@ -69,7 +69,7 @@
       <div class="row g-2 mb-2 align-items-center">
         <div class="col-md-5">
           <select name="kode_akun[]" class="form-select" required>
-            <option value="">- Pilih Akun -</option>
+            <option value="">- Pilih akun -</option>
             @foreach($coa as $c)
               <option value="{{ $c->kode_akun }}">{{ $c->kode_akun }} - {{ $c->nama_akun }}</option>
             @endforeach
@@ -90,7 +90,7 @@
 
     </div>
 
-    <button type="button" class="btn btn-outline-primary mt-2" onclick="addRow()">+ Tambah Baris Akun</button>
+    <button type="button" class="btn btn-outline-primary mt-2" onclick="addRow()">+ Tambah baris akun</button>
 
     <div class="row mt-4 bg-light p-3 rounded">
         <div class="col-md-5 text-end fw-bold">TOTAL:</div>
@@ -101,7 +101,7 @@
     </div>
 
     <div class="d-flex justify-content-end mt-4">
-      <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">Simpan Jurnal</button>
+      <button type="submit" class="btn btn-primary btn-lg" id="btn-submit">Simpan jurnal</button>
     </div>
 
   </div>

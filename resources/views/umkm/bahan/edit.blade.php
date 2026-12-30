@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Edit Bahan Baku')
+@section('title', 'Edit bahan baku')
 
 @push('styles')
 <style>
@@ -120,7 +120,7 @@
             <i data-feather="arrow-left" style="width:15px;height:15px;"></i>
         </a>
         <div>
-            <h1 class="h3 mb-0"><strong>Ubah</strong> Bahan Baku</h1>
+            <h1 class="h3 mb-0"><strong>Ubah</strong> bahan baku</h1>
             <p class="text-muted mb-0" style="font-size:0.78rem; margin-top:2px;">Data bahan baku.</p>
         </div>
     </div>
@@ -142,11 +142,11 @@
         {{-- Info Dasar + Keterangan dalam satu card --}}
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body" style="padding:1.25rem 1.5rem;">
-                <p class="form-section-label">Informasi Dasar <span class="kode-samping">{{ $bahan->kode_bahan }}</span></p>
+                <p class="form-section-label">Informasi dasar <span class="kode-samping">{{ $bahan->kode_bahan }}</span></p>
 
                 <div class="isian">
                     <div>
-                        <label class="form-label">Nama Bahan <span class="text-danger">*</span></label>
+                        <label class="form-label">Nama bahan <span class="text-danger">*</span></label>
                         <input type="text" name="nama_bahan"
                                class="form-control @error('nama_bahan') is-invalid @enderror"
                                value="{{ old('nama_bahan', $bahan->nama_bahan) }}" required autofocus>
@@ -177,22 +177,22 @@
                         <i data-feather="lock"></i>
                     </div>
                     <div>
-                        <p class="saldo-section-title">Saldo Awal Persediaan</p>
+                        <p class="saldo-section-title">Saldo awal persediaan</p>
                         <p class="saldo-section-desc">Terkunci karena sudah ada transaksi.</p>
                     </div>
                 </div>
 
                 <div class="saldo-grid">
                     <div class="saldo-grid-item">
-                        <span class="saldo-grid-label">Qty Awal</span>
+                        <span class="saldo-grid-label">Qty awal</span>
                         <span class="saldo-grid-value">{{ format_angka($bahan->stok_awal) }} {{ $bahan->satuan }}</span>
                     </div>
                     <div class="saldo-grid-item">
-                        <span class="saldo-grid-label">Harga / Unit</span>
+                        <span class="saldo-grid-label">Harga / unit</span>
                         <span class="saldo-grid-value">{{ rupiah($mutasiSaldoAwal?->harga_unit ?? 0) }}</span>
                     </div>
                     <div class="saldo-grid-item">
-                        <span class="saldo-grid-label">Total Nilai Awal</span>
+                        <span class="saldo-grid-label">Total nilai awal</span>
                         <span class="saldo-grid-value accent">{{ rupiah($bahan->stok_awal * ($mutasiSaldoAwal?->harga_unit ?? 0)) }}</span>
                     </div>
                 </div>
@@ -211,7 +211,7 @@
                         <i data-feather="layers"></i>
                     </div>
                     <div>
-                        <p class="saldo-section-title">Saldo Awal Persediaan</p>
+                        <p class="saldo-section-title">Saldo awal persediaan</p>
                         <p class="saldo-section-desc">
                             Isi jumlah, lalu harga per unit atau total nilai. Terkunci setelah ada transaksi.
                         </p>
@@ -220,14 +220,14 @@
 
                 <div class="saldo-fields">
                     <div class="field-group">
-                        <label class="form-label">Qty Awal</label>
+                        <label class="form-label">Qty awal</label>
                         <input type="number" step="0.001" min="0" name="stok_awal"
                                id="stok_awal" class="form-control"
                                value="{{ old('stok_awal', $bahan->stok_awal) }}">
                         <span class="field-hint">Jumlah stok awal</span>
                     </div>
                     <div class="field-group">
-                        <label class="form-label">Harga / Unit</label>
+                        <label class="form-label">Harga / unit</label>
                         <div class="kotak-rp">
                             <span>Rp</span>
                             <input type="text" id="harga_display" class="form-control input-nominal"
@@ -238,7 +238,7 @@
                         <span class="field-hint">Atau isi total nilai</span>
                     </div>
                     <div class="field-group">
-                        <label class="form-label">Total Nilai</label>
+                        <label class="form-label">Total nilai</label>
                         <div class="kotak-rp">
                             <span>Rp</span>
                             <input type="text" id="nilai_display" class="form-control input-nominal"
@@ -261,7 +261,7 @@
         <div class="form-footer">
             <button type="submit" class="btn btn-primary">
                 <i data-feather="save" style="width:13px;height:13px;margin-right:4px;"></i>
-                Simpan Perubahan
+                Simpan perubahan
             </button>
             <a href="{{ route('umkm.bahan.index') }}" class="btn btn-outline-secondary">Batal</a>
         </div>

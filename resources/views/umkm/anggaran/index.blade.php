@@ -1,11 +1,11 @@
 @extends('layouts.umkm')
 
-@section('title', 'Anggaran Estimasi Overhead')
+@section('title', 'Anggaran estimasi overhead')
 
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h1 class="h3 mb-1"><strong>Anggaran Estimasi</strong> Overhead</h1>
+        <h1 class="h3 mb-1"><strong>Anggaran estimasi</strong> overhead</h1>
         <p class="text-muted mb-0">Estimasi bulanan biaya operasional untuk membantu simulasi harga jual produk. <br><span class="text-danger fw-semibold">Penting:</span> Input di sini <strong>TIDAK</strong> menjurnal pengeluaran/beban aktual di Laporan Keuangan.</p>
     </div>
 </div>
@@ -41,7 +41,7 @@
 
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label class="form-label">Target Produksi Bulan Ini (Unit)</label>
+                    <label class="form-label">Target produksi bulan ini (unit)</label>
                     <input type="number" step="0.01" min="0" name="target_unit" class="form-control"
                            value="{{ old('target_unit', $anggaran->target_unit ?? 0) }}">
                     <small class="text-muted">Dipakai untuk alokasi overhead per unit.</small>
@@ -58,8 +58,8 @@
             <hr class="my-4">
 
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <h5 class="mb-0">Detail Biaya</h5>
-                <button type="button" class="btn btn-outline-primary btn-sm" id="add-item">+ Tambah Baris</button>
+                <h5 class="mb-0">Detail biaya</h5>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="add-item">+ Tambah baris</button>
             </div>
 
             <div id="items-wrapper">
@@ -102,9 +102,9 @@
 
             <div class="mt-3 d-flex justify-content-between align-items-center">
                 <div class="fw-semibold">
-                    Total Estimasi: <span id="totalText">{{ rupiah($anggaran->total ?? 0) }}</span>
+                    Total estimasi: <span id="totalText">{{ rupiah($anggaran->total ?? 0) }}</span>
                 </div>
-                <button class="btn btn-primary btn-lg">Simpan Anggaran</button>
+                <button class="btn btn-primary btn-lg">Simpan anggaran</button>
             </div>
         </form>
     </div>

@@ -82,7 +82,7 @@ class PembelianDagangTest extends TestCase
             ->assertSee('Timun (10 kg)')
             ->assertSee(LaporanPembelian::KET_PRODUK)
             ->assertSee('Garam (2 kg)')
-            ->assertSeeInOrder(['Total Pembelian', 'Rp 90.000'], false);
+            ->assertSeeInOrder(['Total pembelian', 'Rp 90.000'], false);
 
         $this->get(route('umkm.export.laporan_pembelian', ['bulan' => now()->format('Y-m'), 'format' => 'pdf']))
             ->assertOk();

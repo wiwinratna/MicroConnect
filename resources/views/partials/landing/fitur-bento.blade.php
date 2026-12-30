@@ -3,7 +3,7 @@
 <section class="fitur-bento mn-grain" id="fitur">
     <div class="container">
         <div class="center reveal">
-            <h2 class="section-title">Fitur Utama</h2>
+            <h2 class="section-title">Fitur utama</h2>
             <p class="section-subtitle">Dari pencatatan transaksi sampai pendampingan usaha.</p>
         </div>
 
@@ -16,9 +16,9 @@
                 <div class="bento-laporan" aria-hidden="true">
                     <div class="bento-laporan-judul">Laba Rugi <small>contoh</small></div>
                     <div><span>Penjualan</span><b>Rp 12.500.000</b></div>
-                    <div><span>Harga Pokok</span><b>(Rp 6.200.000)</b></div>
-                    <div><span>Beban Usaha</span><b>(Rp 2.300.000)</b></div>
-                    <div class="is-total"><span>Laba Bersih</span><b>Rp 4.000.000</b></div>
+                    <div><span>Harga pokok</span><b>(Rp 6.200.000)</b></div>
+                    <div><span>Beban usaha</span><b>(Rp 2.300.000)</b></div>
+                    <div class="is-total"><span>Laba bersih</span><b>Rp 4.000.000</b></div>
                 </div>
 
                 <ul class="bento-chip">
@@ -28,16 +28,16 @@
 
             <article class="bento-tile kaca bento-lebar reveal delay-1">
                 <div class="icon-box"><i data-lucide="clipboard-check"></i></div>
-                <h3>Penilaian Kesiapan Usaha</h3>
+                <h3>Penilaian kesiapan usaha</h3>
                 <p>Empat indikator menghasilkan rekomendasi level. Admin KADIN yang menetapkannya.</p>
                 <ul class="bento-chip">
-                    <li>Omzet</li><li>Modal</li><li>Tenaga Kerja</li><li>Kebiasaan Mencatat</li>
+                    <li>Omzet</li><li>Modal</li><li>Tenaga kerja</li><li>Kebiasaan mencatat</li>
                 </ul>
             </article>
 
             <article class="bento-tile kaca reveal delay-1">
                 <div class="icon-box"><i data-lucide="store"></i></div>
-                <h3>Menu Barang dan Jasa</h3>
+                <h3>Menu barang dan jasa</h3>
                 <p>Menu stok dan produksi hanya tampil bila dibutuhkan usaha.</p>
             </article>
 

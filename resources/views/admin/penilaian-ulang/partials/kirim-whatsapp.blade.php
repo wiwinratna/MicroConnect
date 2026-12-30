@@ -8,12 +8,12 @@
         <h2 class="h5 mb-1">Kabari UMKM lewat WhatsApp</h2>
         <p class="text-muted small mb-1">Ke {{ $whatsapp['nomor'] }}. Pesan bisa diubah sebelum dikirim.</p>
         <details>
-          <summary class="small">Lihat Isi Pesan</summary>
+          <summary class="small">Lihat isi pesan</summary>
           <div class="border rounded p-2 mt-2 small bg-light" style="white-space: pre-line;">{{ $whatsapp['isi'] }}</div>
         </details>
       </div>
       <a href="{{ $whatsapp['url'] }}" target="_blank" rel="noopener" class="btn btn-success text-nowrap">
-        <i data-lucide="message-circle" class="align-middle me-1"></i>Kirim Hasil lewat WA
+        <i data-lucide="message-circle" class="align-middle me-1"></i>Kirim hasil lewat WA
       </a>
     </div>
   </div>

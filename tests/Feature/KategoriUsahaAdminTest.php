@@ -35,7 +35,7 @@ class KategoriUsahaAdminTest extends TestCase
     {
         $this->admin()->get(route('admin.kategori-usaha.index'))
             ->assertOk()
-            ->assertSee('Tambah Kategori')
+            ->assertSee('Tambah kategori')
             ->assertSee('Perdagangan barang');
     }
 

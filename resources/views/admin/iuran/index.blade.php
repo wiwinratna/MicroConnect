@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Daftar Periode Iuran')
+@section('title', 'Daftar periode iuran')
 
 @section('content')
 <div class="container-fluid p-0">
@@ -9,7 +9,7 @@
             <p class="text-muted small mb-0">Tagihan iuran bulanan UMKM.</p>
         </div>
         <a href="{{ route('admin.iuran-periode.create') }}" class="btn btn-primary px-3 rounded-pill shadow-sm">
-            <i data-feather="plus-circle" class="me-1" style="width: 16px;"></i> Buat Periode Baru
+            <i data-feather="plus-circle" class="me-1" style="width: 16px;"></i> Buat periode baru
         </a>
     </div>
 
@@ -19,12 +19,12 @@
                 <thead class="table-light">
                     <tr>
                         <th class="kol-no">No.</th>
-                        <th class="ps-4">Periode Tagihan</th>
-                        <th>Nominal Tanpa Level</th>
-                        <th>Batas Waktu</th>
+                        <th class="ps-4">Periode tagihan</th>
+                        <th>Nominal tanpa level</th>
+                        <th>Batas waktu</th>
                         <th class="text-center">Status</th>
                         <th class="text-center">Peserta (UMKM)</th>
-                        <th class="text-center">Realisasi Lunas</th>
+                        <th class="text-center">Realisasi lunas</th>
                         <th class="text-center">Tunggakan</th>
                         <th class="pe-4 text-end">Aksi</th>
                     </tr>
@@ -37,7 +37,7 @@
                                 <div class="fw-bold text-dark">
                                     {{ \Carbon\Carbon::createFromFormat('Y-m', $periode->periode)->translatedFormat('F Y') }}
                                 </div>
-                                <div class="text-muted small">Iuran Bulanan</div>
+                                <div class="text-muted small">Iuran bulanan</div>
                             </td>
                             <td class="fw-bold">{{ rupiah($periode->nominal_default) }}</td>
                             <td>

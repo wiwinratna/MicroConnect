@@ -15,7 +15,7 @@
 		<div class="card">
 			<div class="card-body pn-kartu">
 				<p>Anda sudah mengisi penilaian periode ini.</p>
-				<a href="{{ route('umkm.penilaian.index') }}" class="btn btn-primary">Lihat Hasil</a>
+				<a href="{{ route('umkm.penilaian.index') }}" class="btn btn-primary">Lihat hasil</a>
 			</div>
 		</div>
 
@@ -37,7 +37,7 @@
 				@endforeach
 
 				<div class="pn-aksi">
-					<button type="submit" class="btn btn-primary" id="btnKirim">Kirim Penilaian Ulang</button>
+					<button type="submit" class="btn btn-primary" id="btnKirim">Kirim penilaian ulang</button>
 				</div>
 			</div>
 		</form>

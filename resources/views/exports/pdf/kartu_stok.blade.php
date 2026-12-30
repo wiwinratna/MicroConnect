@@ -12,8 +12,8 @@
             <th rowspan="2" class="text-center" style="vertical-align:middle; width:4%;">No.</th>
                 <th rowspan="2" class="text-center" style="vertical-align:middle; width:8%;">Tanggal</th>
             <th rowspan="2" style="vertical-align:middle; width:20%;">Transaksi</th>
-            <th colspan="3" class="text-center">Stok Masuk</th>
-            <th colspan="3" class="text-center">Stok Keluar</th>
+            <th colspan="3" class="text-center">Stok masuk</th>
+            <th colspan="3" class="text-center">Stok keluar</th>
             <th colspan="3" class="text-center">Saldo</th>
         </tr>
         <tr>

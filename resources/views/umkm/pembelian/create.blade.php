@@ -1,6 +1,6 @@
 @extends('layouts.umkm')
 
-@section('title', 'Pembelian Baru')
+@section('title', 'Pembelian baru')
 
 @php
     // One form for materials and bought-ready products (owner decision 2026-12-09).
@@ -11,7 +11,7 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1 class="h3 mb-1"><strong>Pembelian</strong> Baru</h1>
+            <h1 class="h3 mb-1"><strong>Pembelian</strong> baru</h1>
             <p class="text-muted mb-0">
                 Catat belanja per nota. Stok dan jurnal menyesuaikan otomatis.
             </p>
@@ -42,11 +42,11 @@
             <div class="card-body">
                 <div class="row g-3">
                     <div class="col-md-4">
-                        <label class="form-label">Kode Pembelian (Auto)</label>
+                        <label class="form-label">Kode pembelian (auto)</label>
                         <input type="text" class="form-control" value="{{ $kode ?? '-' }}" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Nomor Nota Vendor</label>
+                        <label class="form-label">Nomor nota vendor</label>
                         <input type="text" name="nomor_nota" class="form-control"
                                value="{{ old('nomor_nota') }}" placeholder="Contoh: STRUK-8891">
                     </div>
@@ -69,7 +69,7 @@
                     </div>
 
                     <div class="col-md-8">
-                        <label class="form-label">Bukti Pembelian</label>
+                        <label class="form-label">Bukti pembelian</label>
                         <input type="file" name="bukti_pembelian" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
                         <div class="form-text">Maksimal 2 MB. Format JPG, PNG, atau PDF.</div>
                     </div>
@@ -85,9 +85,9 @@
                 </div>
                 <div class="d-flex gap-2">
                     @if($bolehBahan)
-                        <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-warning">+ Tambah Bahan</a>
+                        <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-warning">+ Tambah bahan</a>
                     @endif
-                    <a href="{{ route('umkm.produk.create') }}" class="btn btn-sm btn-outline-warning">+ Tambah Produk</a>
+                    <a href="{{ route('umkm.produk.create') }}" class="btn btn-sm btn-outline-warning">+ Tambah produk</a>
                 </div>
             </div>
         @endunless
@@ -96,7 +96,7 @@
 
         <div class="mt-4 d-flex justify-content-end">
             <button type="submit" class="btn btn-primary btn-lg" @unless($adaBarang) disabled @endunless>
-                Simpan Pembelian
+                Simpan pembelian
             </button>
         </div>
     </form>

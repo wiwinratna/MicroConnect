@@ -12,9 +12,9 @@ use Illuminate\Database\Eloquent\Model;
 class RumpunUsaha extends Model
 {
     public const CARA_ISI = [
-        'selalu' => 'Selalu Ya',
+        'selalu' => 'Selalu ya',
         'tanya'  => 'Ditanyakan ke UMKM',
-        'tidak'  => 'Selalu Tidak',
+        'tidak'  => 'Selalu tidak',
     ];
 
     protected $table = 'rumpun_usaha';

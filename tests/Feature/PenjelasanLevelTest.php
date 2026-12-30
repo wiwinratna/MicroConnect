@@ -49,8 +49,8 @@ class PenjelasanLevelTest extends TestCase
         $this->hasil($user)
             ->assertSee('Naik dari Dasar')
             ->assertSee(': Tahu untung rugi, stok, dan piutang')
-            ->assertSeeInOrder(['Laporan Baru', ': Buku Besar, Laba Rugi, Kartu Stok, Laporan Piutang'])
-            ->assertDontSee('Tidak Tampil');
+            ->assertSeeInOrder(['Laporan baru', ': Buku Besar, Laba Rugi, Kartu Stok, Laporan Piutang'])
+            ->assertDontSee('Tidak tampil');
     }
 
     public function test_level_down_lists_hidden_reports_and_says_data_is_kept(): void
@@ -60,7 +60,7 @@ class PenjelasanLevelTest extends TestCase
         $this->hasil($user)
             ->assertSee('Turun dari Lanjut')
             ->assertSee(': Perubahan Modal, Neraca, Arus Kas, CaLK (data tetap tersimpan)')
-            ->assertDontSee('Laporan Baru');
+            ->assertDontSee('Laporan baru');
     }
 
     public function test_same_level_says_reports_do_not_change(): void

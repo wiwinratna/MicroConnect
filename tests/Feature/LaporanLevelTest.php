@@ -224,7 +224,7 @@ class LaporanLevelTest extends TestCase
         $u = $this->buatUmkm(['rumpun' => null], 'L1');
         $html = $this->ke($u, '/umkm/laporan')->assertOk()
             ->assertSee('Ringkasan Uang Masuk &amp; Keluar', false)
-            ->assertSee('Uang masuk')->assertSee('Uang keluar')
+            ->assertSee('Uang Masuk')->assertSee('Uang Keluar')
             ->assertSee('>Laporan Keuangan</button>', false)
             ->getContent();
 
@@ -284,7 +284,7 @@ class LaporanLevelTest extends TestCase
 
         $this->sebagai($admin)->get(route('admin.laporan-level.index'))->assertOk()
             ->assertSee('name="status[' . $l2->id . '][buku_besar]"', false)
-            ->assertSee('Di dalam menu')
+            ->assertSee('Di dalam Menu')
             ->assertDontSee('type="checkbox"', false);
 
         $this->sebagai($admin)->put(route('admin.laporan-level.update'), [

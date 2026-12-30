@@ -30,7 +30,7 @@ class PenilaianLevel extends Model
 
     /** Level of mentoring need (computed by RekomendasiPendampinganService). */
     public const TINGKAT_PENDAMPINGAN = [
-        'tidak'  => 'Tidak perlu',
+        'tidak'  => 'Tidak Perlu',
         'ringan' => 'Ringan',
         'sedang' => 'Sedang',
         'berat'  => 'Berat',

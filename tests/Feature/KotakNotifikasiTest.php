@@ -46,8 +46,8 @@ class KotakNotifikasiTest extends TestCase
 
         $this->actingAs($this->buatAdmin())->get(route('admin.notifikasi.index', ['kotak' => 'terkirim']))
             ->assertOk()
-            ->assertSee('Registrasi diterima')
-            ->assertSee('Akun aktif')
+            ->assertSee('Registrasi Diterima')
+            ->assertSee('Akun Aktif')
             ->assertSee('Warung Budi')
             ->assertSee('Toko Dua')
             ->assertSee('Kata sandi awal'); // pesan WhatsApp simulasi terlihat untuk demo
@@ -60,7 +60,7 @@ class KotakNotifikasiTest extends TestCase
         $admin = $this->buatAdmin();
 
         $this->actingAs($admin)->get(route('admin.notifikasi.index', ['jenis' => 'akun_aktif']))
-            ->assertSee('Akun aktif')->assertDontSee('Halo Budi Santoso');
+            ->assertSee('Akun Aktif')->assertDontSee('Halo Budi Santoso');
 
         $this->actingAs($admin)->get(route('admin.notifikasi.index', ['saluran' => 'aplikasi']))
             ->assertSee('bisa diganti kapan saja di menu Profil UMKM')->assertDontSeeText('Kata sandi awal:');

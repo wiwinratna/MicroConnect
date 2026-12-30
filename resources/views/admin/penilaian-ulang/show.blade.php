@@ -14,9 +14,9 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h1 class="h3 mb-1">Tinjau <strong>Penilaian Ulang</strong></h1>
-      <p class="text-muted mb-0">{{ $menunggu ? 'Menunggu keputusan KADIN' : 'Selesai ditinjau' }}</p>
+      <p class="text-muted mb-0">{{ $menunggu ? 'Menunggu Keputusan KADIN' : 'Selesai Ditinjau' }}</p>
     </div>
-    <a href="{{ route('admin.penilaian-ulang.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
+    <a href="{{ route('admin.penilaian-ulang.index') }}" class="btn btn-outline-secondary">Kembali ke Daftar</a>
   </div>
 
   @include('admin.penilaian-ulang.partials.ringkasan')
@@ -24,7 +24,7 @@
   @if($menunggu)
     <div class="card border-0 shadow-sm mt-3">
       <div class="card-body">
-        <h2 class="h5 mb-3">Tetapkan level</h2>
+        <h2 class="h5 mb-3">Tetapkan Level</h2>
 
         @if($errors->any())
           <div class="alert alert-danger small">
@@ -38,7 +38,7 @@
           <div class="col-lg-6">
           <div class="isian satu">
             <div>
-              <label class="form-label" for="level_akhir_id">Level akhir</label>
+              <label class="form-label" for="level_akhir_id">Level Akhir</label>
               <select name="level_akhir_id" id="level_akhir_id" class="form-select" required>
                 @foreach($levels as $l)
                   <option value="{{ $l->id }}" @selected((int) old('level_akhir_id', $penilaian->level_rekomendasi_id) === $l->id)>
@@ -53,12 +53,12 @@
               <div class="form-text">Wajib jika level berbeda dari rekomendasi. Dilihat UMKM.</div>
             </div>
             <div>
-              <label class="form-label" for="tindak_lanjut_pembinaan">Pesan pembinaan</label>
+              <label class="form-label" for="tindak_lanjut_pembinaan">Pesan Pembinaan</label>
               <textarea name="tindak_lanjut_pembinaan" id="tindak_lanjut_pembinaan" rows="2" class="form-control" maxlength="1000">{{ old('tindak_lanjut_pembinaan') }}</textarea>
               <div class="form-text">Dilihat UMKM.</div>
             </div>
             <div>
-              <label class="form-label" for="catatan_peninjauan">Catatan peninjauan</label>
+              <label class="form-label" for="catatan_peninjauan">Catatan Peninjauan</label>
               <textarea name="catatan_peninjauan" id="catatan_peninjauan" rows="2" class="form-control" maxlength="1000">{{ old('catatan_peninjauan') }}</textarea>
               <div class="form-text">Hanya untuk Admin.</div>
             </div>
@@ -70,7 +70,7 @@
           </div>
           </div>
           <div class="mt-3">
-            <button type="submit" class="btn btn-success">Simpan dan tetapkan level</button>
+            <button type="submit" class="btn btn-success">Simpan dan Tetapkan Level</button>
           </div>
         </form>
       </div>
@@ -79,13 +79,13 @@
     <div class="card border-0 shadow-sm mt-3">
       <div class="card-body">
         <h2 class="h5 mb-2">Keputusan</h2>
-        <div class="pn-baris"><span>Level akhir</span><b>: {{ $penilaian->levelAkhir?->nama_level }}</b></div>
+        <div class="pn-baris"><span>Level Akhir</span><b>: {{ $penilaian->levelAkhir?->nama_level }}</b></div>
         @if($penilaian->levelAkhir && $penilaian->umkm)
           @php
             $asal = \App\Helpers\PenjelasanLevel::asal($penilaian);
           @endphp
           @if($arah = \App\Helpers\PenjelasanLevel::arah($penilaian->levelAkhir, $asal))
-            <div class="pn-baris"><span>Perubahan level</span><b>: {{ $arah }}</b></div>
+            <div class="pn-baris"><span>Perubahan Level</span><b>: {{ $arah }}</b></div>
           @endif
           <div class="pn-baris"><span>Gunanya</span><b>: {{ \App\Helpers\PenjelasanLevel::gunanya($penilaian->levelAkhir, $penilaian->umkm) }}</b></div>
           @foreach(\App\Helpers\PenjelasanLevel::perubahan($penilaian->levelAkhir, $asal, $penilaian->umkm) as $label => $isi)
@@ -95,7 +95,7 @@
         @endif
         @if($penilaian->alasan_penetapan)<div class="pn-baris"><span>Alasan</span><b>: {{ $penilaian->alasan_penetapan }}</b></div>@endif
         @if($penilaian->catatan_peninjauan)<div class="pn-baris"><span>Catatan</span><b>: {{ $penilaian->catatan_peninjauan }}</b></div>@endif
-        @if($penilaian->tindak_lanjut_pembinaan)<div class="pn-baris"><span>Pesan pembinaan</span><b>: {{ $penilaian->tindak_lanjut_pembinaan }}</b></div>@endif
+        @if($penilaian->tindak_lanjut_pembinaan)<div class="pn-baris"><span>Pesan Pembinaan</span><b>: {{ $penilaian->tindak_lanjut_pembinaan }}</b></div>@endif
         @include('admin.penilaian-ulang.partials.pendampingan-hasil')
         <p class="text-muted small mb-0">Ditinjau {{ $penilaian->tanggal_peninjauan?->translatedFormat('j M Y, H.i') }}</p>
       </div>

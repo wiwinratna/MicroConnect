@@ -20,9 +20,9 @@ class PendampinganController extends Controller
 {
     public const TAB = [
         'diminta'    => 'Diminta',
-        'menunggu'   => 'Menunggu jawaban',
+        'menunggu'   => 'Menunggu Jawaban',
         'selesai'    => 'Selesai',
-        'tidak_ikut' => 'Tidak ikut',
+        'tidak_ikut' => 'Tidak Ikut',
     ];
 
     public function index(Request $request)

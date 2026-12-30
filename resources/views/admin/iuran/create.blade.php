@@ -40,7 +40,7 @@
                         </div>
 
                         <div>
-                            <label class="form-label">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
+                            <label class="form-label">Nominal untuk UMKM Tanpa Level <span class="text-danger">*</span></label>
                             <div class="kotak-rp">
                                 <span>Rp</span>
                                 <input type="number" name="nominal_default" class="form-control" data-rupiah required
@@ -78,7 +78,7 @@
             <div class="isian-aksi">
                 <button type="submit" class="btn btn-primary"
                         onclick="return confirm('Generate tagihan iuran massal?')">
-                    Buat periode dan kirim tagihan
+                    Buat Periode dan Kirim Tagihan
                 </button>
             </div>
         </form>

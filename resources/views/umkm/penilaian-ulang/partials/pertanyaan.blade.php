@@ -23,9 +23,9 @@
 					@checked($terpilih === (string) $p->id) @if($loop->first) required @endif>
 				<span>{{ $p->teks }}@if($p->contoh)<small>{{ $p->contoh }}</small>@endif</span>
 				@if($angka !== null && $bawaan[$ind->id]['sumber'] === 'sistem' && $bawaan[$ind->id]['pilihan_id'] === $p->id)
-					<span class="pn-lalu pn-cocok">Sesuai pembukuan</span>
+					<span class="pn-lalu pn-cocok">Sesuai Pembukuan</span>
 				@elseif($lalu === $p->teks)
-					<span class="pn-lalu">Jawaban lalu</span>
+					<span class="pn-lalu">Jawaban Lalu</span>
 				@endif
 			</label>
 		@endforeach

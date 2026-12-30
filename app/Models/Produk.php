@@ -47,9 +47,9 @@ class Produk extends Model
 
     /** Product origin labels (owner decision 2026-11-29). */
     public const ASAL = [
-        'dibuat'  => 'Dibuat sendiri / pakai bahan (ada resep)',
-        'dibeli'  => 'Dibeli jadi, lalu dijual lagi',
-        'layanan' => 'Layanan atau tanpa stok',
+        'dibuat'  => 'Dibuat Sendiri / Pakai Bahan (ada resep)',
+        'dibeli'  => 'Dibeli Jadi, lalu Dijual Lagi',
+        'layanan' => 'Layanan atau Tanpa Stok',
     ];
 
     /**

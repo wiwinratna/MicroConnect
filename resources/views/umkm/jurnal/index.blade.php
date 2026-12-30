@@ -57,7 +57,7 @@
                       </div>
                       <div class="mt-1">
                         @if(!$isBalanced)
-                          <span class="badge bg-warning text-dark" title="Debit ≠ Kredit - cek data ini">Tidak seimbang</span>
+                          <span class="badge bg-warning text-dark" title="Debit ≠ Kredit - cek data ini">Tidak Seimbang</span>
                         @endif
                       </div>
                     </td>

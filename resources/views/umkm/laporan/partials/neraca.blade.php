@@ -41,7 +41,7 @@
                             </tr>
                             <tr><td colspan="2" class="fw-semibold pt-3">Modal</td></tr>
                             <tr><td class="ps-4">Modal pemilik (setoran dikurangi prive)</td><td class="text-end">{{ $angka($neraca['modalPemilik']) }}</td></tr>
-                            <tr><td class="ps-4">{{ $neraca['labaDitahan'] >= 0 ? 'Laba ditahan' : 'Rugi ditahan' }}</td><td class="text-end">{{ $angka($neraca['labaDitahan']) }}</td></tr>
+                            <tr><td class="ps-4">{{ $neraca['labaDitahan'] >= 0 ? 'Laba Ditahan' : 'Rugi Ditahan' }}</td><td class="text-end">{{ $angka($neraca['labaDitahan']) }}</td></tr>
                             <tr>
                                 <td class="fw-semibold">Total Modal</td>
                                 <td class="text-end fw-semibold">{{ $angka($neraca['totalModal']) }}</td>

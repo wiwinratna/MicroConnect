@@ -21,14 +21,14 @@
         <h1 class="h3 mb-1">Stok {{ $produk->nama_produk }}</h1>
         <p class="text-muted mb-0">{{ \App\Models\Produk::ASAL[$produk->asal] ?? '' }} · stok sekarang <b>{{ format_angka($stok) }} {{ $produk->satuan }}</b></p>
     </div>
-    <a href="{{ route('umkm.produk.index') }}" class="btn btn-light">&larr; Daftar produk</a>
+    <a href="{{ route('umkm.produk.index') }}" class="btn btn-light">&larr; Daftar Produk</a>
 </div>
 
 <div class="row g-3">
     <div class="col-lg-4">
         <div class="card">
             <div class="card-body">
-                <h2 class="panel-title mb-3">Tambah stok awal</h2>
+                <h2 class="panel-title mb-3">Tambah Stok Awal</h2>
                 @if($produk->asal === 'dibeli')
                     <div class="alert alert-info py-2 small" id="arah-pembelian">
                         Beli barang ini lewat
@@ -65,7 +65,7 @@
                             <input type="number" name="qty" id="qty" class="form-control" min="0.001" step="any" required value="{{ old('qty') }}">
                         </div>
                         <div class="col-6">
-                            <label class="form-label" for="harga_unit">Nilai / unit <span class="text-danger">*</span></label>
+                            <label class="form-label" for="harga_unit">Nilai / Unit <span class="text-danger">*</span></label>
                             <input type="number" name="harga_unit" id="harga_unit" class="form-control" data-rupiah min="0" step="any" required value="{{ old('harga_unit') }}">
                         </div>
                     </div>
@@ -82,11 +82,11 @@
 
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><h2 class="panel-title">Riwayat stok</h2></div>
+            <div class="card-header"><h2 class="panel-title">Riwayat Stok</h2></div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead>
-                        <tr><th class="kol-no">No.</th><th>Tanggal</th><th>Keterangan</th><th class="text-end">Masuk</th><th class="text-end">Keluar</th><th class="text-end">Harga / unit</th><th></th></tr>
+                        <tr><th class="kol-no">No.</th><th>Tanggal</th><th>Keterangan</th><th class="text-end">Masuk</th><th class="text-end">Keluar</th><th class="text-end">Harga / Unit</th><th></th></tr>
                     </thead>
                     <tbody>
                         @forelse($riwayat as $m)

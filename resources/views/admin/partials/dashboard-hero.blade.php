@@ -4,21 +4,21 @@
     $perLevel = $levelCounts->filter(fn ($total, $kode) => filled($kode))
         ->map(fn ($total, $kode) => label_level($kode) . ': ' . $total)->implode(', ');
     $angka = [
-        ['label' => 'Total omzet UMKM', 'nilai' => rupiah($totalOmzet), 'ket' => $periodeString, 'url' => '#daftar-pertumbuhan'],
-        ['label' => 'UMKM aktif', 'nilai' => format_angka($totalUmkmAktif), 'ket' => $perLevel ?: 'Belum ada level',
+        ['label' => 'Total Omzet UMKM', 'nilai' => rupiah($totalOmzet), 'ket' => $periodeString, 'url' => '#daftar-pertumbuhan'],
+        ['label' => 'UMKM Aktif', 'nilai' => format_angka($totalUmkmAktif), 'ket' => $perLevel ?: 'Belum ada level',
          'url' => route('admin.umkm.index', ['status' => 'aktif'])],
-        ['label' => 'UMKM tanpa transaksi', 'nilai' => format_angka($umkmNolTrx), 'ket' => 'Belum mencatat pada periode ini', 'url' => '#perlu-pemantauan'],
-        ['label' => 'Tiket terbuka', 'nilai' => format_angka($openTickets), 'ket' => 'Menunggu balasan KADIN',
+        ['label' => 'UMKM Tanpa Transaksi', 'nilai' => format_angka($umkmNolTrx), 'ket' => 'Belum mencatat pada periode ini', 'url' => '#perlu-pemantauan'],
+        ['label' => 'Tiket Terbuka', 'nilai' => format_angka($openTickets), 'ket' => 'Menunggu balasan KADIN',
          'url' => route('admin.tickets.index', ['status' => 'Open'])],
     ];
 @endphp
 <section class="dash-atas">
     <div class="dash-head">
         <div>
-            <h1 class="h3">Selamat datang, {{ $namaSapa }}!<span class="visually-hidden mn-peran-kadin">Akun KADIN</span></h1>
+            <h1 class="h3">Selamat Datang, {{ $namaSapa }}!<span class="visually-hidden mn-peran-kadin">Akun KADIN</span></h1>
             <p>
                 @if($jumlahPantau)
-                    <a href="#perlu-pemantauan">{{ format_angka($jumlahPantau) }} UMKM perlu dipantau</a>
+                    <a href="#perlu-pemantauan">{{ format_angka($jumlahPantau) }} UMKM Perlu Dipantau</a>
                 @else
                     Semua UMKM sehat pada periode ini.
                 @endif
@@ -28,7 +28,7 @@
             <div class="rentang">
             <i data-lucide="calendar-days"></i>
             @foreach(['start_month' => ['Bulan awal', $startMonth], 'end_month' => ['Bulan akhir', $endMonth]] as $namaBulan => [$labelBulan, $nilaiBulan])
-                @if(!$loop->first)<span>sampai</span>@endif
+                @if(!$loop->first)<span>Sampai</span>@endif
                 <select name="{{ $namaBulan }}" class="form-select" aria-label="{{ $labelBulan }}" required>
                     @foreach($pilihanBulan as $kodeBulan => $namaTampil)
                         <option value="{{ $kodeBulan }}" @selected($kodeBulan === $nilaiBulan)>{{ $namaTampil }}</option>

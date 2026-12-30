@@ -4,7 +4,7 @@
   @foreach($levels as $l)
     <div data-dampak="{{ $l->id }}" @if((int) old('level_akhir_id', $penilaian->level_rekomendasi_id) !== $l->id) hidden @endif>
       @if($arah = \App\Helpers\PenjelasanLevel::arah($l, $levelSaatIni))
-        <div class="pn-baris"><span>Perubahan level</span><b>: {{ $arah }}</b></div>
+        <div class="pn-baris"><span>Perubahan Level</span><b>: {{ $arah }}</b></div>
       @endif
       <div class="pn-baris"><span>Gunanya</span><b>: {{ \App\Helpers\PenjelasanLevel::gunanya($l, $penilaian->umkm) }}</b></div>
       @foreach(\App\Helpers\PenjelasanLevel::perubahan($l, $levelSaatIni, $penilaian->umkm) as $label => $isi)

@@ -32,6 +32,18 @@ input.form-control:not([type="file"]):not(.form-control-sm):not(.form-control-lg
 @supports (field-sizing: content) { .saring .rentang .flatpickr-input + .form-control { width: auto; min-width: 5.5rem; field-sizing: content; } }
 .saring .rentang .form-select { padding-left: 0.6rem !important; text-align: left; }
 
+/* In a page heading the period is as quiet as "Terapkan" and the reset icon (owner 2026-12-30);
+   inside a card it keeps its frame, next to the framed search and select fields. */
+.saring:not(.card *) .rentang, .saring:not(.card *) > input[type="month"].form-control { border-color: transparent !important; background-color: transparent !important; }
+.saring:not(.card *) .rentang:hover, .saring:not(.card *) .rentang:focus-within,
+.saring:not(.card *) > input[type="month"].form-control:is(:hover, :focus) { background-color: var(--mn-primary-soft) !important; }
+.saring:not(.card *) .rentang :is(.form-control, .form-select), .saring:not(.card *) > input[type="month"].form-control { font-weight: 600; }
+@media (max-width: 575.98px) {
+  .saring:not(.card *) .rentang { padding-left: 0.5rem; }
+  .saring:not(.card *) .rentang:has(select) { padding-left: 0; }
+  .saring:not(.card *) .rentang .form-control.form-control { flex: 0 0 auto; }
+}
+
 /* Money field: "Rp" and the amount side by side in one frame, same size and baseline */
 .kotak-rp { display: flex; align-items: center; min-height: 44px; padding-left: 0.85rem; border: 1px solid var(--mn-border-strong); border-radius: var(--mn-radius-md); background: var(--mn-surface); color: var(--mn-text-main); font-size: 0.95rem; }
 .kotak-rp:focus-within { border-color: var(--mn-secondary); box-shadow: var(--mn-focus-ring); }

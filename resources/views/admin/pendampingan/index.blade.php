@@ -15,7 +15,7 @@
       <form method="GET" action="{{ route('admin.pendampingan.index') }}" class="saring">
         <input type="hidden" name="status" value="{{ $tab }}">
         <select name="opsi" class="form-select" aria-label="Pendampingan">
-          <option value="">Semua pendampingan</option>
+          <option value="">Semua Pendampingan</option>
           @foreach($opsi as $o)
             @php $jumlah = (int) ($ringkasan[$o->id] ?? 0); @endphp
             @if($o->aktif || $jumlah > 0)
@@ -44,7 +44,7 @@
             <tr>
               <td class="kol-no">{{ $daftar->firstItem() + $loop->index }}</td>
               <td class="fw-semibold">{{ $n->umkm?->nama_usaha ?? '-' }}</td>
-              <td>{{ $n->periode?->nama ?? '-' }}</td>
+              <td>{{ ucfirst($n->periode?->nama ?? '-') }}</td>
               <td>{{ $n->umkm?->level?->nama_level ?? '-' }}</td>
               <td>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$n->tingkat_pendampingan] ?? '-' }}</td>
               <td>{{ $n->jumlah_selesai }} dari {{ $n->jumlah_selesai + $n->jumlah_diminta }}</td>

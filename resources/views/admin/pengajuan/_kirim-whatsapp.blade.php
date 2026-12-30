@@ -3,12 +3,12 @@
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body d-flex flex-wrap gap-3 align-items-start justify-content-between">
       <div class="flex-grow-1" style="min-width: 260px; max-width: 760px;">
-        <h2 class="h5 mb-1">Kabari pendaftar lewat WhatsApp</h2>
+        <h2 class="h5 mb-1">Kabari Pendaftar lewat WhatsApp</h2>
         <p class="text-muted small mb-1">
           Ke {{ $pengajuan->no_wa }}. Pesan bisa diubah sebelum dikirim.
         </p>
         <details>
-          <summary class="small">Lihat isi pesan</summary>
+          <summary class="small">Lihat Isi Pesan</summary>
           <div class="border rounded p-2 mt-2 small bg-light" style="white-space: pre-line;">{{ $whatsapp['pratinjau'] }}</div>
         </details>
       </div>

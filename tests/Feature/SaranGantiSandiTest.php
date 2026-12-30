@@ -48,7 +48,7 @@ class SaranGantiSandiTest extends TestCase
         $this->get(route('umkm.dashboard'))
             ->assertOk()
             ->assertSee('Ganti password awal?')
-            ->assertSee('Ganti sekarang')
+            ->assertSee('Ganti Sekarang')
             ->assertSee('Lewati')
             ->assertSee("mnTunjuk('.js-ganti-password'", false); // arrow at the menu for later
     }
@@ -108,7 +108,7 @@ class SaranGantiSandiTest extends TestCase
 
         $this->actingAs($u)->get(route('password.change'))
             ->assertOk()
-            ->assertSee('Nanti saja')
+            ->assertSee('Nanti Saja')
             ->assertSee('tidak wajib')
             ->assertDontSee('wajib mengganti password');
     }
@@ -121,7 +121,7 @@ class SaranGantiSandiTest extends TestCase
         $this->actingAs(User::findOrFail($u->id))->get(route('password.change'))
             ->assertOk()
             ->assertSee('wajib mengganti password')
-            ->assertDontSee('Nanti saja');
+            ->assertDontSee('Nanti Saja');
     }
 
     public function test_user_can_change_password_voluntarily(): void

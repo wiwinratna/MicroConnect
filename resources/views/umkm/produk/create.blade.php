@@ -94,14 +94,14 @@
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
                         <div id="fotoPH">
-                            <i data-feather="image"></i> Pilih foto <small>JPG, PNG, WebP, maks 2MB</small>
+                            <i data-feather="image"></i> Pilih Foto <small>JPG, PNG, WebP, maks 2MB</small>
                         </div>
                         <div id="fotoPrev" class="foto-prev-row" style="display:none;">
                             <img id="fotoPrevImg" src="" alt="" class="foto-prev-thumb">
                             <div>
                                 <span class="foto-prev-name" id="fotoName">—</span>
                                 <span class="foto-prev-size" id="fotoSize"></span>
-                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus pilihan</button>
+                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus Pilihan</button>
                             </div>
                         </div>
                     </div>
@@ -166,7 +166,7 @@
                         <span class="sr-val" id="biaya_bahan_display">Rp 0</span>
                     </div>
                     <div class="sr-card">
-                        <span class="sr-label">Overhead / unit</span>
+                        <span class="sr-label">Overhead / Unit</span>
                         <span class="sr-val" id="overhead_display">Rp 0</span>
                     </div>
                     <div class="sr-card accent">

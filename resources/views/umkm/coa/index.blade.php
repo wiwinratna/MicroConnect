@@ -60,7 +60,7 @@
             <form action="{{ route('umkm.coa.index') }}" method="GET" class="saring">
               @include('partials.saring-cari', ['petunjuk' => 'Cari kode atau nama akun'])
               <select name="filter_header" class="form-select" aria-label="Header akun">
-                <option value="">Semua header</option>
+                <option value="">Semua Header</option>
                 @foreach(['1' => 'Aset', '2' => 'Kewajiban', '3' => 'Modal', '4' => 'Pendapatan', '5' => 'Beban'] as $kode => $nama)
                   <option value="{{ $kode }}" @selected((string) request('filter_header') === (string) $kode)>{{ $nama }}</option>
                 @endforeach
@@ -143,11 +143,11 @@
                                     <i data-feather="search" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                                 </div>
                             </div>
-                            <h6 class="fw-bold text-dark mb-1">Akun tidak ditemukan</h6>
+                            <h6 class="fw-bold text-dark mb-1">Akun Tidak Ditemukan</h6>
                             <p class="text-muted small mb-4">Coba kata kunci atau filter lain.</p>
                             @if(request('search') || request('filter_header'))
                                 <a href="{{ route('umkm.coa.index') }}" class="btn btn-outline-primary shadow-sm" style="border-radius: 8px;">
-                                    Tampilkan semua akun
+                                    Tampilkan Semua Akun
                                 </a>
                             @else
                                 <a href="{{ route('umkm.coa.create') }}" class="btn btn-primary shadow-sm" style="border-radius: 8px;">

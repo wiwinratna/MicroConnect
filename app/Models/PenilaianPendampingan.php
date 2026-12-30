@@ -20,7 +20,7 @@ class PenilaianPendampingan extends Model
     public const STATUS = [
         'ditawarkan'    => 'Ditawarkan',
         'dipilih'       => 'Diminta',
-        'tidak_dipilih' => 'Tidak dipilih',
+        'tidak_dipilih' => 'Tidak Dipilih',
         'selesai'       => 'Selesai',
     ];
 

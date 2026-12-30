@@ -18,9 +18,9 @@ use App\Services\NotificationService;
 class TautanWhatsapp
 {
     private const JENIS = [
-        'menunggu'  => ['registrasi_diterima', 'Kirim konfirmasi pendaftaran'],
-        'disetujui' => ['akun_aktif', 'Kirim info akun aktif'],
-        'ditolak'   => ['pengajuan_ditolak', 'Kirim alasan penolakan'],
+        'menunggu'  => ['registrasi_diterima', 'Kirim Konfirmasi Pendaftaran'],
+        'disetujui' => ['akun_aktif', 'Kirim Info Akun Aktif'],
+        'ditolak'   => ['pengajuan_ditolak', 'Kirim Alasan Penolakan'],
     ];
 
     /** @return array{url: string, label: string, isi: string, pratinjau: string}|null */

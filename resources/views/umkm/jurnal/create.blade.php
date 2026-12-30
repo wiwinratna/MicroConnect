@@ -44,7 +44,7 @@
         <div class="col-md-5">
           <label class="form-label small mb-1">Akun (COA)</label>
           <select name="kode_akun[]" class="form-select" required>
-            <option value="">- pilih akun -</option>
+            <option value="">- Pilih Akun -</option>
             @foreach($coa as $c)
               <option value="{{ $c->kode_akun }}">{{ $c->kode_akun }} - {{ $c->nama_akun }}</option>
             @endforeach
@@ -69,7 +69,7 @@
       <div class="row g-2 mb-2 align-items-center">
         <div class="col-md-5">
           <select name="kode_akun[]" class="form-select" required>
-            <option value="">- pilih akun -</option>
+            <option value="">- Pilih Akun -</option>
             @foreach($coa as $c)
               <option value="{{ $c->kode_akun }}">{{ $c->kode_akun }} - {{ $c->nama_akun }}</option>
             @endforeach

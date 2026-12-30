@@ -112,7 +112,7 @@
                                 <td colspan="8" class="text-center py-5">
                                     @if($q ?? false)
                                         <p class="text-muted mb-1">Tidak ada yang cocok dengan "<strong>{{ $q }}</strong>".</p>
-                                        <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan semua</a>
+                                        <a href="{{ route('umkm.bahan.index') }}" class="btn btn-sm btn-outline-secondary mt-1">Tampilkan Semua</a>
                                     @else
                                         <p class="text-muted mb-1">Belum ada bahan baku.</p>
                                         <a href="{{ route('umkm.bahan.create') }}" class="btn btn-sm btn-primary mt-1">+ Tambah Sekarang</a>

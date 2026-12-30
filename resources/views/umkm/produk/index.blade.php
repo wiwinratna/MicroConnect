@@ -41,7 +41,7 @@
                             <th>Satuan</th>
                             @if($pakaiProduksi)<th class="text-end" title="Bertambah dari produksi atau pembelian">Stok</th>@endif
                             @if($perluHpp)
-                                <th class="text-end" title="Buatan sendiri: perkiraan dari resep. Dibeli jadi: rata-rata nilai stok.">HPP / unit (Rp)</th>
+                                <th class="text-end" title="Buatan sendiri: perkiraan dari resep. Dibeli jadi: rata-rata nilai stok.">HPP / Unit (Rp)</th>
                             @endif
                             <th class="text-end">Harga Jual (Rp)</th>
                             <th width="130" class="text-center">Aksi</th>
@@ -66,7 +66,7 @@
                                         @endif
                                         <div>
                                             <div class="fw-semibold">{{ $p->nama_produk }}</div>
-                                            <div class="small text-muted">{{ $p->kode_produk }} · {{ ['dibuat' => 'Dibuat sendiri', 'dibeli' => 'Dibeli jadi', 'layanan' => 'Layanan / tanpa stok'][$p->asal] ?? '' }}</div>
+                                            <div class="small text-muted">{{ $p->kode_produk }} · {{ ['dibuat' => 'Dibuat Sendiri', 'dibeli' => 'Dibeli Jadi', 'layanan' => 'Layanan / tanpa stok'][$p->asal] ?? '' }}</div>
                                         </div>
                                     </div>
                                 </td>

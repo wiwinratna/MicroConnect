@@ -226,7 +226,7 @@
                     </div>
                 </div>
                 <div class="col-12 text-end">
-                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">Bayar lunas</button>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none small p-0 fw-bold" id="btnLunasPenuh">Bayar Lunas</button>
                 </div>
 
                 <div id="jatuhTempoBaruGroup" class="col-12" style="display:none;">

@@ -41,7 +41,7 @@
 
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label class="form-label">Target Produksi Bulan Ini (unit)</label>
+                    <label class="form-label">Target Produksi Bulan Ini (Unit)</label>
                     <input type="number" step="0.01" min="0" name="target_unit" class="form-control"
                            value="{{ old('target_unit', $anggaran->target_unit ?? 0) }}">
                     <small class="text-muted">Dipakai untuk alokasi overhead per unit.</small>

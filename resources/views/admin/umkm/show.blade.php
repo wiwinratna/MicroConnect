@@ -137,13 +137,13 @@
             <div class="isian satu">
                 <div>
                     <div class="d-flex align-items-center mb-1">
-                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level aktif</span>
+                        <span class="badge bg-warning text-white rounded-pill px-2 me-2" style="font-size: 11px;">Level Aktif</span>
                         <h5 class="fw-bold mb-0 text-dark">{{ $umkm->level ? $umkm->level->nama_level : 'Status belum ditentukan' }}</h5>
                     </div>
                     <p class="text-muted small mb-0">Level menentukan fitur dan iuran.</p>
                 </div>
                 <div>
-                    <label class="form-label" for="level_id">Level baru</label>
+                    <label class="form-label" for="level_id">Level Baru</label>
                         <select name="level_id" id="level_id" class="form-select">
                           @foreach($levels as $lv)
                             <option value="{{ $lv->id }}" {{ $umkm->level_id == $lv->id ? 'selected' : '' }}>
@@ -154,11 +154,11 @@
                         @error('level_id')<div class="text-danger small">{{ $message }}</div>@enderror
                 </div>
                 <div>
-                    <label class="form-label" for="alasan_level">Alasan perubahan level</label>
+                    <label class="form-label" for="alasan_level">Alasan Perubahan Level</label>
                         <textarea name="alasan" id="alasan_level" class="form-control" rows="2" maxlength="1000" required>{{ old('alasan') }}</textarea>
                         @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
                 </div>
-                <div><button type="submit" class="btn btn-primary">Simpan level</button></div>
+                <div><button type="submit" class="btn btn-primary">Simpan Level</button></div>
             </div>
            </form>
         </div>
@@ -186,9 +186,9 @@
             @csrf @method('PUT')
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label" for="rumpun">Jenis usaha</label>
+                <label class="form-label" for="rumpun">Jenis Usaha</label>
                 <select name="rumpun" id="rumpun" class="form-select" required>
-                  <option value="">-- Pilih jenis usaha --</option>
+                  <option value="">-- Pilih Jenis Usaha --</option>
                   @foreach(\App\Models\RumpunUsaha::urut()->get() as $r)
                     @continue(!$r->aktif && $r->kode !== $umkm->rumpun)
                     <option value="{{ $r->kode }}" @selected(old('rumpun', $umkm->rumpun) === $r->kode)>{{ $r->nama }}</option>
@@ -196,9 +196,9 @@
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="jenis_usaha_id">Kategori usaha</label>
+                <label class="form-label" for="jenis_usaha_id">Kategori Usaha</label>
                 <select name="jenis_usaha_id" id="jenis_usaha_id" class="form-select">
-                  <option value="">-- Tidak diubah --</option>
+                  <option value="">-- Tidak Diubah --</option>
                   @foreach($jenisUsaha as $j)
                     <option value="{{ $j->id }}" data-untuk="{{ $j->rumpun_bawaan }}" @selected((int) old('jenis_usaha_id', $umkm->jenis_usaha_id) === $j->id)>{{ $j->nama }}</option>
                   @endforeach
@@ -216,13 +216,13 @@
                 <label class="form-label" for="memiliki_persediaan">Memiliki persediaan barang?</label>
                 <select name="memiliki_persediaan" id="memiliki_persediaan" class="form-select">
                   <option value="">-- Pilih --</option>
-                  <option value="1" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '1')>Ya, ada</option>
-                  <option value="0" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '0')>Tidak ada</option>
+                  <option value="1" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '1')>Ya, Ada</option>
+                  <option value="0" @selected((string) old('memiliki_persediaan', is_null($umkm->memiliki_persediaan) ? '' : (int) $umkm->memiliki_persediaan) === '0')>Tidak Ada</option>
                 </select>
               </div>
             </div>
             <div class="mt-3">
-              <button type="submit" class="btn btn-primary">Simpan profil usaha</button>
+              <button type="submit" class="btn btn-primary">Simpan Profil Usaha</button>
             </div>
           </form>
         </div>

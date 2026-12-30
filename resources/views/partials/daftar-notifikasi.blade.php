@@ -18,7 +18,7 @@
                             <div class="fw-bold">{{ $n->label() }} @if(in_array($n->id, $baru, true))<span class="badge bg-danger ms-1">Baru</span>@endif</div>
                             <div>{{ $awal }}</div>
                             @if($sisa)
-                                <details class="pn-label"><summary>Lihat pesan lengkap</summary>@include('partials.isi-pesan', ['isi' => $sisa])</details>
+                                <details class="pn-label"><summary>Lihat Pesan Lengkap</summary>@include('partials.isi-pesan', ['isi' => $sisa])</details>
                             @endif
                         </td>
                         <td>@if($n->tautan())<a href="{{ $n->tautan() }}" class="btn btn-sm btn-outline-primary">Buka</a>@endif</td>

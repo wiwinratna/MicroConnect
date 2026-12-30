@@ -65,7 +65,7 @@
 
         @unless(auth()->user()->must_change_password)
             <p class="mn-below">
-                <a href="{{ auth()->user()->user_group === 'admin' ? route('admin.dashboard') : route('umkm.dashboard') }}">Nanti saja</a>
+                <a href="{{ auth()->user()->user_group === 'admin' ? route('admin.dashboard') : route('umkm.dashboard') }}">Nanti Saja</a>
             </p>
         @endunless
 

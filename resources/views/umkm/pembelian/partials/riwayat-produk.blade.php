@@ -1,7 +1,7 @@
 {{-- Older ready-made product purchases recorded through Produk > Stok, before purchases of
      products moved to the purchase form (owner 2026-12-09). Same rows as the purchase report;
      view or cancel them on the product's stock page. --}}
-<h2 class="h6 fw-bold mt-4 mb-1">Pembelian Produk Jadi (catatan lama)</h2>
+<h2 class="h6 fw-bold mt-4 mb-1">Pembelian Produk Jadi (Catatan Lama)</h2>
 <p class="text-muted small mb-2">Dicatat lewat halaman stok produk sebelum 9 Desember 2026.</p>
 <div id="riwayat-pembelian-produk" class="card border-0 shadow-sm">
     <div class="table-responsive">
@@ -35,7 +35,7 @@
                         <td class="text-end">
                             @if($m->produk)
                                 <a href="{{ route('umkm.produk.stok', $m->produk_id) }}" class="btn btn-sm btn-outline-primary text-nowrap"
-                                   title="Lihat atau batalkan di halaman stok {{ $m->produk->nama_produk }}">Lihat stok</a>
+                                   title="Lihat atau batalkan di halaman stok {{ $m->produk->nama_produk }}">Lihat Stok</a>
                             @endif
                         </td>
                     </tr>

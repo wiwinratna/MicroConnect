@@ -41,38 +41,38 @@
 
 		{{-- ============ LANGKAH 1: DATA ============ --}}
 		<div id="langkah1" @if($bukaLangkah2) hidden @endif>
-			<h2 class="mn-section-title"><i data-lucide="user" aria-hidden="true"></i> Data pemilik</h2>
+			<h2 class="mn-section-title"><i data-lucide="user" aria-hidden="true"></i> Data Pemilik</h2>
 			<div class="mn-grid">
 				<div class="mn-field mn-span">
-					<label class="form-label" for="nama_pemilik">Nama pemilik</label>
+					<label class="form-label" for="nama_pemilik">Nama Pemilik</label>
 					<input type="text" id="nama_pemilik" name="nama_pemilik" class="form-control"
 						value="{{ old('nama_pemilik') }}" placeholder="Nama sesuai KTP" maxlength="150" required>
 				</div>
 			</div>
 
-			<h2 class="mn-section-title"><i data-lucide="lock" aria-hidden="true"></i> Akun usaha</h2>
+			<h2 class="mn-section-title"><i data-lucide="lock" aria-hidden="true"></i> Akun Usaha</h2>
 			<p class="form-text" style="margin: -.25rem 0 .75rem;">
 				Satu akun untuk satu usaha. Usaha lain didaftarkan dengan email dan nomor WhatsApp yang berbeda.
 			</p>
 			<div class="mn-grid">
 				<div class="mn-field">
-					<label class="form-label" for="email">Email usaha (dipakai untuk masuk)</label>
+					<label class="form-label" for="email">Email Usaha (dipakai untuk masuk)</label>
 					<input type="email" id="email" name="email" class="form-control"
 						value="{{ old('email') }}" placeholder="email@contoh.com" maxlength="150" required>
 				</div>
 
 				<div class="mn-field">
-					<label class="form-label" for="no_wa">Nomor WhatsApp usaha</label>
+					<label class="form-label" for="no_wa">Nomor WhatsApp Usaha</label>
 					<input type="tel" id="no_wa" name="no_wa" class="form-control"
 						value="{{ old('no_wa') }}" placeholder="08xxxxxxxxxx" maxlength="20" required>
 					<div class="form-text">Hasil verifikasi dikirim ke nomor ini.</div>
 				</div>
 			</div>
 
-			<h2 class="mn-section-title"><i data-lucide="briefcase" aria-hidden="true"></i> Data usaha</h2>
+			<h2 class="mn-section-title"><i data-lucide="briefcase" aria-hidden="true"></i> Data Usaha</h2>
 			<div class="mn-grid">
 				<div class="mn-field mn-span">
-					<label class="form-label" for="nama_usaha">Nama usaha</label>
+					<label class="form-label" for="nama_usaha">Nama Usaha</label>
 					<input type="text" id="nama_usaha" name="nama_usaha" class="form-control"
 						value="{{ old('nama_usaha') }}" placeholder="Contoh: Kedai Kopi Makmur" maxlength="150" required>
 				</div>
@@ -85,14 +85,14 @@
 				</div>
 
 				<div class="mn-field mn-span">
-					<label class="form-label" for="alamat">Alamat usaha</label>
+					<label class="form-label" for="alamat">Alamat Usaha</label>
 					<textarea id="alamat" name="alamat" rows="2" class="form-control"
 						placeholder="Jl. Raya Utama No. 123" maxlength="500" required>{{ old('alamat') }}</textarea>
 				</div>
 			</div>
 
 			<div class="mn-field">
-				<span class="form-label" style="display: block;">Jenis usaha</span>
+				<span class="form-label" style="display: block;">Jenis Usaha</span>
 				<div class="mn-choices">
 					@foreach(\App\Models\RumpunUsaha::pilihan() as $r)
 					<label class="mn-choice" for="rumpun_{{ $r->kode }}">
@@ -107,9 +107,9 @@
 			</div>
 
 			<div class="mn-field">
-				<label class="form-label" for="jenis_usaha_id">Kategori usaha</label>
+				<label class="form-label" for="jenis_usaha_id">Kategori Usaha</label>
 				<select id="jenis_usaha_id" name="jenis_usaha_id" class="form-select" required>
-					<option value="">-- Pilih kategori usaha --</option>
+					<option value="">-- Pilih Kategori Usaha --</option>
 					@foreach($jenisUsaha as $j)
 						<option value="{{ $j->id }}" data-untuk="{{ $j->rumpun_bawaan }}"
 							@selected(old('jenis_usaha_id') == $j->id)>{{ $j->nama }}</option>
@@ -139,17 +139,17 @@
 				<div class="mn-choices">
 					<label class="mn-choice" for="stokYa">
 						<input type="radio" name="punya_persediaan" id="stokYa" value="1" @checked(old('punya_persediaan') === '1')>
-						<span>Ya, ada</span>
+						<span>Ya, Ada</span>
 					</label>
 					<label class="mn-choice" for="stokTidak">
 						<input type="radio" name="punya_persediaan" id="stokTidak" value="0" @checked(old('punya_persediaan') === '0')>
-						<span>Tidak ada</span>
+						<span>Tidak Ada</span>
 					</label>
 				</div>
 			</div>
 
 			<div class="mn-actions">
-				<button type="button" id="btnLanjut" class="mn-submit">Lanjut ke kuesioner</button>
+				<button type="button" id="btnLanjut" class="mn-submit">Lanjut ke Kuesioner</button>
 			</div>
 		</div>
 
@@ -185,8 +185,8 @@
 			</label>
 
 			<div class="mn-actions">
-				<button type="submit" id="btnKirim" class="mn-submit">Kirim pendaftaran</button>
-				<button type="button" id="btnKembali" class="mn-secondary">Kembali ke data</button>
+				<button type="submit" id="btnKirim" class="mn-submit">Kirim Pendaftaran</button>
+				<button type="button" id="btnKembali" class="mn-secondary">Kembali ke Data</button>
 			</div>
 		</div>
 	</form>

@@ -105,7 +105,7 @@ class AlurPendampinganTest extends TestCase
         [$u, $n] = $this->ditinjau([$this->id('promosi_medsos'), $this->id('caption'), $this->id('literasi_keuangan')]);
 
         $this->sebagai($u)->get(route('umkm.penilaian.index'))
-            ->assertOk()->assertSee('Tawaran pendampingan dari KADIN')->assertSee('Ikuti yang dipilih')->assertSee('Tanya lewat tiket');
+            ->assertOk()->assertSee('Tawaran Pendampingan dari KADIN')->assertSee('Ikuti yang Dipilih')->assertSee('Tanya lewat Tiket');
 
         $this->jawabTawaran($u, $n, 'ikuti', [$this->id('promosi_medsos'), $this->id('kemasan')]) // kemasan not offered: ignored
             ->assertRedirect(route('umkm.penilaian.index'))->assertSessionHas('success');
@@ -119,7 +119,7 @@ class AlurPendampinganTest extends TestCase
         $this->jawabTawaran($u, $n, 'ikuti', [$this->id('caption')])->assertSessionHas('error');
         $this->assertSame('tidak_dipilih', $n->pendampingan()->where('opsi_id', $this->id('caption'))->value('status'));
 
-        $this->sebagai($u)->get(route('umkm.penilaian.index'))->assertSee('Diikuti')->assertDontSee('Ikuti yang dipilih');
+        $this->sebagai($u)->get(route('umkm.penilaian.index'))->assertSee('Diikuti')->assertDontSee('Ikuti yang Dipilih');
     }
 
     public function test_umkm_can_decline_everything_but_not_follow_with_nothing_checked(): void

@@ -88,21 +88,21 @@
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
                         <div id="fotoPH" class="foto-placeholder">
-                            <i data-feather="image"></i> Pilih foto <small>JPG, PNG, WebP</small>
+                            <i data-feather="image"></i> Pilih Foto <small>JPG, PNG, WebP</small>
                         </div>
                         <div id="fotoPrev" class="foto-preview-row" style="display:none;">
                             <img id="fotoPrevImg" src="" alt="" class="foto-prev-thumb">
                             <div class="foto-prev-meta">
                                 <span class="foto-prev-name" id="fotoName">—</span>
                                 <span class="foto-prev-size" id="fotoSize"></span>
-                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus pilihan</button>
+                                <button type="button" class="btn-foto-clear" onclick="clearFoto(event)">Hapus Pilihan</button>
                             </div>
                         </div>
                     </div>
                     @if($produk->foto_path)
                         <div class="foto-existing">
                             <img src="{{ asset('storage/'.$produk->foto_path) }}" alt="Foto produk">
-                            <span class="foto-existing-label">Foto saat ini</span>
+                            <span class="foto-existing-label">Foto Saat Ini</span>
                         </div>
                     @endif
                 </div>

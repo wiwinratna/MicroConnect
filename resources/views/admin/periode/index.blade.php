@@ -17,20 +17,20 @@
 
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-      <h2 class="h5 mb-3">Buka periode baru</h2>
+      <h2 class="h5 mb-3">Buka Periode Baru</h2>
       <form method="POST" action="{{ route('admin.periode.store') }}" class="row g-3 align-items-end" id="formBukaPeriode">
         @csrf
         <div class="col-md-5">
-          <label class="form-label" for="nama">Nama periode</label>
+          <label class="form-label" for="nama">Nama Periode</label>
           <input type="text" id="nama" name="nama" class="form-control" maxlength="150"
                  value="{{ old('nama') }}" placeholder="Penilaian ulang 2026" required>
         </div>
         <div class="col-md-3">
-          <label class="form-label" for="tanggal_mulai">Tanggal mulai</label>
+          <label class="form-label" for="tanggal_mulai">Tanggal Mulai</label>
           <input type="date" id="tanggal_mulai" name="tanggal_mulai" class="form-control" value="{{ old('tanggal_mulai') }}" required>
         </div>
         <div class="col-md-3">
-          <label class="form-label" for="tanggal_selesai">Tanggal selesai</label>
+          <label class="form-label" for="tanggal_selesai">Tanggal Selesai</label>
           <input type="date" id="tanggal_selesai" name="tanggal_selesai" class="form-control" value="{{ old('tanggal_selesai') }}" required>
         </div>
         <div class="col-md-auto">
@@ -50,7 +50,7 @@
             <th>Rentang</th>
             <th>Status</th>
             <th class="text-center">Terkirim</th>
-            <th class="text-center">Menunggu tinjauan</th>
+            <th class="text-center">Menunggu Tinjauan</th>
             <th class="text-end">Aksi</th>
           </tr>
         </thead>

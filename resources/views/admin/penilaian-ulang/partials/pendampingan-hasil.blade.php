@@ -5,7 +5,7 @@
 
 @if($penilaian->tingkat_pendampingan)
   <div class="pn-baris">
-    <span>Tingkat pendampingan</span>
+    <span>Tingkat Pendampingan</span>
     <b>: {{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$penilaian->tingkat_pendampingan] ?? '-' }} ({{ $penilaian->rincian_pendampingan['poin'] ?? 0 }} poin)</b>
   </div>
 @endif
@@ -13,11 +13,11 @@
 @if($penilaian->pendampingan->isNotEmpty())
   <div class="mb-2" id="tawaran-pendampingan">
     <h3 class="h6 mt-3 mb-1">
-      Pendampingan yang ditawarkan
+      Pendampingan yang Ditawarkan
       @if($penilaian->respon_pendampingan_pada)
-        <span class="text-muted small">dijawab UMKM {{ $penilaian->respon_pendampingan_pada->translatedFormat('j M Y, H.i') }}</span>
+        <span class="text-muted small">Dijawab UMKM {{ $penilaian->respon_pendampingan_pada->translatedFormat('j M Y, H.i') }}</span>
       @else
-        <span class="badge bg-secondary">Menunggu jawaban UMKM</span>
+        <span class="badge bg-secondary">Menunggu Jawaban UMKM</span>
       @endif
     </h3>
     @foreach($penilaian->pendampingan as $t)

@@ -19,14 +19,14 @@
       <form method="GET" action="{{ route('admin.pengajuan.riwayat') }}" class="saring">
         @include('partials.saring-cari', ['petunjuk' => 'Cari usaha, pemilik, email, atau NIB', 'cariNama' => 'cari'])
         <select name="status" class="form-select" aria-label="Status">
-          <option value="">Semua status ({{ $total }})</option>
+          <option value="">Semua Status ({{ $total }})</option>
           <option value="disetujui" @selected(($filter['status'] ?? '') === 'disetujui')>Disetujui ({{ $jumlah['disetujui'] ?? 0 }})</option>
           <option value="ditolak" @selected(($filter['status'] ?? '') === 'ditolak')>Ditolak ({{ $jumlah['ditolak'] ?? 0 }})</option>
         </select>
         <div class="rentang">
         <i data-lucide="calendar-days"></i>
         <input type="date" name="dari" class="form-control" aria-label="Diputuskan dari tanggal" value="{{ $filter['dari'] ?? '' }}">
-        <span>sampai</span>
+        <span>Sampai</span>
         <input type="date" name="sampai" class="form-control" aria-label="Diputuskan sampai tanggal" value="{{ $filter['sampai'] ?? '' }}">
         </div>
         @include('partials.aksi-saring', ['url' => route('admin.pengajuan.riwayat')])
@@ -42,7 +42,7 @@
             <th>Usaha</th>
             <th>Pemilik</th>
             <th>Status</th>
-            <th>Level akhir / alasan</th>
+            <th>Level Akhir / Alasan</th>
             <th class="text-end">Aksi</th>
           </tr>
         </thead>

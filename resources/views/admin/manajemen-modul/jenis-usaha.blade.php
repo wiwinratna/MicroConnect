@@ -23,9 +23,9 @@
         <thead class="table-light">
           <tr>
             <th class="kol-no">No.</th>
-            <th style="min-width:240px">Jenis usaha</th>
-            <th style="min-width:170px">Data persediaan</th>
-            <th style="min-width:170px">Data produksi</th>
+            <th style="min-width:240px">Jenis Usaha</th>
+            <th style="min-width:170px">Data Persediaan</th>
+            <th style="min-width:170px">Data Produksi</th>
             <th class="text-center">UMKM</th>
             <th>Status</th>
             <th class="text-end">Aksi</th>
@@ -73,11 +73,11 @@
 
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-      <h2 class="h5 mb-3">Tambah jenis usaha</h2>
+      <h2 class="h5 mb-3">Tambah Jenis Usaha</h2>
       <form method="POST" action="{{ route('admin.jenis-usaha.store') }}" class="row g-3 align-items-end">
         @csrf
         <div class="col-md-4">
-          <label class="form-label" for="nama">Nama jenis usaha <span class="text-danger">*</span></label>
+          <label class="form-label" for="nama">Nama Jenis Usaha <span class="text-danger">*</span></label>
           <input type="text" name="nama" id="nama" class="form-control" maxlength="100" value="{{ old('nama') }}"
                  placeholder="Contoh: Manufaktur" required>
         </div>
@@ -87,7 +87,7 @@
                  placeholder="Mengolah bahan jadi barang">
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="persediaan">Data persediaan <span class="text-danger">*</span></label>
+          <label class="form-label" for="persediaan">Data Persediaan <span class="text-danger">*</span></label>
           <select name="persediaan" id="persediaan" class="form-select" required>
             @foreach($caraIsi as $nilai => $label)
               <option value="{{ $nilai }}" @selected(old('persediaan', 'tanya') === $nilai)>{{ $label }}</option>
@@ -95,7 +95,7 @@
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="produksi">Data produksi <span class="text-danger">*</span></label>
+          <label class="form-label" for="produksi">Data Produksi <span class="text-danger">*</span></label>
           <select name="produksi" id="produksi" class="form-select" required>
             @foreach($caraIsi as $nilai => $label)
               <option value="{{ $nilai }}" @selected(old('produksi', 'tanya') === $nilai)>{{ $label }}</option>
@@ -103,7 +103,7 @@
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="salin_dari">Salin aturan modul dari <span class="text-danger">*</span></label>
+          <label class="form-label" for="salin_dari">Salin Aturan Modul dari <span class="text-danger">*</span></label>
           <select name="salin_dari" id="salin_dari" class="form-select" required>
             @foreach($rumpun as $r)
               <option value="{{ $r->kode }}" @selected(old('salin_dari') === $r->kode)>{{ $r->nama }}</option>
@@ -111,7 +111,7 @@
           </select>
         </div>
         <div class="col-12">
-          <button type="submit" class="btn btn-primary">Tambah jenis usaha</button>
+          <button type="submit" class="btn btn-primary">Tambah Jenis Usaha</button>
         </div>
       </form>
     </div>

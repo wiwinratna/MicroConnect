@@ -59,8 +59,8 @@ class PendaftaranTest extends TestCase
     {
         $this->get('/register')
             ->assertOk()
-            ->assertSeeInOrder(['Data pemilik', 'Akun usaha', 'Data usaha'])
-            ->assertSee('Email usaha (dipakai untuk masuk)')
+            ->assertSeeInOrder(['Data Pemilik', 'Akun Usaha', 'Data Usaha'])
+            ->assertSee('Email Usaha (dipakai untuk masuk)')
             ->assertSee('Usaha lain didaftarkan dengan email dan nomor WhatsApp yang berbeda');
     }
 
@@ -260,7 +260,7 @@ class PendaftaranTest extends TestCase
         // Semua jawaban c (skor 12, level Lanjutan): layar konfirmasi tidak boleh menyebutnya.
         $respon = $this->followingRedirects()->post('/register', $this->payload([], 'cccc'));
 
-        $respon->assertOk()->assertSee('Pendaftaran diterima');
+        $respon->assertOk()->assertSee('Pendaftaran Diterima');
         $isi = strtolower($respon->getContent());
         $this->assertStringNotContainsString('skor', $isi);
         $this->assertStringNotContainsString('level', $isi);

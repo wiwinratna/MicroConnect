@@ -11,7 +11,7 @@
                 <p class="text-muted mb-0">UMKM: <strong>{{ $ticket->umkm->nama_usaha ?? '-' }}</strong></p>
                 <p class="text-muted mb-0">Kategori: {{ $ticket->kategori }} | Judul: {{ $ticket->judul }}</p>
             </div>
-            <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
+            <a href="{{ route('admin.tickets.index') }}" class="btn btn-outline-secondary">Kembali ke Daftar</a>
         </div>
 
         @if($errors->any())
@@ -82,7 +82,7 @@
                                 <textarea name="message" id="message" class="form-control" rows="3" placeholder="Tulis jawaban" required></textarea>
                             </div>
                             <div class="text-end">
-                                <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & tandai Diproses</button>
+                                <button type="submit" class="btn btn-primary"><i class="align-middle" data-feather="send"></i> Balas & Tandai Diproses</button>
                             </div>
                         </form>
                     </div>

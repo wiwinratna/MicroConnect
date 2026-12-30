@@ -60,7 +60,7 @@
     </div>
 
     <div class="mt-3">
-      <button type="submit" class="btn btn-primary">Simpan aturan</button>
+      <button type="submit" class="btn btn-primary">Simpan Aturan</button>
     </div>
   </form>
 

@@ -51,9 +51,9 @@
                   <td class="text-center">
                     <select name="status[{{ $level->id }}][{{ $kode }}]" class="form-select form-select-sm pilihan-laporan"
                             aria-label="{{ $nama }} untuk {{ $level->nama_level }}">
-                      <option value="tampil" @selected($nilai === 'tampil')>Tampil langsung</option>
-                      <option value="lainnya" @selected($nilai === 'lainnya')>Di dalam menu</option>
-                      <option value="tidak" @selected($nilai === 'tidak')>Tidak tersedia</option>
+                      <option value="tampil" @selected($nilai === 'tampil')>Tampil Langsung</option>
+                      <option value="lainnya" @selected($nilai === 'lainnya')>Di dalam Menu</option>
+                      <option value="tidak" @selected($nilai === 'tidak')>Tidak Tersedia</option>
                     </select>
                   </td>
                 @endforeach
@@ -65,7 +65,7 @@
     </div>
 
     <div class="mt-3">
-      <button type="submit" class="btn btn-primary">Simpan pengaturan</button>
+      <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
     </div>
   </form>
 

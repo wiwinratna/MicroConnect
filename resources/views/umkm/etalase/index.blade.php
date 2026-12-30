@@ -54,7 +54,7 @@
                 <div class="col-12 text-center py-5">
                     <div class="bg-white p-5 rounded-4 shadow-sm border text-muted">
                         <i data-feather="box" style="width:64px;height:64px; opacity:0.3;" class="mb-3"></i>
-                        <h5 class="fw-bold text-dark">Belum ada produk</h5>
+                        <h5 class="fw-bold text-dark">Belum Ada Produk</h5>
                         <p class="mb-0">Tambahkan produk aktif di menu Produk.</p>
                     </div>
                 </div>

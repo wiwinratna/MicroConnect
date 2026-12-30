@@ -21,7 +21,7 @@
 
 @if($pelanggan->isEmpty())
   <div class="alert alert-warning">
-    Belum ada pelanggan. <a href="{{ route('umkm.etalase.pelanggan.index') }}">Tambah pelanggan</a> dulu.
+    Belum ada pelanggan. <a href="{{ route('umkm.etalase.pelanggan.index') }}">Tambah Pelanggan</a> dulu.
   </div>
 @endif
 
@@ -43,7 +43,7 @@
           @endforeach
         </select>
         <div class="form-text">
-          <a href="{{ route('umkm.etalase.pelanggan.index') }}" target="_blank">Tambah pelanggan</a>
+          <a href="{{ route('umkm.etalase.pelanggan.index') }}" target="_blank">Tambah Pelanggan</a>
         </div>
       </div>
 
@@ -86,7 +86,7 @@
               <div class="col-md-6">
                 <div class="form-check form-switch">
                   <input class="form-check-input" type="checkbox" role="switch" id="emailReminder" name="email_reminder_enabled" value="1" {{ old('email_reminder_enabled') ? 'checked' : '' }}>
-                  <label class="form-check-label fw-semibold" for="emailReminder">Kirim pengingat lewat email</label>
+                  <label class="form-check-label fw-semibold" for="emailReminder">Kirim Pengingat lewat Email</label>
                   <div class="form-text small mt-0">Pelanggan perlu punya email.</div>
                 </div>
               </div>

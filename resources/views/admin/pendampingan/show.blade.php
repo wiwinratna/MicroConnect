@@ -14,8 +14,8 @@
       <h1 class="h3 mb-0">Pendampingan <strong>{{ $umkm?->nama_usaha }}</strong></h1>
     </div>
     <div class="d-flex flex-wrap gap-2">
-      <a href="{{ route('admin.penilaian-ulang.show', $penilaian->id) }}" class="btn btn-outline-secondary">Lihat penilaian</a>
-      <a href="{{ route('admin.pendampingan.index') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
+      <a href="{{ route('admin.penilaian-ulang.show', $penilaian->id) }}" class="btn btn-outline-secondary">Lihat Penilaian</a>
+      <a href="{{ route('admin.pendampingan.index') }}" class="btn btn-outline-secondary">Kembali ke Daftar</a>
     </div>
   </div>
 
@@ -23,24 +23,24 @@
     <div class="col-lg-4">
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <h2 class="h5 mb-3">Hasil penilaian ulang</h2>
+          <h2 class="h5 mb-3">Hasil Penilaian Ulang</h2>
           <dl class="pn-tumpuk mb-0">
             <dt>Periode</dt>
-            <dd>{{ $penilaian->periode?->nama ?? 'Tanpa periode' }}</dd>
+            <dd>{{ ucfirst($penilaian->periode?->nama ?? 'Tanpa Periode') }}</dd>
             @if($penilaian->periode)
               <dt>Tanggal</dt>
               <dd>{{ $penilaian->periode->tanggal_mulai->translatedFormat('j M Y') }} sampai {{ $penilaian->periode->tanggal_selesai->translatedFormat('j M Y') }}</dd>
             @endif
-            <dt>Level akhir</dt>
+            <dt>Level Akhir</dt>
             <dd>{{ $penilaian->levelAkhir?->nama_level ?? '-' }}</dd>
-            <dt>Tingkat kebutuhan pendampingan</dt>
+            <dt>Tingkat Kebutuhan Pendampingan</dt>
             <dd>{{ \App\Models\PenilaianLevel::TINGKAT_PENDAMPINGAN[$rek['tingkat']] ?? '-' }}</dd>
             @if(count($rek['faktor']))
               <dt>Alasan</dt>
               @foreach($rek['faktor'] as $f)<dd>{{ $f['label'] }}@if($f['poin'] > 0) (+{{ $f['poin'] }})@endif</dd>@endforeach
             @endif
             @if($penilaian->tindak_lanjut_pembinaan)
-              <dt>Pesan pembinaan</dt>
+              <dt>Pesan Pembinaan</dt>
               <dd>{{ $penilaian->tindak_lanjut_pembinaan }}</dd>
             @endif
           </dl>
@@ -52,7 +52,7 @@
       <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-            <h2 class="h5 mb-0">Pendampingan yang ditawarkan</h2>
+            <h2 class="h5 mb-0">Pendampingan yang Ditawarkan</h2>
             <span class="small text-muted">
               {{ $penilaian->respon_pendampingan_pada ? 'Dijawab UMKM ' . $penilaian->respon_pendampingan_pada->translatedFormat('j M Y, H.i') : 'UMKM belum menjawab' }}
             </span>
@@ -78,7 +78,7 @@
                       @if($t->status === 'dipilih')
                         <form method="POST" action="{{ route('admin.pendampingan.selesai', $t->id) }}" class="d-inline">
                           @csrf @method('PATCH')
-                          <button type="submit" class="btn btn-sm btn-success">Tandai selesai</button>
+                          <button type="submit" class="btn btn-sm btn-success">Tandai Selesai</button>
                         </form>
                       @endif
                     </td>

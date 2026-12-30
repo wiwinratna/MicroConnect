@@ -176,7 +176,7 @@
             <div class="col-md-4">
               <label class="form-label small">Metode</label>
               <select name="metode_bayar" class="form-select form-select-sm">
-                <option value="">- pilih -</option>
+                <option value="">- Pilih -</option>
                 <option value="tunai">Tunai</option>
                 <option value="transfer">Transfer</option>
                 <option value="qris">QRIS</option>

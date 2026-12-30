@@ -43,7 +43,7 @@
                                 </div>
                                 <div>
                                     <h5 class="mb-0">Data Akun</h5>
-                                    <small class="text-muted">Informasi pemilik akun</small>
+                                    <small class="text-muted">Informasi Pemilik Akun</small>
                                 </div>
                             </div>
                         </div>
@@ -59,7 +59,7 @@
 
                             {{-- EMAIL --}}
                             <div class="mb-3">
-                                <label class="form-label">Email usaha (dipakai untuk masuk)</label>
+                                <label class="form-label">Email Usaha (dipakai untuk masuk)</label>
                                 <input type="email" name="email"
                                        class="form-control"
                                        value="{{ old('email', $user->email) }}" required>
@@ -150,7 +150,7 @@
 
                             {{-- NO WHATSAPP --}}
                             <div class="mb-3">
-                                <label class="form-label">Nomor WhatsApp usaha <span class="text-danger">*</span></label>
+                                <label class="form-label">Nomor WhatsApp Usaha <span class="text-danger">*</span></label>
                                 <input type="text" name="no_whatsapp" class="form-control" required
                                        {{-- Stored as 62...; shown as 08... like the registration form (saving normalises it back). --}}
                                        value="{{ old('no_whatsapp', preg_replace('/^62/', '0', (string) $umkm->no_whatsapp)) }}"

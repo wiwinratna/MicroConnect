@@ -123,9 +123,9 @@ class IndikatorAdminTest extends TestCase
 
     public function test_pages_open_for_admin_only(): void
     {
-        $this->admin()->get(route('admin.indikator.index'))->assertOk()->assertSee('Batas skor level');
+        $this->admin()->get(route('admin.indikator.index'))->assertOk()->assertSee('Batas Skor Level');
         $this->admin()->get(route('admin.indikator.create'))->assertOk();
-        $this->admin()->get(route('admin.indikator.edit', Indikator::firstOrFail()->id))->assertOk()->assertSee('Rupiah, lebih dari');
+        $this->admin()->get(route('admin.indikator.edit', Indikator::firstOrFail()->id))->assertOk()->assertSee('Rupiah, Lebih dari');
 
         $this->sebagai($this->buatUmkm())->get(route('admin.indikator.index'))->assertRedirect();
     }

@@ -31,7 +31,7 @@ class StatusPendaftaranTest extends TestCase
 
     public function test_status_page_is_public_and_linked_from_login(): void
     {
-        $this->get(route('register.status'))->assertOk()->assertSee('Cek status pendaftaran');
+        $this->get(route('register.status'))->assertOk()->assertSee('Cek Status Pendaftaran');
         $this->get(route('login'))->assertSee(route('register.status'), false);
     }
 
@@ -49,7 +49,7 @@ class StatusPendaftaranTest extends TestCase
         $this->cek(' BUDI.baru@example.test ', '+62 812 3456 7890')
             ->assertSee('belum dapat disetujui')
             ->assertSee('Alamat tidak ditemukan di Maps')
-            ->assertSee('Ajukan ulang');
+            ->assertSee('Ajukan Ulang');
     }
 
     public function test_approved_submission_points_to_login(): void
@@ -58,7 +58,7 @@ class StatusPendaftaranTest extends TestCase
         $this->setujui($p, $this->level('L1'));
         auth()->logout();
 
-        $this->cek()->assertSee(': disetujui.', false)->assertSee('Ke halaman masuk');
+        $this->cek()->assertSee(': disetujui.', false)->assertSee('Ke Halaman Masuk');
     }
 
     public function test_email_with_other_whatsapp_number_reveals_nothing(): void

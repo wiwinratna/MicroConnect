@@ -171,7 +171,7 @@
                                     <div class="col-md-8">
                                         <label class="label-custom d-md-none">Produk</label>
                                         <select name="produk_id[]" class="input-custom select-custom" required>
-                                            <option value="">- pilih produk -</option>
+                                            <option value="">- Pilih Produk -</option>
                                             @foreach($produk as $p)
                                                 <option value="{{ $p->id }}">{{ $p->nama_produk }} — {{ rupiah($p->harga_jual) }}</option>
                                             @endforeach

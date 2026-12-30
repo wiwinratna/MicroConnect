@@ -22,7 +22,7 @@
             <form action="{{ route('admin.iuran-periode.pengingat', $periode->id) }}" method="POST" class="d-inline">
                 @csrf
                 <button class="btn btn-warning text-nowrap" onclick="return confirm('Kirim pengingat iuran ke {{ $totalBelumBayar }} UMKM yang belum bayar?')">
-                    <i data-lucide="bell-ring" class="align-middle me-1"></i>Kirim pengingat ke yang belum bayar
+                    <i data-lucide="bell-ring" class="align-middle me-1"></i>Kirim Pengingat ke yang Belum Bayar
                 </button>
             </form>
         @endif

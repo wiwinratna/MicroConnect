@@ -21,10 +21,10 @@
                     <th class="kol-no">No.</th>
                     <th>Tanggal</th>
                     <th>Kode</th>
-                    <th>Hasil produksi</th>
-                    <th class="text-end">Nilai bahan</th>
-                    <th class="text-end">Biaya lain</th>
-                    <th class="text-end">Harga pokok total</th>
+                    <th>Hasil Produksi</th>
+                    <th class="text-end">Nilai Bahan</th>
+                    <th class="text-end">Biaya Lain</th>
+                    <th class="text-end">Harga Pokok Total</th>
                     <th class="text-center">Aksi</th>
                 </tr>
             </thead>

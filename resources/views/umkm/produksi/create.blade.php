@@ -24,12 +24,12 @@
                 <div class="card-body">
                     <div class="row g-3 mb-2">
                         <div class="col-md-5">
-                            <label class="form-label" for="tanggal">Tanggal produksi <span class="text-danger">*</span></label>
+                            <label class="form-label" for="tanggal">Tanggal Produksi <span class="text-danger">*</span></label>
                             <input type="date" name="tanggal" id="tanggal" class="form-control" required max="{{ now()->toDateString() }}"
                                    value="{{ old('tanggal', now()->toDateString()) }}">
                         </div>
                         <div class="col-md-7">
-                            <label class="form-label" for="biaya_lain">Biaya lain (upah, gas, listrik)</label>
+                            <label class="form-label" for="biaya_lain">Biaya Lain (upah, gas, listrik)</label>
                             <div class="kotak-rp">
                                 <span>Rp</span>
                                 <input type="number" name="biaya_lain" id="biaya_lain" class="form-control" data-rupiah min="0" step="100"
@@ -39,21 +39,21 @@
                         </div>
                     </div>
 
-                    <h6 class="fw-bold mt-3 mb-2">Hasil produksi</h6>
+                    <h6 class="fw-bold mt-3 mb-2">Hasil Produksi</h6>
                     <div id="barisProduksi">
                         @foreach(old('produk_id', ['']) as $i => $lama)
                             <div class="row g-2 align-items-end mb-2 baris">
                                 <div class="col-md-7">
                                     <label class="form-label small">Produk</label>
                                     <select name="produk_id[]" class="form-select pilih-produk" required>
-                                        <option value="">-- Pilih produk --</option>
+                                        <option value="">-- Pilih Produk --</option>
                                         @foreach($produk as $p)
                                             <option value="{{ $p->id }}" @selected((string) $lama === (string) $p->id)>{{ $p->nama_produk }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label small">Jumlah hasil</label>
+                                    <label class="form-label small">Jumlah Hasil</label>
                                     <input type="number" name="qty_hasil[]" class="form-control jumlah" min="0.001" step="any" required
                                            value="{{ old('qty_hasil.' . $i) }}">
                                 </div>
@@ -63,7 +63,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <button type="button" class="btn btn-sm btn-outline-primary" id="tambahBaris">+ Tambah produk</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="tambahBaris">+ Tambah Produk</button>
 
                     <div class="mt-3">
                         <label class="form-label" for="catatan">Catatan</label>
@@ -77,7 +77,7 @@
         <div class="col-lg-4">
             <div class="card">
                 <div class="card-body">
-                    <h6 class="fw-bold mb-2">Bahan yang akan terpakai</h6>
+                    <h6 class="fw-bold mb-2">Bahan yang Akan Terpakai</h6>
                     <ul class="list-unstyled small mb-3" id="ringkasanBahan"><li class="text-muted">Pilih produk dan isi jumlahnya.</li></ul>
                     <p class="small text-muted mb-3">Stok bahan dicek lagi saat disimpan.</p>
                     <div class="text-end"><button type="submit" class="btn btn-primary px-4">Simpan Produksi</button></div>

@@ -116,7 +116,7 @@ class PendampinganAdminTest extends TestCase
             ->assertOk()
             ->assertSee('Pendampingan')->assertSee('Toko Detail')->assertSee('Penilaian Ulang 2026')
             ->assertSee('Promosi media sosial')->assertSee('Literasi keuangan')
-            ->assertSee('Diminta')->assertSee('Tidak dipilih')->assertSee('Tandai selesai')
+            ->assertSee('Diminta')->assertSee('Tidak Dipilih')->assertSee('Tandai Selesai')
             ->assertSee('Level turun 1 tingkat');
 
         $baris = PenilaianPendampingan::where('penilaian_id', $n->id)->where('status', 'dipilih')->firstOrFail();
@@ -131,7 +131,7 @@ class PendampinganAdminTest extends TestCase
         [, $n] = $this->ditinjau([], 'Toko Tanpa Tawaran');
 
         $this->sebagai($this->admin)->get(route('admin.pendampingan.show', $n->id))->assertNotFound();
-        $this->sebagai($this->admin)->get(route('admin.pendampingan.opsi.index'))->assertOk()->assertSee('Tambah opsi');
+        $this->sebagai($this->admin)->get(route('admin.pendampingan.opsi.index'))->assertOk()->assertSee('Tambah Opsi');
     }
 
     public function test_reviewed_assessment_offers_wa_button_with_period_and_offer(): void
@@ -145,7 +145,7 @@ class PendampinganAdminTest extends TestCase
 
         $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $n->id))
             ->assertOk()
-            ->assertSee('Kirim hasil lewat WA')
+            ->assertSee('Kirim Hasil lewat WA')
             ->assertSee('https://wa.me/6281211110000?text=' . rawurlencode($isi), false);
     }
 
@@ -154,7 +154,7 @@ class PendampinganAdminTest extends TestCase
         [, $menunggu] = $this->ditinjau([], 'Toko Menunggu', menunggu: true);
         [, $tanpaNomor] = $this->ditinjau([], 'Toko Tanpa Nomor', wa: null);
 
-        $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $menunggu->id))->assertOk()->assertDontSee('Kirim hasil lewat WA');
-        $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $tanpaNomor->id))->assertOk()->assertDontSee('Kirim hasil lewat WA');
+        $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $menunggu->id))->assertOk()->assertDontSee('Kirim Hasil lewat WA');
+        $this->sebagai($this->admin)->get(route('admin.penilaian-ulang.show', $tanpaNomor->id))->assertOk()->assertDontSee('Kirim Hasil lewat WA');
     }
 }

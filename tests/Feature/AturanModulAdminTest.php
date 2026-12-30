@@ -40,7 +40,7 @@ class AturanModulAdminTest extends TestCase
             ->assertOk()
             ->assertSee('Bahan Baku')->assertSee('Kartu Stok')->assertSee('Metode Penilaian Persediaan')
             ->assertSee('Produksi')->assertSee('Pembelian')->assertSee('Penjualan')->assertSee('Laporan')
-            ->assertSee('Jika memiliki persediaan')->assertSee('Tidak ditampilkan');
+            ->assertSee('Jika Memiliki Persediaan')->assertSee('Tidak Ditampilkan');
     }
 
     public function test_changing_a_rule_immediately_changes_umkm_access(): void

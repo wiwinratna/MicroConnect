@@ -90,7 +90,7 @@
                             @endif
                         </td>
                         <td class="text-center pe-4">
-                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan balas</a>
+                            <a href="{{ route('umkm.tickets.show', $t->id) }}" class="btn btn-sm btn-outline-primary">Lihat dan Balas</a>
                         </td>
                     </tr>
                     @empty

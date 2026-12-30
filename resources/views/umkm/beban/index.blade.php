@@ -75,7 +75,7 @@
                         <i data-feather="file-text" style="width: 28px; height: 28px; color: var(--mn-text-faint);"></i>
                     </div>
                 </div>
-                <h5 class="text-dark fw-bold mb-1">Belum ada beban</h5>
+                <h5 class="text-dark fw-bold mb-1">Belum Ada Beban</h5>
                 <p class="text-muted mb-4 small">Pilih bulan lain atau catat beban baru.</p>
                 <a href="{{ route('umkm.beban.create') }}" class="btn btn-primary px-4 py-2" style="border-radius:8px; font-weight:600; font-size:0.85rem;">
                     Catat Beban Pertama

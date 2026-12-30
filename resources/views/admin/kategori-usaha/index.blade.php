@@ -17,16 +17,16 @@
 
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-      <h2 class="h5 mb-3">Tambah kategori</h2>
+      <h2 class="h5 mb-3">Tambah Kategori</h2>
       <form method="POST" action="{{ route('admin.kategori-usaha.store') }}" class="row g-2 align-items-end">
         @csrf
         <div class="col-md-6">
-          <label class="form-label" for="nama">Nama kategori</label>
+          <label class="form-label" for="nama">Nama Kategori</label>
           <input type="text" name="nama" id="nama" class="form-control" maxlength="150"
                  placeholder="Contoh: Manufaktur" value="{{ old('nama') }}" required>
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="rumpun_bawaan">Jenis usaha</label>
+          <label class="form-label" for="rumpun_bawaan">Jenis Usaha</label>
           <select name="rumpun_bawaan" id="rumpun_bawaan" class="form-select" required>
             <option value="">-- Pilih --</option>
             @foreach($untuk as $nilai => $label)
@@ -47,8 +47,8 @@
         <thead class="table-light">
           <tr>
             <th class="kol-no">No.</th>
-            <th>Nama kategori</th>
-            <th style="width:26%; min-width:190px">Jenis usaha</th>
+            <th>Nama Kategori</th>
+            <th style="width:26%; min-width:190px">Jenis Usaha</th>
             <th style="width:10%">Status</th>
             <th class="text-end" style="width:22%">Aksi</th>
           </tr>

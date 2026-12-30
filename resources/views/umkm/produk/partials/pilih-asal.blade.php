@@ -17,7 +17,7 @@
 @else
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body" style="padding:1.25rem 1.5rem;">
-        <p class="section-label mb-2">Asal produk <span class="text-danger">*</span></p>
+        <p class="section-label mb-2">Asal Produk <span class="text-danger">*</span></p>
         @error('asal')<div class="alert alert-danger py-2 small">{{ $message }}</div>@enderror
         <div class="row g-2">
             @foreach($asalBoleh as $nilai)

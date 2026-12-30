@@ -16,9 +16,9 @@
                 <div class="bento-laporan" aria-hidden="true">
                     <div class="bento-laporan-judul">Laba Rugi <small>contoh</small></div>
                     <div><span>Penjualan</span><b>Rp 12.500.000</b></div>
-                    <div><span>Harga pokok</span><b>(Rp 6.200.000)</b></div>
-                    <div><span>Beban usaha</span><b>(Rp 2.300.000)</b></div>
-                    <div class="is-total"><span>Laba bersih</span><b>Rp 4.000.000</b></div>
+                    <div><span>Harga Pokok</span><b>(Rp 6.200.000)</b></div>
+                    <div><span>Beban Usaha</span><b>(Rp 2.300.000)</b></div>
+                    <div class="is-total"><span>Laba Bersih</span><b>Rp 4.000.000</b></div>
                 </div>
 
                 <ul class="bento-chip">
@@ -31,7 +31,7 @@
                 <h3>Penilaian Kesiapan Usaha</h3>
                 <p>Empat indikator menghasilkan rekomendasi level. Admin KADIN yang menetapkannya.</p>
                 <ul class="bento-chip">
-                    <li>Omzet</li><li>Modal</li><li>Tenaga kerja</li><li>Kebiasaan mencatat</li>
+                    <li>Omzet</li><li>Modal</li><li>Tenaga Kerja</li><li>Kebiasaan Mencatat</li>
                 </ul>
             </article>
 

@@ -135,7 +135,7 @@ class NotifikasiIuranTest extends TestCase
 
         $this->sebagai($admin)->get(route('admin.iuran-periode.show', IuranPeriode::firstOrFail()->id))
             ->assertOk()
-            ->assertSee('Kirim pengingat ke yang belum bayar')
+            ->assertSee('Kirim Pengingat ke yang Belum Bayar')
             ->assertSee('https://wa.me/6281211110000?text=' . rawurlencode('Pengingat iuran MINNECT bulan November 2026.'), false)
             ->assertDontSee('https://wa.me/6281299990000', false);
     }
@@ -146,9 +146,9 @@ class NotifikasiIuranTest extends TestCase
         $u = $this->umkm('Toko Iuran');
         $this->buatPeriodeLewatAdmin($admin);
 
-        $this->sebagai($u)->get(route('umkm.notifikasi.index'))->assertOk()->assertSee('Tagihan iuran terbit');
+        $this->sebagai($u)->get(route('umkm.notifikasi.index'))->assertOk()->assertSee('Tagihan Iuran Terbit');
         $this->sebagai($admin)->get(route('admin.notifikasi.index', ['jenis' => 'iuran_terbit']))
-            ->assertOk()->assertSee('Tagihan iuran terbit')->assertSee('Toko Iuran');
+            ->assertOk()->assertSee('Tagihan Iuran Terbit')->assertSee('Toko Iuran');
     }
 
     public function test_umkm_cannot_send_reminders(): void

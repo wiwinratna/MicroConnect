@@ -47,7 +47,7 @@
                     <a href="{{ route('register') }}" class="btn btn-primary">Daftar UMKM</a>
                     <a href="{{ route('login') }}" class="btn btn-outline">Masuk</a>
                 </div>
-                <p class="hero-status">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek status pendaftaran</a></p>
+                <p class="hero-status">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek Status Pendaftaran</a></p>
             </div>
             <div class="hero-video reveal delay-1">
                 <div class="video-container">

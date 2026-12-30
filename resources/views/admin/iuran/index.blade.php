@@ -37,7 +37,7 @@
                                 <div class="fw-bold text-dark">
                                     {{ \Carbon\Carbon::createFromFormat('Y-m', $periode->periode)->translatedFormat('F Y') }}
                                 </div>
-                                <div class="text-muted small">Iuran bulanan</div>
+                                <div class="text-muted small">Iuran Bulanan</div>
                             </td>
                             <td class="fw-bold">{{ rupiah($periode->nominal_default) }}</td>
                             <td>

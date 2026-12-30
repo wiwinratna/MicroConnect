@@ -63,13 +63,13 @@
         <form method="GET" action="{{ route('admin.umkm.index') }}" class="saring">
           @include('partials.saring-cari', ['petunjuk' => 'Cari nama usaha atau kode'])
           <select name="level" class="form-select" aria-label="Level">
-            <option value="">Semua level</option>
+            <option value="">Semua Level</option>
             @foreach($levels as $lv)
               <option value="{{ $lv->id }}" @selected(request('level') == $lv->id)>{{ $lv->nama_level }}</option>
             @endforeach
           </select>
           <select name="status" class="form-select" aria-label="Status">
-            <option value="">Semua status</option>
+            <option value="">Semua Status</option>
             <option value="aktif" @selected(request('status') === 'aktif')>Aktif</option>
             <option value="nonaktif" @selected(request('status') === 'nonaktif')>Nonaktif</option>
           </select>

@@ -14,7 +14,7 @@
 @if(isset($iuranBelumLunas))
 <div class="alert alert-warning dash-dues mb-3">
     <div>
-        <strong class="d-block mb-1">Iuran belum dibayar</strong>
+        <strong class="d-block mb-1">Iuran Belum Dibayar</strong>
         <span>{{ \Carbon\Carbon::createFromFormat('Y-m', $iuranBelumLunas->periode)->isoFormat('MMMM Y') }} · <strong>{{ rupiah($iuranBelumLunas->nominal) }}</strong>@if($iuranBelumLunas->jatuh_tempo) · tenggat {{ $iuranBelumLunas->jatuh_tempo->isoFormat('D MMMM Y') }}@endif</span>
     </div>
     <div>
@@ -35,7 +35,7 @@
                 <h2 class="panel-title">
                     Stok Bahan Menipis
                 </h2>
-                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat bahan</a>
+                <a href="{{ route('umkm.bahan.index') }}" class="dash-lihat">Lihat Bahan</a>
             </div>
             @if($bahanMenipis->count())
                 <ul class="dash-list">
@@ -60,7 +60,7 @@
                 <h2 class="panel-title">
                     Penjualan Terakhir
                 </h2>
-                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat semua</a>
+                <a href="{{ route('umkm.penjualan.index') }}" class="dash-lihat">Lihat Semua</a>
             </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -104,7 +104,7 @@
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
             <h2 class="panel-title mb-0">Top 5 Produk ({{ $labelRentang }})</h2>
-            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat produk</a>
+            <a href="{{ route('umkm.produk.index') }}" class="dash-lihat">Lihat Produk</a>
         </div>
         <div class="dash-chart">
             <canvas id="chartTopProduk" role="img" aria-label="Grafik lima produk terlaris"></canvas>

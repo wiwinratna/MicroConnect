@@ -5,12 +5,12 @@
     <div class="row">
       <div class="col-lg-6">
         <div class="pn-baris"><span>Nama UMKM</span><b>: {{ $penilaian->umkm?->nama_usaha }}</b></div>
-        <div class="pn-baris"><span>Periode</span><b>: {{ $penilaian->periode?->nama }}</b></div>
-        <div class="pn-baris"><span>Tanggal dikirim</span><b>: {{ $penilaian->tanggal_penilaian?->translatedFormat('j M Y') }}</b></div>
+        <div class="pn-baris"><span>Periode</span><b>: {{ ucfirst($penilaian->periode?->nama ?? '') }}</b></div>
+        <div class="pn-baris"><span>Tanggal Dikirim</span><b>: {{ $penilaian->tanggal_penilaian?->translatedFormat('j M Y') }}</b></div>
       </div>
       <div class="col-lg-6">
-        <div class="pn-baris"><span>Level saat ini</span><b>: {{ $levelSaatIni?->nama_level ?? '-' }}</b></div>
-        <div class="pn-baris"><span>Rekomendasi sistem</span><b>: {{ $penilaian->levelRekomendasi?->nama_level }}</b></div>
+        <div class="pn-baris"><span>Level Saat Ini</span><b>: {{ $levelSaatIni?->nama_level ?? '-' }}</b></div>
+        <div class="pn-baris"><span>Rekomendasi Sistem</span><b>: {{ $penilaian->levelRekomendasi?->nama_level }}</b></div>
         <div class="pn-baris"><span>Perubahan</span><b>: {{ ucfirst($penilaian->arah_rekomendasi) }}</b></div>
       </div>
     </div>
@@ -23,7 +23,7 @@
     <div class="table-responsive">
       <table class="table align-middle mb-0">
         <thead class="table-light">
-          <tr><th class="kol-no">No.</th><th>Pertanyaan</th><th>Jawaban sebelumnya</th><th>Jawaban sekarang</th><th>Catatan di sistem</th><th class="text-end">Skor</th></tr>
+          <tr><th class="kol-no">No.</th><th>Pertanyaan</th><th>Jawaban Sebelumnya</th><th>Jawaban Sekarang</th><th>Catatan di Sistem</th><th class="text-end">Skor</th></tr>
         </thead>
         <tbody>
           @foreach($penilaian->detail as $d)
@@ -44,7 +44,7 @@
                   @if($buku['diubah'])
                     <div class="small text-danger">Tidak sesuai jawaban, saran sistem: {{ $buku['disarankan'] }}</div>
                   @elseif($buku['disarankan'])
-                    <div class="small text-success">Sesuai jawaban</div>
+                    <div class="small text-success">Sesuai Jawaban</div>
                   @endif
                 @else
                   -
@@ -55,7 +55,7 @@
           @endforeach
         </tbody>
         <tfoot>
-          <tr class="fw-bold"><td colspan="5">Total skor</td><td class="text-end">{{ $penilaian->total_skor }}</td></tr>
+          <tr class="fw-bold"><td colspan="5">Total Skor</td><td class="text-end">{{ $penilaian->total_skor }}</td></tr>
         </tfoot>
       </table>
     </div>

@@ -75,7 +75,7 @@
                     </div>
 
                     <div class="col-12 mt-4">
-                        <label class="form-label fw-bold">Bukti pembelian (PDF/gambar)</label>
+                        <label class="form-label fw-bold">Bukti Pembelian (PDF/Gambar)</label>
                         
                         @if($pembelian->bukti_pembelian)
                             <div class="mb-3 p-3 bg-light rounded d-flex justify-content-between align-items-center">
@@ -83,7 +83,7 @@
                                     <i data-feather="check-circle" class="text-success me-2"></i>
                                     <span class="fw-medium">Bukti sudah tersimpan</span>
                                 </div>
-                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat bukti</a>
+                                <a href="{{ asset('storage/' . $pembelian->bukti_pembelian) }}" target="_blank" class="btn btn-sm btn-outline-primary">Lihat Bukti</a>
                             </div>
                         @else
                             <div class="mb-3 p-3 bg-light rounded text-muted">

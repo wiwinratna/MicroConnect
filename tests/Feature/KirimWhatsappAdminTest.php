@@ -24,7 +24,7 @@ class KirimWhatsappAdminTest extends TestCase
         $halaman = $this->actingAs($this->buatAdmin())->followingRedirects()
             ->post(route('admin.pengajuan.tolak', $p->id), ['alasan_penolakan' => 'Alamat fiktif'])
             ->assertOk()
-            ->assertSee('Kirim alasan penolakan');
+            ->assertSee('Kirim Alasan Penolakan');
 
         $html = $halaman->getContent();
         $this->assertStringContainsString('https://wa.me/6281234567890?text=', $html);
@@ -40,7 +40,7 @@ class KirimWhatsappAdminTest extends TestCase
         $p = $this->ajukan();
 
         $this->actingAs($this->buatAdmin())->get(route('admin.pengajuan.show', $p->id))
-            ->assertSee('Kirim konfirmasi pendaftaran')
+            ->assertSee('Kirim Konfirmasi Pendaftaran')
             ->assertSee('Status: menunggu verifikasi Admin KADIN');
     }
 
@@ -50,7 +50,7 @@ class KirimWhatsappAdminTest extends TestCase
         $this->setujui($p, $this->level('L1'), null, $this->buatAdmin());
 
         $html = $this->actingAs($this->buatAdmin())->get(route('admin.pengajuan.show', $p->id))
-            ->assertSee('Kirim info akun aktif')
+            ->assertSee('Kirim Info Akun Aktif')
             ->assertSee('Kata sandi awal: ••••••••', false)
             ->getContent();
 

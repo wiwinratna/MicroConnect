@@ -105,8 +105,8 @@ class DashboardModernTest extends TestCase
         $u = $this->buatUmkm(['nama_usaha' => 'Toko Uji'], 'L2');
 
         $this->ke($u, '/umkm/dashboard')->assertOk()
-            ->assertSee('Selamat datang, Pemilik!')
-            ->assertSee('Pemasukan')->assertSee('Pengeluaran')->assertSee('Laba (untung)')->assertSee('Sisa kas')
+            ->assertSee('Selamat Datang, Pemilik!')
+            ->assertSee('Pemasukan')->assertSee('Pengeluaran')->assertSee('Laba (Untung)')->assertSee('Sisa Kas')
             ->assertSee('Belum ada transaksi')
             ->assertSee('Level 2')->assertSee('Berkembang')
             ->assertSee('Ringkasan Aktivitas')->assertSee('id="chartAktivitas"', false)
@@ -122,6 +122,6 @@ class DashboardModernTest extends TestCase
         $info = app(DashboardUmkmService::class)->informasi($u->umkm->fresh(), null, 0);
 
         $this->assertCount(1, $info);
-        $this->assertSame('Tips hari ini', $info[0]['judul']);
+        $this->assertSame('Tips Hari Ini', $info[0]['judul']);
     }
 }

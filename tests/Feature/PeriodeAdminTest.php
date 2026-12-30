@@ -88,7 +88,7 @@ Selesai: 15 Desember 2026
 
         $this->ke($u, '/umkm/notifikasi')->assertOk()
             ->assertSee('Periode penilaian ulang MINNECT sudah dibuka.')->assertSeeText('Mulai: 1 Desember 2026')
-            ->assertSee('Periode penilaian dibuka');
+            ->assertSee('Periode Penilaian Dibuka');
     }
 
     public function test_dates_are_validated(): void
@@ -160,7 +160,7 @@ Selesai: 15 Desember 2026
         $this->buatPeriode(['nama' => 'Periode Terdaftar']);
 
         $this->sebagai($this->buatAdminK3())->get(route('admin.periode.index'))
-            ->assertOk()->assertSee('Periode Terdaftar')->assertSee('Dibuka')->assertSee('Buka periode baru');
+            ->assertOk()->assertSee('Periode Terdaftar')->assertSee('Dibuka')->assertSee('Buka Periode Baru');
     }
 
     public function test_only_admin_can_manage_periods(): void

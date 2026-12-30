@@ -8,7 +8,7 @@
   </li>
   <li class="nav-item">
     <a class="nav-link @if(request()->routeIs('admin.pengajuan.riwayat')) active @endif" href="{{ route('admin.pengajuan.riwayat') }}">
-      Riwayat keputusan
+      Riwayat Keputusan
     </a>
   </li>
 </ul>

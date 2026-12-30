@@ -6,7 +6,7 @@
             <div class="angka-label">{{ $a['label'] }}</div>
             <div class="angka-nilai {{ $a['kelas'] ?? '' }}">{{ $a['nilai'] }}</div>
             <div class="angka-ket">{{ $a['ket'] }}</div>
-            <a href="{{ $a['url'] }}" class="stretched-link"><span class="visually-hidden">Lihat rincian {{ $a['label'] }}</span></a>
+            <a href="{{ $a['url'] }}" class="stretched-link"><span class="visually-hidden">Lihat Rincian {{ $a['label'] }}</span></a>
         </div>
     @endforeach
 </div>

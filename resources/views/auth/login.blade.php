@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="mn-field">
-                    <label class="form-label" for="passwordInput">Kata sandi</label>
+                    <label class="form-label" for="passwordInput">Kata Sandi</label>
                     <div class="mn-password">
                         <input class="form-control" type="password" name="password" id="passwordInput" autocomplete="off"
                             placeholder="Masukkan kata sandi" required />
@@ -73,15 +73,15 @@
 
                 <label class="mn-check">
                     <input type="checkbox" name="remember">
-                    <span>Ingat saya</span>
+                    <span>Ingat Saya</span>
                 </label>
 
                 <button type="submit" class="mn-submit">Masuk</button>
             </form>
 
             <div class="mn-only-umkm">
-                <p class="mn-below">Belum mendaftar? <a href="{{ route('register') }}">Buat akun UMKM</a></p>
-                <p class="mn-below" style="margin-top: 0.25rem;">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek status pendaftaran</a></p>
+                <p class="mn-below">Belum mendaftar? <a href="{{ route('register') }}">Buat Akun UMKM</a></p>
+                <p class="mn-below" style="margin-top: 0.25rem;">Sudah mendaftar? <a href="{{ route('register.status') }}">Cek Status Pendaftaran</a></p>
             </div>
             <div class="mn-only-admin">
                 <div class="mn-notice mn-notice-warn" style="margin: 1.25rem 0 0; text-align: center;">

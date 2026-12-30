@@ -21,7 +21,7 @@
         </span>
       </p>
     </div>
-    <a href="{{ route($menunggu ? 'admin.pengajuan.index' : 'admin.pengajuan.riwayat') }}" class="btn btn-outline-secondary">Kembali ke daftar</a>
+    <a href="{{ route($menunggu ? 'admin.pengajuan.index' : 'admin.pengajuan.riwayat') }}" class="btn btn-outline-secondary">Kembali ke Daftar</a>
   </div>
 
   @include('admin.pengajuan._kirim-whatsapp')
@@ -37,27 +37,27 @@
     <div class="col-lg-7">
       <div class="card border-0 shadow-sm">
         <div class="card-body">
-          <h2 class="h5 mb-3">Data pemilik dan usaha</h2>
+          <h2 class="h5 mb-3">Data Pemilik dan Usaha</h2>
           <dl class="mb-0">
-            <div class="pn-baris"><dt>Nama pemilik</dt><dd>: {{ $pengajuan->nama_pemilik }}</dd></div>
+            <div class="pn-baris"><dt>Nama Pemilik</dt><dd>: {{ $pengajuan->nama_pemilik }}</dd></div>
             <div class="pn-baris"><dt>Email</dt><dd>: {{ $pengajuan->email }}</dd></div>
             <div class="pn-baris"><dt>WhatsApp</dt><dd>: {{ $pengajuan->no_wa }}</dd></div>
-            <div class="pn-baris"><dt>Nama usaha</dt><dd>: {{ $pengajuan->nama_usaha }}</dd></div>
+            <div class="pn-baris"><dt>Nama Usaha</dt><dd>: {{ $pengajuan->nama_usaha }}</dd></div>
             <div class="pn-baris"><dt>NIB</dt><dd>: {{ $pengajuan->nib ?: '-' }}</dd></div>
             <div class="pn-baris"><dt>Alamat</dt><dd>: {{ $pengajuan->alamat }}</dd></div>
-            <div class="pn-baris"><dt>Kategori usaha</dt><dd>: {{ $pengajuan->jenisUsaha?->nama }}</dd></div>
-            <div class="pn-baris"><dt>Jenis usaha</dt><dd>: {{ \App\Models\RumpunUsaha::namaDari($pengajuan->rumpun) }}</dd></div>
-            <div class="pn-baris"><dt>Memiliki persediaan</dt><dd>: {{ $ya($pengajuan->memiliki_persediaan) }}</dd></div>
-            <div class="pn-baris"><dt>Melakukan produksi</dt><dd>: {{ $ya($pengajuan->melakukan_produksi) }}</dd></div>
-            <div class="pn-baris"><dt>Setuju data pribadi</dt><dd>: {{ $ya($pengajuan->persetujuan_data_pribadi) }}</dd></div>
-            <div class="pn-baris"><dt>Tanggal pengajuan</dt><dd>: {{ $pengajuan->tanggal_pengajuan?->translatedFormat('j M Y, H.i') }}</dd></div>
+            <div class="pn-baris"><dt>Kategori Usaha</dt><dd>: {{ $pengajuan->jenisUsaha?->nama }}</dd></div>
+            <div class="pn-baris"><dt>Jenis Usaha</dt><dd>: {{ \App\Models\RumpunUsaha::namaDari($pengajuan->rumpun) }}</dd></div>
+            <div class="pn-baris"><dt>Memiliki Persediaan</dt><dd>: {{ $ya($pengajuan->memiliki_persediaan) }}</dd></div>
+            <div class="pn-baris"><dt>Melakukan Produksi</dt><dd>: {{ $ya($pengajuan->melakukan_produksi) }}</dd></div>
+            <div class="pn-baris"><dt>Setuju Data Pribadi</dt><dd>: {{ $ya($pengajuan->persetujuan_data_pribadi) }}</dd></div>
+            <div class="pn-baris"><dt>Tanggal Pengajuan</dt><dd>: {{ $pengajuan->tanggal_pengajuan?->translatedFormat('j M Y, H.i') }}</dd></div>
           </dl>
         </div>
       </div>
 
       <div class="card border-0 shadow-sm">
         <div class="card-body">
-          <h2 class="h5 mb-3">Jawaban kuesioner</h2>
+          <h2 class="h5 mb-3">Jawaban Kuesioner</h2>
           <div class="table-responsive">
             <table class="table table-sm align-middle">
               <thead class="table-light">
@@ -75,7 +75,7 @@
               </tbody>
               <tfoot>
                 <tr class="fw-bold">
-                  <td colspan="3">Total skor</td>
+                  <td colspan="3">Total Skor</td>
                   <td class="text-end">{{ $penilaian?->total_skor }}</td>
                 </tr>
               </tfoot>
@@ -88,14 +88,14 @@
     <div class="col-lg-5">
       <div class="card border-0 shadow-sm">
         <div class="card-body">
-          <p class="pn-sub">Rekomendasi sistem</p>
+          <p class="pn-sub">Rekomendasi Sistem</p>
           <p class="pn-level{{ $menunggu ? ' mb-3' : '' }}">{{ $rekomendasi?->nama_level }}</p>
 
           @if($menunggu)
             <form method="POST" action="{{ route('admin.pengajuan.setujui', $pengajuan->id) }}" class="form-keputusan">
               @csrf
               <div class="mb-3">
-                <label class="form-label" for="level_akhir_id">Level akhir</label>
+                <label class="form-label" for="level_akhir_id">Level Akhir</label>
                 <select name="level_akhir_id" id="level_akhir_id" class="form-select" required>
                   @foreach($levels as $l)
                     <option value="{{ $l->id }}" @selected((int) old('level_akhir_id', $rekomendasi?->id) === $l->id)>
@@ -109,7 +109,7 @@
                 <textarea name="alasan" id="alasan" rows="3" class="form-control" maxlength="1000">{{ old('alasan') }}</textarea>
                 @error('alasan')<div class="text-danger small">{{ $message }}</div>@enderror
               </div>
-              <button type="submit" class="btn btn-success">Setujui dan buat akun</button>
+              <button type="submit" class="btn btn-success">Setujui dan Buat Akun</button>
             </form>
 
             <hr class="my-4">
@@ -117,11 +117,11 @@
                     onsubmit="return confirm('Tolak pengajuan ini?');">
                 @csrf
                 <div class="mb-3">
-                  <label class="form-label" for="alasan_penolakan">Alasan penolakan <span class="text-muted small">(wajib)</span></label>
+                  <label class="form-label" for="alasan_penolakan">Alasan Penolakan <span class="text-muted small">(Wajib)</span></label>
                   <textarea name="alasan_penolakan" id="alasan_penolakan" rows="3" class="form-control" maxlength="1000" required>{{ old('alasan_penolakan') }}</textarea>
                   @error('alasan_penolakan')<div class="text-danger small">{{ $message }}</div>@enderror
                 </div>
-                <button type="submit" class="btn btn-outline-danger">Tolak pengajuan</button>
+                <button type="submit" class="btn btn-outline-danger">Tolak Pengajuan</button>
               </form>
           @endif
         </div>

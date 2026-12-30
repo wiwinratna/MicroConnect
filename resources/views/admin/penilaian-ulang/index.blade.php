@@ -28,7 +28,7 @@
             <th>Periode</th>
             <th class="text-center">Skor</th>
             <th>Rekomendasi</th>
-            @if($status === 'selesai') <th>Level akhir</th> @endif
+            @if($status === 'selesai') <th>Level Akhir</th> @endif
             <th class="text-end">Aksi</th>
           </tr>
         </thead>
@@ -38,7 +38,7 @@
               <td class="kol-no">{{ $penilaian->firstItem() + $loop->index }}</td>
               <td class="text-nowrap">{{ $n->tanggal_penilaian?->translatedFormat('j M Y') }}</td>
               <td>{{ $n->umkm?->nama_usaha ?? '-' }}</td>
-              <td>{{ $n->periode?->nama }}</td>
+              <td>{{ ucfirst($n->periode?->nama ?? '') }}</td>
               <td class="text-center">{{ $n->total_skor }}</td>
               <td>
                 {{ $n->levelRekomendasi?->nama_level }}

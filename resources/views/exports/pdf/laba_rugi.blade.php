@@ -5,10 +5,10 @@
     <tbody>
         {{-- PENDAPATAN --}}
         <tr><td colspan="2" class="text-bold bg-light">PENDAPATAN USAHA {{ \App\Services\CalkService::rujukan($calk ?? null, 'pendapatan') }}</td></tr>
-        @forelse($pendapatan as $p)
+        @forelse($pendapatan->groupBy('nama_akun') as $nama => $items)
             <tr>
-                <td style="padding-left: 20px;">{{ $p->nama_akun }}</td>
-                <td  class="text-right text-end fw-medium">{{ format_angka($p->kredit - $p->debit) }}</td>
+                <td style="padding-left: 20px;">{{ $nama }}</td>
+                <td  class="text-right text-end fw-medium">{{ format_angka($items->sum('kredit') - $items->sum('debit')) }}</td>
             </tr>
         @empty
             <tr><td colspan="2" style="padding-left: 20px;"><em>Tidak ada pendapatan</em></td></tr>

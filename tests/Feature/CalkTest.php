@@ -9,6 +9,7 @@ use App\Models\Pelanggan;
 use App\Models\Piutang;
 use App\Models\StokMutasi;
 use App\Models\User;
+use App\Services\LabaModalService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\SiapkanModul;
 use Tests\TestCase;
@@ -139,6 +140,18 @@ class CalkTest extends TestCase
         $l2 = $this->buatUmkm([], 'L2');
         $this->ke($l2, '/umkm/laporan')->assertOk()->assertDontSee('(Catatan');
         $this->ke($l2, route('umkm.export.laba_rugi', ['format' => 'pdf']))->assertOk();
+    }
+
+    public function test_profit_and_loss_pdf_has_one_line_per_revenue_account(): void
+    {
+        $this->transaksi('2026-11-06', '111', '400', 250000);
+        $umkm = $this->user->umkm;
+        $this->sebagai($this->user);
+        $html = view('exports.pdf.laba_rugi', app(LabaModalService::class)->labaRugi($umkm, '2026-11-01', '2026-11-30')
+            + ['umkm' => $umkm, 'title' => 'Uji'])->render();
+
+        $this->assertSame(1, substr_count($html, 'Akun 400'));
+        $this->assertStringContainsString(format_angka(850000), $html);
     }
 
     public function test_general_data_and_policies_follow_the_business(): void

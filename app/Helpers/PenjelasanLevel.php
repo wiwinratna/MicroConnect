@@ -28,6 +28,7 @@ class PenjelasanLevel
         'perubahan_modal'   => 'Perubahan Modal',
         'neraca'            => 'Neraca',
         'arus_kas'          => 'Arus Kas',
+        'calk'              => 'CaLK',
     ];
 
     public static function gunanya(UmkmLevel $level, Umkm $umkm): string

@@ -90,9 +90,11 @@ class FeatureAccess
             'perubahan_modal',
             'neraca', // balance sheet, owner decision 2026-12-11 (book Table 3.6, SAK EMKM)
             'arus_kas',
+            'calk', // notes to the financial statements, owner decision 2026-12-30 (FR-41)
             'export_perubahan_modal',
             'export_neraca',
             'export_arus_kas',
+            'export_calk',
         ],
     ];
 

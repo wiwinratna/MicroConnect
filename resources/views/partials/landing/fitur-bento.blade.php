@@ -22,7 +22,7 @@
                 </div>
 
                 <ul class="bento-chip">
-                    <li>Jurnal Umum</li><li>Buku Besar</li><li>Laba Rugi</li><li>Perubahan Modal</li><li>Neraca</li><li>Arus Kas</li>
+                    <li>Jurnal Umum</li><li>Buku Besar</li><li>Laba Rugi</li><li>Perubahan Modal</li><li>Neraca</li><li>Arus Kas</li><li>CaLK</li>
                 </ul>
             </article>
 

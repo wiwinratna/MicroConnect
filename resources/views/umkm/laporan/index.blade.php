@@ -35,6 +35,7 @@
                 ['perubahan_modal', 'Perubahan Modal', 'tab-modal', 'keuangan'],
                 ['neraca', 'Neraca', 'tab-neraca', 'keuangan'],
                 ['arus_kas', 'Arus Kas', 'tab-kas', 'keuangan'],
+                ['calk', 'CaLK', 'tab-calk', 'keuangan'],
                 ['laporan_pembelian', 'Laporan Pembelian', 'tab-beli', 'transaksi'],
                 ['laporan_penjualan', 'Laporan Penjualan', 'tab-jual', 'transaksi'],
                 ['piutang', 'Laporan Piutang', 'tab-piutang', 'transaksi'],
@@ -103,6 +104,9 @@
             {{-- 5. ARUS KAS --}}
             @include('umkm.laporan.partials.arus-kas')
 
+            {{-- 5b. CATATAN ATAS LAPORAN KEUANGAN (Level 3) --}}
+            @include('umkm.laporan.partials.calk')
+
             {{-- 6. STOK PERSEDIAAN --}}
             @include('umkm.laporan.partials.stok')
 
@@ -128,6 +132,7 @@
 .nav.laporan-tab .nav-link.active, .nav.laporan-tab .nav-link.dropdown-toggle.active { background: rgba(58, 107, 196, .12) !important; color: var(--mn-primary) !important; font-weight: 700; }
 .nav.laporan-tab .dropdown-item.active, .nav.laporan-tab .dropdown-item:active { background: rgba(58, 107, 196, .12); color: var(--mn-primary); font-weight: 600; }
 .table-sm td, .table-sm th { padding: 0.5rem; }
+.calk-uraian td:first-child { width: 34%; }
 .ringkasan-kartu { border: 1px solid var(--mn-border, #e5e7eb); border-left-width: 5px; border-radius: 12px; padding: 1rem; height: 100%; background: var(--mn-surface); }
 .ringkasan-label { font-size: .95rem; color: var(--mn-text-muted); margin-bottom: .25rem; }
 .ringkasan-angka { font-size: clamp(1.05rem, 0.6rem + 1.1vw, 1.45rem); font-weight: 700; white-space: nowrap; }

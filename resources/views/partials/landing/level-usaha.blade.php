@@ -10,7 +10,7 @@
             @foreach([
                 ['1', 'Dasar', 'Untuk usaha yang baru mulai mencatat.', ['Ringkasan Uang Masuk & Keluar', 'Laporan Pembelian', 'Laporan Penjualan', 'Jurnal Umum']],
                 ['2', 'Berkembang', 'Semua laporan Level 1, ditambah:', ['Buku Besar', 'Laba Rugi', 'Kartu Stok, bila punya persediaan', 'Piutang Pelanggan']],
-                ['3', 'Lanjut', 'Semua laporan Level 2, ditambah:', ['Perubahan Modal', 'Neraca', 'Arus Kas']],
+                ['3', 'Lanjut', 'Semua laporan Level 2, ditambah:', ['Perubahan Modal', 'Neraca', 'Arus Kas', 'Catatan atas Laporan Keuangan (CaLK)']],
             ] as [$nomor, $nama, $isi, $laporan])
                 <article class="info-card level-card reveal">
                     <span class="badge">Level {{ $nomor }}</span>

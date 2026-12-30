@@ -95,6 +95,14 @@ class LaporanKeuanganController extends Controller
             ? app(\App\Services\NeracaService::class)->hitung($umkm, $akhir)
             : null;
 
+        // Notes to the statements (FR-41) reuse the figures above; the Admin may allow them without Neraca.
+        $calk = \App\Helpers\FeatureAccess::can('calk')
+            ? app(\App\Services\CalkService::class)->susun(
+                $umkm, $bulan, $neraca ?? app(\App\Services\NeracaService::class)->hitung($umkm, $akhir),
+                compact('pendapatan', 'totalPendapatan', 'totalHpp', 'bebanDetail', 'totalBeban')
+            )
+            : null;
+
         // ================================================================
         // LAPORAN ARUS KAS (dari jurnal akun 111)
         // ================================================================
@@ -229,7 +237,7 @@ class LaporanKeuanganController extends Controller
             // modal
             'modalAwal', 'setoranModal', 'prive', 'modalAkhir',
             // neraca
-            'neraca',
+            'neraca', 'calk',
             // kas
             'kasIn', 'kasOut', 'netKas', 'kasAwalPeriode', 'kasAkhirPeriode', 'mutasiKas',
             'arusKasGrup',

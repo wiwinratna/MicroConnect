@@ -59,7 +59,7 @@ class PenjelasanLevelTest extends TestCase
 
         $this->hasil($user)
             ->assertSee('Turun dari Lanjut')
-            ->assertSee(': Perubahan Modal, Neraca, Arus Kas (data tetap tersimpan)')
+            ->assertSee(': Perubahan Modal, Neraca, Arus Kas, CaLK (data tetap tersimpan)')
             ->assertDontSee('Laporan Baru');
     }
 

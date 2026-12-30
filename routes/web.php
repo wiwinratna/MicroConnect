@@ -250,14 +250,16 @@ Route::prefix('umkm')->name('umkm.')->middleware(['auth', 'pelakuusaha', 'akun.a
         Route::get('/kartu-stok', [\App\Http\Controllers\Umkm\ExportController::class, 'kartuStokDetail'])->name('kartu_stok')->middleware(['umkm.feature:export_kartu_stok', 'umkm.modul:kartu_stok']);
         Route::get('/laporan-piutang', [\App\Http\Controllers\Umkm\ExportController::class, 'laporanPiutang'])->name('laporan_piutang')->middleware('umkm.feature:export_laporan_piutang');
 
-        // Level 3: perubahan modal, neraca, arus kas
+        // Level 3: perubahan modal, neraca, arus kas, calk
         Route::get('/perubahan-modal', [\App\Http\Controllers\Umkm\ExportLabaModalController::class, 'perubahanModal'])->name('perubahan_modal')->middleware('umkm.feature:export_perubahan_modal');
         Route::get('/neraca', [\App\Http\Controllers\Umkm\ExportLabaModalController::class, 'neraca'])->name('neraca')->middleware('umkm.feature:export_neraca');
         Route::get('/arus-kas', [\App\Http\Controllers\Umkm\ExportController::class, 'arusKas'])->name('arus_kas')->middleware('umkm.feature:export_arus_kas');
+        Route::get('/calk', [\App\Http\Controllers\Umkm\CalkController::class, 'pdf'])->name('calk')->middleware('umkm.feature:export_calk');
     });
 
     // Laporan (semua level bisa akses halaman laporan, tapi konten di-guard di view)
     Route::get('/laporan', [LaporanKeuanganController::class, 'index'])->name('laporan.index');
+    Route::put('/laporan/calk', [\App\Http\Controllers\Umkm\CalkController::class, 'update'])->name('laporan.calk')->middleware('umkm.feature:calk');
 
     // Kartu Stok — Level 2+
     Route::get('/kartu-stok', [\App\Http\Controllers\Umkm\KartuStokController::class, 'index'])->name('laporan.kartu_stok')->middleware(['umkm.feature:kartu_stok', 'umkm.modul:kartu_stok']);

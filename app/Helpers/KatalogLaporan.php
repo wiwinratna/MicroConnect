@@ -22,6 +22,7 @@ class KatalogLaporan
         'perubahan_modal'   => ['Perubahan Modal', ['perubahan_modal', 'export_perubahan_modal']],
         'neraca'            => ['Neraca (Laporan Posisi Keuangan)', ['neraca', 'export_neraca']],
         'arus_kas'          => ['Arus Kas', ['arus_kas', 'export_arus_kas']],
+        'calk'              => ['Catatan atas Laporan Keuangan (CaLK)', ['calk', 'export_calk']],
     ];
 
     /** Semua kunci fitur yang dikelola katalog. */

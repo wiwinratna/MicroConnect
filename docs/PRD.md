@@ -27,7 +27,7 @@ Hanya dua peran; tidak ada Super Admin; akun Admin dibuat lewat seeder (BR-05).
 ## 4. Ruang lingkup
 **Dalam cakupan (v1.1):** registrasi mandiri, pemilihan jenis usaha (barang/jasa) dan kategori usaha, pengelolaan kategori usaha oleh Admin, kuesioner dan skor, verifikasi Admin, aktivasi dan ganti kata sandi, aturan modul per rumpun, laporan per level, penilaian ulang, notifikasi simulasi, log audit keputusan level.
 
-**Di luar cakupan:** membangun ulang fitur operasional v1.0; format laporan SAK EMKM/posisi keuangan/CALK; WhatsApp nyata dan chatbot dua arah; pengingat otomatis; CRUD indikator (cukup seeder); kedaluwarsa dan kirim ulang kata sandi awal. Catatan: Admin tetap melengkapi jenis usaha, persediaan, dan produksi UMKM lama lewat halaman edit UMKM yang sudah ada (FR-27).
+**Di luar cakupan:** membangun ulang fitur operasional v1.0; penyusutan aset tetap (posisi keuangan dan CaLK sederhana masuk cakupan sejak 2026-12-11 dan 2026-12-30, SRS FR-40 dan FR-41); WhatsApp nyata dan chatbot dua arah; pengingat otomatis; CRUD indikator (cukup seeder); kedaluwarsa dan kirim ulang kata sandi awal. Catatan: Admin tetap melengkapi jenis usaha, persediaan, dan produksi UMKM lama lewat halaman edit UMKM yang sudah ada (FR-27).
 
 ## 5. Fitur utama dan prioritas (mode tenggat)
 | Prioritas | Fitur | FR |

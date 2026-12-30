@@ -98,7 +98,7 @@ class LaporanLevelTest extends TestCase
 
         $this->assertSame(4, $hitung('L1'));  // ringkasan, jurnal, pembelian, penjualan
         $this->assertSame(8, $hitung('L2'));  // + buku besar, laba rugi, stok, piutang
-        $this->assertSame(11, $hitung('L3')); // semua laporan, termasuk neraca (2026-12-11)
+        $this->assertSame(12, $hitung('L3')); // all reports, including neraca and calk
     }
 
     public function test_basic_level_cannot_open_other_reports_by_url(): void

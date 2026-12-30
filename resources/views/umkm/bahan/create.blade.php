@@ -70,7 +70,7 @@
 /* ── Saldo fields row ── */
 .saldo-fields {
     display: grid;
-    grid-template-columns: 1.1fr 1.4fr 1.4fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.875rem;
     align-items: start;
 }
@@ -90,29 +90,6 @@
     justify-content: center;
 }
 
-
-/* ── Rp inline prefix (elegant, no separate box) ── */
-.rp-input-wrap {
-    position: relative;
-    display: block;
-}
-.rp-prefix {
-    position: absolute;
-    left: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--mn-text-faint);
-    pointer-events: none;
-    z-index: 2;
-    user-select: none;
-    letter-spacing: 0.02em;
-}
-.rp-input {
-    padding-left: 2rem !important;
-}
-.rp-input::placeholder { color: var(--mn-border-strong); }
 
 /* ── Preview bar ── */
 .saldo-preview-bar {
@@ -191,8 +168,7 @@
 @endpush
 
 @section('content')
-<div class="row justify-content-center">
-<div class="col-12 col-xl-10">
+<div class="halaman-form">
 
     {{-- Page Header --}}
     <div class="mb-4">
@@ -224,8 +200,8 @@
 
                 <p class="form-section-label">Informasi Dasar</p>
                 {{-- Nama + Satuan dalam satu row --}}
-                <div class="row g-3 mb-3">
-                    <div class="col">
+                <div class="isian">
+                    <div>
                         <label class="form-label">Nama Bahan <span class="text-danger">*</span></label>
                         <input type="text" name="nama_bahan"
                                class="form-control @error('nama_bahan') is-invalid @enderror"
@@ -234,7 +210,7 @@
                                required autofocus>
                         @error('nama_bahan')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
-                    <div class="col-md-2" style="min-width:130px;">
+                    <div>
                         <label class="form-label">Satuan <span class="text-danger">*</span></label>
                         <div class="satuan-ac-wrap" id="satuanWrap">
                             <input type="text"
@@ -249,13 +225,11 @@
                         </div>
                         @error('satuan')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
-                </div>
-
-                <p class="form-section-label">Keterangan</p>
-                <div class="mb-0">
+                <div class="penuh">
                     <label class="form-label">Keterangan</label>
                     <textarea name="keterangan" class="form-control" rows="2"
                               placeholder="Contoh: Supplier utama PT. Maju, kualitas ekspor, dsb.">{{ old('keterangan') }}</textarea>
+                </div>
                 </div>
             </div>
         </div>
@@ -289,10 +263,10 @@
                 {{-- Harga / Unit --}}
                 <div class="field-group">
                     <label class="form-label">Harga / Unit</label>
-                    <div class="rp-input-wrap">
-                        <span class="rp-prefix">Rp</span>
+                    <div class="kotak-rp">
+                        <span>Rp</span>
                         <input type="text" id="harga_display"
-                               class="form-control rp-input input-nominal"
+                               class="form-control input-nominal"
                                placeholder="0"
                                inputmode="numeric"
                                autocomplete="off">
@@ -304,10 +278,10 @@
                 {{-- Total Nilai --}}
                 <div class="field-group">
                     <label class="form-label">Total Nilai</label>
-                    <div class="rp-input-wrap">
-                        <span class="rp-prefix">Rp</span>
+                    <div class="kotak-rp">
+                        <span>Rp</span>
                         <input type="text" id="nilai_display"
-                               class="form-control rp-input input-nominal"
+                               class="form-control input-nominal"
                                placeholder="0"
                                inputmode="numeric"
                                autocomplete="off">
@@ -334,8 +308,7 @@
         </div>
     </form>
 
-</div> {{-- /col --}}
-</div> {{-- /row --}}
+</div>
 @endsection
 
 @include('umkm.bahan.partials.create-script')

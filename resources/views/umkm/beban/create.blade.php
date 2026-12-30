@@ -112,11 +112,11 @@
                                    value="{{ old('tanggal', date('Y-m-d')) }}" required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label-premium">Nominal Biaya (Rp) <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border-end-0 x-small fw-bold" style="border-radius:10px 0 0 10px; font-size:0.8rem;">RP</span>
-                                <input type="text" id="nominal_display" class="form-control form-control-premium border-start-0 ps-1 fw-bold text-dark input-nominal"
-                                       placeholder="0" value="{{ old('nominal') }}" required inputmode="numeric" style="border-radius:0 10px 10px 0;">
+                            <label class="form-label-premium">Nominal Biaya <span class="text-danger">*</span></label>
+                            <div class="kotak-rp">
+                                <span>Rp</span>
+                                <input type="text" id="nominal_display" class="form-control input-nominal"
+                                       placeholder="0" value="{{ old('nominal') }}" required inputmode="numeric">
                             </div>
                             <input type="hidden" name="nominal" id="nominal_hidden" value="{{ old('nominal') }}">
                         </div>

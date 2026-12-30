@@ -45,7 +45,7 @@
 /* ── Saldo fields CSS grid ── */
 .saldo-fields {
     display: grid;
-    grid-template-columns: 1.1fr 1.4fr 1.4fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.875rem;
     align-items: start;
 }
@@ -110,8 +110,7 @@
 
 
 @section('content')
-<div class="row justify-content-center">
-<div class="col-12 col-xl-10">
+<div class="halaman-form">
 
     {{-- Page Header --}}
     <div class="d-flex align-items-center gap-3 mb-4">
@@ -143,38 +142,28 @@
         {{-- Info Dasar + Keterangan dalam satu card --}}
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-body" style="padding:1.25rem 1.5rem;">
-                <p class="form-section-label">Informasi Dasar</p>
+                <p class="form-section-label">Informasi Dasar <span class="kode-samping">{{ $bahan->kode_bahan }}</span></p>
 
-                <div class="row g-3 mb-3">
-                    <div class="col-auto">
-                        <label class="form-label">Kode Bahan</label>
-                        <div class="kode-badge-input">
-                            <span class="dot"></span>
-                            <span>{{ $bahan->kode_bahan }}</span>
-                        </div>
-                        <div class="form-text" style="white-space:nowrap;">Tidak dapat diubah.</div>
-                    </div>
-                    <div class="col">
+                <div class="isian">
+                    <div>
                         <label class="form-label">Nama Bahan <span class="text-danger">*</span></label>
                         <input type="text" name="nama_bahan"
                                class="form-control @error('nama_bahan') is-invalid @enderror"
                                value="{{ old('nama_bahan', $bahan->nama_bahan) }}" required autofocus>
                         @error('nama_bahan')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
-                    <div class="col-md-2" style="min-width:120px;">
+                    <div>
                         <label class="form-label">Satuan <span class="text-danger">*</span></label>
                         <input type="text" name="satuan"
                                class="form-control @error('satuan') is-invalid @enderror"
                                value="{{ old('satuan', $bahan->satuan) }}" required>
                         @error('satuan')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
-                </div>
-
-                <p class="form-section-label">Catatan Tambahan</p>
-                <div class="mb-0">
+                <div class="penuh">
                     <label class="form-label">Keterangan</label>
                     <textarea name="keterangan" class="form-control" rows="2"
                               placeholder="Contoh: Beli di supplier A, kualitas ekspor, dsb.">{{ old('keterangan', $bahan->keterangan) }}</textarea>
+                </div>
                 </div>
             </div>
         </div>
@@ -182,14 +171,14 @@
         {{-- Saldo Awal --}}
         @if($hasTransaksi)
             {{-- LOCKED — sudah ada transaksi --}}
-            <div class="saldo-card locked">
-                <div class="saldo-card-header">
-                    <div class="saldo-icon gray">
+            <div class="saldo-section">
+                <div class="saldo-section-head">
+                    <div class="saldo-icon-box">
                         <i data-feather="lock"></i>
                     </div>
                     <div>
-                        <p class="saldo-title">Saldo Awal Persediaan</p>
-                        <p class="saldo-desc">Terkunci karena sudah ada transaksi.</p>
+                        <p class="saldo-section-title">Saldo Awal Persediaan</p>
+                        <p class="saldo-section-desc">Terkunci karena sudah ada transaksi.</p>
                     </div>
                 </div>
 
@@ -239,8 +228,8 @@
                     </div>
                     <div class="field-group">
                         <label class="form-label">Harga / Unit</label>
-                        <div class="input-group">
-                            <span class="input-group-text">Rp</span>
+                        <div class="kotak-rp">
+                            <span>Rp</span>
                             <input type="text" id="harga_display" class="form-control input-nominal"
                                    placeholder="0" inputmode="numeric" autocomplete="off">
                             <input type="hidden" name="harga_unit_awal" id="harga_unit_awal"
@@ -250,8 +239,8 @@
                     </div>
                     <div class="field-group">
                         <label class="form-label">Total Nilai</label>
-                        <div class="input-group">
-                            <span class="input-group-text">Rp</span>
+                        <div class="kotak-rp">
+                            <span>Rp</span>
                             <input type="text" id="nilai_display" class="form-control input-nominal"
                                    placeholder="0" inputmode="numeric" autocomplete="off">
                             <input type="hidden" id="total_nilai_awal">
@@ -268,18 +257,6 @@
             </div>
         @endif
 
-        {{-- Keterangan --}}
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-body" style="padding:1.25rem;">
-                <p class="form-section-label">Catatan Tambahan</p>
-                <div class="mb-0">
-                    <label class="form-label">Keterangan</label>
-                    <textarea name="keterangan" class="form-control" rows="2"
-                              placeholder="Contoh: Beli di supplier A, kualitas ekspor, dsb.">{{ old('keterangan', $bahan->keterangan) }}</textarea>
-                </div>
-            </div>
-        </div>
-
         {{-- Actions --}}
         <div class="form-footer">
             <button type="submit" class="btn btn-primary">
@@ -289,8 +266,7 @@
             <a href="{{ route('umkm.bahan.index') }}" class="btn btn-outline-secondary">Batal</a>
         </div>
     </form>
-</div> {{-- /col --}}
-</div> {{-- /row --}}
+</div>
 @endsection
 
 @unless($hasTransaksi)

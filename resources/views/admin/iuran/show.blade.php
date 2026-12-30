@@ -37,7 +37,7 @@
                         <i data-feather="users" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <p class="text-muted x-small text-uppercase fw-bold mb-1">Peserta UMKM</p>
+                        <p class="angka-label mb-1">Peserta UMKM</p>
                         <h3 class="fw-bold mb-0 text-dark">{{ $totalUmkm }}</h3>
                     </div>
                 </div>
@@ -50,7 +50,7 @@
                         <i data-feather="check-circle" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <p class="text-muted x-small text-uppercase fw-bold mb-1">Terbayar</p>
+                        <p class="angka-label mb-1">Terbayar</p>
                         <h3 class="fw-bold mb-0 text-success">{{ $totalLunas }}</h3>
                     </div>
                 </div>
@@ -63,7 +63,7 @@
                         <i data-feather="alert-circle" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <p class="text-muted x-small text-uppercase fw-bold mb-1">Tunggakan</p>
+                        <p class="angka-label mb-1">Tunggakan</p>
                         <h3 class="fw-bold mb-0 text-danger">{{ $totalBelumBayar }}</h3>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                         <i data-feather="trending-up" style="width: 20px; height: 20px;"></i>
                     </div>
                     <div>
-                        <p class="text-muted x-small text-uppercase fw-bold mb-1">Dana Terkumpul</p>
+                        <p class="angka-label mb-1">Dana Terkumpul</p>
                         <h4 class="fw-bold mb-0 text-dark">{{ rupiah($totalPendapatan) }}</h4>
                     </div>
                 </div>

@@ -156,6 +156,7 @@ html[data-tema="gelap"] .input-custom {
   border-color: var(--mn-border-strong) !important;
   color: var(--mn-text-main) !important;
 }
+html[data-tema="gelap"] .kotak-rp { background: var(--mn-surface-2); }
 html[data-tema="gelap"] .form-control::placeholder { color: var(--mn-text-faint); }
 html[data-tema="gelap"] .form-control:disabled,
 html[data-tema="gelap"] .form-control[readonly] { background-color: var(--mn-bg-soft) !important; color: var(--mn-text-muted) !important; }

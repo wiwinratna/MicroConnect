@@ -79,23 +79,6 @@ html { font-size: 87.5%; }
 .cart-body { flex: 1 1 auto; min-height: 96px; overflow-y: auto; }
 .cart-kosong .cart-kosong-ikon { padding: 0.9rem; }
 
-/* Cash field: one frame around "Rp" and the amount. */
-.uang-group {
-    border: 1px solid var(--mn-border-strong);
-    border-radius: var(--mn-radius-md);
-    overflow: hidden;
-    background: var(--mn-surface);
-    flex-wrap: nowrap;
-}
-.uang-group > .input-group-text,
-.uang-group > .form-control {
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent;
-    box-shadow: none !important;
-}
-.uang-group > .form-control { font-size: 1.15rem !important; color: var(--kasir-primary); }
-
 /* Cart Items Styling */
 .cart-item-row {
     background: var(--mn-surface);

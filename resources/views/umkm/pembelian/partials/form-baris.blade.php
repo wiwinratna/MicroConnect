@@ -46,8 +46,8 @@
                                class="form-control qty-input" placeholder="0">
                     </td>
                     <td>
-                        <div class="input-group">
-                            <span class="input-group-text text-muted small">Rp</span>
+                        <div class="kotak-rp">
+                            <span>Rp</span>
                             <input type="text" name="harga_beli_display[]"
                                    class="form-control harga-input input-nominal"
                                    placeholder="0"

@@ -5,6 +5,7 @@
 @include('umkm.produk.partials.create-style')
 
 @section('content')
+<div class="halaman-form">
 
 {{-- Page Header --}}
 <div class="mb-4">
@@ -40,15 +41,15 @@
             </p>
 
             {{-- Nama + Satuan --}}
-            <div class="row g-3 mb-3">
-                <div class="col">
+            <div class="isian">
+                <div>
                     <label class="form-label">Nama Produk <span class="text-danger">*</span></label>
                     <input type="text" name="nama_produk" class="form-control"
                            value="{{ old('nama_produk') }}"
                            placeholder="Contoh: Dimsum Ayam Original"
                            required autofocus>
                 </div>
-                <div class="col-md-3" style="min-width:175px;">
+                <div>
                     <label class="form-label">Satuan Produk <span class="text-danger">*</span></label>
                     <div class="ac-wrap" id="satuanProdukWrap">
                         <input type="text" name="satuan_produk" id="satuanProdukInp"
@@ -58,14 +59,11 @@
                         <div class="ac-dd" id="satuanProdukDd"></div>
                     </div>
                 </div>
-            </div>
 
-            {{-- Harga + Foto + Keterangan --}}
-            <div class="row g-3">
-                <div class="col-md-4">
+                <div>
                     <label class="form-label">Harga Jual <span class="text-danger">*</span></label>
-                    <div class="rp-wrap">
-                        <span class="rp-pfx">Rp</span>
+                    <div class="kotak-rp">
+                        <span>Rp</span>
                         <input type="text" id="harga_jual_display" class="form-control input-nominal"
                                inputmode="numeric" autocomplete="off"
                                value="{{ old('harga_jual') ? number_format(old('harga_jual'),0,',','.') : '' }}"
@@ -91,16 +89,12 @@
                     </div>
                 </div>
 
-                <div class="col-md-8">
+                <div>
                     <label class="form-label">Foto Produk</label>
                     <div class="foto-zone" id="fotoZone" onclick="document.getElementById('fotoFile').click()">
                         <input type="file" name="foto" id="fotoFile" accept="image/*">
                         <div id="fotoPH">
-                            <i data-feather="image" style="width:22px;height:22px;color:var(--mn-text-faint);display:block;margin:0 auto 5px;"></i>
-                            <div class="foto-ph-text">
-                                <strong>Klik untuk unggah</strong>
-                                JPG, PNG, WebP · maks 2MB
-                            </div>
+                            <i data-feather="image"></i> Pilih foto <small>JPG, PNG, WebP, maks 2MB</small>
                         </div>
                         <div id="fotoPrev" class="foto-prev-row" style="display:none;">
                             <img id="fotoPrevImg" src="" alt="" class="foto-prev-thumb">
@@ -113,7 +107,7 @@
                     </div>
                 </div>
 
-                <div class="col-12">
+                <div class="penuh">
                     <label class="form-label">Keterangan</label>
                     <textarea name="keterangan" class="form-control" rows="2"
                               placeholder="Deskripsi singkat produk…">{{ old('keterangan') }}</textarea>
@@ -196,6 +190,7 @@
         <a href="{{ route('umkm.produk.index') }}" class="btn btn-outline-secondary">Batal</a>
     </div>
 </form>
+</div>
 
 @endsection
 

@@ -111,10 +111,10 @@
                     
                     <div class="mb-2 position-relative">
                         <label class="form-label text-muted" style="font-size:0.8rem; font-weight:700; margin-bottom:4px;">TUNAI / UANG DIBAYAR</label>
-                        <div class="input-group uang-group">
-                            <span class="input-group-text bg-white fw-bold text-muted border-end-0 py-1">Rp</span>
+                        <div class="kotak-rp kotak-rp-besar">
+                            <span>Rp</span>
                             <input type="text" id="uangDibayarDisplay" 
-                                   class="form-control fw-bolder text-end py-1 input-nominal" 
+                                   class="form-control input-nominal" 
                                    placeholder="0" required inputmode="numeric">
                             <input type="hidden" name="uang_dibayar" id="uangDibayar">
                         </div>

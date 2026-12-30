@@ -42,7 +42,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Piutang Aktif</p>
+                        <p class="angka-label mb-1">Total Piutang Aktif</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalSisa) }}</h3>
                     </div>
                     <div class="p-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
@@ -219,9 +219,9 @@
                 </div>
                 <div class="col-6">
                     <label class="form-label small fw-bold">Nominal Bayar</label>
-                    <div class="input-group">
-                        <span class="input-group-text border-end-0 bg-light small">Rp</span>
-                        <input type="text" id="jumlahBayarDisplay" class="form-control border-start-0 fw-bold input-nominal" inputmode="numeric" placeholder="0" required>
+                    <div class="kotak-rp">
+                        <span>Rp</span>
+                        <input type="text" id="jumlahBayarDisplay" class="form-control input-nominal" inputmode="numeric" placeholder="0" required>
                         <input type="hidden" name="jumlah_bayar" id="jumlahBayarInput">
                     </div>
                 </div>

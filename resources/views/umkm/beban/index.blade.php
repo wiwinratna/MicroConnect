@@ -32,7 +32,7 @@
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <p class="text-muted mb-1 fw-bold" style="font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase;">Total Beban Bulan Ini</p>
+                        <p class="angka-label mb-1">Total Beban Bulan Ini</p>
                         <h3 class="fw-bold mb-0" style="color: var(--mn-text-main); letter-spacing: -0.02em;">{{ rupiah($totalBeban) }}</h3>
                     </div>
                     <div class="p-3 bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">

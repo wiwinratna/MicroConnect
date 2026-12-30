@@ -2,15 +2,15 @@
             <div class="tab-pane fade" id="tab-piutang">
                 <div class="row mb-4">
                     <div class="col-md-4"><div class="card bg-light border-0"><div class="card-body">
-                        <div class="small text-muted">Total Pembayaran Piutang (Bln Ini)</div>
+                        <div class="angka-label">Total Pembayaran Piutang (Bln Ini)</div>
                         <div class="h4 mb-0 fw-bold text-success">{{ rupiah($totalPembayaranBulanIni) }}</div>
                     </div></div></div>
                     <div class="col-md-4"><div class="card bg-light border-0"><div class="card-body">
-                        <div class="small text-muted">Total Seluruh Piutang Beredar</div>
+                        <div class="angka-label">Total Seluruh Piutang Beredar</div>
                         <div class="h4 mb-0 fw-bold">{{ rupiah($totalPiutang) }}</div>
                     </div></div></div>
                     <div class="col-md-4"><div class="card bg-light border-0"><div class="card-body">
-                        <div class="small text-muted">Sisa Piutang Belum Dibayar</div>
+                        <div class="angka-label">Sisa Piutang Belum Dibayar</div>
                         <div class="h4 mb-0 fw-bold text-danger">{{ rupiah($totalSisaPiutang) }}</div>
                     </div></div></div>
                 </div>

@@ -37,9 +37,12 @@
             </p>
         </div>
         <form method="GET" action="{{ route('umkm.dashboard') }}" class="saring">
+            <div class="rentang">
+            <i data-lucide="calendar-days"></i>
             <input type="date" name="tanggal_mulai" class="form-control" aria-label="Tanggal awal" value="{{ $tanggalMulai }}" max="{{ now()->toDateString() }}" required>
             <span>sampai</span>
             <input type="date" name="tanggal_akhir" class="form-control" aria-label="Tanggal akhir" value="{{ $tanggalAkhir }}" max="{{ now()->toDateString() }}" required>
+            </div>
             @include('partials.aksi-saring', ['url' => route('umkm.dashboard')])
         </form>
     </div>

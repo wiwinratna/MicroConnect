@@ -23,9 +23,12 @@
           <option value="disetujui" @selected(($filter['status'] ?? '') === 'disetujui')>Disetujui ({{ $jumlah['disetujui'] ?? 0 }})</option>
           <option value="ditolak" @selected(($filter['status'] ?? '') === 'ditolak')>Ditolak ({{ $jumlah['ditolak'] ?? 0 }})</option>
         </select>
+        <div class="rentang">
+        <i data-lucide="calendar-days"></i>
         <input type="date" name="dari" class="form-control" aria-label="Diputuskan dari tanggal" value="{{ $filter['dari'] ?? '' }}">
         <span>sampai</span>
         <input type="date" name="sampai" class="form-control" aria-label="Diputuskan sampai tanggal" value="{{ $filter['sampai'] ?? '' }}">
+        </div>
         @include('partials.aksi-saring', ['url' => route('admin.pengajuan.riwayat')])
       </form>
       @error('sampai')<div class="text-danger small mt-2">{{ $message }}</div>@enderror

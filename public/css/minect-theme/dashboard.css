@@ -9,7 +9,6 @@
 
 .angka-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .angka-sel { container-type: inline-size; padding: 1.1rem 1.25rem; border: 1px solid var(--mn-border-color); border-radius: var(--mn-radius-lg); background: var(--mn-surface); box-shadow: var(--mn-shadow-sm); }
-.angka-label { color: var(--mn-text-muted); font-size: 0.875rem; }
 .angka-nilai { margin: 0.15rem 0; font-size: clamp(1.05rem, 11cqi, 1.55rem); font-weight: 800; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .angka-nilai.is-untung { color: var(--mn-success-text); }
 .angka-nilai.is-rugi { color: var(--mn-danger-text); }

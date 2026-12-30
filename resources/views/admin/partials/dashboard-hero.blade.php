@@ -25,6 +25,8 @@
             </p>
         </div>
         <form method="GET" action="{{ route('admin.dashboard') }}" class="saring">
+            <div class="rentang">
+            <i data-lucide="calendar-days"></i>
             @foreach(['start_month' => ['Bulan awal', $startMonth], 'end_month' => ['Bulan akhir', $endMonth]] as $namaBulan => [$labelBulan, $nilaiBulan])
                 @if(!$loop->first)<span>sampai</span>@endif
                 <select name="{{ $namaBulan }}" class="form-select" aria-label="{{ $labelBulan }}" required>
@@ -33,6 +35,7 @@
                     @endforeach
                 </select>
             @endforeach
+            </div>
             @include('partials.aksi-saring', ['url' => route('admin.dashboard')])
         </form>
     </div>

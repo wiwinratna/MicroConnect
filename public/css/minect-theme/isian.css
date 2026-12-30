@@ -1,5 +1,5 @@
 /* FILTER ROWS AND FORMS: one look for every page (owner 2026-12-30).
-   .saring        fields in one row, then "Terapkan" and an icon-only reset
+   .saring        fields in one row, then "Terapkan" as text and a bare reset icon
    .halaman-form  centred page of a single form, not wider than needed
    .isian         two equal columns, tops aligned; .penuh takes the whole row (long text) */
 input.form-control:not([type="file"]):not(.form-control-sm):not(.form-control-lg),
@@ -16,8 +16,40 @@ input.form-control:not([type="file"]):not(.form-control-sm):not(.form-control-lg
 .saring-cari { position: relative; flex: 1 1 15rem; width: 20rem; max-width: 20rem; }
 .saring .saring-cari .form-control { width: 100%; padding-left: 2.4rem !important; }
 .saring-cari svg { position: absolute; left: 0.85rem; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mn-text-faint); pointer-events: none; }
-.btn-ikon { width: 42px; padding: 0 !important; }
-.btn-ikon svg { width: 17px; height: 17px; }
+.aksi-teks { display: inline-flex; align-items: center; height: 42px; padding: 0 0.5rem; border: 0; background: none; color: var(--mn-link); font-size: 0.875rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.aksi-teks:hover { color: var(--mn-text-main); text-decoration: underline; text-underline-offset: 4px; }
+.aksi-teks:focus-visible { outline: none; border-radius: 0.5rem; box-shadow: var(--mn-focus-ring); }
+.aksi-ikon { color: var(--mn-text-muted); }
+.aksi-ikon svg { width: 18px; height: 18px; }
+
+/* A period: both ends inside one frame */
+.rentang { display: inline-flex; align-items: center; height: 44px; padding: 0 0.4rem 0 0.85rem; border: 1px solid var(--mn-border-strong); border-radius: var(--mn-radius-md); background: var(--mn-surface); }
+.rentang:focus-within { border-color: var(--mn-secondary); box-shadow: var(--mn-focus-ring); }
+.rentang > svg { flex: none; width: 17px; height: 17px; color: var(--mn-link); }
+.rentang > span { flex: none; color: var(--mn-text-muted); font-size: 0.8125rem; }
+.saring .rentang .form-control, .saring .rentang .form-select { height: 40px !important; min-height: 0; border: 0 !important; background-color: transparent !important; box-shadow: none !important; text-align: center; }
+.saring .rentang .flatpickr-input + .form-control { width: 7.4rem; padding-inline: 0.5rem !important; }
+@supports (field-sizing: content) { .saring .rentang .flatpickr-input + .form-control { width: auto; min-width: 5.5rem; field-sizing: content; } }
+.saring .rentang .form-select { padding-left: 0.6rem !important; text-align: left; }
+
+/* Money field: "Rp" and the amount side by side in one frame, same size and baseline */
+.kotak-rp { display: flex; align-items: center; min-height: 44px; padding-left: 0.85rem; border: 1px solid var(--mn-border-strong); border-radius: var(--mn-radius-md); background: var(--mn-surface); color: var(--mn-text-main); font-size: 0.95rem; }
+.kotak-rp:focus-within { border-color: var(--mn-secondary); box-shadow: var(--mn-focus-ring); }
+.kotak-rp:has(.is-invalid) { border-color: var(--mn-danger-text); }
+.kotak-rp > .form-control.form-control { flex: 1; min-width: 0; height: 42px !important; min-height: 0; padding-left: 0.35rem !important; border: 0 !important; background-color: transparent !important; box-shadow: none !important; font-size: inherit !important; text-align: left; }
+html.mn-huruf-besar .kotak-rp { font-size: 1rem; }
+.kotak-rp-besar { font-size: 1.15rem; font-weight: 700; }
+.kotak-rp-besar > .form-control { font-weight: inherit; }
+
+/* Title above a key figure, on the dashboards and the summary cards */
+.angka-label { color: var(--mn-link); font-size: 0.9375rem; font-weight: 700; }
+
+/* Photo picker as tall as the other fields */
+.foto-zone { display: flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border: 1px dashed var(--mn-border-strong); border-radius: var(--mn-radius-md); font-size: 0.95rem; cursor: pointer; }
+.foto-zone svg { width: 17px; height: 17px; margin-right: 0.35rem; color: var(--mn-link); }
+.foto-zone small { color: var(--mn-text-muted); }
+.foto-prev-row, .foto-preview-row { padding-block: 0.4rem; }
+.kode-samping { color: var(--mn-text-muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; }
 .kepala-tabel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .kepala-tabel .saring { flex: 1 1 auto; }
 .kepala-tabel > h2 + .saring { flex: 0 1 auto; }
@@ -33,10 +65,11 @@ input.form-control:not([type="file"]):not(.form-control-sm):not(.form-control-lg
   .isian { grid-template-columns: minmax(0, 1fr); }
   .saring { width: 100%; }
   .saring > .form-select, .saring > .form-control, .saring-cari, .saring > .flatpickr-wrapper { flex: 1 1 100%; width: 100% !important; max-width: none; }
-  .saring > .btn-primary { flex: 1 1 auto; }
-  /* a date range stays on one line */
-  .saring > .form-control:has(+ span), .saring > .form-select:has(+ span),
-  .saring > span + .form-select, .saring > span + .form-control, .saring > span + input + .form-control { flex: 1 1 30%; width: auto !important; min-width: 0; }
+  .rentang { display: flex; flex: 1 1 100%; min-width: 0; }
+  .rentang:has(select) > svg { display: none; }
+  .rentang:has(select) { padding-left: 0.4rem; }
+  .saring .rentang .form-select { padding-right: 1.5rem !important; background-position: right 0.35rem center; }
+  .saring .rentang .form-control, .saring .rentang .form-select { flex: 1 1 0; width: auto; min-width: 0; }
 }
 
 .saring-barang { flex: 1 1 18rem; max-width: 26rem; }

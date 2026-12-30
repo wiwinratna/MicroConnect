@@ -12,15 +12,6 @@
     font-size: 0.8rem; color: var(--mn-border-strong); font-family: monospace;
 }
 
-/* ── Rp inline prefix ── */
-.rp-wrap { position: relative; }
-.rp-wrap .rp-pfx {
-    position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
-    font-size: 0.8rem; font-weight: 600; color: var(--mn-text-faint);
-    pointer-events: none; z-index: 2;
-}
-.rp-wrap input { padding-left: 2rem !important; }
-
 /* ── HPP hint ── */
 .hpp-hint {
     margin-top: 7px;
@@ -69,23 +60,14 @@
 }
 
 /* ── Foto upload zone ── */
-.foto-zone {
-    border: 1.5px dashed var(--mn-border-strong); border-radius: 10px;
-    padding: .875rem; cursor: pointer; transition: border-color .15s, background .15s;
-    text-align: center; min-height: 96px;
-    display: flex; align-items: center; justify-content: center;
-}
 .foto-zone:hover { border-color: var(--mn-soft-accent); background: var(--mn-bg-soft); }
 .foto-zone input[type="file"] { display: none; }
 .foto-placeholder { pointer-events: none; }
-.foto-placeholder svg { color: var(--mn-text-faint); margin-bottom: 5px; }
-.foto-placeholder-text { font-size: 0.8rem; color: var(--mn-text-muted); line-height: 1.4; }
-.foto-placeholder-text strong { display: block; color: var(--mn-text-main); }
 .foto-preview-row {
     display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left;
 }
 .foto-prev-thumb {
-    width: 56px; height: 56px; border-radius: 8px;
+    width: 40px; height: 40px; border-radius: 8px;
     object-fit: cover; border: 1px solid var(--mn-border-color); flex-shrink: 0;
 }
 .foto-prev-meta { flex: 1; }

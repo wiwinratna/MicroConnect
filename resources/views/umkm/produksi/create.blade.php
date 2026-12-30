@@ -30,8 +30,8 @@
                         </div>
                         <div class="col-md-7">
                             <label class="form-label" for="biaya_lain">Biaya lain (upah, gas, listrik)</label>
-                            <div class="input-group">
-                                <span class="input-group-text">Rp</span>
+                            <div class="kotak-rp">
+                                <span>Rp</span>
                                 <input type="number" name="biaya_lain" id="biaya_lain" class="form-control" data-rupiah min="0" step="100"
                                        value="{{ old('biaya_lain', 0) }}">
                             </div>

@@ -23,7 +23,7 @@
             <i data-feather="users" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div class="text-muted x-small text-uppercase fw-bold">Total UMKM</div>
+            <div class="angka-label">Total UMKM</div>
             <div class="h4 fw-bold mb-0">{{ $totalUmkm }}</div>
           </div>
         </div>
@@ -36,7 +36,7 @@
             <i data-feather="user-check" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div class="text-muted x-small text-uppercase fw-bold">UMKM Aktif</div>
+            <div class="angka-label">UMKM Aktif</div>
             <div class="h4 fw-bold mb-0 text-success">{{ $totalAktif }}</div>
           </div>
         </div>
@@ -49,7 +49,7 @@
             <i data-feather="clock" style="width: 20px; height: 20px;"></i>
           </div>
           <div>
-            <div class="text-muted x-small text-uppercase fw-bold">Belum Bayar Iuran</div>
+            <div class="angka-label">Belum Bayar Iuran</div>
             <div class="h4 fw-bold mb-0 text-danger">{{ $iuranBelumBayar }}</div>
           </div>
         </div>

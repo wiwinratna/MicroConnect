@@ -41,8 +41,8 @@
 
                         <div>
                             <label class="form-label">Nominal untuk UMKM tanpa level <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text">Rp</span>
+                            <div class="kotak-rp">
+                                <span>Rp</span>
                                 <input type="number" name="nominal_default" class="form-control" data-rupiah required
                                        value="{{ old('nominal_default', 50000) }}" min="1000" step="1000">
                             </div>

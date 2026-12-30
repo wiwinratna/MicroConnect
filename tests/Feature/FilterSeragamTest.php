@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 /**
  * Every filter row looks and works the same (owner decision 2026-12-30): fields, one
- * "Terapkan" button and an icon-only reset back to the unfiltered page.
+ * "Terapkan" written as plain text and a bare reset icon back to the unfiltered page.
  */
 class FilterSeragamTest extends TestCase
 {
@@ -27,7 +27,8 @@ class FilterSeragamTest extends TestCase
 
         $this->assertSame(1, $jumlah, $halaman);
         $this->assertStringContainsString('>Terapkan</button>', $form[0][0], $halaman);
-        $this->assertStringContainsString('href="' . e($reset) . '" class="btn btn-outline-secondary btn-ikon"', $form[0][0], $halaman);
+        $this->assertStringContainsString('href="' . e($reset) . '" class="aksi-teks aksi-ikon"', $form[0][0], $halaman);
+        $this->assertStringNotContainsString('class="btn', $form[0][0], $halaman);
         $this->assertDoesNotMatchRegularExpression('/>\s*(Reset|Atur ulang|Tampilkan)\s*</', $form[0][0], $halaman);
     }
 
